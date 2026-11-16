@@ -20,7 +20,8 @@ enum TrackTableKind: String, CaseIterable, Sendable {
 /// A column a track table can show. The raw value names it in the saved layout: never change one.
 nonisolated enum TrackColumn: String, CaseIterable, Sendable {
     case number, title, artist, album, albumArtist, composer, genre, year, trackNumber, discNumber, format, source, favorite,
-         time, plays, lastPlayed, dateAdded, rating, bpm, size, skips, lastSkipped
+         time, plays, lastPlayed, dateAdded, rating, bpm, size, skips, lastSkipped,
+         tidalSource   // this fork: where a song is (TIDAL streamed, downloaded, files), shown while TIDAL is on
 
     /// The comparator the table sorts this column with. nil: a column that isn't sorted (the heart, the source).
     func comparator(forward: Bool = true) -> KeyPathComparator<TrackRow>? {
@@ -46,6 +47,7 @@ nonisolated enum TrackColumn: String, CaseIterable, Sendable {
         case .size: KeyPathComparator(\TrackRow.track.fileSize, order: order)
         case .skips: KeyPathComparator(\TrackRow.track.skipsOrNone, order: order)
         case .lastSkipped: KeyPathComparator(\TrackRow.track.lastSkippedOrNever, order: order)
+        case .tidalSource: KeyPathComparator(\TrackRow.track.sourceSortKey, order: order)
         case .source, .favorite: nil
         }
     }
@@ -78,6 +80,7 @@ nonisolated enum TrackColumn: String, CaseIterable, Sendable {
         case .size: .numbers(tracks.map { Double($0.fileSize) })
         case .skips: .numbers(tracks.map { Double($0.skipsOrNone) })
         case .lastSkipped: .numbers(tracks.map(\.lastSkippedOrNever))
+        case .tidalSource: .numbers(tracks.map { Double($0.sourceSortKey) })
         case .source, .favorite: nil
         }
     }

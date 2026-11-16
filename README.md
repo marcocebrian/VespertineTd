@@ -38,6 +38,14 @@
   <a href="#the-sound">The sound</a> · <a href="#the-collection">The collection</a> · <a href="#the-room">The room</a> · <a href="#around-the-house">Around the house</a> · <a href="#everything-else">Everything else</a> · <a href="#compared-with-other-mac-players">Compared</a> · <a href="#known-limitations">Limitations</a>
 </p>
 
+## In this fork
+
+This fork adds TIDAL to Vespertine. It has its own switch (Settings › Online › TIDAL integration) and is off when you install. With it off, the app works as upstream's does: a test checks that a library holding TIDAL rows, with TIDAL off, shows the same stats, albums, artists, genres and songs as a library without them.
+
+- **TIDAL**. Sign in, search and browse, and play TIDAL tracks through Vespertine's own chain: signal path, EQ, room correction, analysis, gapless, Speaker Groups, and upstream's network and AirPlay players. Hi-res arrives from TIDAL as DASH segments, which Vespertine joins back into plain FLAC. Until a track has played, its format is what TIDAL lists, marked "≈"; after that it's the format the stream actually had. Favorites and playlists sync both ways. Audio stays on disk only when you download it. This uses TIDAL's unofficial API, ported from [python-tidal](https://github.com/tamland/python-tidal), and the repository holds no client ID, secret or token.
+
+The network players (UPnP, OpenHome) and AirPlay players this fork started with are now upstream ([#329](https://github.com/szeremeta1/Vespertine/pull/329)), and this fork uses upstream's code for them. TIDAL is kept on top of [upstream](https://github.com/szeremeta1/Vespertine)'s latest code, and its library switch is one more rule in upstream's music-server visibility. The specs and the decision log are in [docs/superpowers](docs/superpowers); open problems are listed in [docs/superpowers/TODO-next.md](docs/superpowers/TODO-next.md). One example: no TIDAL track above 24/44.1 has yet been confirmed to play at its full rate, and TIDAL's strings are not translated yet.
+
 ## The sound
 
 - **A signal path you can check.** Decoding, resampling, mixing, gain and output format are shown for every track, read back from Core Audio. BIT-PERFECT appears only when the [conditions in code](Packages/VespertineKit/Sources/VespertineAudio/SignalPath.swift) are met, and when something changed the samples it says what. A built-in [loopback test](docs/LOOPBACK.md) checks the software path sample by sample, and Copy Signal Path puts the whole path into a bug report or forum post as text.
@@ -184,7 +192,7 @@ PCM playback has been tested up to 768 kHz and DSD256 on a Fosi Audio ZD3, and u
 
 - Channel-for-channel output has been tested on an AV receiver, an Onkyo TX-NR717 over HDMI: 5.1 and 7.1 at 32 to 192 kHz reached their own HDMI channels with the samples unchanged, checked with a capture of every channel and a speaker-by-speaker listening test; 5.1 DSD was converted to PCM; Dolby Digital, Dolby Digital Plus and DTS bitstream were decoded by the receiver. Earlier, a Sony TV over HDMI (developer report without a capture). See [Tested devices](docs/DEVICES.md). Multichannel USB DACs are untested on real hardware; reports wanted.
 - Intel Macs are untested (the Intel build has run under Rosetta). DoP is reported to work up to DSD256 on the Fosi Audio ZD3, up to DSD128 on the FiiO K11, and up to DSD256 on the FiiO KA15 (developer reports, no capture); DSD512 over DoP is untested on hardware.
-- No audio effect plugins and no client for any commercial streaming service. Convolution is only part of room correction. Network Players (Sonos and UPnP), AirPlay Players, Receive from Other Apps and Music Servers (OpenSubsonic) are beta and off by default. A network player or AirPlay receiver is never labelled BIT-PERFECT: the badge says what was sent.
+- No audio effect plugins, and no commercial streaming service other than TIDAL (this fork, off by default). Convolution is only part of room correction. Network Players (Sonos and UPnP), AirPlay Players, Receive from Other Apps and Music Servers (OpenSubsonic) are beta and off by default. A network player or AirPlay receiver is never labelled BIT-PERFECT: the badge says what was sent.
 - No DVD-Audio or DRM-protected Apple Music downloads. Dolby AC-4 and MPEG-H 3D Audio (Sony 360 Reality Audio) files are listed and named but not decoded, MQA plays as the plain FLAC it contains, and Auro-3D as ordinary surround PCM (no decoder for any of them; see [docs/FEATURES.md](docs/FEATURES.md)). TrueHD Atmos and DTS:X objects are not rendered, and TrueHD and DTS-HD MA receiver passthrough is unsupported on macOS.
 
 ## Building
