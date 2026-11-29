@@ -61,9 +61,9 @@
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 	<key>SUFeedURL</key>
-	<string>https://github.com/vespertineapp/Vespertine/releases/latest/download/appcast.xml</string>
+	<string>https://github.com/marcocebrian/VespertineTd/releases/latest/download/appcast.xml</string>
 	<key>SUPublicEDKey</key>
-	<string>5KxX9Zdz/fXEO1SpPUjZWxkNWiIzSMzMXava8UpHeNw=</string>
+	<string>2yGx2qtTT5rgg84OmvpOKSKCbDlnCVsPV0v22LSm58U=</string>
 	<key>SURequireSignedFeed</key>
 	<true/>
 	<key>SUScheduledCheckInterval</key>
