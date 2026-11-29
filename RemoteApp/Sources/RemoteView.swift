@@ -332,104 +332,44 @@ private struct ClearsMiniPlayer: ViewModifier {
     }
 }
 
-/// Says when the Mac isn't connected, and why.
+/// Says when the Mac isn't connected, or a share or folder can't be used, and why: one line, whatever the number of
+/// troubles, with at most one button. A tap on the line shows every trouble in full and what can be done about each.
 struct ConnectionBanner: View {
     @Environment(RemoteAppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     let session: RemoteSession
-    @State private var editing = false
+    @State private var sheet: BannerSheet?
     /// Still within the first seconds of the Mac not answering.
     @State private var patient = true
     /// At the accessibility text sizes: whether the demo's bar shows all of its words.
     @State private var demoNoticeOpen = false
 
+    enum BannerSheet: String, Identifiable {
+        /// Every notice, each in full, with its buttons.
+        case details
+        /// The ways to the Mac (the banner's Connection or Away From Home? button).
+        case connection
+        var id: String { rawValue }
+    }
+
     var body: some View {
-        // Several libraries open as one: the Mac's news, then each share's and folder's.
-        VStack(spacing: 0) {
-            if !session.isShare { macBanner }
-            ForEach(model.openFolders) { folder in sourceBanner(id: folder.id, name: folder.name, folder: folder) }
-            ForEach(model.openShares) { share in sourceBanner(id: share.id, name: share.name, folder: nil) }
-        }
-    }
-
-    /// The Mac's own connection: the session itself, or the Mac among several libraries open as one.
-    private var mac: RemoteSession { model.macSession ?? session }
-
-    /// A banner's words beside its buttons; at the accessibility text sizes the buttons go under the words, which then
-    /// have the whole width and are never cut short.
-    private func notice<Words: View, Buttons: View>(@ViewBuilder words: () -> Words, @ViewBuilder buttons: () -> Buttons) -> some View {
-        let stacked = RemoteLayout.bannerStacks(accessibilityText: typeSize.isAccessibilitySize)
-        let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(spacing: 10))
-        return layout {
-            HStack(spacing: 10) {
-                words().fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 0)
-            }
-            HStack(spacing: 16) { buttons() }
-        }
-        .padding(.horizontal).padding(.vertical, 8)
-        .background(Palette.surface)
-        // A notice, not the page: it stops growing where it would crowd out what it is a notice about.
-        .dynamicTypeSize(...RemoteLayout.bannerLargestText)
-    }
-
-    /// A share has no Mac to wait for: what is said is the first scan going on, or why the share can't be used.
-    @ViewBuilder private func sourceBanner(id: String, name: String, folder: SavedFolder?) -> some View {
-        let status = model.statuses[id]
-        if let trouble = status?.trouble, let folder {
-            // A folder's trouble ends in what to do, and the way to do it is here.
-            VStack(alignment: .leading, spacing: 8) {
-                Text(trouble).font(.footnote)
-                HStack(spacing: 16) {
-                    Button("Try Again") { model.rescan(id) }.disabled(status?.scan.isRunning ?? false)
-                    if !folder.isOwn { ChooseFolderAgainButton(folder: folder) }
-                    Spacer(minLength: 0)
-                    Button("Sources") { model.showSources() }
-                }
-                .font(.footnote.weight(.medium))
-            }
-            .padding(.horizontal).padding(.vertical, 8)
-            .background(Palette.surface)
-            .accessibilityIdentifier("folder-trouble")
-        } else if let trouble = status?.trouble {
-            notice {
-                Text(trouble).font(.footnote)
-            } buttons: {
-                Button("Try Again") { model.rescan(id) }.font(.footnote.weight(.medium))
-                    .disabled(status?.scan.isRunning ?? false)
-                Button("Sources") { model.showSources() }.font(.footnote.weight(.medium))
-            }
-            .accessibilityIdentifier("share-trouble")
-        } else if let status, status.scanned == nil, case .scanning(let songs) = status.scan {
-            banner(Text("Reading “\(name)” for the first time. Songs found so far: \(songs.formatted())", comment: "Banner on the iPhone while an SMB share is scanned for the first time. The first %@ is the share's name, the second a count of songs that goes up."), busy: true)
-                .accessibilityIdentifier("share-scanning")
-        }
-    }
-
-    private var macBanner: some View {
         Group {
-            switch mac.phase {
-            case .connected where session.isDemo && !model.showsDemoNotice:
-                EmptyView()
-            case .connected where session.isDemo:
-                demoNotice
-            case .connected, .closed:
-                EmptyView()
-            case .connecting, .unreachable:
-                reaching
-            case .unpaired:
-                VStack(spacing: 8) {
-                    Text("“\(mac.pairing.name)” no longer knows this device. Pair it again from the Mac’s Settings › Remote.")
-                    Button("Pair Again") { model.forget(mac.pairing) }
-                        .buttonStyle(.borderedProminent)
+            if let banner = ConnectionBanners.shown(notices, songHere: model.songHere(session)).first {
+                if banner.notice.kind == .demo {
+                    demoNotice
+                } else {
+                    line(banner)
                 }
-                .font(.callout).padding().frame(maxWidth: .infinity).background(Palette.surface)
-                .dynamicTypeSize(...RemoteLayout.bannerLargestText)
-            case .incompatible:
-                banner(Text("This version of Vespertine on this device doesn’t match Vespertine on the Mac. Update both to the latest version."), busy: false)
             }
         }
-        .sheet(isPresented: $editing) { MacConnectionView(serverID: mac.pairing.serverID) }
+        .sheet(item: $sheet) { shown in
+            switch shown {
+            case .details:
+                ConnectionDetails(session: session, mac: mac, notices: ConnectionBanners.shown(notices, songHere: model.songHere(session)).first)
+            case .connection:
+                MacConnectionView(serverID: mac.pairing.serverID)
+            }
+        }
         // One clock for connecting and waiting: a Mac whose every address stays silent (a first connection, too) is
         // named as such once `patience` is up, however the time was split between the two.
         .task(id: mac.isConnected) {
@@ -437,6 +377,105 @@ struct ConnectionBanner: View {
             try? await Task.sleep(for: Self.patience)
             if !Task.isCancelled { patient = false }
         }
+    }
+
+    /// The Mac's own connection: the session itself, or the Mac among several libraries open as one.
+    private var mac: RemoteSession { model.macSession ?? session }
+
+    /// What the Mac, each open folder and each open share have to say, in no order: `ConnectionBanners` picks.
+    private var notices: [ConnectionNotice] {
+        var all: [ConnectionNotice] = []
+        if !session.isShare, let notice = macNotice { all.append(notice) }
+        for folder in model.openFolders {
+            if let status = model.statuses[folder.id], let notice = ConnectionNotice.source(id: folder.id, name: folder.name, status: status) { all.append(notice) }
+        }
+        for share in model.openShares {
+            if let status = model.statuses[share.id], let notice = ConnectionNotice.source(id: share.id, name: share.name, status: status) { all.append(notice) }
+        }
+        return all
+    }
+
+    private var macNotice: ConnectionNotice? {
+        let id = mac.pairing.serverID, name = mac.pairing.name
+        switch mac.phase {
+        case .connected where session.isDemo && model.showsDemoNotice:
+            return .demo(words: demoWords)
+        case .connected, .closed:
+            return nil
+        case .connecting, .unreachable:
+            let trouble = model.trouble(reaching: id)
+            return .reaching(Self.reachingLine(connecting: mac.phase == .connecting, trouble: trouble, patient: patient), trouble: trouble, mac: id, name: name)
+        case .unpaired:
+            return .unpaired(mac: id, name: name)
+        case .incompatible:
+            return .incompatible(mac: id)
+        }
+    }
+
+    /// The banner: its line (a tap shows the details) beside its one button; at the accessibility text sizes the
+    /// button goes under the line, which may then take two lines.
+    private func line(_ banner: ConnectionBanners.Banner) -> some View {
+        let notice = banner.notice
+        let stacked = RemoteLayout.bannerStacks(accessibilityText: typeSize.isAccessibilitySize)
+        let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(spacing: 12))
+        return layout {
+            Button { sheet = .details } label: {
+                HStack(spacing: 8) {
+                    if notice.busy { ProgressView().controlSize(.small) }
+                    Text(notice.line).font(.footnote)
+                        .lineLimit(stacked ? 2 : 1)
+                    // Others are behind the tap too.
+                    if !banner.others.isEmpty {
+                        Text(verbatim: "+" + banner.others.count.formatted())
+                            .font(.caption2.weight(.semibold)).monospacedDigit()
+                            .foregroundStyle(Palette.text2)
+                            .padding(.horizontal, 6).padding(.vertical, 1)
+                            .overlay(Capsule().strokeBorder(Palette.hairlineStrong, lineWidth: 1))
+                    }
+                    Image(systemName: "chevron.right")
+                        .font(.caption2.weight(.semibold)).foregroundStyle(Palette.text3)
+                        .flipsForRightToLeftLayoutDirection(true)
+                    Spacer(minLength: 0)
+                }
+                .frame(minHeight: 28)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            // VoiceOver reads every trouble in full, not the short line.
+            .accessibilityLabel(Text(([notice] + banner.others).map(\.words).joined(separator: " ")))
+            .accessibilityHint(Text("Shows what’s wrong and what to do", comment: "VoiceOver hint on the one-line connection banner on the iPhone or iPad: a tap opens the details of every connection trouble and their buttons."))
+            .accessibilityIdentifier("connection-banner")
+            action(for: notice)
+                .font(.footnote.weight(.medium))
+                .fixedSize()
+        }
+        .padding(.horizontal).padding(.vertical, 6)
+        .background(Palette.surface)
+        // A notice, not the page: it stops growing where it would crowd out what it is a notice about.
+        .dynamicTypeSize(...RemoteLayout.bannerLargestText)
+    }
+
+    /// The one button the banner offers for what it shows, if any. Sources isn't one of them: it is a tab of its own,
+    /// and in the details.
+    @ViewBuilder private func action(for notice: ConnectionNotice) -> some View {
+        switch notice.kind {
+        case .mac(.notOnThisNetwork):
+            Button("Away From Home?") { sheet = .connection }
+        case .mac:
+            Button("Connection") { sheet = .connection }
+        case .unpaired:
+            Button("Pair Again") { model.forget(mac.pairing) }
+        case .trouble:
+            Button("Try Again") { model.rescan(notice.id) }
+                .disabled(model.statuses[notice.id]?.scan.isRunning ?? false)
+        case .demo, .connecting, .waiting, .incompatible, .firstScan:
+            EmptyView()
+        }
+    }
+
+    private var demoWords: String {
+        session.phone == nil ? String(localized: "Demo: a made-up library. To hear it, choose this device in Play On.")
+                             : String(localized: "Demo: a made-up library, with sound the app makes itself.")
     }
 
     /// The demo's bar. At the accessibility text sizes its words, squeezed beside the button, ran to ten lines and took
@@ -478,20 +517,6 @@ struct ConnectionBanner: View {
         }
     }
 
-    /// Connecting, or the Mac stopped answering: a calm line for the first seconds, then what may be wrong.
-    @ViewBuilder private var reaching: some View {
-        let name = mac.pairing.name
-        let trouble = model.trouble(reaching: mac.pairing.serverID)
-        switch Self.reachingLine(connecting: mac.phase == .connecting, trouble: trouble, patient: patient) {
-        case .connecting:
-            banner(Text("Connecting to “\(name)”…"), busy: true)
-        case .waiting:
-            banner(Text("Waiting for “\(name)”…", comment: "Connection banner on the iPhone for the first seconds after the Mac stops answering (it may just be restarting). %@ is the Mac's name."), busy: true)
-        case .trouble:
-            troubled(trouble, name: name)
-        }
-    }
-
     enum ReachingLine: Equatable { case connecting, waiting, trouble }
 
     /// What the banner says while the Mac isn't connected. A connection that never opens (a paired Mac whose addresses
@@ -508,30 +533,6 @@ struct ConnectionBanner: View {
     /// alarm. Not when this device itself is offline: that is known at once, and worth saying.
     static func waitsQuietly(_ trouble: ReachTrouble, patient: Bool) -> Bool { patient && trouble != .offline }
 
-    private func troubled(_ trouble: ReachTrouble, name: String) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 10) {
-                ProgressView()
-                Text(Self.words(trouble, mac: name)).font(.footnote).fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 0)
-            }
-            .accessibilityElement(children: .combine)
-            HStack {
-                if trouble == .notOnThisNetwork {
-                    Button("Away From Home?") { editing = true }
-                } else {
-                    Button("Connection") { editing = true }
-                }
-                Spacer()
-                Button("Sources") { model.showSources() }
-            }
-            .font(.footnote.weight(.medium))
-        }
-        .padding(.horizontal).padding(.vertical, 8)
-        .background(Palette.surface)
-        .dynamicTypeSize(...RemoteLayout.bannerLargestText)
-    }
-
     /// Why the Mac can't be reached, and what would fix it. Vespertine keeps trying meanwhile.
     static func words(_ trouble: ReachTrouble, mac name: String) -> String {
         switch trouble {
@@ -545,13 +546,69 @@ struct ConnectionBanner: View {
             String(localized: "“\(name)” isn’t answering. It may be asleep, or Vespertine may not be open on it. Trying again…", comment: "Connection banner on the iPhone: %@ is the Mac's name.")
         }
     }
+}
 
-    private func banner(_ text: Text, busy: Bool) -> some View {
-        notice {
-            if busy { ProgressView() }
-            text.font(.footnote)
-        } buttons: {
-            Button("Sources") { model.showSources() }.font(.footnote.weight(.medium))
+/// The banner's details: every trouble in full, the one shown first, each with what can be done about it, and Sources once.
+private struct ConnectionDetails: View {
+    @Environment(RemoteAppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    let session: RemoteSession
+    let mac: RemoteSession
+    let notices: ConnectionBanners.Banner?
+    @State private var editing = false
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if let notices {
+                    ForEach([notices.notice] + notices.others) { notice in
+                        Section {
+                            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                                if notice.busy { ProgressView().controlSize(.small) }
+                                Text(notice.words).font(.callout).fixedSize(horizontal: false, vertical: true)
+                            }
+                            .accessibilityElement(children: .combine)
+                            buttons(for: notice)
+                        }
+                    }
+                }
+                Section {
+                    Button("Sources") {
+                        dismiss()
+                        model.showSources()
+                    }
+                }
+            }
+            .obsidianList()
+            .navigationTitle("Connection")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            }
+        }
+        .presentationDetents([.medium, .large])
+        .sheet(isPresented: $editing) { MacConnectionView(serverID: mac.pairing.serverID) }
+        // Everything was put right while the details were open: nothing is left to show.
+        .onChange(of: notices == nil) { if notices == nil { dismiss() } }
+    }
+
+    @ViewBuilder private func buttons(for notice: ConnectionNotice) -> some View {
+        switch notice.kind {
+        case .mac(let trouble):
+            Button(trouble == .notOnThisNetwork ? "Away From Home?" : "Connection") { editing = true }
+        case .unpaired:
+            Button("Pair Again") {
+                dismiss()
+                model.forget(mac.pairing)
+            }
+        case .trouble(let folder, _):
+            Button("Try Again") { model.rescan(notice.id) }
+                .disabled(model.statuses[notice.id]?.scan.isRunning ?? false)
+            if folder, let saved = model.openFolders.first(where: { $0.id == notice.id }), !saved.isOwn {
+                ChooseFolderAgainButton(folder: saved)
+            }
+        case .demo, .connecting, .waiting, .incompatible, .firstScan:
+            EmptyView()
         }
     }
 }

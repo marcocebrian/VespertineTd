@@ -43,11 +43,15 @@ struct ShareStatus: Equatable {
         scanned = mac.library.scanned
     }
 
+    /// Why the share can't be used right now; nil when it can.
+    var failure: SMBError? {
+        if case .failed(let error) = scan { return error }
+        return reachable == false ? .unreachable : nil
+    }
+
     /// The share can't be used right now: the reason, for showing.
     var trouble: String? {
-        func words(_ error: SMBError) -> String { folder ? FolderWording.trouble(error) : ShareWording.trouble(error) }
-        if case .failed(let error) = scan { return words(error) }
-        return reachable == false ? words(.unreachable) : nil
+        failure.map { folder ? FolderWording.trouble($0) : ShareWording.trouble($0) }
     }
 }
 

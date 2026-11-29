@@ -525,6 +525,22 @@ final class RemoteAppModel {
     /// What the open share or folder is doing; with several open, the first one's.
     var shareStatus: ShareStatus? { (openFolders.first?.id ?? openShares.first?.id).flatMap { statuses[$0] } }
 
+    /// The song loaded in this device's own player for `session`, and where it comes from; nil when the Mac plays or
+    /// nothing is loaded here. The connection banner leaves out the troubles of a share or folder it doesn't need.
+    func songHere(_ session: RemoteSession) -> SongHere? {
+        guard let phone = session.phone, let track = phone.playerState.nowPlaying?.track else { return nil }
+        guard let id = track.id else { return SongHere(source: nil, kept: false) }
+        let kept = KeptShelf.shared.keeper(for: session)?.store.kept(id) != nil
+        // Joined, the song's ID carries the slot of the library it is from; by itself, the session is the library.
+        let source: String?
+        if joined != nil {
+            source = JoinedID.split(id).flatMap { split in slots.first { $0.value == split.slot }?.key }
+        } else {
+            source = session.pairing.serverID
+        }
+        return SongHere(source: source, kept: kept)
+    }
+
     /// Looks at the open share again for new, changed and removed songs.
     func rescanShare() { for mac in shareMacs.values { mac.rescan() } }
     /// Looks at one open share or folder again.
@@ -961,6 +977,19 @@ final class RemoteAppModel {
                                       lastKnown: RemoteAddress(host: "192.168.1.24", port: 52718))
             transientPairings.insert(sample.serverID)
             pairings.append(sample)
+        }
+        if LaunchOptions.unreachable {
+            // Nothing listens at these addresses (TEST-NET-3 and the loopback's discard port): the Mac never answers and
+            // the share's server can't be reached.
+            let mac = SavedPairing(serverID: "sample-unreachable-mac", name: "Studio Mac mini", device: "phone-sample", key: Data(repeating: 1, count: 32),
+                                   address: RemoteAddress(host: "203.0.113.24", port: 52718))
+            transientPairings.insert(mac.serverID)
+            pairings.append(mac)
+            let share = SavedShare(id: RemoteSession.sharePrefix + "sample-unreachable", name: "Music",
+                                   address: ShareAddress(host: "127.0.0.1", port: 9, share: "Music", user: "guest"), password: "")
+            shares.append(share)
+            use([mac.serverID, share.id], afresh: [mac.serverID, share.id])
+            return true
         }
         guard LaunchOptions.demo else { return LaunchOptions.samplePairing }
         tryDemo()

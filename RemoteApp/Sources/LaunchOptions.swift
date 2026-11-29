@@ -5,6 +5,8 @@
 //   -VTVinyl YES|NO              Now Playing's record on or off
 //   -VTTilt "x,y"                a fixed tilt for Cover Flow (-1…1 each), since the Simulator has no gyroscope
 //   -VTSamplePairing YES         a made-up paired Mac with a Tailscale address (never saved)
+//   -VTUnreachable YES           a made-up Mac and a made-up share, neither of which answers, open together as one library
+//                                (never saved): the connection banner with two troubles at once
 //   -VTPlay YES                  start the demo playing
 //   -VTScreenshot YES            an App Store capture: the demo notice bar is hidden (the demo library itself stays)
 //   -VTTestPlaylists YES         the demo also has a long playlist (1,200 songs) and an empty one
@@ -26,6 +28,7 @@ enum LaunchOptions {
     static var demo: Bool { defaults.bool(forKey: "VTDemo") }
     static var screen: String? { defaults.string(forKey: "VTScreen") }
     static var samplePairing: Bool { defaults.bool(forKey: "VTSamplePairing") }
+    static var unreachable: Bool { defaults.bool(forKey: "VTUnreachable") }
     static var screenshot: Bool { defaults.bool(forKey: "VTScreenshot") }
     static var play: Bool { defaults.bool(forKey: "VTPlay") }
     static var testPlaylists: Bool { defaults.bool(forKey: "VTTestPlaylists") }
