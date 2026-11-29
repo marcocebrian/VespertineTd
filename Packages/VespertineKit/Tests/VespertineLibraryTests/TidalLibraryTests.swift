@@ -221,6 +221,42 @@ struct TidalLibraryTests {
         try db.setTidalDownload(tidalId: 404, path: "/nowhere.flac")   // not a track: nothing happens
     }
 
+    @Test("A downloaded TIDAL song's album is also in the folder its file is in; a streamed one's is not")
+    func downloadedAlbumInFolderSource() throws {
+        let db = try LibraryDatabase.inMemory()
+        let tidal = try #require(try db.tidalSource(userId: 1).id)
+        let folder = try #require(try db.addSource(LibrarySource(path: "/Music/TIDAL", mode: .reference)).id)
+        let other = try #require(try db.addSource(LibrarySource(path: "/Music/TIDAL Old", mode: .reference)).id)
+        try db.upsertTidalTracks([input(1, album: "Downloaded"), input(2, album: "Streamed")], sourceId: tidal)
+        try db.setTidalDownload(tidalId: 1, path: "/Music/TIDAL/Artist/Downloaded/1-01 Song.flac")
+        let albums = try db.albums()
+        let downloaded = try #require(albums.first { $0.title == "Downloaded" })
+        #expect(downloaded.facts.sources == [tidal, folder], "not the folder whose path only starts the same")
+        #expect(try #require(albums.first { $0.title == "Streamed" }).facts.sources == [tidal])
+        #expect(!downloaded.facts.sources.contains(other))
+    }
+
+    @Test("The downloads are the TIDAL songs with a file and the songs scanned from the downloads folder")
+    func downloadedTracks() throws {
+        let db = try LibraryDatabase.inMemory()
+        let tidal = try #require(try db.tidalSource(userId: 1).id)
+        try db.upsertTidalTracks([input(1, album: "B"), input(2, album: "A"), input(3, album: "Streamed")], sourceId: tidal)
+        try db.setTidalDownload(tidalId: 1, path: "/Music/TIDAL/Artist/B/1-01 Song.flac")
+        try db.setTidalDownload(tidalId: 2, path: "/Music/TIDAL/Artist/A/1-02 Song.flac")
+        let folder = try #require(try db.addSource(LibrarySource(path: "/Music/TIDAL", mode: .reference)).id)
+        try db.writer.write { db in
+            for (path, title) in [("/Music/TIDAL/X/Y/1-01 Scanned.flac", "Scanned"), ("/Music/TIDAL Old/z.flac", "Elsewhere")] {
+                try db.execute(sql: """
+                    INSERT INTO track (sourceId, location, filePath, fileSize, modifiedAt, addedAt, codec, isLossless, isDSD, sampleRate, channels,
+                                       duration, title, album)
+                    VALUES (?, ?, ?, 10, '2025-01-01 00:00:00.000', '2025-01-02 00:00:00.000', 'FLAC', 1, 0, 44100, 2, 100, ?, 'C')
+                    """, arguments: [folder, path, path, title])
+            }
+        }
+        #expect(try db.tidalDownloadedTracks(folder: "/Music/TIDAL").map(\.title).sorted() == ["Scanned", "Song", "Song"])
+        #expect(try db.tidalDownloadedTracks(folder: "/Music/TIDAL/").map(\.title).contains("Scanned"))
+    }
+
     @Test("TIDAL tracks show in the albums query beside local tracks of the same album")
     func albumsAlongsideLocal() throws {
         let db = try LibraryDatabase.inMemory()

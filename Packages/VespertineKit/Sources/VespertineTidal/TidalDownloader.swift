@@ -62,6 +62,8 @@ public final class TidalDownloader {
 
     public private(set) var items: [Item] = []
     public var folder: URL
+    /// Told each file once it is written and in place (the app scans the downloads folder for it).
+    @ObservationIgnored public var onDownloaded: ((URL) -> Void)?
 
     @ObservationIgnored private var resolver: TidalStreamResolver
     @ObservationIgnored private var catalog: any TidalCatalogReading
@@ -310,6 +312,7 @@ public final class TidalDownloader {
                 }
                 try? database?.setTidalDownload(tidalId: trackId, path: url.path)
                 setState(id, .done(url))
+                onDownloaded?(url)
                 return
             } catch let error as TidalError {
                 if stop.stopped { setState(id, .queued); return }   // paused (a cancelled item is gone already)

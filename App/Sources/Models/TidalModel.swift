@@ -229,6 +229,9 @@ final class TidalModel {
         } else {
             downloader = TidalDownloader(resolver: resolver, catalog: catalog, database: library.database,
                                          folder: URL(fileURLWithPath: settings.tidalDownloadsFolder, isDirectory: true))
+            // The downloads folder may not be watched (automatic scanning off): each new file is scanned for, so a download of a
+            // song the library has no TIDAL row for joins it as a file, and the folder's page lists what was downloaded into it.
+            downloader?.onDownloaded = { [weak library] url in library?.scanFolder(holding: url) }
         }
     }
 

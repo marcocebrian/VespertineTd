@@ -444,28 +444,68 @@ struct TidalNewReleasesView: View {
 
 struct TidalDownloadsView: View {
     @Environment(AppModel.self) private var model
+    /// The downloaded songs in the library (they stay across launches, and play like any other row).
+    @State private var downloaded: [Track] = []
 
     var body: some View {
         let items = model.tidal.downloader?.items ?? []
+        let queue = Self.queueRows(items, listed: Set(downloaded.map(\.filePath)))
         VStack(alignment: .leading, spacing: 0) {
-            PageHeader(title: String(localized: "Downloads"), meta: TidalDownloadProgress(items: items).summary) {
+            PageHeader(title: String(localized: "Downloads"), meta: meta(items)) {
                 Button("Show in Finder") {
                     NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: model.settings.tidalDownloadsFolder)])
                 }
                 .buttonStyle(QuietButtonStyle(compact: true))
+                PlayShuffleButtons(disabled: downloaded.isEmpty) { shuffled in model.player.play(downloaded, shuffled: shuffled) }
             }
-            if items.isEmpty {
+            if queue.isEmpty && downloaded.isEmpty {
                 TidalEmptyText(String(localized: "Downloaded songs are kept in your downloads folder and play offline. Choose Download on a TIDAL song, album or playlist."))
             } else {
-                List {
-                    ForEach(items) { item in TidalDownloadRow(item: item) }
+                if !queue.isEmpty {
+                    List {
+                        ForEach(queue) { item in TidalDownloadRow(item: item) }
+                    }
+                    .listStyle(.inset)
+                    .scrollContentBackground(.hidden)
+                    .frame(height: downloaded.isEmpty ? nil : min(CGFloat(queue.count) * 44 + 12, 230))
+                    if !downloaded.isEmpty { Hairline() }
                 }
-                .listStyle(.inset)
-                .scrollContentBackground(.hidden)
+                if !downloaded.isEmpty {
+                    TrackTable(tracks: downloaded, kind: .search)
+                }
             }
         }
         .background(Palette.window)
+        .task(id: "\(model.library.revision)#\(model.library.tidalRecordsVersion)#\(items.filter(\.isDone).count)#\(model.settings.tidalDownloadsFolder)") {
+            let database = model.library.database, folder = model.settings.tidalDownloadsFolder
+            let tracks = await Task.detached(priority: .userInitiated) { (try? database.tidalDownloadedTracks(folder: folder)) ?? [] }.value
+            guard !Task.isCancelled else { return }
+            downloaded = tracks
+        }
     }
+
+    private func meta(_ items: [TidalDownloader.Item]) -> String {
+        let progress = TidalDownloadProgress(items: items)
+        let songs = downloaded.isEmpty ? nil
+            : String(localized: "\(downloaded.count) songs") + " · " + downloaded.reduce(0) { $0 + $1.duration }.longDuration
+        guard progress.remaining > 0 || items.contains(where: { if case .failed = $0.state { true } else { false } }) else {
+            return songs ?? progress.summary
+        }
+        return [progress.summary, songs].compactMap { $0 }.joined(separator: " · ")
+    }
+
+    /// The queue's rows still worth a row of their own: waiting, downloading, paused or failed, and a finished one only until the
+    /// library lists its file (below, as a song that plays).
+    static func queueRows(_ items: [TidalDownloader.Item], listed: Set<String>) -> [TidalDownloader.Item] {
+        items.filter { item in
+            guard case .done(let url) = item.state else { return true }
+            return !listed.contains(url.path)
+        }
+    }
+}
+
+extension TidalDownloader.Item {
+    var isDone: Bool { if case .done = state { true } else { false } }
 }
 
 struct TidalDownloadRow: View {

@@ -32,4 +32,12 @@ struct TidalSidebarTests {
         #expect(paused.pausedReason == "TIDAL asked us to wait 2 min" && paused.remaining == 1)
         #expect(TidalDownloadProgress(items: []).remaining == 0)
     }
+
+    @Test("Downloads lists a finished song in the queue only until the library lists its file")
+    func queueRows() {
+        let items = [item(1, .done(URL(fileURLWithPath: "/T/a.flac"))), item(2, .done(URL(fileURLWithPath: "/T/b.flac"))),
+                     item(3, .queued), item(4, .failed("x"))]
+        #expect(TidalDownloadsView.queueRows(items, listed: ["/T/a.flac"]).map(\.trackId) == [2, 3, 4])
+        #expect(TidalDownloadsView.queueRows(items, listed: []).count == 4)
+    }
 }
