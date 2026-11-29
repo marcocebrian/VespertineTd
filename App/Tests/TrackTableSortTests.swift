@@ -116,6 +116,23 @@ struct TrackTableSortTests {
         return count
     }
 
+    @Test("Every track table gives the Title cell a 32 pt artwork row without adding a column")
+    func artworkRows() async throws {
+        let rig = try await makeRig(try SortFixture.library(24))
+        defer { rig.window.close() }
+        let model = try #require(LibraryStartup.current?.model)
+        await settle(0.5)
+        let expectedColumns = TrackColumn.allCases.count
+            - (model.streaming.anyOn && !model.library.streamedAccounts.isEmpty ? 0 : 1)
+            - (model.library.tidalSource == nil ? 1 : 0)
+        #expect(rig.table.tableColumns.count == expectedColumns,
+                "the thumbnail is in Title, not another column")
+        #expect(rig.table.tableColumns[1].title == String(localized: "Title"), "Title stays the second column")
+        let row = try #require(rig.table.rowView(atRow: 0, makeIfNecessary: false))
+        #expect(row.bounds.height >= 32, "a 32 pt cover is not clipped by the row")
+        #expect(topRow(rig.table) != nil)
+    }
+
     /// Sorting a library used to be handed to AppKit as every row moving: seconds of the main thread for 20,000 songs
     /// (2.5 s on the machine this was written on), and minutes when AppKit also built a view for each row (the hang
     /// that had Vespertine force quit). The rows on screen now stay the rows they are and show other songs.

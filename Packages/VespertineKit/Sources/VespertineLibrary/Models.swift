@@ -175,7 +175,7 @@ public struct Track: Codable, Sendable, Hashable, Identifiable, FetchableRecord,
 
     /// "FLAC · 24/96", "DSD128", "MP3 · 320k": the format without the layout.
     var baseFormatSummary: String {
-        if isTransient { return "" }   // nothing is known of its format until it plays (the signal path says then)
+        if isTransient && codec.isEmpty { return "" }   // a control-app song with no format known; TIDAL catalog rows carry listed fields
         if sampleRate <= 0 { return codec }   // a server that lists no rate: nothing is claimed until the song plays
         if isDSD { return "DSD\(Int((sampleRate / 44_100).rounded()))" }
         let rate = sampleRate.truncatingRemainder(dividingBy: 1000) == 0

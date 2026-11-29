@@ -139,11 +139,16 @@ struct TrackTable: View {
 
             TableColumn("Title", value: \.track.title) { row in
                 let unavailable = model.playability(of: row.track).reason
-                Text(row.track.title)
-                    .font(Typeface.ui(13))
-                    .rowForeground(model.player.current?.track.id == row.track.id ? Palette.brassHi : Palette.text)
-                    .opacity(row.track.isMissing || unavailable != nil ? 0.45 : 1)
-                    .help(ifAny: unavailable)
+                HStack(spacing: 8) {
+                    ArtworkView(key: model.artworkKey(row.track), size: 160, cornerRadius: 3, placeholderSymbolSize: 14)
+                        .frame(width: 32, height: 32)
+                        .accessibilityHidden(true)
+                    Text(row.track.title)
+                        .font(Typeface.ui(13))
+                        .rowForeground(model.player.current?.track.id == row.track.id ? Palette.brassHi : Palette.text)
+                        .opacity(row.track.isMissing || unavailable != nil ? 0.45 : 1)
+                        .help(ifAny: unavailable)
+                }
             }
             .width(min: 160, ideal: ideal.title)
             .customizationID(TrackColumn.title.rawValue)

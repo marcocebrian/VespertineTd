@@ -143,14 +143,16 @@ struct PlayabilityTests {
         #expect(local.text == track().formatSummary && local.help == nil)
     }
 
-    @Test("A catalog row (a TIDAL song with no library row) shows ≈ too, until its stream has been read")
+    @Test("A catalog row (a TIDAL song with no library row) shows its listed format with ≈ until its stream has been read")
     func approximateCatalogFormat() {
         var catalog = Self.streaming
         catalog.id = nil
+        catalog.sourceId = nil
         let listed = catalog.formatLabel(tidal: nil)
-        #expect(listed.text == catalog.formatSummary + " ≈" && listed.help != nil)
+        #expect(listed.text == "FLAC · 24/96 ≈" && listed.help != nil)
         let probed = catalog.formatLabel(tidal: nil, probed: true)
-        #expect(probed.text == catalog.formatSummary && probed.help == nil)
+        #expect(probed.text == "FLAC · 24/96" && probed.help == nil)
+        #expect(Track.transient(location: "/nowhere/a.flac", title: "Unknown").formatSummary == "")
     }
 
     @Test("A probed format applied to a track replaces codec, rate, depth and channels; a lossless one drops the bitrate")

@@ -14,11 +14,17 @@ final class ArtworkCache {
     static let shared = ArtworkCache()
     private let cache = NSCache<NSString, NSImage>()
     private var colors: [String: Color] = [:]
+    /// One fetch per final TIDAL image URL: album pages show many rows with the same cover.
+    private var tidalLoads: [String: Task<NSImage?, Never>] = [:]
+    private let fetch: @Sendable (URL) async throws -> (Data, URLResponse)
     var store: ArtworkStore?
     /// The visualizer's decoded pictures (up to 2048 px, 8-bit sRGB) by artwork key.
     private let visualizerPictures = NSCache<NSString, CGImage>()
 
-    init() { cache.countLimit = 600; visualizerPictures.countLimit = 8 }
+    init(fetch: @escaping @Sendable (URL) async throws -> (Data, URLResponse) = { try await TidalCDN.session.data(from: $0) }) {
+        self.fetch = fetch
+        cache.countLimit = 600; visualizerPictures.countLimit = 8
+    }
 
     /// Pictures that are never written anywhere (a song a control app sent came with one): the last few, by a key made here.
     private var memoryOnly: [(key: String, image: NSImage)] = []
@@ -55,10 +61,7 @@ final class ArtworkCache {
     private func tidalCover(_ uuid: String, key: String, size: Int) async -> NSImage? {
         guard fetchesTidalCovers, !uuid.isEmpty else { return nil }
         let served = [160, 320, 640, 1280].first { $0 >= size } ?? 1280
-        guard let (data, response) = try? await TidalCDN.session.data(from: TidalCatalog.coverURL(uuid, size: served)),
-              (response as? HTTPURLResponse)?.statusCode == 200, let image = NSImage(data: data) else { return nil }
-        cache.setObject(image, forKey: "\(key)_\(size)" as NSString)
-        return image
+        return await tidalPicture(TidalCatalog.coverURL(uuid, size: served), key: key, size: size)
     }
 
     /// Keys of TIDAL pictures given as a full URL (mix covers): `tidal-image:<https URL>`.
@@ -70,9 +73,27 @@ final class ArtworkCache {
     private func tidalImage(_ string: String, key: String, size: Int) async -> NSImage? {
         guard fetchesTidalCovers, let url = URL(string: string), url.scheme == "https", let host = url.host(),
               ["tidal.com", "tidalhifi.com"].contains(where: { host == $0 || host.hasSuffix(".\($0)") }) else { return nil }
-        guard let (data, response) = try? await TidalCDN.session.data(from: url),
-              (response as? HTTPURLResponse)?.statusCode == 200, let image = NSImage(data: data) else { return nil }
-        cache.setObject(image, forKey: "\(key)_\(size)" as NSString)
+        return await tidalPicture(url, key: key, size: size)
+    }
+
+    /// Fetches and decodes a TIDAL picture once for every caller asking for the same final URL. The shared task is not a child of
+    /// any row's view task, so scrolling one cover away does not cancel it for the other rows that still show it.
+    private func tidalPicture(_ url: URL, key: String, size: Int) async -> NSImage? {
+        let cacheKey = "\(key)_\(size)" as NSString
+        if let running = tidalLoads[url.absoluteString] {
+            guard let image = await running.value else { return nil }
+            cache.setObject(image, forKey: cacheKey)
+            return image
+        }
+        let running = Task.detached(priority: .userInitiated) { [fetch] () -> NSImage? in
+            guard let (data, response) = try? await fetch(url),
+                  (response as? HTTPURLResponse)?.statusCode == 200 else { return nil }
+            return NSImage(data: data)
+        }
+        tidalLoads[url.absoluteString] = running
+        let image = await running.value
+        tidalLoads[url.absoluteString] = nil
+        if let image { cache.setObject(image, forKey: cacheKey) }
         return image
     }
 
@@ -118,6 +139,7 @@ struct ArtworkView: View {
     var size: Int = 600
     var cornerRadius: CGFloat = 6
     var placeholderTitle: String? = nil
+    var placeholderSymbolSize: CGFloat = 28
 
     @State private var image: NSImage?
 
@@ -154,7 +176,7 @@ struct ArtworkView: View {
         ZStack {
             LinearGradient(colors: [Palette.raised, Palette.surface], startPoint: .topLeading, endPoint: .bottomTrailing)
             Image(systemName: "music.note")
-                .font(.system(size: 28, weight: .ultraLight))
+                .font(.system(size: placeholderSymbolSize, weight: .ultraLight))
                 .foregroundStyle(Palette.text3)
         }
     }

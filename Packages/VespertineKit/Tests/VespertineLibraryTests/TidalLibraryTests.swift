@@ -166,6 +166,9 @@ struct TidalLibraryTests {
         #expect(track.id == nil && track.isTidalTrack && track.location == "tidal://track/5" && track.filePath.isEmpty)
         #expect(track.title == "Live" && track.artist == "Artist" && track.album == "Album" && track.artworkKey == "tidal:ab-cd")
         #expect(track.codec == "FLAC" && track.sampleRate == 44_100 && track.duration == 200 && track.isrc == "XX00000005")
+        #expect(track.formatSummary == "FLAC · 16/44.1")
+        #expect(track.formatLabel(tidal: nil).text == "FLAC · 16/44.1 ≈")
+        #expect(track.formatLabel(tidal: nil, probed: true).text == "FLAC · 16/44.1")
     }
 
     @Test("An analysis saved under tidal://track/<id> belongs to the streamed row")
