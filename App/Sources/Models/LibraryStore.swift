@@ -601,6 +601,15 @@ final class LibraryStore {
         return error.localizedDescription
     }
 
+    /// A file was written into a library folder by Vespertine itself (a TIDAL download): that folder is scanned for it now, or
+    /// once the scan that's running ends, whether or not automatic scanning is on. Nothing when no library folder holds it.
+    func scanFolder(holding file: URL) {
+        let path = file.standardizedFileURL.path
+        guard let source = sources.first(where: { !$0.isNetwork && path.hasPrefix($0.path.hasSuffix("/") ? $0.path : $0.path + "/") })
+        else { return }
+        Task { await scanWhenFree(source) }
+    }
+
     /// Scans `source` now, or once the scan that's running ends.
     private func scanWhenFree(_ source: LibrarySource) async {
         if scanProgress == nil { await scan(source) } else { changedDuringScan.insert(source.path) }

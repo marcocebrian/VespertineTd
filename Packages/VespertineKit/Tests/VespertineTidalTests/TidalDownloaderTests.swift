@@ -253,6 +253,18 @@ struct TidalDownloaderTests {
         #expect(record.downloadPath == rig.path(1).path)
     }
 
+    @Test("Each finished file is reported, so the app can scan the downloads folder for it; a failed one is not")
+    func reportsFinishedFiles() async throws {
+        let rig = try DownloadRig(ids: [1, 2, 3])
+        rig.failing.mutate { $0 = [2] }
+        let downloader = rig.downloader()
+        var reported: [URL] = []
+        downloader.onDownloaded = { reported.append($0) }
+        downloader.enqueue(tracks: [tidalTrack(1), tidalTrack(2), tidalTrack(3)])
+        #expect(await finished(downloader))
+        #expect(reported == [rig.path(1), rig.path(3)])
+    }
+
     @Test("While a playing song needs the network the download holds, and carries on once it doesn't")
     func yieldsToPlayback() async throws {
         let rig = try DownloadRig(ids: [1])

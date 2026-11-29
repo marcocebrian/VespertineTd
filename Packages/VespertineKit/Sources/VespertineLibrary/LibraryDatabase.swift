@@ -568,7 +568,10 @@ public extension LibraryDatabase {
                group_concat(DISTINCT coalesce(bitDepth, CASE WHEN isDSD THEN 1 END)) AS depths,
                group_concat(DISTINCT channels) AS channelCounts,
                group_concat(DISTINCT coalesce(analysisVerdict, CASE WHEN isLossless AND NOT isDSD THEN 'none' END)) AS verdicts,
-               group_concat(DISTINCT sourceId) AS sourceIds
+               group_concat(DISTINCT sourceId) AS sourceIds,
+               -- a downloaded TIDAL song is also in the folder its file is in (the downloads folder), though it stays a TIDAL row
+               group_concat(DISTINCT CASE WHEN location LIKE 'tidal://%' AND filePath != '' THEN
+                            (SELECT s.id FROM source AS s WHERE substr(track.filePath, 1, length(s.path) + 1) = s.path || '/') END) AS downloadSourceIds
         FROM track WHERE isMissing = 0 AND (\(filter))
         GROUP BY albumKey ORDER BY \(order)
         """
@@ -626,7 +629,7 @@ public extension LibraryDatabase {
         f.bitDepths = Set(list("depths").compactMap { Int($0) })
         f.channels = Set(list("channelCounts").compactMap { Int($0) })
         f.verdicts = Set(list("verdicts"))
-        f.sources = Set(list("sourceIds").compactMap { Int64($0) })
+        f.sources = Set((list("sourceIds") + list("downloadSourceIds")).compactMap { Int64($0) })
         f.genres = Genres.keys(album.genre)
         f.decade = Genres.decade(album.year)
         f.artist = album.artist.lowercased()

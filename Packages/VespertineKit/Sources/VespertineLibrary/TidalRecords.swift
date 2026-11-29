@@ -478,6 +478,19 @@ extension LibraryDatabase {
         }
     }
 
+    /// What Downloads lists: the TIDAL songs that have a downloaded file, and the songs scanned from the downloads folder (a
+    /// download of a catalog song the library had no row for is an ordinary file there), in library order.
+    public func tidalDownloadedTracks(folder: String) throws -> [Track] {
+        let root = folder.hasSuffix("/") ? String(folder.dropLast()) : folder
+        return try writer.read { db in
+            try Track.fetchAll(db, sql: """
+                SELECT track.* FROM track LEFT JOIN tidalTrack AS d ON d.trackId = track.id
+                WHERE track.isMissing = 0 AND (d.downloadPath IS NOT NULL OR substr(track.filePath, 1, ?) = ?) AND \(try visibleTracksClause(db))
+                ORDER BY vesperSort(track.albumArtistSortKey), vesperSort(track.albumSortKey), track.discNumber, track.trackNumber
+                """, arguments: [root.count + 1, root + "/"])
+        }
+    }
+
     static func clearTidalDownload(_ db: Database, trackId: Int64) throws {
         try db.execute(sql: "UPDATE tidalTrack SET downloadPath = NULL WHERE trackId = ?", arguments: [trackId])
         try db.execute(sql: "UPDATE track SET filePath = '', fileSize = 0 WHERE id = ?", arguments: [trackId])
