@@ -474,6 +474,9 @@ struct TidalDownloadRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
+            ArtworkView(key: Self.artworkKey(for: item), size: 160, cornerRadius: 4, placeholderSymbolSize: 15)
+                .frame(width: 34, height: 34)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: title).font(Typeface.ui(13)).foregroundStyle(Palette.text).lineLimit(1)
                 Text(verbatim: subtitle).font(Typeface.ui(11.5)).foregroundStyle(Palette.text3).lineLimit(1)
@@ -505,6 +508,16 @@ struct TidalDownloadRow: View {
         }
         .padding(.vertical, 4)
         .listRowBackground(Color.clear)
+    }
+
+    static func artworkKey(for item: TidalDownloader.Item) -> String? {
+        let cover: String?
+        switch item.kind {
+        case .track(let track): cover = item.album?.cover ?? track.album.cover
+        case .album: cover = item.album?.cover
+        case .playlist: cover = nil
+        }
+        return cover.map { "tidal:\($0)" }
     }
 
     private var title: String {

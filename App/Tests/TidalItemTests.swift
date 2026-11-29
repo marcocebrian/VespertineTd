@@ -2,6 +2,7 @@ import Foundation
 import Testing
 import VespertineAudio
 import VespertineLibrary
+import VespertineTidal
 @testable import Vespertine
 
 /// What a TIDAL row plays from: its download when the file is there, else the stream through the playback cache.
@@ -55,6 +56,20 @@ struct TidalItemTests {
         let address = PlayerController.tidalAddress(of: track(location: "tidal://track/77", filePath: "/m/a.flac"),
                                                     record: record(download: "/m/a.flac"), fileExists: { _ in false })
         #expect(address?.url.absoluteString == "tidal://track/77" && address?.cacheKey == "tidal:77")
+    }
+
+    @Test("Download rows use the parent album cover, then the track's nested album cover, and none for playlists")
+    func downloadArtworkKeys() {
+        let nested = TidalAlbumRef(id: 2, title: "Album", cover: "nested-cover")
+        let track = TidalTrack(id: 77, title: "T", duration: 200, trackNumber: 1, artists: [], album: nested)
+        let parent = TidalAlbum(id: 2, title: "Album", numberOfTracks: 1, cover: "parent-cover")
+        #expect(TidalDownloadRow.artworkKey(for: .init(kind: .track(track), album: parent, state: .queued)) == "tidal:parent-cover")
+        #expect(TidalDownloadRow.artworkKey(for: .init(kind: .track(track), album: nil, state: .queued)) == "tidal:nested-cover")
+        #expect(TidalDownloadRow.artworkKey(for: .init(kind: .album(2), album: parent, state: .queued)) == "tidal:parent-cover")
+        #expect(TidalDownloadRow.artworkKey(for: .init(kind: .playlist("p"), album: nil, state: .queued)) == nil)
+        var noCover = track
+        noCover.album = TidalAlbumRef(id: 2, title: "Album")
+        #expect(TidalDownloadRow.artworkKey(for: .init(kind: .track(noCover), album: nil, state: .queued)) == nil)
     }
 
     @Test("The probed format is recorded once per track, only for streamed TIDAL items not probed before")

@@ -181,11 +181,11 @@ struct TidalCatalogTests {
         #expect(credits[1].contributors.map(\.id) == [nil, 5003])
     }
 
-    @Test("cover URLs turn the UUID's dashes into path segments")
-    func coverURL() {
-        #expect(TidalCatalog.coverURL("ab-cd", size: 320).absoluteString == "https://resources.tidal.com/images/ab/cd/320x320.jpg")
-        #expect(TidalCatalog.coverURL("aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee", size: 1280).absoluteString
-                == "https://resources.tidal.com/images/aaaaaaaa/bbbb/cccc/dddd/eeeeeeeeeeee/1280x1280.jpg")
+    @Test("cover URLs turn the UUID's dashes into path segments", arguments: [80, 160, 320, 640, 1280])
+    func coverURL(size: Int) {
+        #expect(TidalCatalog.coverURL("ab-cd", size: size).absoluteString == "https://resources.tidal.com/images/ab/cd/\(size)x\(size).jpg")
+        #expect(TidalCatalog.coverURL("aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee", size: size).absoluteString
+                == "https://resources.tidal.com/images/aaaaaaaa/bbbb/cccc/dddd/eeeeeeeeeeee/\(size)x\(size).jpg")
     }
 }
 
