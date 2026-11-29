@@ -108,8 +108,8 @@ targets:
         # this app (it is the helper's responsible process), so this text, not the helper's, is what the prompt shows.
         NSMicrophoneUsageDescription: "Vespertine uses audio input only for what you start: a room measurement records your measurement microphone, the loopback test records a virtual loopback device, and Mac Sound Output receives what your apps play to a speaker group you published, to play it on the group's speakers. Nothing else is recorded."
         # Sparkle: EdDSA-signed appcast attached to the latest GitHub release.
-        SUFeedURL: https://github.com/vespertineapp/Vespertine/releases/latest/download/appcast.xml
-        SUPublicEDKey: 5KxX9Zdz/fXEO1SpPUjZWxkNWiIzSMzMXava8UpHeNw=
+        SUFeedURL: https://github.com/marcocebrian/VespertineTd/releases/latest/download/appcast.xml
+        SUPublicEDKey: 2yGx2qtTT5rgg84OmvpOKSKCbDlnCVsPV0v22LSm58U=
         SUEnableAutomaticChecks: true
         SUScheduledCheckInterval: 86400
         SUAllowsAutomaticUpdates: true

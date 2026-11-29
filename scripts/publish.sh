@@ -7,15 +7,20 @@
 # The appcast lives on every release as `appcast.xml`; the app's SUFeedURL points at
 # .../releases/latest/download/appcast.xml, so the newest release always serves the feed. Any other release must be
 # created with --latest=false: a Latest release without appcast.xml breaks every installed copy's update check.
-# Each entry is EdDSA-signed with the Sparkle key stored in the login keychain under the account `nocturne` (kept from before the rename so the EdDSA key never changes).
+# Each entry is EdDSA-signed with this fork's Sparkle key, stored in the login keychain under the account `vespertine-td`
+# (VESPERTINE_SPARKLE_ACCOUNT); its public half is SUPublicEDKey in project.yml.
 set -euo pipefail
 cd "$(dirname $0)/.."
 
-repo=vespertineapp/Vespertine
+# This fork (TIDAL integration) publishes to its own repository, signed with its own Sparkle key; never upstream's.
+repo=${VESPERTINE_REPO:-marcocebrian/VespertineTd}
+sparkle_account=${VESPERTINE_SPARKLE_ACCOUNT:-vespertine-td}
 out=${VESPERTINE_OUT:-build/Release}
 notes=${1:?usage: scripts/publish.sh <release-notes.md>}
 app="$out/Vespertine.app"
 version=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$app/Contents/Info.plist")
+# The fork's tags carry a suffix, so they never collide with upstream's v<version> tags fetched into the same clone.
+tag=${VESPERTINE_TAG:-v$version-tidal}
 dmg="$out/Vespertine-$version.dmg"
 # The Sparkle tools from the release's own build, not whichever derived-data folder find lists first.
 tools=${VESPERTINE_DERIVED:-build/DDR}/SourcePackages/artifacts/sparkle/Sparkle/bin
@@ -107,11 +112,11 @@ first_vespertine_build=27
 # removed on exit.
 keydir=$(mktemp -d)
 trap 'rm -P "$keydir"/key 2>/dev/null; rmdir "$keydir"' EXIT
-"$tools/generate_keys" --account nocturne -x "$keydir/key" >/dev/null
+"$tools/generate_keys" --account "$sparkle_account" -x "$keydir/key" >/dev/null
 sparkle_key=(--ed-key-file "$keydir/key")
 
 "$tools/generate_appcast" "${sparkle_key[@]}" \
-  --download-url-prefix "https://github.com/$repo/releases/download/v$version/" \
+  --download-url-prefix "https://github.com/$repo/releases/download/$tag/" \
   --link "https://github.com/$repo/releases/latest" --embed-release-notes --maximum-deltas 0 \
   --informational-update-versions "<$first_vespertine_build" \
   -o "$feed/appcast.xml" "$feed"
@@ -119,7 +124,7 @@ sparkle_key=(--ed-key-file "$keydir/key")
 # releases are always signed, so check this release's own entry, and that the keychain key is the one
 # installed copies trust. Either failure would publish an update every installed copy refuses.
 trusted_key=$(/usr/libexec/PlistBuddy -c "Print SUPublicEDKey" "$app/Contents/Info.plist")
-[[ "$("$tools/generate_keys" --account nocturne -p)" == "$trusted_key" ]] \
+[[ "$("$tools/generate_keys" --account "$sparkle_account" -p)" == "$trusted_key" ]] \
   || { print -u2 "The Sparkle key in the keychain doesn't match SUPublicEDKey; installed copies would reject this update."; exit 1; }
 /usr/bin/python3 - "$feed/appcast.xml" "Vespertine-$version.dmg" <<'PY' || { print -u2 "The appcast entry for $version is not EdDSA-signed."; exit 1; }
 import sys, xml.etree.ElementTree as ET
@@ -143,31 +148,14 @@ ffmpeg_source="$out/ffmpeg-$ffmpeg_version.tar.xz"
 print "$ffmpeg_sha  $ffmpeg_source" | shasum -a 256 -c - >/dev/null \
   || { print -u2 "$ffmpeg_source doesn't match the SHA-256 in scripts/build-dts-decoder.sh."; exit 1; }
 
-if ! git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
-  git tag -s "v$version" -m "Vespertine $version" "$built"
+if ! git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+  git tag -a "$tag" -m "Vespertine $version (TIDAL integration)" "$built"
 fi
-[[ "$(git rev-parse "v$version^{commit}")" == "$built" ]] \
-  || { print -u2 "Tag v$version doesn't point at the commit this app was built from ($built)."; exit 1; }
-git push -q origin "v$version"
-gh release create "v$version" "$dmg" "$feed/appcast.xml" "$ffmpeg_source" --repo "$repo" --verify-tag --latest \
-  --title "Vespertine $version" --notes-file "$notes"
+[[ "$(git rev-parse "$tag^{commit}")" == "$built" ]] \
+  || { print -u2 "Tag $tag doesn't point at the commit this app was built from ($built)."; exit 1; }
+[[ "$(git remote get-url origin)" == *"$repo"* ]] || { print -u2 "origin is not $repo; refusing to push the tag."; exit 1; }
+git push -q origin "$tag"
+gh release create "$tag" "$dmg" "$feed/appcast.xml" "$ffmpeg_source" --repo "$repo" --verify-tag --latest \
+  --title "Vespertine $version (TIDAL)" --notes-file "$notes"
 
-# Homebrew: point the cask in szeremeta1/homebrew-tap at this release (a commit through GitHub's API).
-tap=szeremeta1/homebrew-tap cask=Casks/vespertine.rb
-sha=$(shasum -a 256 "$dmg" | cut -d' ' -f1)
-if current=$(gh api "repos/$tap/contents/$cask" 2>/dev/null); then
-  blob=$(print -r -- "$current" | /usr/bin/python3 -c 'import json,sys; print(json.load(sys.stdin)["sha"])')
-  body=$(print -r -- "$current" | /usr/bin/python3 -c 'import json,sys,base64; print(base64.b64decode(json.load(sys.stdin)["content"]).decode(), end="")' \
-    | /usr/bin/sed -E "s/^  version \".*\"/  version \"$version\"/; s/^  sha256 \".*\"/  sha256 \"$sha\"/; s/^  depends_on macos: .*/  depends_on macos: \">= :sonoma\"/; s|^  homepage \".*\"|  homepage \"https://vespertineapp.com/\"|")
-  # The release is already out by now, so a failure here is a warning, never a reason to stop.
-  if cask_error=$(gh api -X PUT "repos/$tap/contents/$cask" -f message="vespertine $version" -f sha="$blob" \
-      -f content="$(print -r -- "$body" | base64)" 2>&1 >/dev/null); then
-    print "Homebrew cask updated to $version."
-  else
-    print -u2 "WARNING: the Homebrew cask in $tap was NOT updated to $version (the release itself is published)."
-    print -u2 "  Set version \"$version\" and sha256 \"$sha\" in $cask by hand."
-    print -u2 -r -- "  ${cask_error:-gh api failed without a message}"
-  fi
-else
-  print -u2 "Homebrew cask not found in $tap; update it by hand."
-fi
+# Upstream updates its Homebrew cask here; this fork has none.
