@@ -142,10 +142,15 @@ enum VisualizerLayout {
     static func vinylCoverHit(_ point: CGPoint, in size: CGSize, tonearm: Bool, pose: VisualizerCoverPose, titleRoom: CGFloat = 0) -> Bool {
         let (centre, unit) = vinyl(in: size, tonearm: tonearm, sleeve: CGFloat(pose.layout), place: CGFloat(pose.place),
                                    titleRoom: titleRoom)
-        let q = CGPoint(x: (point.x - centre.x) / unit, y: -(point.y - centre.y) / unit)
+        return vinylCoverHit(record: CGPoint(x: (point.x - centre.x) / unit, y: -(point.y - centre.y) / unit), pose: pose)
+    }
+
+    /// Whether a point on the record's plane (record units, y up) is on the album cover: its label, or as much of the
+    /// sleeve as shows (unless `sleeve` is false: the sleeve is only seen from above).
+    static func vinylCoverHit(record q: CGPoint, pose: VisualizerCoverPose, sleeve: Bool = true) -> Bool {
         let r = (q.x * q.x + q.y * q.y).squareRoot()
         if r <= labelRadius { return true }
-        guard pose.opacity > 0.5 else { return false }
+        guard sleeve, pose.opacity > 0.5 else { return false }
         // Into the sleeve's own frame: from its centre, turned back.
         let rest = sleeveRest(place: CGFloat(pose.place))
         let dx = q.x - (rest.x + CGFloat(pose.offset)), c = cos(rest.tilt), s = sin(rest.tilt)

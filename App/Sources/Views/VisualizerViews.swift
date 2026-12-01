@@ -111,6 +111,29 @@ extension VisualizerVinylCover {
     }
 }
 
+extension VisualizerTurntable {
+    var label: String {
+        switch self {
+        case .vespertine: String(localized: "Vespertine", comment: "Visualizer Vinyl turntable: the app's own, a graphite deck with a ring of light (the app's name).")
+        case .studio: String(localized: "Studio", comment: "Visualizer Vinyl turntable: a direct-drive DJ deck with a pitch fader and a strobe light.")
+        case .walnut: String(localized: "Walnut", comment: "Visualizer Vinyl turntable: a belt-drive deck on an oiled walnut plinth.")
+        case .acrylic: String(localized: "Acrylic", comment: "Visualizer Vinyl turntable: a minimalist deck of clear and smoked acrylic, its motor beside it.")
+        case .console: String(localized: "Radiogram", comment: "Visualizer Vinyl turntable: a 1960s teak radiogram (a record player built into a wooden cabinet).")
+        }
+    }
+}
+
+extension VisualizerVinylView {
+    var label: String {
+        switch self {
+        case .top: String(localized: "From Above", comment: "Visualizer Vinyl camera: looking straight down on the turntable.")
+        case .threeQuarter: String(localized: "Angled", comment: "Visualizer Vinyl camera: from the front corner and above, as in a product photo.")
+        case .eyeLevel: String(localized: "Eye Level", comment: "Visualizer Vinyl camera: low, across the platter, level with the record.")
+        case .stylus: String(localized: "Stylus Close-Up", comment: "Visualizer Vinyl camera: close on the tonearm's head, following the needle across the record.")
+        }
+    }
+}
+
 extension VisualizerMirrorLayout {
     var label: String {
         switch self {
@@ -380,12 +403,19 @@ struct VisualizerControls: View {
                 ForEach([6.0, 12, 20, 30], id: \.self) { Text("\(String(Int($0))) s", comment: "Spectrogram history length, e.g. 12 s").tag($0) }
             }
         case .vinyl:
+            Picker("Turntable", selection: $settings.turntable) {
+                ForEach(VisualizerTurntable.allCases) { Text($0.label).tag($0) }
+            }
+            Picker("Camera", selection: $settings.vinylView) {
+                ForEach(VisualizerVinylView.allCases) { Text($0.label).tag($0) }
+            }
             // Clicking the cover in the picture goes through these in turn.
             Picker("Cover", selection: $settings.vinylCover) {
                 ForEach(VisualizerVinylCover.allCases) { Text($0.label).tag($0) }
             }
             Toggle("Tonearm", isOn: $settings.tonearm)
-            Toggle("Light Ring", isOn: $settings.lightRing)
+            // Only Vespertine's own deck has the ring.
+            if settings.turntable == .vespertine { Toggle("Light Ring", isOn: $settings.lightRing) }
             Picker("Speed", selection: $settings.rpm) {
                 Text("33⅓ RPM").tag(100.0 / 3)
                 Text("45 RPM").tag(45.0)

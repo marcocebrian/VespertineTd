@@ -100,7 +100,13 @@ struct VisualizerUniforms {
 @MainActor
 public final class VisualizerRenderer: NSObject, MTKViewDelegate {
     public let device: MTLDevice
-    public var settings = VisualizerSettings() { didSet { overlayKey = "" } }
+    public var settings = VisualizerSettings() {
+        didSet {
+            overlayKey = ""
+            // A model of turntable brings its own tonearm.
+            if settings.turntable != oldValue.turntable { tonearmGeometry = settings.turntable.tonearm }
+        }
+    }
     /// Reduce Motion: no strobe, calmer lasers and particles.
     public var reduceMotion = false
     /// Dim Flashing Lights (Accessibility > Display): no strobe.
@@ -151,6 +157,8 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
     private var vinylShadowPipeline: MTLRenderPipelineState?
     private var vinylShadows: MTLTexture?
     private var vinylShadowsFor: VinylShadowKey?
+    /// Vinyl: the turntables in 3D (any model but Vespertine's seen from above, which is drawn flat by `vz_vinyl`).
+    private var vinylDeck: VinylDeckRenderer?
     private var designStillKey = ""
 
     // Spectrogram history: one column of fine bins per step, written in place (a ring across the texture's width).
@@ -214,7 +222,8 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
         self.queue = queue
         super.init()
         do {
-            let library = try device.makeLibrary(source: VisualizerShaders.source + VisualizerVinylShaders.source + VisualizerMeterShaders.source,
+            let library = try device.makeLibrary(source: VisualizerShaders.source + VisualizerVinylShaders.source + VisualizerDeckShaders.source
+                                                        + VisualizerMeterShaders.source,
                                                 options: nil)
             guard let vertex = library.makeFunction(name: "vz_vertex") else { return nil }
             let names: [VisualizerStyle: String] = [.bars: "vz_bars", .spectrogram: "vz_spectrogram", .vinyl: "vz_vinyl", .club: "vz_club",
@@ -238,6 +247,7 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
             shadows.fragmentFunction = library.makeFunction(name: "vz_vinyl_shadow")
             shadows.colorAttachments[0].pixelFormat = .r8Unorm
             vinylShadowPipeline = try device.makeRenderPipelineState(descriptor: shadows)
+            vinylDeck = VinylDeckRenderer(device: device, library: library, vertex: vertex, pixelFormat: pixelFormat)
             let designs = MTLRenderPipelineDescriptor()
             designs.vertexFunction = vertex
             designs.fragmentFunction = library.makeFunction(name: "vz_meters_real")
@@ -403,7 +413,7 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
         let smoothBars = settings.style == .bars && settings.spectrumMode == .smooth
         let design = settings.style == .meters ? MeterDesign(settings) : nil
         guard size.width >= 1, size.height >= 1,
-              let pipeline = design != nil ? designPipeline : waves ? wavesPipeline : smoothBars ? smoothBarsPipeline : pipelines[settings.style],
+              var pipeline = design != nil ? designPipeline : waves ? wavesPipeline : smoothBars ? smoothBarsPipeline : pipelines[settings.style],
               let buffer = queue.makeCommandBuffer() else { return nil }
         // The analysis runs on its own clock: the same frame may be drawn twice. Its samples are lit once.
         let newAnalysis = frame.time != lastFrameTime
@@ -436,6 +446,7 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
         }
 
         var vinyl: VinylUniforms?
+        var deckUniforms: VinylDeckUniforms?
         // The styles with passes of their own before the picture.
         let px = { (r: CGRect) in SIMD4<Float>(Float(r.minX * scale), Float(r.minY * scale), Float(r.width * scale), Float(r.height * scale)) }
         let points = CGSize(width: size.width / scale, height: size.height / scale)
@@ -481,7 +492,19 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
             u.k = SIMD4(settings.lightRing ? 1 : 0, 0, 0, 0)
             vinyl = VinylUniforms(angle: recordAngle, side: side, hasArt: artwork != nil, arm: tonearmGeometry,
                                   yaw: arm.yaw, lift: arm.lift, armShown: settings.tonearm)
-            if settings.tonearm, var v = vinyl, updateVinylShadows(buffer: buffer, uniforms: u, vinyl: v, size: size) {
+            if usesVinylDeck, let vinylDeck, let v = vinyl,
+               let w = vinylDeck.prepare(buffer: buffer, size: size, settings: settings, cover: pose,
+                                         titleRoom: Double(vinylTitleRoom * scale),
+                                         flatTop: settings.turntable == .vespertine ? (layout.centre, Double(layout.unit)) : nil,
+                                         vinyl: v, arm: tonearmGeometry,
+                                         yaw: arm.yaw, lift: arm.lift, platterSpeed: platterSpeed, dt: dt, calm: reduceMotion) {
+                deckUniforms = w
+                pipeline = vinylDeck.scenePipeline
+            } else if let vinylDeck, !usesVinylDeck {
+                vinylDeck.follow(size: size, settings: settings, flatTop: (layout.centre, Double(layout.unit)), dt: dt,
+                                 calm: reduceMotion)
+            }
+            if deckUniforms == nil, settings.tonearm, var v = vinyl, updateVinylShadows(buffer: buffer, uniforms: u, vinyl: v, size: size) {
                 v.pose.w = 1
                 vinyl = v
             }
@@ -526,6 +549,7 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
         encoder.setFragmentTexture(meterFace ?? blank, index: 4)
         encoder.setFragmentTexture(designStill ?? blank, index: 5)
         encoder.setFragmentTexture(vinylShadows ?? blank, index: 9)
+        if let deckUniforms, let vinylDeck { vinylDeck.bind(encoder, uniforms: deckUniforms) }
         encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
         encoder.endEncoding()
         let gpu = self.gpu
@@ -569,8 +593,21 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
     /// Whether a click at `point` (in points, y down, in a view of `size` points) is on the Vinyl style's album cover: its
     /// label, or the part of its sleeve that shows.
     public func vinylCoverHit(at point: CGPoint, in size: CGSize) -> Bool {
-        settings.style == .vinyl
-            && VisualizerLayout.vinylCoverHit(point, in: size, tonearm: settings.tonearm, pose: cover.pose, titleRoom: vinylTitleRoom)
+        guard settings.style == .vinyl else { return false }
+        if usesVinylDeck, let camera = vinylDeck?.camera {
+            guard let q = camera.recordPoint(at: point, in: size) else { return false }
+            return VisualizerLayout.vinylCoverHit(record: CGPoint(x: q.x, y: q.y), pose: cover.pose, sleeve: settings.vinylView == .top)
+        }
+        return VisualizerLayout.vinylCoverHit(point, in: size, tonearm: settings.tonearm, pose: cover.pose, titleRoom: vinylTitleRoom)
+    }
+
+    /// Whether the Vinyl style draws its turntable in 3D (VinylDeckRenderer) rather than flat from above.
+    /// Vespertine's from above is drawn flat, once any glide there from another view is over.
+    private var usesVinylDeck: Bool {
+        guard let vinylDeck else { return false }
+        guard settings.turntable == .vespertine && settings.vinylView == .top else { return true }
+        let motion = vinylDeck.motion
+        return motion.view != nil && (motion.view != .top || !motion.arrived)
     }
 
     /// The cover as drawn this frame (tests).
@@ -638,6 +675,7 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
                 cover.settle(at: settings.vinylCover)
             }
         }
+        if settings.style != .vinyl && vinylShown { vinylDeck?.reset() }
         vinylShown = settings.style == .vinyl
 
         // The Club and the particles: everything the beat moves.

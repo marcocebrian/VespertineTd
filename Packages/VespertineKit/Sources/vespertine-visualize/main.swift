@@ -12,8 +12,10 @@
 // --ppm-design original|bbc|bbcStereo|ebu|din|nordic, --reference <dBFS> (meters; automatic without),
 // --layout circle|line (mirrored), --no-trails (particles), --strobe (club; as if its warning had been accepted),
 // --spectrum classic|noPeaks|smooth (bars), --club classic|waves, --cover label|sleeveFront|sleeveBehind (vinyl),
-// --no-light-ring (vinyl), --side <s,s,…> --song <i> (vinyl: the lengths of the songs on the record's side, in seconds, and which is playing,
-// from 0), --tube straight|sShaped|jShaped and --finish aluminium|black|gold (vinyl: the tonearm), --calm (as with Reduce Motion), --cycle-cover <s> (vinyl: the cover moves on every <s> seconds, as a click does),
+// --no-light-ring (vinyl), --side <s,s,…> --song <i> (vinyl: the lengths of the songs on the record's side, in seconds,
+// and which is playing, from 0), --turntable vespertine|studio|walnut|acrylic|console and --view
+// top|threeQuarter|eyeLevel|stylus (vinyl), --tube straight|sShaped|jShaped and --finish aluminium|black|gold (vinyl:
+// the tonearm, over the turntable's), --calm (as with Reduce Motion), --cycle-cover <s> (vinyl: the cover moves on every <s> seconds, as a click does),
 // --frames <dir> (with --start/--seconds: every frame as a PNG there), --beats <file> (a CSV of every frame's beat,
 // pulse and lows, mids and highs). --no-peaks takes the peak caps off Spectrum and Mirrored alike.
 //
@@ -48,7 +50,8 @@ struct Options {
     var beats: String?
     var side: [Double]?
     var song = 0
-    var arm = TonearmGeometry.standard
+    var tube: TonearmGeometry.Tube?
+    var finish: TonearmGeometry.Finish?
 }
 
 func parse() -> Options {
@@ -105,10 +108,12 @@ func parse() -> Options {
         case "--song": o.song = Int(next()) ?? 0
         case "--tube":
             let name = next()
-            o.arm.tube = TonearmGeometry.Tube.allCases.first { "\($0)" == name } ?? .straight
+            o.tube = TonearmGeometry.Tube.allCases.first { "\($0)" == name } ?? .straight
         case "--finish":
             let name = next()
-            o.arm.finish = TonearmGeometry.Finish.allCases.first { "\($0)" == name } ?? .aluminium
+            o.finish = TonearmGeometry.Finish.allCases.first { "\($0)" == name } ?? .aluminium
+        case "--turntable": o.settings.turntable = VisualizerTurntable(rawValue: next()) ?? .vespertine
+        case "--view": o.settings.vinylView = VisualizerVinylView(rawValue: next()) ?? .top
         default: o.input = a
         }
     }
@@ -147,7 +152,10 @@ func run() -> Int32 {
     }
     renderer.settings = o.settings
     renderer.reduceMotion = o.calm
-    renderer.tonearmGeometry = o.arm
+    var arm = o.settings.turntable.tonearm
+    if let tube = o.tube { arm.tube = tube }
+    if let finish = o.finish { arm.finish = finish }
+    renderer.tonearmGeometry = arm
     if let art = o.art, let image = NSImage(contentsOfFile: art)?.cgImage(forProposedRect: nil, context: nil, hints: nil) {
         renderer.setArtwork(image)
         renderer.setAlbumPalette(AlbumArtPalette.extract(from: image), animated: false)

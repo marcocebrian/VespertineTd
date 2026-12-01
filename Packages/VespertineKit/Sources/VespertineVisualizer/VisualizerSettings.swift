@@ -203,6 +203,9 @@ public struct VisualizerSettings: Codable, Sendable, Equatable {
     /// Record speed: 33⅓ or 45.
     public var rpm: Double = 100.0 / 3
     public var vinylCover: VisualizerVinylCover = .label
+    /// Vinyl: the model of turntable, and where it's seen from.
+    public var turntable: VisualizerTurntable = .vespertine
+    public var vinylView: VisualizerVinylView = .top
     /// Full-window flashes on strong beats (club). Off by default; only on once the photosensitivity warning has been
     /// accepted, and never while Reduce Motion or Dim Flashing Lights is on.
     public var strobe = false
@@ -233,7 +236,7 @@ public struct VisualizerSettings: Codable, Sendable, Equatable {
     enum CodingKeys: String, CodingKey {
         case style, theme, sensitivity, decibelScale, bandCount, peakCaps, spectrogramSeconds, tonearm, rpm, strobe, showsTrackInfo
         case strobeWarningAccepted, scopeMode, meterKind, meterReference, mirrorLayout, particleTrails
-        case spectrumMode, clubMode, vinylCover, lightRing
+        case spectrumMode, clubMode, vinylCover, lightRing, turntable, vinylView
         case vuDesign, ppmDesign
     }
 
@@ -264,6 +267,8 @@ public struct VisualizerSettings: Codable, Sendable, Equatable {
         spectrumMode = (try? c.decodeIfPresent(VisualizerSpectrumMode.self, forKey: .spectrumMode)) ?? (peakCaps ? d.spectrumMode : .noPeaks)
         clubMode = (try? c.decodeIfPresent(VisualizerClubMode.self, forKey: .clubMode)) ?? d.clubMode
         vinylCover = (try? c.decodeIfPresent(VisualizerVinylCover.self, forKey: .vinylCover)) ?? d.vinylCover
+        turntable = (try? c.decodeIfPresent(VisualizerTurntable.self, forKey: .turntable)) ?? d.turntable
+        vinylView = (try? c.decodeIfPresent(VisualizerVinylView.self, forKey: .vinylView)) ?? d.vinylView
         self = normalized
     }
 
