@@ -33,14 +33,17 @@ public struct VisualizerScene: Sendable, Equatable {
     /// The side of the LP the song is on (Vinyl): where its songs are cut, so the stylus is where it would be. Nil:
     /// the song alone, across the whole record.
     public var side: VinylSide?
+    /// The playback speed (1 = as recorded): the platter turns at the chosen rpm times this, as a turntable's does.
+    public var speed: Double
 
     public init(title: String? = nil, artist: String? = nil, progress: Double? = nil, isPlaying: Bool = false,
-                side: VinylSide? = nil) {
+                side: VinylSide? = nil, speed: Double = 1) {
         self.title = title
         self.artist = artist
         self.progress = progress
         self.isPlaying = isPlaying
         self.side = side
+        self.speed = speed.isFinite && speed > 0 ? speed : 1
     }
 }
 
@@ -645,8 +648,9 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
             }
         }
 
-        // Vinyl: spins up in about a second, down in two, as a platter would.
-        let target: Double = scene.isPlaying ? 1 : 0
+        // Vinyl: spins up in about a second, down in two, as a platter would; at the playback speed, so a record slowed down
+        // turns slower (and a change of speed is followed the same way, like a motor's).
+        let target: Double = scene.isPlaying ? scene.speed : 0
         platterSpeed += (target - platterSpeed) * Double(VisualizerAnalyzer.coefficient(dt, target > platterSpeed ? 0.35 : 0.8))
         if platterSpeed < 0.002 && target == 0 { platterSpeed = 0 }
         recordAngle = (recordAngle + platterSpeed * settings.rpm / 60 * 2 * .pi * dt).truncatingRemainder(dividingBy: 2 * .pi)

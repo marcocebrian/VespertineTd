@@ -243,6 +243,12 @@ struct PlaybackSettings: View {
                 Text("Plays a test signal through a virtual loopback device and checks every sample comes back unchanged. A check of Vespertine's software path, not of your DAC.")
                     .font(.caption).foregroundStyle(.secondary)
             }
+            Section("Playback Speed") {
+                Toggle("Speed control", isOn: $s.speedControl)
+                    .onChange(of: s.speedControl) { model.syncEngine() }
+                Text("Adds a SPEED button beside the volume, and Slower and Faster to the Controls menu: music plays slower or faster, its pitch moving with it as on a turntable. Anything other than 1.00× is changed in software and is not bit-perfect.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             TransitionsSettingsSection()
             SpeakerGroupsSettingsSection()
             RendererSettingsSection()

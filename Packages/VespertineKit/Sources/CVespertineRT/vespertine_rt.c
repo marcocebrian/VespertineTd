@@ -566,6 +566,23 @@ struct NRTRenderContext {
     _Atomic double balStep;
     double balLiveL, balLiveR;
     bool balStarted;
+    // Playback speed (see nrt_context_set_speed). The target and glide are the caller's; the rest is the I/O thread's:
+    // the speed reached, whether the interpolator is in the path, its input (a window of the ring's frames, `spFill` of
+    // them, `spPos` the next output's place among them) and the frames last read straight through, which it starts from.
+    _Atomic double speedTarget;
+    _Atomic double speedStep;
+    _Atomic double speedNow;       // published at the end of each slice
+    _Atomic bool speedEngaged;
+    _Atomic bool speedReset;       // the history is from before a seek: start it over
+    double speedLive;
+    bool speedActive;
+    float *spIn;                   // spCapacity frames × ring channels
+    uint32_t spCapacity;
+    uint32_t spFill;
+    double spPos;
+    float *spHistory;              // SPEED_REACH frames × ring channels, oldest first
+    double *spTable;               // the interpolator's kernel, SPEED_HALF × SPEED_RES + 2 points from its centre
+    double *spWeights;             // one output frame's taps
     _Atomic uint32_t ditherBits;
     _Atomic bool passthrough;
     _Atomic bool dop;
@@ -656,6 +673,238 @@ struct NRTRenderContext {
 
 static void tap_default_mix(uint32_t ch, float *left, float *right);
 
+// MARK: - Speed
+
+// The interpolator: a Kaiser-windowed sinc reaching SPEED_HALF zero crossings each side of the point it reads, its cutoff
+// a little below the output's Nyquist frequency (and below the input's when faster, so nothing above it folds down).
+#define SPEED_HALF 24
+#define SPEED_CUTOFF 0.94
+#define SPEED_RES 1024                 // kernel points per zero crossing (read with linear interpolation)
+#define SPEED_KAISER_BETA 8.0
+// Frames each side of a read the kernel can reach at the fastest speed: ceil(SPEED_HALF / (SPEED_CUTOFF / NRT_SPEED_MAX)).
+#define SPEED_REACH 52
+// Within this of 1, a speed headed for 1 is 1 (the glide's last step lands there, not a hair off).
+#define SPEED_LANDING 0.002
+
+static double kaiser_i0(double x) {
+    double sum = 1.0, term = 1.0;
+    for (int k = 1; k < 64; k++) {
+        term *= (x / (2.0 * k)) * (x / (2.0 * k));
+        sum += term;
+        if (term < sum * 1e-17) break;
+    }
+    return sum;
+}
+
+static bool speed_create(NRTRenderContext *ctx, uint32_t ch) {
+    atomic_init(&ctx->speedTarget, 1.0);
+    atomic_init(&ctx->speedStep, 1.0);
+    atomic_init(&ctx->speedNow, 1.0);
+    atomic_init(&ctx->speedEngaged, false);
+    atomic_init(&ctx->speedReset, false);
+    ctx->speedLive = 1.0;
+    ctx->speedActive = false;
+    // A slice at the fastest speed, the reach on both sides of it, and the history kept behind.
+    ctx->spCapacity = (uint32_t)ceil(ctx->scratchFrames * NRT_SPEED_MAX) + 4u * SPEED_REACH + 8u;
+    ctx->spIn = calloc((size_t)ctx->spCapacity * ch, sizeof(float));
+    ctx->spHistory = calloc((size_t)SPEED_REACH * ch, sizeof(float));
+    const uint32_t points = SPEED_HALF * SPEED_RES + 2u;
+    ctx->spTable = calloc(points, sizeof(double));
+    ctx->spWeights = calloc(2u * SPEED_REACH + 2u, sizeof(double));
+    if (!ctx->spIn || !ctx->spHistory || !ctx->spTable || !ctx->spWeights) return false;
+    const double norm = kaiser_i0(SPEED_KAISER_BETA);
+    for (uint32_t i = 0; i < points; i++) {
+        const double t = (double)i / SPEED_RES;
+        if (t >= SPEED_HALF) { ctx->spTable[i] = 0.0; continue; }
+        const double u = t / SPEED_HALF;
+        const double window = kaiser_i0(SPEED_KAISER_BETA * sqrt(1.0 - u * u)) / norm;
+        // Whole crossings are exactly zero, so a read on a whole frame at full cutoff is that frame alone.
+        const double sinc = i == 0 ? 1.0 : (i % SPEED_RES == 0 ? 0.0 : sin(M_PI * t) / (M_PI * t));
+        ctx->spTable[i] = sinc * window;
+    }
+    ctx->spFill = 0;
+    ctx->spPos = 0;
+    return true;
+}
+
+static void speed_destroy(NRTRenderContext *ctx) {
+    free(ctx->spIn);
+    free(ctx->spHistory);
+    free(ctx->spTable);
+    free(ctx->spWeights);
+}
+
+static inline double speed_clamp(double v) {
+    if (!isfinite(v)) return 1.0;
+    return v < NRT_SPEED_MIN ? NRT_SPEED_MIN : (v > NRT_SPEED_MAX ? NRT_SPEED_MAX : v);
+}
+
+void nrt_context_set_speed(NRTRenderContext *ctx, double speed, uint32_t rampFrames) {
+    atomic_store(&ctx->speedStep, rampFrames > 0 ? 1.0 / (double)rampFrames : 2.0);
+    atomic_store(&ctx->speedTarget, speed_clamp(speed));
+}
+double nrt_context_speed(const NRTRenderContext *ctx) { return atomic_load(&ctx->speedNow); }
+bool nrt_context_speed_engaged(const NRTRenderContext *ctx) { return atomic_load(&ctx->speedEngaged); }
+
+// Straight through: keeps the last SPEED_REACH frames read, which the interpolator starts from when it comes in.
+static void speed_remember(NRTRenderContext *ctx, const float *frames, uint32_t count, uint32_t ch) {
+    if (count == 0) return;
+    const size_t keep = SPEED_REACH;
+    if (count >= keep) {
+        memcpy(ctx->spHistory, frames + (size_t)(count - keep) * ch, keep * ch * sizeof(float));
+    } else {
+        memmove(ctx->spHistory, ctx->spHistory + (size_t)count * ch, (keep - count) * ch * sizeof(float));
+        memcpy(ctx->spHistory + (keep - count) * ch, frames, (size_t)count * ch * sizeof(float));
+    }
+}
+
+// Out of the path: what it held is dropped (the stream it belonged to has changed, or a seek made it stale).
+static void speed_leave(NRTRenderContext *ctx) {
+    ctx->speedActive = false;
+    ctx->speedLive = 1.0;
+    atomic_store_explicit(&ctx->speedEngaged, false, memory_order_relaxed);
+    atomic_store_explicit(&ctx->speedNow, 1.0, memory_order_relaxed);
+}
+
+// Half the kernel's span in input frames at `speed`, and the cutoff (cycles per input frame × 2).
+static inline double speed_cutoff(double speed) { return SPEED_CUTOFF * (speed > 1.0 ? 1.0 / speed : 1.0); }
+static inline uint32_t speed_reach(double fc) {
+    uint32_t r = (uint32_t)ceil(SPEED_HALF / fc);
+    return r > SPEED_REACH ? SPEED_REACH : r;
+}
+
+static inline double speed_glide(double live, double target, double step) {
+    if (live < target) { live += step; if (live > target || (target == 1.0 && live > 1.0 - SPEED_LANDING * 0.5)) live = target; }
+    else if (live > target) { live -= step; if (live < target || (target == 1.0 && live < 1.0 + SPEED_LANDING * 0.5)) live = target; }
+    return live;
+}
+
+// Fills ctx->scratch with `frames` frames read from the ring at the speed (gliding toward the target), and returns how many
+// came from the music (the rest is silence: an underrun, or the ring ran dry at the end). `*interpolated` is set when any
+// frame of the slice is not one of the ring's own. Inside a reader pass.
+static uint32_t speed_pull(NRTRenderContext *ctx, uint32_t frames, uint32_t ch, bool draining, bool *interpolated) {
+    const double target = atomic_load_explicit(&ctx->speedTarget, memory_order_relaxed);
+    const double step = atomic_load_explicit(&ctx->speedStep, memory_order_relaxed);
+    if (atomic_exchange_explicit(&ctx->speedReset, false, memory_order_relaxed)) {
+        memset(ctx->spHistory, 0, (size_t)SPEED_REACH * ch * sizeof(float));
+        if (ctx->speedActive) {
+            memset(ctx->spIn, 0, (size_t)SPEED_REACH * ch * sizeof(float));
+            ctx->spFill = SPEED_REACH;
+            ctx->spPos = SPEED_REACH;
+        }
+    }
+    if (!ctx->speedActive) {
+        // Coming in: from the frames just played, at the speed they played at, gliding from there.
+        memcpy(ctx->spIn, ctx->spHistory, (size_t)SPEED_REACH * ch * sizeof(float));
+        ctx->spFill = SPEED_REACH;
+        ctx->spPos = SPEED_REACH;
+        ctx->speedLive = 1.0;
+        ctx->speedActive = true;
+        atomic_store_explicit(&ctx->speedEngaged, true, memory_order_relaxed);
+    }
+    double live = ctx->speedLive;
+    double pos = ctx->spPos;
+
+    // Read ahead what this slice can reach: at the faster of now and the target, plus the kernel's reach. Settled at 1 on a
+    // whole frame, only what is played (what was read ahead is handed out, so the window empties and the path can be left).
+    const bool settled = live == 1.0 && target == 1.0 && pos == floor(pos);
+    const double fastest = live > target ? live : target;
+    uint64_t needEnd = settled ? (uint64_t)pos + frames
+                               : (uint64_t)floor(pos + (double)frames * (fastest > 1.0 ? fastest : 1.0) + 2.0 * SPEED_LANDING * frames) + SPEED_REACH + 2u;
+    if (needEnd > ctx->spCapacity) needEnd = ctx->spCapacity;
+    if (needEnd > ctx->spFill) {
+        const uint32_t want = (uint32_t)(needEnd - ctx->spFill);
+        const uint32_t got = ring_read(ctx->ring, ctx->spIn + (size_t)ctx->spFill * ch, want);
+        ctx->spFill += got;
+        if (got < want && draining) {
+            // The end of the music: silence after it, so its last frames play out through the kernel.
+            memset(ctx->spIn + (size_t)ctx->spFill * ch, 0, (size_t)(want - got) * ch * sizeof(float));
+            ctx->spFill += want - got;
+        }
+    }
+
+    bool anyInterpolated = false;
+    uint32_t made = 0;
+    double *w = ctx->spWeights;
+    const double *table = ctx->spTable;
+    for (; made < frames; made++) {
+        float *out = ctx->scratch + (size_t)made * ch;
+        if (live == 1.0 && target == 1.0 && pos == floor(pos)) {
+            // On a whole frame at 1: the frame itself.
+            const uint32_t i = (uint32_t)pos;
+            if (i >= ctx->spFill) break;
+            memcpy(out, ctx->spIn + (size_t)i * ch, ch * sizeof(float));
+            pos += 1.0;
+            continue;
+        }
+        const double fc = speed_cutoff(live);
+        const uint32_t reach = speed_reach(fc);
+        const double whole = floor(pos);
+        const uint32_t i0 = (uint32_t)whole;
+        if (i0 + reach >= ctx->spFill) break;
+        const double frac = pos - whole;
+        // Taps for frames i0 - reach + 1 ... i0 + reach, at distance (k - frac) from the read.
+        const uint32_t first = i0 + 1u - reach;
+        const uint32_t taps = 2u * reach;
+        double sum = 0.0;
+        for (uint32_t k = 0; k < taps; k++) {
+            const double x = fabs((double)k - (double)(reach - 1u) - frac) * fc * SPEED_RES;
+            const uint32_t idx = (uint32_t)x;
+            double v = 0.0;
+            if (idx < SPEED_HALF * SPEED_RES) {
+                const double t = x - (double)idx;
+                v = table[idx] + (table[idx + 1] - table[idx]) * t;
+            }
+            w[k] = v;
+            sum += v;
+        }
+        const double scale = sum != 0.0 ? 1.0 / sum : 0.0;
+        const float *in = ctx->spIn + (size_t)first * ch;
+        for (uint32_t c = 0; c < ch; c++) {
+            double acc = 0.0;
+            for (uint32_t k = 0; k < taps; k++) acc += w[k] * (double)in[(size_t)k * ch + c];
+            out[c] = (float)(acc * scale);
+        }
+        anyInterpolated = true;
+        // On to the next read, the speed one frame further along its glide.
+        if (target == 1.0 && live == 1.0) {
+            // Back at 1 off a whole frame: run a hair fast until the next whole frame is reached exactly.
+            const double next = whole + 2.0;
+            pos = next - pos <= 1.0 + SPEED_LANDING ? next : pos + 1.0 + SPEED_LANDING;
+        } else {
+            pos += live;
+        }
+        live = speed_glide(live, target, step);
+    }
+    if (made < frames) {
+        memset(ctx->scratch + (size_t)made * ch, 0, (size_t)(frames - made) * ch * sizeof(float));
+        if (!draining) atomic_fetch_add_explicit(&ctx->underruns, 1, memory_order_relaxed);
+    }
+
+    // Keep SPEED_REACH frames behind the read; drop the rest.
+    const double whole = floor(pos);
+    if (whole > SPEED_REACH) {
+        uint32_t drop = (uint32_t)whole - SPEED_REACH;
+        if (drop > ctx->spFill) drop = ctx->spFill;
+        memmove(ctx->spIn, ctx->spIn + (size_t)drop * ch, (size_t)(ctx->spFill - drop) * ch * sizeof(float));
+        ctx->spFill -= drop;
+        pos -= drop;
+    }
+    ctx->speedLive = live;
+    ctx->spPos = pos;
+    atomic_store_explicit(&ctx->speedNow, live, memory_order_relaxed);
+    *interpolated = anyInterpolated;
+    if (live == 1.0 && target == 1.0 && pos == floor(pos) && (uint32_t)pos >= ctx->spFill) {
+        // Everything read ahead has been played: out of the path, the next frames straight from the ring.
+        const uint32_t from = ctx->spFill >= SPEED_REACH ? ctx->spFill - SPEED_REACH : 0;
+        memset(ctx->spHistory, 0, (size_t)SPEED_REACH * ch * sizeof(float));
+        const uint32_t n = ctx->spFill - from;
+        memcpy(ctx->spHistory + (size_t)(SPEED_REACH - n) * ch, ctx->spIn + (size_t)from * ch, (size_t)n * ch * sizeof(float));
+        speed_leave(ctx);
+    }
+    return made;
+}
+
 NRTRenderContext *nrt_context_create(NRTRing *ring, uint32_t maxFramesPerSlice) {
     if (!ring) return NULL;
     NRTRenderContext *ctx = calloc(1, sizeof(NRTRenderContext));
@@ -670,6 +919,7 @@ NRTRenderContext *nrt_context_create(NRTRing *ring, uint32_t maxFramesPerSlice) 
     atomic_init(&ctx->balStep, 1.0);
     ctx->balLiveL = ctx->balLiveR = 1.0;
     ctx->balStarted = false;
+    if (!speed_create(ctx, nrt_ring_channels(ring))) { speed_destroy(ctx); free(ctx->scratch); free(ctx); return NULL; }
     atomic_init(&ctx->ditherBits, 24);
     atomic_init(&ctx->passthrough, false);
     atomic_init(&ctx->dop, false);
@@ -699,10 +949,10 @@ NRTRenderContext *nrt_context_create(NRTRing *ring, uint32_t maxFramesPerSlice) 
     atomic_init(&ctx->viz, false);
     atomic_init(&ctx->vizWrite, 0);
     ctx->vizTap = calloc((size_t)NRT_VIZ_TAP_SIZE * 2, sizeof(_Atomic float));
-    if (!ctx->vizTap) { free(ctx->scratch); free(ctx); return NULL; }
+    if (!ctx->vizTap) { speed_destroy(ctx); free(ctx->scratch); free(ctx); return NULL; }
     ctx->rng = 0x9E3779B97F4A7C15ull;
     ctx->eqState = calloc((size_t)nrt_ring_channels(ring) * NRT_EQ_MAX_SECTIONS * 2, sizeof(double));
-    if (!ctx->eqState) { free((void *)ctx->vizTap); free(ctx->scratch); free(ctx); return NULL; }
+    if (!ctx->eqState) { speed_destroy(ctx); free((void *)ctx->vizTap); free(ctx->scratch); free(ctx); return NULL; }
     for (uint32_t i = 0; i < 3; i++) { ctx->eqBanks[i].count = 0; ctx->eqBanks[i].preamp = 1.0; }
     ctx->eqFront = 0;
     atomic_init(&ctx->eqMiddle, 1);
@@ -765,6 +1015,7 @@ bool nrt_context_set_processor(NRTRenderContext *ctx, NRTProcessFn fn, void *use
 void nrt_context_destroy(NRTRenderContext *ctx) {
     if (!ctx) return;
     free(ctx->processed);
+    speed_destroy(ctx);
     fir_destroy(atomic_load(&ctx->fir));
     free(ctx->roomDelay);
     free(ctx->roomState);
@@ -909,6 +1160,7 @@ uint32_t nrt_context_fir_latency(const NRTRenderContext *ctx) {
 }
 
 void nrt_context_reset_history(NRTRenderContext *ctx) {
+    atomic_store(&ctx->speedReset, true);
     memset(ctx->roomDelay, 0, (size_t)ctx->roomChannels * NRT_ROOM_MAX_DELAY * sizeof(float));
     memset(ctx->roomState, 0, (size_t)ctx->roomChannels * NRT_ROOM_MAX_SECTIONS * 2 * sizeof(double));
     NRTFIR *f = atomic_load_explicit(&ctx->fir, memory_order_acquire);
@@ -1220,7 +1472,11 @@ static void take_discard(NRTRenderContext *ctx) {
     const uint64_t r = atomic_load_explicit(&ring->readPos, memory_order_relaxed);
     const uint64_t w = read_end(ring, r);
     const uint64_t target = to < w ? to : w;
-    if (target > r) atomic_store_explicit(&ring->readPos, target, memory_order_release);
+    if (target > r) {
+        atomic_store_explicit(&ring->readPos, target, memory_order_release);
+        // What the speed interpolator read ahead belongs to before the jump.
+        atomic_store_explicit(&ctx->speedReset, true, memory_order_relaxed);
+    }
     // Cleared unless a newer discard came in meanwhile (that one is taken next cycle).
     atomic_compare_exchange_strong_explicit(&ctx->discardTo, &to, 0, memory_order_relaxed, memory_order_relaxed);
 }
@@ -1280,7 +1536,7 @@ static void pull_inside(NRTRenderContext *ctx, uint32_t frames) {
         if (starved && readable >= resume) {
             atomic_store_explicit(&ctx->starved, false, memory_order_relaxed);
             starved = false;
-        } else if (!starved && readable < frames) {
+        } else if (!starved && readable < (ctx->speedActive ? (uint32_t)ceil(frames * (ctx->speedLive > 1.0 ? ctx->speedLive : 1.0)) : frames)) {
             atomic_store_explicit(&ctx->starved, true, memory_order_relaxed);
             atomic_fetch_add_explicit(&ctx->stalls, 1, memory_order_relaxed);
             starved = true;
@@ -1291,14 +1547,34 @@ static void pull_inside(NRTRenderContext *ctx, uint32_t frames) {
             return;
         }
     }
-    if (dop) { pull_dop(ctx, frames, ch, integer); return; }
-    uint32_t got = ring_read(ctx->ring, ctx->scratch, frames);
-    if (got < frames) {
-        memset(ctx->scratch + (size_t)got * ch, 0, (size_t)(frames - got) * ch * sizeof(float));
-        if (!atomic_load_explicit(&ctx->draining, memory_order_relaxed))
-            atomic_fetch_add_explicit(&ctx->underruns, 1, memory_order_relaxed);
+    if (dop) {
+        if (ctx->speedActive) speed_leave(ctx);
+        pull_dop(ctx, frames, ch, integer);
+        return;
     }
-    if (atomic_load_explicit(&ctx->passthrough, memory_order_relaxed) && !integer) return;
+    const bool passthrough = atomic_load_explicit(&ctx->passthrough, memory_order_relaxed);
+    // Speed: only for samples Vespertine may change (never integer words or passthrough). At 1 and out of the path, the
+    // ring's frames are read as they are; the last few are kept for the interpolator to start from.
+    const bool speedable = !integer && !passthrough;
+    bool sped = false;
+    uint32_t got;
+    if (speedable && (ctx->speedActive || atomic_load_explicit(&ctx->speedTarget, memory_order_relaxed) != 1.0)) {
+        got = speed_pull(ctx, frames, ch, atomic_load_explicit(&ctx->draining, memory_order_relaxed), &sped);
+    } else {
+        if (ctx->speedActive) speed_leave(ctx);
+        got = ring_read(ctx->ring, ctx->scratch, frames);
+        if (got < frames) {
+            memset(ctx->scratch + (size_t)got * ch, 0, (size_t)(frames - got) * ch * sizeof(float));
+            if (!atomic_load_explicit(&ctx->draining, memory_order_relaxed))
+                atomic_fetch_add_explicit(&ctx->underruns, 1, memory_order_relaxed);
+        }
+        if (speedable) {
+            if (atomic_exchange_explicit(&ctx->speedReset, false, memory_order_relaxed))
+                memset(ctx->spHistory, 0, (size_t)SPEED_REACH * ch * sizeof(float));
+            speed_remember(ctx, ctx->scratch, got, ch);
+        }
+    }
+    if (passthrough && !integer) return;
 
     NRTFIR *fir = integer ? NULL : atomic_load_explicit(&ctx->fir, memory_order_acquire);
     if (fir && fir->channels != ch) fir = NULL;
@@ -1391,7 +1667,8 @@ static void pull_inside(NRTRenderContext *ctx, uint32_t frames) {
         ctx->balStarted = true;
     }
     const bool balanced = balanceable && (ctx->balLiveL != 1.0 || ctx->balLiveR != 1.0 || balTargetL != 1.0 || balTargetR != 1.0);
-    const bool processing = gain != 1.0 || balanced || equalize || roomed > 0 || (fir && fir_filtering(fir));
+    // A slice the speed interpolator made is new samples: dithered like any other change.
+    const bool processing = gain != 1.0 || balanced || sped || equalize || roomed > 0 || (fir && fir_filtering(fir));
     if (processing || fading) {
         const uint32_t bits = atomic_load_explicit(&ctx->ditherBits, memory_order_relaxed);
         const double lsb = bits > 1 && bits < 32 ? 1.0 / (double)(1u << (bits - 1)) : 0.0;

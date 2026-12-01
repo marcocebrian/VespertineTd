@@ -52,6 +52,11 @@ public struct EngineSnapshot: Sendable {
     /// The channels of the bed Vespertine decodes beside the output while macOS renders the track or a receiver gets it
     /// as a bitstream (the meters' own channels then; `takeChannelPeaks` reads their levels). nil otherwise.
     public var bedMeters: BedMeterLayout?
+    /// The speed the music plays at right now (1 = as recorded): where a glide to a new speed has got to, and 1 while the
+    /// speed chosen can't be applied. The playhead moves through the song at this rate.
+    public var playbackSpeed: Double = 1
+    /// Why the speed chosen isn't applied to what plays; nil = it is, or none is chosen.
+    public var speedBypass: SpeedBypass?
 
     public init() {}
 }
@@ -114,6 +119,9 @@ public struct EngineSettings: Sendable, Equatable {
     public var deviceDigitalVolumes: [String: Double?] = [:]
     /// Left/right balance per output by UID: -1 (left) ... 1 (right); none stored = centered. See `balance(for:)`.
     public var deviceBalances: [String: Double] = [:]
+    /// Playback speed for everything played (varispeed: the pitch moves with it). 1 = as recorded, and nothing is done to
+    /// the samples. See `PlaybackSpeed`, `appliedSpeed(plan:)`.
+    public var playbackSpeed: Double = 1
     /// Spatial Audio for multichannel music, per device UID. Unset: head tracked on AirPods and Beats, off elsewhere.
     public var spatialModes: [String: SpatialMode] = [:]
     /// Spatialize stereo, per device UID: stereo and mono upmixed to 5.1 for Spatial Audio or multichannel speakers. Off
@@ -1077,7 +1085,9 @@ public final class PlaybackEngine: @unchecked Sendable {
             && (new.digitalVolume(for: sessionDevice) != nil || new.equalizer(for: sessionDevice) != nil
                 || new.roomCorrection(for: sessionDevice) != nil
                 // Balance the same: moved off center mid-song, an integer or 16-bit output reopens on the path that can apply it.
-                || (session.map { new.appliedBalance(for: sessionDevice, plan: $0.plan) != nil } ?? false))
+                || (session.map { new.appliedBalance(for: sessionDevice, plan: $0.plan) != nil } ?? false)
+                // And a speed other than 1: integer words and 16-bit words can't be interpolated.
+                || (session.map { new.appliedSpeed(plan: $0.plan) != nil } ?? false))
         // Room render belongs to the decoder and queued audio. Rebuild it for the output actually playing (or the
         // parked choice), including on/off; editing another group must not interrupt this song.
         let activeUID = sessionDevice?.uid ?? old.deviceUID
@@ -1672,6 +1682,7 @@ public final class PlaybackEngine: @unchecked Sendable {
                               roomCorrection: room?.name,
                               bypassedRoomCorrection: room == nil ? settings.roomCorrection(for: device)?.name : nil)
         setBalance(on: &path, device: device, integer: session.applied.integerMode)
+        setSpeed(on: &path, integer: session.applied.integerMode)
         path.roomFiltersSkipped = room?.filtersTooLong(sampleRate: session.applied.sampleRate, channelCount: plan.channels) ?? false
         if let playing = routingGroup(for: device) ?? session.groupResources?.group {
             // A speaker group: the DACs that carry this song, each as read back from it, and what is done to the samples.
@@ -1695,6 +1706,12 @@ public final class PlaybackEngine: @unchecked Sendable {
         path.bypassedBalance = settings.balance(for: device) == nil ? nil : settings.balanceBypass(for: device, plan: path.plan)
     }
 
+    /// What the signal path says about speed: the speed applied, or why the one chosen isn't.
+    private func setSpeed(on path: inout SignalPath, integer: Bool) {
+        path.speed = (integer ? nil : settings.appliedSpeed(plan: path.plan)) ?? 1
+        path.bypassedSpeed = settings.chosenSpeed == nil ? nil : SpeedBypass.reason(for: path.plan)
+    }
+
     private func applyGain() {
         let digital = settings.digitalVolume(for: sessionDevice)
         atmos?.setVolume(Float(digital.map { pow(10, $0 / 20) } ?? 1))
@@ -1706,6 +1723,10 @@ public final class PlaybackEngine: @unchecked Sendable {
         let balance = session.applied.integerMode ? nil : settings.appliedBalance(for: sessionDevice, plan: session.plan)
         let sides = BalanceLaw.gains(balance ?? 0)
         nrt_context_set_balance(session.context, sides.left, sides.right, UInt32(max(session.applied.sampleRate * 0.010, 1)))
+        // Speed: the same streams (never DoP, bitstream or integer words). A change glides there; back at 1 the interpolator
+        // leaves the path once it is on a whole frame again.
+        let speed = session.applied.integerMode ? nil : settings.appliedSpeed(plan: session.plan)
+        nrt_context_set_speed(session.context, speed ?? 1, UInt32(max(session.applied.sampleRate / PlaybackSpeed.glidePerSecond, 1)))
         // The equalizer runs only on PCM Vespertine renders: never on DoP or bitstream frames, or integer samples.
         let eq = session.plan.isPassthrough || session.applied.integerMode ? nil : settings.equalizer(for: sessionDevice)
         let sections = eq?.sections(sampleRate: session.applied.sampleRate) ?? []
@@ -1903,6 +1924,7 @@ public final class PlaybackEngine: @unchecked Sendable {
             && plan.channels == source.channels && source.encoding == .pcm && probed.exactAsIntegers
             && settings.digitalVolume(for: device) == nil && (item.replayGainDB ?? 0) == 0 && settings.equalizer(for: device) == nil
             && settings.roomCorrection(for: device) == nil && settings.appliedBalance(for: device, plan: plan) == nil
+            && settings.appliedSpeed(plan: plan) == nil
             && device.planningCapabilities.physicalFormats.contains { $0.isInteger && !$0.isMixable && $0.bitDepth == 32 }
     }
 
@@ -1912,6 +1934,7 @@ public final class PlaybackEngine: @unchecked Sendable {
         settings.matchSixteenBit && !settings.transitions.avoidsUnmixableModes && settings.exclusive && !device.alwaysShared
             && settings.digitalVolume(for: device) == nil && (item.replayGainDB ?? 0) == 0 && settings.equalizer(for: device) == nil
             && settings.roomCorrection(for: device) == nil && settings.appliedBalance(for: device, plan: plan) == nil
+            && settings.appliedSpeed(plan: plan) == nil
     }
 
     /// The item playing (or paused), whichever path plays it.
@@ -2344,7 +2367,7 @@ public final class PlaybackEngine: @unchecked Sendable {
     private func mixDitherBits(_ device: OutputDevice, session: OutputSession) -> Int {
         session.applied.physicalIsInteger && settings.digitalVolume(for: device) == nil
             && settings.equalizer(for: device) == nil && settings.roomCorrection(for: device, plan: session.plan) == nil
-            && settings.appliedBalance(for: device, plan: session.plan) == nil
+            && settings.appliedBalance(for: device, plan: session.plan) == nil && settings.appliedSpeed(plan: session.plan) == nil
             ? session.applied.physicalBitDepth : 0
     }
 
@@ -2803,7 +2826,10 @@ public final class PlaybackEngine: @unchecked Sendable {
         } else if path != nil {
             path?.bypassedEqualizer = settings.equalizer(for: sessionDevice)?.name
         }
-        if path != nil { setBalance(on: &path!, device: sessionDevice, integer: path?.applied.integerMode == true) }
+        if path != nil {
+            setBalance(on: &path!, device: sessionDevice, integer: path?.applied.integerMode == true)
+            setSpeed(on: &path!, integer: path?.applied.integerMode == true)
+        }
         if let plan = path?.plan {
             let room = path?.applied.integerMode == true ? nil : settings.roomCorrection(for: sessionDevice, plan: plan)
             path?.roomCorrection = room?.name
@@ -2843,6 +2869,9 @@ public final class PlaybackEngine: @unchecked Sendable {
         // Waiting for the next song's data, with what plays now about to run out: that is a buffering the listener hears.
         let ringLow = session.map { Double($0.readableFrames) < $0.applied.sampleRate } ?? false
         let system = atmos
+        // The speed playing: the context's own reading (a glide under way), 1 while macOS renders or nothing plays.
+        let liveSpeed = system == nil ? session.map { nrt_context_speed($0.context) } ?? 1 : 1
+        let speedBypass: SpeedBypass? = system != nil && settings.chosenSpeed != nil ? .systemRenderer : path?.bypassedSpeed
         // A bitstream that moved on to the next song (gapless) is decoded again from its start.
         if let meter = bitstreamMeter, let segment, segment.item.id != meter.item {
             startBitstreamMeter(segment.item, url: resolve(segment.item), at: segment.startOffsetSeconds)
@@ -2878,6 +2907,8 @@ public final class PlaybackEngine: @unchecked Sendable {
             s.snapshot.readingFromShare = fromShare
             s.snapshot.localSourceURL = localSource
             s.snapshot.bufferFill = bufferFill
+            s.snapshot.playbackSpeed = liveSpeed
+            s.snapshot.speedBypass = speedBypass
             s.snapshot.outputDevice = device
             if st == .stopped && parkedItem == nil { s.snapshot.item = nil; s.snapshot.position = 0; s.snapshot.signalPath = nil }
         }

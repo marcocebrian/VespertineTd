@@ -554,6 +554,7 @@ struct VolumeControl: View {
                 .popover(isPresented: $showOptions, arrowEdge: .top) { options(device) }
             }
             if let device = model.balanceDevice { BalanceChip(device: device) }
+            if model.settings.speedControl { SpeedChip() }
         }
         // Volume Up, Down or Mute on an output with no volume to move: open the note that says where to set one.
         .onChange(of: model.volumeNoteRequests) { showOptions = true }
@@ -648,6 +649,92 @@ struct BalancePanel: View {
         }
         .padding(14)
         .frame(width: 320)
+    }
+}
+
+/// Playback speed, beside balance: there only while Settings › Playback › Speed control is on. Away from 1 the chip shows
+/// the speed itself, because music at the wrong speed that nobody remembers setting sounds like a fault.
+struct SpeedChip: View {
+    @Environment(AppModel.self) private var model
+    @State private var showSpeed = false
+
+    var body: some View {
+        let speed = model.settings.playbackSpeed
+        let changed = speed != PlaybackSpeed.normal
+        let applied = changed && model.speedBypass == nil
+        Button { showSpeed.toggle() } label: {
+            HStack(spacing: 3) {
+                if changed {
+                    Text(verbatim: PlaybackSpeed.caption(speed)).font(Typeface.mono(9.5)).fixedSize()
+                } else {
+                    Text("SPEED", comment: "Short label (uppercase): the playback speed button in the player.").font(Typeface.mono(9.5)).fixedSize()
+                }
+                Image(systemName: "chevron.up").font(.system(size: 7, weight: .semibold))
+            }
+            .foregroundStyle(applied ? Palette.copper : Palette.text3)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .help(Text("Playback Speed"))
+        .accessibilityLabel(Text("Playback Speed"))
+        .accessibilityValue(Text(PlaybackSpeed.spoken(speed)))
+        .popover(isPresented: $showSpeed, arrowEdge: .top) { SpeedPanel().environment(model) }
+    }
+}
+
+/// The speed slider (half speed at one end, double at the other, as recorded in the middle), its presets and the notes.
+struct SpeedPanel: View {
+    @Environment(AppModel.self) private var model
+
+    /// The slider moves in octaves: 0.5× at 0, 1× in the middle, 2× at 1, so slower and faster are the same distance apart.
+    private static func position(_ speed: Double) -> Double { (log2(PlaybackSpeed.clamped(speed)) + 1) / 2 }
+    private static func speed(_ position: Double) -> Double { pow(2, max(0, min(1, position)) * 2 - 1) }
+
+    var body: some View {
+        let speed = model.settings.playbackSpeed
+        let bypass = model.speedBypass
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("Playback Speed").font(Typeface.ui(12))
+                Spacer()
+                Text(verbatim: PlaybackSpeed.caption(speed)).font(Typeface.mono(10.5))
+                    .foregroundStyle(speed == PlaybackSpeed.normal ? Palette.text3 : Palette.copper)
+            }
+            HStack(spacing: 8) {
+                Text(verbatim: PlaybackSpeed.caption(PlaybackSpeed.range.lowerBound)).font(Typeface.mono(9.5)).foregroundStyle(Palette.text3).accessibilityHidden(true)
+                BrassSlider(value: Binding(get: { Self.position(speed) }, set: { model.setSpeed(Self.speed($0)) }),
+                            tint: .clear, accessibilityName: String(localized: "Playback Speed"),
+                            accessibilityValueText: { PlaybackSpeed.spoken(Self.speed($0)) }, accessibilityStep: 0.025)
+                    .background(alignment: .center) { Capsule().fill(Palette.text.opacity(0.35)).frame(width: 1.5, height: 9) }
+                    .frame(height: 16)
+                    .simultaneousGesture(TapGesture(count: 2).onEnded { model.setSpeed(PlaybackSpeed.normal) })
+                    .accessibilityHint(Text(bypass?.explanation ?? ""))
+                Text(verbatim: PlaybackSpeed.caption(PlaybackSpeed.range.upperBound)).font(Typeface.mono(9.5)).foregroundStyle(Palette.text3).accessibilityHidden(true)
+            }
+            .environment(\.layoutDirection, .leftToRight)
+            .disabled(bypass != nil)
+            .opacity(bypass == nil ? 1 : 0.45)
+            HStack(spacing: 6) {
+                ForEach(PlaybackSpeed.Preset.allCases) { preset in
+                    Button { model.setSpeed(preset.speed) } label: { Text(preset.name).lineLimit(1) }
+                        .controlSize(.small)
+                        .disabled(bypass != nil || PlaybackSpeed.rounded(preset.speed) == speed)
+                }
+            }
+            if let pitch = PlaybackSpeed.pitchCaption(speed) {
+                Text(pitch).font(Typeface.ui(10.5)).foregroundStyle(Palette.text2)
+            }
+            if let bypass {
+                Text(bypass.explanation).font(Typeface.ui(10.5)).foregroundStyle(Palette.text2).fixedSize(horizontal: false, vertical: true)
+            } else if speed != PlaybackSpeed.normal {
+                Text("The speed is changed in software, so the output is not bit-perfect until it is back at 1.00×.")
+                    .font(Typeface.ui(10.5)).foregroundStyle(Palette.text2).fixedSize(horizontal: false, vertical: true)
+            }
+            Text("The pitch moves with the speed, as on a turntable. Every launch starts at 1.00×.")
+                .font(Typeface.ui(10.5)).foregroundStyle(Palette.text3).fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(14)
+        .frame(width: 360)
     }
 }
 

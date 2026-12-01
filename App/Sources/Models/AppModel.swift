@@ -781,6 +781,30 @@ final class AppModel {
         syncEngine()
     }
 
+    /// Why the speed chosen is not applied to what is playing; nil = it is, or would be. AirPlay receivers and network
+    /// players are sent the music by their own path, which plays it as recorded.
+    var speedBypass: SpeedBypass? {
+        if rendererChosen || airPlayChosen { return .networkOutput }
+        if player.systemRendering != nil { return .systemRenderer }
+        if let path = player.signalPath { return SpeedBypass.reason(for: path.plan) }
+        return nil
+    }
+
+    /// The speed control's value, snapped to 1 near it.
+    func setSpeed(_ speed: Double) {
+        guard settings.speedControl else { return }
+        let next = PlaybackSpeed.snapped(speed)
+        guard next != settings.playbackSpeed else { return }
+        settings.playbackSpeed = next
+        syncEngine()
+    }
+
+    /// Slower, Faster and Normal Speed in the Controls menu.
+    func adjustSpeed(_ action: PlaybackSpeedControls.Action) {
+        guard settings.speedControl else { return }
+        setSpeed(PlaybackSpeedControls.apply(action, to: settings.playbackSpeed))
+    }
+
     /// Push preference changes into the engine and device watchers.
     func syncEngine() {
         defer { receiver?.volumeMayHaveChanged() }

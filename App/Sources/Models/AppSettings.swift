@@ -66,6 +66,16 @@ final class AppSettings {
     var integerMode: Bool { didSet { defaults.set(integerMode, forKey: "integerMode") } }
     /// "Match 16-bit sources" (exclusive access only): 16-bit files go to a DAC's own 16-bit mode where it has one.
     var matchSixteenBit: Bool { didSet { defaults.set(matchSixteenBit, forKey: "matchSixteenBit") } }
+    /// Settings › Playback › Speed control: the SPEED button in the player and the Controls menu's speed items. Off unless
+    /// turned on; turned off, the music is back at the speed it was recorded at.
+    var speedControl: Bool {
+        didSet {
+            defaults.set(speedControl, forKey: "speedControl")
+            if !speedControl { playbackSpeed = PlaybackSpeed.normal }
+        }
+    }
+    /// The playback speed (1 = as recorded). Never kept between launches: each launch starts at 1, untouched.
+    var playbackSpeed: Double = PlaybackSpeed.normal
     /// Dolby Atmos: rendered by macOS (objects), or its channel bed played through Vespertine.
     var atmosBySystem: Bool { didSet { defaults.set(atmosBySystem, forKey: "atmosBySystem") } }
     /// Songs with a stereo and a multichannel version: which to play.
@@ -271,6 +281,7 @@ final class AppSettings {
         combineVersions = defaults.bool(forKey: "combineVersions")
         integerMode = defaults.bool(forKey: "integerMode")
         matchSixteenBit = defaults.bool(forKey: "matchSixteenBit")
+        speedControl = defaults.bool(forKey: "speedControl")
         releaseAfterPause = defaults.double(forKey: "releaseAfterPause")
         selectedDeviceUID = defaults.string(forKey: "selectedDeviceUID")
         selectedDevice = defaults.data(forKey: "selectedDevice").flatMap { try? JSONDecoder().decode(OutputIdentity.self, from: $0) }
@@ -518,6 +529,7 @@ final class AppSettings {
         s.atmosBySystem = atmosBySystem
         s.integerMode = integerMode
         s.matchSixteenBit = matchSixteenBit
+        s.playbackSpeed = speedControl ? PlaybackSpeed.rounded(playbackSpeed) : PlaybackSpeed.normal
         s.equalizers = eqAssignments.compactMapValues { id in eqPresets.first { $0.id.uuidString == id } }
         s.roomCorrections = Dictionary(uniqueKeysWithValues: roomBook.assignments.keys.compactMap { uid in
             roomProfile(for: uid).map { (uid, RoomCorrectionPlayback(profile: $0)) }

@@ -494,7 +494,8 @@ struct VisualizerMetalView: NSViewRepresentable {
             let scene = VisualizerScene(title: track?.title, artist: track?.displayArtist.libraryDisplayName,
                                         progress: track == nil ? nil : duration > 0 ? player.position / duration : 0,
                                         isPlaying: player.isPlaying,
-                                        side: model.settings.visualizer.style == .vinyl ? sides.side(for: track, library: model.library) : nil)
+                                        side: model.settings.visualizer.style == .vinyl ? sides.side(for: track, library: model.library) : nil,
+                                        speed: player.playbackSpeed)
             return (model.visualizer.feed.frame, scene)
         }
         return view

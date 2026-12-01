@@ -85,6 +85,9 @@ final class PlayerController {
     private(set) var systemRendering: SystemRendering?
     /// The channels of the bed decoded beside the output while macOS renders Atmos or a receiver decodes a bitstream.
     private(set) var bedMeters: BedMeterLayout?
+    /// The speed the music plays at right now (1 = as recorded; a glide to a new speed shows on its way). The playhead,
+    /// Now Playing and the Vinyl visualizer's platter move at it.
+    private(set) var playbackSpeed: Double = 1
     private(set) var outputDevice: OutputDevice?
     private(set) var underruns = 0
     /// A network read stalled; output is paused until enough is buffered (resumes by itself).
@@ -1316,6 +1319,12 @@ final class PlayerController {
             reportServerAnswering(snap)
             if systemRendering != snap.systemRendering { systemRendering = snap.systemRendering }
             if bedMeters != snap.bedMeters { bedMeters = snap.bedMeters }
+            if abs(playbackSpeed - snap.playbackSpeed) > 0.0005 {
+                let settled = abs(snap.playbackSpeed - PlaybackSpeed.rounded(snap.playbackSpeed)) < 0.0005
+                playbackSpeed = snap.playbackSpeed
+                // Now Playing moves its clock at this rate: told once the speed has settled, not at every step of a glide.
+                if settled { updateNowPlayingInfo() }
+            }
         }
         if outputDevice?.id != snap.outputDevice?.id || outputDevice?.nominalSampleRate != snap.outputDevice?.nominalSampleRate {
             outputDevice = snap.outputDevice
@@ -1376,7 +1385,7 @@ final class PlayerController {
         }
         // macOS extrapolates the elapsed time from the rate; tell it again only when that drifts (a seek, a stall).
         if state == .playing, let anchor = nowPlayingAnchor,
-           abs(anchor.position + Date().timeIntervalSince(anchor.at) - position) > 1 { updateNowPlayingInfo() }
+           abs(anchor.position + Date().timeIntervalSince(anchor.at) * playbackSpeed - position) > 1 { updateNowPlayingInfo() }
         syncDiscord()
     }
 
@@ -1451,7 +1460,8 @@ final class PlayerController {
             MPMediaItemPropertyAlbumTitle: track.displayAlbum.libraryDisplayName,
             MPMediaItemPropertyPlaybackDuration: duration > 0 ? duration : track.duration,
             MPNowPlayingInfoPropertyElapsedPlaybackTime: position,
-            MPNowPlayingInfoPropertyPlaybackRate: state == .playing ? 1.0 : 0.0,
+            MPNowPlayingInfoPropertyPlaybackRate: state == .playing ? playbackSpeed : 0.0,
+            MPNowPlayingInfoPropertyDefaultPlaybackRate: 1.0,
         ]
         if let key = track.isTransient ? track.artworkKey : track.artworkKey ?? library.album(key: track.albumKey)?.artworkKey,
            let image = ArtworkCache.shared.cached(key, size: 600) ?? ArtworkCache.shared.cached(key, size: 160) {

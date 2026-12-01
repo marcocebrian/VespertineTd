@@ -1034,6 +1034,63 @@ static void test_concurrent_fade(void) {
     nrt_ring_destroy(ring);
 }
 
+// Playback speed: a commander changes the speed (to 1 and away from it, at once and gliding) and asks for discards while
+// the I/O thread renders. The output stays finite and within the interpolator's overshoot of the music; back at 1 and
+// settled, the interpolator leaves the path and the output is the ring's frames bit for bit.
+static NRTRenderContext *speed_ctx;
+static atomic_bool speed_done;
+
+static void *speed_commander(void *unused) {
+    (void)unused;
+    static const double speeds[] = {1.0, 0.5, 0.85, 1.0, 2.0, 0.7407, 1.35, 1.0, 1.0001, 0.999};
+    unsigned i = 0;
+    while (!atomic_load(&speed_done)) {
+        nrt_context_set_speed(speed_ctx, speeds[i % 10], (i % 3) ? 4410u * (i % 3) : 0u);
+        if (i % 7 == 0) (void)nrt_context_discard(speed_ctx);
+        if (i % 11 == 0) nrt_context_set_speed(speed_ctx, NAN, 0);
+        i++;
+        sched_yield();
+    }
+    return NULL;
+}
+
+static void test_concurrent_speed(void) {
+    NRTRing *ring = nrt_ring_create(1u << 16, 2);
+    assert(ring);
+    speed_ctx = nrt_context_create(ring, 512);
+    assert(speed_ctx);
+    nrt_context_set_gain(speed_ctx, 1.0, 0);
+    atomic_store(&speed_done, false);
+    pthread_t thread;
+    int started = pthread_create(&thread, NULL, speed_commander, NULL);
+    assert(!started); (void)started;
+    float in[2 * 512], out[2 * 512];
+    uint64_t n = 0;
+    for (int round = 0; round < 20000; round++) {
+        for (int f = 0; f < 512; f++, n++) { in[2 * f] = (float)(0.5 * sin(0.03 * (double)n)); in[2 * f + 1] = -in[2 * f]; }
+        while (nrt_ring_writable(ring) < 512) nrt_context_render_interleaved(speed_ctx, out, 512, 2);
+        nrt_ring_write(ring, in, 512);
+        nrt_context_render_interleaved(speed_ctx, out, 512, 2);
+        for (int i = 0; i < 2 * 512; i++) { assert(isfinite(out[i]) && fabsf(out[i]) <= 0.6f); }
+    }
+    atomic_store(&speed_done, true);
+    pthread_join(thread, NULL);
+    nrt_context_set_speed(speed_ctx, 1.0, 441);
+    for (int f = 0; f < 512; f++) { in[2 * f] = (float)f / 1024.f; in[2 * f + 1] = -(float)f / 1024.f; }
+    for (int round = 0; round < 64 && nrt_context_speed_engaged(speed_ctx); round++) {
+        nrt_ring_write(ring, in, 512);
+        nrt_context_render_interleaved(speed_ctx, out, 512, 2);
+    }
+    assert(!nrt_context_speed_engaged(speed_ctx) && nrt_context_speed(speed_ctx) == 1.0);
+    (void)nrt_context_discard(speed_ctx);
+    nrt_context_render_interleaved(speed_ctx, out, 512, 2);
+    nrt_ring_write(ring, in, 512);
+    nrt_context_render_interleaved(speed_ctx, out, 512, 2);
+    assert(memcmp(in, out, sizeof in) == 0);
+    nrt_context_destroy(speed_ctx);
+    nrt_ring_destroy(ring);
+}
+
 // A resume while a pause's fade out ends: the engine posts a fade in and unmutes while the I/O thread is inside the slice
 // where the fade out reaches silence. That slice must not leave the output muted afterwards (the engine believes it plays).
 static NRTRenderContext *race_ctx;
@@ -1172,6 +1229,7 @@ int main(void) {
     test_concurrent_fir();
     test_room_then_fir();
     test_concurrent_fade();
+    test_concurrent_speed();
     test_fade_out_resume_race();
     test_concurrent_peek();
     return 0;

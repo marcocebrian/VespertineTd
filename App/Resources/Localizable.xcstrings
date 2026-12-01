@@ -17145,6 +17145,275 @@
         }
       }
     },
+    "%@ times speed": {
+      "comment": "Playback speed as VoiceOver reads it, e.g. 0.85 times speed. %@ is the number.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ እጥፍ ፍጥነት"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ضعف السرعة"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ গুণ গতি"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@násobná rychlost"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ gange hastighed"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-faches Tempo"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ φορές η ταχύτητα"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ veces la velocidad"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ برابر سرعت"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-kertainen nopeus"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ beses ang bilis"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ fois la vitesse"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ગણી ઝડપ"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gudu sau %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פי %@ מהמהירות"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ गुना गति"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-szoros sebesség"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kali kecepatan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ volte la velocità"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@倍速"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ಪಟ್ಟು ವೇಗ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@배속"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ മടങ്ങ് വേഗത"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ पट वेग"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kali kelajuan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ganger hastighet"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ keer de snelheid"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ਗੁਣਾ ਗਤੀ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ × prędkość"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ vezes a velocidade"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ vezes a velocidade"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "de %@ ori viteza"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ gånger hastigheten"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kasi mara %@"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ மடங்கு வேகம்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ రెట్లు వేగం"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ความเร็ว %@ เท่า"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kat hız"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ × швидкість"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ گنا رفتار"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tốc độ %@ lần"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 倍速"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 倍速"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 倍速"
+          }
+        }
+      }
+    },
     "%@ to stereo": {
       "comment": "Signal path (the list of steps showing what happens to the audio on its way out): detail of the Downmix step; %@ is a channel layout name such as 5.1.",
       "localizations": {
@@ -28819,6 +29088,275 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 年代"
+          }
+        }
+      }
+    },
+    "%@×": {
+      "comment": "Playback speed: how many times as fast as recorded, e.g. 0.85×. %@ is the number.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
           }
         }
       }
@@ -75943,6 +76481,275 @@
         }
       }
     },
+    "33⅓ at 45": {
+      "comment": "Playback speed preset: a 33⅓ rpm record played at 45 rpm. Keep the numbers.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ በ45"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ على 45"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45-এ 33⅓"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ na 45"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ på 45"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ auf 45"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ στις 45"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ a 45"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ روی 45"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ nopeudella 45"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ sa 45"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ à 45"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 પર 33⅓"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ a 45"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ ב־45"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 पर 33⅓"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ 45-ön"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ di 45"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ a 45"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓回転を45で"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 ನಲ್ಲಿ 33⅓"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓회전을 45로"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 ൽ 33⅓"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 वर 33⅓"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ pada 45"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ på 45"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ op 45"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 ’ਤੇ 33⅓"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ na 45"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ em 45"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ a 45"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ la 45"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ på 45"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ kwa 45"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 இல் 33⅓"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 వద్ద 33⅓"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ ที่ 45"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓, 45 devirde"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ на 45"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 پر 33⅓"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ ở 45"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ 轉以 45 播放"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ 转按 45"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ 轉以 45 播放"
+          }
+        }
+      }
+    },
     "33⅓ RPM": {
       "comment": "Record speed.",
       "localizations": {
@@ -76484,6 +77291,275 @@
           "stringUnit": {
             "state": "translated",
             "value": "44.1 kHz · 16 位元"
+          }
+        }
+      }
+    },
+    "45 at 33⅓": {
+      "comment": "Playback speed preset: a 45 rpm record played at 33⅓ rpm. Keep the numbers.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 በ33⅓"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 على 33⅓"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓-এ 45"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 na 33⅓"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 på 33⅓"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 auf 33⅓"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 στις 33⅓"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 a 33⅓"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 روی 33⅓"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 nopeudella 33⅓"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 sa 33⅓"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 à 33⅓"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ પર 45"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 a 33⅓"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 ב־33⅓"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ पर 45"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 33⅓-on"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 di 33⅓"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 a 33⅓"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45回転を33⅓で"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ ನಲ್ಲಿ 45"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45회전을 33⅓로"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ ൽ 45"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ वर 45"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 pada 33⅓"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 på 33⅓"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 op 33⅓"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ ’ਤੇ 45"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 na 33⅓"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 em 33⅓"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 a 33⅓"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 la 33⅓"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 på 33⅓"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 kwa 33⅓"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ இல் 45"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ వద్ద 45"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 ที่ 33⅓"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45, 33⅓ devirde"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 на 33⅓"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "33⅓ پر 45"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 ở 33⅓"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 轉以 33⅓ 播放"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 转按 33⅓"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 轉以 33⅓ 播放"
           }
         }
       }
@@ -92669,6 +93745,275 @@
           "stringUnit": {
             "state": "translated",
             "value": "地址"
+          }
+        }
+      }
+    },
+    "Adds a SPEED button beside the volume, and Slower and Faster to the Controls menu: music plays slower or faster, its pitch moving with it as on a turntable. Anything other than 1.00× is changed in software and is not bit-perfect.": {
+      "comment": "Settings > Playback, under the Speed control switch. SPEED is the button's label in the player; Slower and Faster are Controls menu items: use the same words as those translations.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ከድምፅ መጠን አጠገብ የፍጥነት አዝራር፣ እና ቀስ ያለ እና ፈጣን ወደ መቆጣጠሪያዎች ምናሌ ያክላል፦ ሙዚቃ ቀስ ብሎ ወይም በፍጥነት ይጫወታል፣ ልክ እንደ ማዞሪያ ሳህን ቅላጼው ከፍጥነቱ ጋር ይንቀሳቀሳል። ከ1.00× ውጪ ያለ ማንኛውም ፍጥነት በሶፍትዌር ይቀየራል እና ቢት-ፍጹም አይደለም።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يضيف زر السرعة بجانب مستوى الصوت، و«أبطأ» و«أسرع» إلى قائمة التحكم: تُشغَّل الموسيقى أبطأ أو أسرع، وتتغير طبقتها معها كما في القرص الدوار. أي سرعة غير 1.00× تُغيَّر برمجيًا ولا تكون مطابقة للبتات."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ভলিউমের পাশে একটি গতি বোতাম, এবং নিয়ন্ত্রণ মেনুতে ধীরে ও দ্রুত যোগ করে: গান ধীরে বা দ্রুত বাজে, টার্নটেবলের মতো তার পিচও সঙ্গে বদলায়। 1.00× ছাড়া যেকোনো গতি সফটওয়্যারে বদলানো হয় এবং বিট-পারফেক্ট নয়।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přidá tlačítko RYCHLOST vedle hlasitosti a položky Pomaleji a Rychleji do nabídky Ovládání: hudba hraje pomaleji nebo rychleji a výška tónu se mění s ní jako na gramofonu. Cokoli jiného než 1,00× se mění softwarově a není bit-perfect."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilføjer en HASTIGHED-knap ved siden af lydstyrken og Langsommere og Hurtigere i menuen Betjening: musikken spiller langsommere eller hurtigere, og tonehøjden følger med som på en pladespiller. Alt andet end 1,00× ændres i software og er ikke bitperfekt."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fügt neben der Lautstärke eine TEMPO-Taste und im Menü „Steuerung“ Langsamer und Schneller hinzu: Musik spielt langsamer oder schneller, die Tonhöhe ändert sich mit, wie bei einem Plattenspieler. Alles außer 1,00× wird per Software verändert und ist nicht bit-perfekt."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Προσθέτει ένα κουμπί ΤΑΧΥΤΗΤΑ δίπλα στην ένταση, και τα Πιο αργά και Πιο γρήγορα στο μενού Χειριστήρια: η μουσική παίζει πιο αργά ή πιο γρήγορα και ο τόνος αλλάζει μαζί της, όπως σε πικάπ. Οτιδήποτε εκτός από 1,00× αλλάζει μέσω λογισμικού και δεν είναι bit-perfect."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade un botón VELOCIDAD junto al volumen, y Más lento y Más rápido al menú Controles: la música suena más lenta o más rápida y el tono cambia con ella, como en un tocadiscos. Cualquier valor distinto de 1,00× se cambia por software y no es bit-perfect."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "یک دکمهٔ سرعت کنار بلندی صدا، و «آهسته‌تر» و «سریع‌تر» به منوی کنترل‌ها اضافه می‌کند: موسیقی آهسته‌تر یا سریع‌تر پخش می‌شود و زیروبمی آن هم مثل گرامافون همراهش تغییر می‌کند. هر سرعتی جز 1.00× به‌صورت نرم‌افزاری تغییر می‌کند و بیت‌به‌بیت نیست."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisää NOPEUS-painikkeen äänenvoimakkuuden viereen sekä Hitaammin ja Nopeammin Säätimet-valikkoon: musiikki soi hitaammin tai nopeammin, ja sävelkorkeus muuttuu mukana kuin levysoittimessa. Kaikki muu kuin 1,00× muutetaan ohjelmallisesti eikä ole bittitarkkaa."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagdaragdag ng button na BILIS sa tabi ng volume, at Mas Mabagal at Mas Mabilis sa menu na Mga Kontrol: tumutugtog ang musika nang mas mabagal o mas mabilis, at sumasabay ang pitch nito gaya sa turntable. Anumang hindi 1.00× ay binabago sa software at hindi bit-perfect."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoute un bouton VITESSE à côté du volume, et Plus lent et Plus rapide au menu Commandes : la musique joue plus lentement ou plus vite, sa hauteur suivant comme sur une platine. Toute vitesse autre que 1,00× est modifiée par logiciel et n’est pas bit-perfect."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વૉલ્યૂમની બાજુમાં ઝડપ બટન, અને નિયંત્રણો મેનૂમાં ધીમું અને ઝડપી ઉમેરે છે: સંગીત ધીમું કે ઝડપી વાગે છે, અને ટર્નટેબલની જેમ તેની પિચ પણ સાથે બદલાય છે. 1.00× સિવાયની કોઈપણ ઝડપ સૉફ્ટવેરમાં બદલાય છે અને બિટ-પરફેક્ટ નથી."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yana ƙara maɓallin GUDU kusa da ƙarar sauti, da A Hankali da Da Sauri a menu na Sarrafawa: kiɗa na kunnawa a hankali ko da sauri, sautinsa yana canzawa tare da shi kamar a kan faifan garmaho. Duk wani gudu banda 1.00× ana canza shi ta software kuma ba bit-perfect ba ne."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מוסיף כפתור מהירות ליד עוצמת הקול, ו״לאט יותר״ ו״מהר יותר״ לתפריט הפקדים: המוזיקה מתנגנת לאט יותר או מהר יותר, וגובה הצליל משתנה איתה כמו בפטפון. כל מהירות שאינה 1.00× משתנה בתוכנה ואינה מדויקת לסיבית."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वॉल्यूम के पास एक गति बटन, और नियंत्रण मेनू में धीमा और तेज़ जोड़ता है: संगीत धीमा या तेज़ बजता है, और टर्नटेबल की तरह उसकी पिच भी साथ बदलती है। 1.00× के अलावा कोई भी गति सॉफ़्टवेयर में बदली जाती है और बिट-परफ़ेक्ट नहीं होती।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SEBESSÉG gombot tesz a hangerő mellé, a Vezérlők menübe pedig Lassabban és Gyorsabban parancsot: a zene lassabban vagy gyorsabban szól, a hangmagasság pedig vele együtt változik, mint egy lemezjátszón. Az 1,00×-tól eltérő sebességet szoftver állítja, és nem bit-perfect."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menambahkan tombol KECEPATAN di samping volume, serta Lebih Lambat dan Lebih Cepat ke menu Kontrol: musik diputar lebih lambat atau lebih cepat, nadanya ikut berubah seperti di turntable. Kecepatan selain 1,00× diubah di perangkat lunak dan tidak bit-perfect."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiunge un pulsante VELOCITÀ accanto al volume, e Più lento e Più veloce al menu Controlli: la musica suona più lenta o più veloce e l’intonazione cambia con essa, come su un giradischi. Qualsiasi valore diverso da 1,00× è modificato via software e non è bit-perfect."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音量の横に「速度」ボタンを、コントロールメニューに「遅く」と「速く」を追加します。音楽が遅く、または速く再生され、ターンテーブルのように音程も一緒に変わります。1.00×以外の速度はソフトウェアで変更され、ビットパーフェクトではありません。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ವಾಲ್ಯೂಮ್ ಪಕ್ಕದಲ್ಲಿ ವೇಗ ಬಟನ್ ಅನ್ನು, ಮತ್ತು ನಿಯಂತ್ರಣಗಳ ಮೆನುವಿಗೆ ನಿಧಾನ ಮತ್ತು ವೇಗ ಅನ್ನು ಸೇರಿಸುತ್ತದೆ: ಸಂಗೀತ ನಿಧಾನವಾಗಿ ಅಥವಾ ವೇಗವಾಗಿ ಪ್ಲೇ ಆಗುತ್ತದೆ, ಟರ್ನ್‌ಟೇಬಲ್‌ನಂತೆ ಅದರ ಪಿಚ್ ಕೂಡ ಜೊತೆಗೆ ಬದಲಾಗುತ್ತದೆ. 1.00× ಹೊರತುಪಡಿಸಿ ಯಾವುದೇ ವೇಗವನ್ನು ಸಾಫ್ಟ್‌ವೇರ್‌ನಲ್ಲಿ ಬದಲಾಯಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಅದು ಬಿಟ್-ಪರ್ಫೆಕ್ಟ್ ಅಲ್ಲ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "음량 옆에 속도 버튼을, 제어 메뉴에 느리게와 빠르게를 추가합니다. 음악이 더 느리거나 빠르게 재생되며, 턴테이블처럼 음높이도 함께 바뀝니다. 1.00× 이외의 속도는 소프트웨어에서 바뀌며 비트 퍼펙트가 아닙니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ശബ്ദത്തിനരികെ ഒരു വേഗത ബട്ടണും, നിയന്ത്രണങ്ങൾ മെനുവിൽ പതുക്കെ, വേഗത്തിൽ എന്നിവയും ചേർക്കുന്നു: സംഗീതം പതുക്കെയോ വേഗത്തിലോ പ്ലേ ചെയ്യുന്നു, ടേൺടേബിളിലെ പോലെ അതിന്റെ പിച്ചും കൂടെ മാറുന്നു. 1.00× അല്ലാത്ത ഏത് വേഗതയും സോഫ്റ്റ്‌വെയറിൽ മാറ്റുന്നു, അത് ബിറ്റ്-പെർഫെക്റ്റ് അല്ല."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "व्हॉल्यूमच्या शेजारी वेग बटण, आणि नियंत्रणे मेनूमध्ये हळू आणि जलद जोडते: संगीत हळू किंवा जलद वाजते, आणि टर्नटेबलप्रमाणे त्याची पिचही सोबत बदलते. 1.00× व्यतिरिक्त कोणताही वेग सॉफ्टवेअरमध्ये बदलला जातो आणि बिट-परफेक्ट नसतो."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menambah butang KELAJUAN di sebelah kelantangan, serta Lebih Perlahan dan Lebih Laju pada menu Kawalan: muzik dimainkan lebih perlahan atau lebih laju, nadanya turut berubah seperti pada pemain piring hitam. Sebarang kelajuan selain 1.00× diubah dalam perisian dan tidak bit-perfect."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legger til en HASTIGHET-knapp ved siden av volumet, og Saktere og Raskere i Kontroller-menyen: musikken spiller saktere eller raskere, og tonehøyden følger med som på en platespiller. Alt annet enn 1,00× endres i programvaren og er ikke bitperfekt."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voegt een SNELHEID-knop naast het volume toe, en Langzamer en Sneller aan het menu Bediening: muziek speelt langzamer of sneller en de toonhoogte gaat mee, zoals op een platenspeler. Alles behalve 1,00× wordt in software veranderd en is niet bitperfect."
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਵੌਲਯੂਮ ਦੇ ਕੋਲ ਇੱਕ ਗਤੀ ਬਟਨ, ਅਤੇ ਕੰਟਰੋਲ ਮੀਨੂ ਵਿੱਚ ਹੌਲੀ ਅਤੇ ਤੇਜ਼ ਜੋੜਦਾ ਹੈ: ਸੰਗੀਤ ਹੌਲੀ ਜਾਂ ਤੇਜ਼ ਵੱਜਦਾ ਹੈ, ਅਤੇ ਟਰਨਟੇਬਲ ਵਾਂਗ ਉਸਦੀ ਪਿੱਚ ਵੀ ਨਾਲ ਬਦਲਦੀ ਹੈ। 1.00× ਤੋਂ ਇਲਾਵਾ ਕੋਈ ਵੀ ਗਤੀ ਸਾਫ਼ਟਵੇਅਰ ਵਿੱਚ ਬਦਲੀ ਜਾਂਦੀ ਹੈ ਅਤੇ ਬਿੱਟ-ਪਰਫ਼ੈਕਟ ਨਹੀਂ ਹੁੰਦੀ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaje przycisk PRĘDKOŚĆ obok głośności oraz Wolniej i Szybciej w menu Sterowanie: muzyka gra wolniej lub szybciej, a wysokość dźwięku zmienia się razem z nią jak na gramofonie. Każda prędkość inna niż 1,00× jest zmieniana programowo i nie jest bit-perfect."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adiciona um botão VELOCIDADE ao lado do volume, e Mais Lento e Mais Rápido ao menu Controles: a música toca mais lenta ou mais rápida, com o tom acompanhando, como num toca-discos. Qualquer valor diferente de 1,00× é alterado por software e não é bit-perfect."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adiciona um botão VELOCIDADE junto ao volume, e Mais lento e Mais rápido ao menu Controlos: a música toca mais lenta ou mais rápida, com o tom a acompanhar, como num gira-discos. Qualquer valor diferente de 1,00× é alterado por software e não é bit-perfect."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaugă un buton VITEZĂ lângă volum, și Mai încet și Mai repede în meniul Comenzi: muzica se redă mai încet sau mai repede, iar tonalitatea se schimbă odată cu ea, ca la un pick-up. Orice altă viteză decât 1,00× este modificată prin software și nu este bit-perfect."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lägger till en HASTIGHET-knapp bredvid volymen, och Långsammare och Snabbare i menyn Reglage: musiken spelas långsammare eller snabbare och tonhöjden följer med, som på en skivspelare. Allt annat än 1,00× ändras i programvaran och är inte bitperfekt."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huongeza kitufe cha KASI kando ya sauti, na Polepole Zaidi na Haraka Zaidi kwenye menyu ya Vidhibiti: muziki hucheza polepole au haraka zaidi, na kiwango cha sauti hubadilika pamoja nao kama kwenye santuri. Kasi yoyote isiyo 1.00× hubadilishwa kwenye programu na si bit-perfect."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ஒலியளவுக்கு அருகில் வேகம் பொத்தானையும், கட்டுப்பாடுகள் மெனுவில் மெதுவாக, வேகமாக ஆகியவற்றையும் சேர்க்கிறது: இசை மெதுவாகவோ வேகமாகவோ இயங்கும், டர்ன்டேபிளில் போல அதன் சுருதியும் கூடவே மாறும். 1.00× தவிர வேறு எந்த வேகமும் மென்பொருளில் மாற்றப்படுகிறது, அது பிட்-பெர்ஃபெக்ட் அல்ல."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "వాల్యూమ్ పక్కన వేగం బటన్‌ను, నియంత్రణలు మెనూలో నెమ్మదిగా మరియు వేగంగా ను జోడిస్తుంది: సంగీతం నెమ్మదిగా లేదా వేగంగా ప్లే అవుతుంది, టర్న్‌టేబుల్‌లో లాగా దాని పిచ్ కూడా దానితో పాటు మారుతుంది. 1.00× కాకుండా ఏ వేగమైనా సాఫ్ట్‌వేర్‌లో మార్చబడుతుంది మరియు బిట్-పర్ఫెక్ట్ కాదు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เพิ่มปุ่มความเร็วข้างระดับเสียง และเพิ่ม ช้าลง กับ เร็วขึ้น ในเมนูการควบคุม เพลงจะเล่นช้าลงหรือเร็วขึ้น และระดับเสียงสูงต่ำจะเปลี่ยนตามเหมือนเครื่องเล่นแผ่นเสียง ความเร็วใดที่ไม่ใช่ 1.00× จะถูกเปลี่ยนด้วยซอฟต์แวร์และไม่เป็นบิตเพอร์เฟกต์"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses düzeyinin yanına bir HIZ düğmesi, Denetimler menüsüne de Daha Yavaş ve Daha Hızlı ekler: müzik daha yavaş ya da daha hızlı çalar ve perdesi de bir pikapta olduğu gibi onunla birlikte değişir. 1,00× dışındaki her hız yazılımla değiştirilir ve bit-perfect değildir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додає кнопку ШВИДКІСТЬ поруч із гучністю, а також Повільніше і Швидше в меню Керування: музика грає повільніше або швидше, а висота звуку змінюється разом із нею, як на програвачі платівок. Будь-яка швидкість, крім 1,00×, змінюється програмно й не є біт-у-біт."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "والیوم کے ساتھ ایک رفتار بٹن، اور کنٹرولز مینو میں آہستہ اور تیز شامل کرتا ہے: موسیقی آہستہ یا تیز چلتی ہے، اور ٹرن ٹیبل کی طرح اس کی پچ بھی ساتھ بدلتی ہے۔ 1.00× کے علاوہ کوئی بھی رفتار سافٹ ویئر میں بدلی جاتی ہے اور بٹ پرفیکٹ نہیں ہوتی۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm nút TỐC ĐỘ cạnh âm lượng, cùng Chậm hơn và Nhanh hơn vào menu Điều khiển: nhạc phát chậm hơn hoặc nhanh hơn, cao độ thay đổi theo như trên mâm đĩa than. Mọi tốc độ khác 1,00× đều được thay đổi bằng phần mềm và không bit-perfect."
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在音量旁加入「速度」按鈕，並在「控制」選單中加入「減速」和「加速」：音樂會放慢或加快，音高亦隨之改變，就像唱盤機一樣。除 1.00× 以外的任何速度都由軟件改變，不是位元完美。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在音量旁添加“速度”按钮，并在“控制”菜单中添加“减速”和“加速”：音乐会放慢或加快，音高也随之变化，就像唱盘机那样。除 1.00× 以外的任何速度都由软件改变，不是比特完美。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在音量旁加入「速度」按鈕，並在「控制」選單中加入「減速」和「加速」：音樂會放慢或加快，音高也隨之改變，就像唱盤機那樣。除 1.00× 以外的任何速度都由軟體改變，不是位元完美。"
           }
         }
       }
@@ -135919,6 +137264,275 @@
         }
       }
     },
+    "Faster": {
+      "comment": "Controls menu item: play the music a step faster (playback speed).",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ፈጣን"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسرع"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "দ্রুত"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rychleji"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hurtigere"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schneller"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Πιο γρήγορα"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más rápido"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سریع‌تر"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nopeammin"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mas Mabilis"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus rapide"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઝડપી"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da Sauri"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מהר יותר"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तेज़"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gyorsabban"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lebih Cepat"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Più veloce"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速く"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ವೇಗ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "빠르게"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "വേഗത്തിൽ"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जलद"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lebih Laju"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raskere"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sneller"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੇਜ਼"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szybciej"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais Rápido"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais rápido"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mai repede"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snabbare"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haraka Zaidi"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வேகமாக"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "వేగంగా"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เร็วขึ้น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha Hızlı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Швидше"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تیز"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhanh hơn"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加速"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加速"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加速"
+          }
+        }
+      }
+    },
     "From Above": {
       "comment": "Visualizer Vinyl camera: looking straight down on the turntable.",
       "localizations": {
@@ -136993,6 +138607,1351 @@
         }
       }
     },
+    "Normal Speed": {
+      "comment": "Playback speed preset and Controls menu item: back to the speed it was recorded at.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "መደበኛ ፍጥነት"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السرعة العادية"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "স্বাভাবিক গতি"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normální rychlost"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal hastighed"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normales Tempo"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κανονική ταχύτητα"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidad normal"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سرعت عادی"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normaali nopeus"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal na Bilis"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitesse normale"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સામાન્ય ઝડપ"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gudu na Al'ada"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מהירות רגילה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सामान्य गति"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normál sebesség"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kecepatan Normal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocità normale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通常の速度"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಸಾಮಾನ್ಯ ವೇಗ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보통 속도"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "സാധാരണ വേഗത"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सामान्य वेग"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kelajuan Biasa"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal hastighet"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normale snelheid"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਆਮ ਗਤੀ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normalna prędkość"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidade Normal"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidade normal"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viteză normală"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal hastighet"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kasi ya Kawaida"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இயல்பான வேகம்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సాధారణ వేగం"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ความเร็วปกติ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal Hız"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звичайна швидкість"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عام رفتار"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tốc độ bình thường"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正常速度"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正常速度"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正常速度"
+          }
+        }
+      }
+    },
+    "Not available on AirPlay or network players": {
+      "comment": "Why the playback speed control has no effect on this output. Short, no full stop.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "በAirPlay ወይም በአውታረ መረብ ማጫወቻዎች ላይ አይገኝም"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير متاح على AirPlay أو مشغلات الشبكة"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPlay বা নেটওয়ার্ক প্লেয়ারে উপলভ্য নয়"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Není k dispozici pro AirPlay ani síťové přehrávače"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke tilgængelig på AirPlay- eller netværksafspillere"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht verfügbar bei AirPlay oder Netzwerkplayern"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μη διαθέσιμο σε AirPlay ή συσκευές αναπαραγωγής δικτύου"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No disponible en AirPlay ni en reproductores de red"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "روی AirPlay یا پخش‌کننده‌های شبکه در دسترس نیست"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ei käytettävissä AirPlayssa tai verkkosoittimissa"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hindi available sa AirPlay o mga network player"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indisponible sur AirPlay et les lecteurs réseau"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPlay અથવા નેટવર્ક પ્લેયર પર ઉપલબ્ધ નથી"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ba ya samuwa a AirPlay ko na'urorin kunnawa na cibiyar sadarwa"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא זמין ב־AirPlay או בנגנים ברשת"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPlay या नेटवर्क प्लेयर पर उपलब्ध नहीं"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPlay- és hálózati lejátszókon nem érhető el"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak tersedia di AirPlay atau pemutar jaringan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non disponibile su AirPlay o lettori di rete"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPlayやネットワークプレーヤーでは使用できません"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPlay ಅಥವಾ ನೆಟ್‌ವರ್ಕ್ ಪ್ಲೇಯರ್‌ಗಳಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPlay 또는 네트워크 플레이어에서는 사용할 수 없음"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPlay-യിലോ നെറ്റ്‌വർക്ക് പ്ലേയറുകളിലോ ലഭ്യമല്ല"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPlay किंवा नेटवर्क प्लेयरवर उपलब्ध नाही"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak tersedia pada AirPlay atau pemain rangkaian"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke tilgjengelig på AirPlay eller nettverksspillere"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet beschikbaar op AirPlay of netwerkspelers"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPlay ਜਾਂ ਨੈੱਟਵਰਕ ਪਲੇਅਰਾਂ ’ਤੇ ਉਪਲਬਧ ਨਹੀਂ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niedostępne w AirPlay i odtwarzaczach sieciowych"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indisponível no AirPlay ou em reprodutores de rede"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indisponível em AirPlay ou leitores de rede"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indisponibil pe AirPlay sau playere de rețea"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inte tillgängligt på AirPlay eller nätverksspelare"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haipatikani kwenye AirPlay au vichezaji vya mtandao"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPlay அல்லது நெட்வொர்க் பிளேயர்களில் கிடைக்காது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPlay లేదా నెట్‌వర్క్ ప్లేయర్‌లలో అందుబాటులో లేదు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้ไม่ได้กับ AirPlay หรือเครื่องเล่นในเครือข่าย"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPlay veya ağ oynatıcılarında kullanılamaz"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Недоступно для AirPlay і мережевих програвачів"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPlay یا نیٹ ورک پلیئرز پر دستیاب نہیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không khả dụng trên AirPlay hoặc trình phát mạng"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不適用於 AirPlay 或網絡播放器"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不适用于 AirPlay 或网络播放器"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法用於 AirPlay 或網路播放器"
+          }
+        }
+      }
+    },
+    "Not available while macOS renders Dolby Atmos": {
+      "comment": "Why the playback speed control has no effect on this song. Short, no full stop.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS Dolby Atmos በሚያቀርብበት ጊዜ አይገኝም"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير متاح بينما يعرض macOS ‏Dolby Atmos"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS যখন Dolby Atmos রেন্ডার করে তখন উপলভ্য নয়"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Není k dispozici, když Dolby Atmos vykresluje macOS"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke tilgængelig, mens macOS gengiver Dolby Atmos"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht verfügbar, während macOS Dolby Atmos rendert"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μη διαθέσιμο όταν το macOS αποδίδει Dolby Atmos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No disponible mientras macOS reproduce Dolby Atmos"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وقتی macOS ‏Dolby Atmos را پخش می‌کند در دسترس نیست"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ei käytettävissä, kun macOS toistaa Dolby Atmosin"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hindi available habang nire-render ng macOS ang Dolby Atmos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indisponible quand macOS rend le Dolby Atmos"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS Dolby Atmos રેન્ડર કરે ત્યારે ઉપલબ્ધ નથી"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ba ya samuwa yayin da macOS ke kunna Dolby Atmos"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא זמין כאשר macOS מעבד Dolby Atmos"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जब macOS Dolby Atmos रेंडर करता है तब उपलब्ध नहीं"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nem érhető el, amíg a macOS jeleníti meg a Dolby Atmost"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak tersedia saat macOS merender Dolby Atmos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non disponibile mentre macOS riproduce Dolby Atmos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOSがDolby Atmosをレンダリングしている間は使用できません"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS Dolby Atmos ರೆಂಡರ್ ಮಾಡುವಾಗ ಲಭ್ಯವಿಲ್ಲ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS가 Dolby Atmos를 렌더링하는 동안 사용할 수 없음"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS Dolby Atmos റെൻഡർ ചെയ്യുമ്പോൾ ലഭ്യമല്ല"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS Dolby Atmos रेंडर करत असताना उपलब्ध नाही"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak tersedia semasa macOS memaparkan Dolby Atmos"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke tilgjengelig mens macOS gjengir Dolby Atmos"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet beschikbaar terwijl macOS Dolby Atmos weergeeft"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਜਦੋਂ macOS Dolby Atmos ਰੈਂਡਰ ਕਰਦਾ ਹੈ ਤਾਂ ਉਪਲਬਧ ਨਹੀਂ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niedostępne, gdy macOS renderuje Dolby Atmos"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indisponível enquanto o macOS renderiza Dolby Atmos"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indisponível enquanto o macOS reproduz Dolby Atmos"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indisponibil cât timp macOS redă Dolby Atmos"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inte tillgängligt medan macOS renderar Dolby Atmos"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haipatikani wakati macOS inatoa Dolby Atmos"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS Dolby Atmos ஐ ரெண்டர் செய்யும்போது கிடைக்காது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS Dolby Atmos ను రెండర్ చేస్తున్నప్పుడు అందుబాటులో లేదు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้ไม่ได้ขณะที่ macOS เรนเดอร์ Dolby Atmos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS Dolby Atmos işlerken kullanılamaz"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Недоступно, поки macOS відтворює Dolby Atmos"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جب macOS ‏Dolby Atmos رینڈر کرتا ہے تو دستیاب نہیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không khả dụng khi macOS kết xuất Dolby Atmos"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 渲染杜比全景聲時無法使用"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 渲染杜比全景声时不可用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 渲染杜比全景聲時無法使用"
+          }
+        }
+      }
+    },
+    "Pitch %@ semitones": {
+      "comment": "How far the pitch moves with the playback speed, e.g. Pitch -2.8 semitones. %@ is the signed number.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ቅላጼ %@ ሴሚቶኖች"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الطبقة %@ نصف نغمة"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "পিচ %@ সেমিটোন"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Výška tónu %@ půltónů"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonehøjde %@ halvtoner"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonhöhe %@ Halbtöne"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τόνος %@ ημιτόνια"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tono %@ semitonos"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زیروبمی %@ نیم‌پرده"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sävelkorkeus %@ puolisävelaskelta"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pitch %@ semitone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hauteur %@ demi-tons"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પિચ %@ સેમિટોન"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauti semitone %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גובה צליל %@ חצאי טונים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पिच %@ सेमीटोन"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hangmagasság %@ félhang"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada %@ semiton"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intonazione %@ semitoni"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音程 %@ 半音"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಪಿಚ್ %@ ಸೆಮಿಟೋನ್"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "음높이 %@ 반음"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "പിച്ച് %@ സെമിടോൺ"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पिच %@ सेमिटोन"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada %@ semiton"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonehøyde %@ halvtoner"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toonhoogte %@ halve tonen"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਪਿੱਚ %@ ਸੈਮੀਟੋਨ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wysokość %@ półtonów"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tom %@ semitons"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tom %@ meios-tons"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonalitate %@ semitonuri"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonhöjd %@ halvtoner"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiwango cha sauti nusutoni %@"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "சுருதி %@ அரைச்சுரம்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పిచ్ %@ సెమిటోన్‌లు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ระดับเสียง %@ ครึ่งเสียง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perde %@ yarım ton"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Висота %@ півтонів"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پچ %@ سیمی ٹون"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cao độ %@ nửa cung"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音高 %@ 個半音"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音高 %@ 个半音"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音高 %@ 個半音"
+          }
+        }
+      }
+    },
+    "Playback Speed": {
+      "comment": "Name of the playback speed control (title, accessibility label, signal path row).",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "የመጫወቻ ፍጥነት"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سرعة التشغيل"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "প্লেব্যাক গতি"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rychlost přehrávání"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afspilningshastighed"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiedergabetempo"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ταχύτητα αναπαραγωγής"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidad de reproducción"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سرعت پخش"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toistonopeus"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilis ng Pag-play"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitesse de lecture"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પ્લેબૅક ઝડપ"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gudun Kunnawa"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מהירות ניגון"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्लेबैक गति"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lejátszási sebesség"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kecepatan Putar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocità di riproduzione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生速度"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಪ್ಲೇಬ್ಯಾಕ್ ವೇಗ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 속도"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "പ്ലേബാക്ക് വേഗത"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्लेबॅक वेग"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kelajuan Main Balik"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avspillingshastighet"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afspeelsnelheid"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਪਲੇਬੈਕ ਗਤੀ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prędkość odtwarzania"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidade de Reprodução"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidade de reprodução"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viteză de redare"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uppspelningshastighet"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kasi ya Kucheza"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இயக்க வேகம்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ప్లేబ్యాక్ వేగం"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ความเร็วในการเล่น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalma Hızı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Швидкість відтворення"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پلے بیک کی رفتار"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tốc độ phát"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放速度"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放速度"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放速度"
+          }
+        }
+      }
+    },
     "Radiogram": {
       "comment": "Visualizer Vinyl turntable: a 1960s teak radiogram (a record player built into a wooden cabinet).",
       "localizations": {
@@ -137526,6 +140485,1351 @@
           "stringUnit": {
             "state": "translated",
             "value": "略過次數"
+          }
+        }
+      }
+    },
+    "Slowed": {
+      "comment": "Playback speed preset: the slowed-down sound of slowed songs online (0.85×). One short word.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "የዘገየ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مُبطّأ"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "স্লোড"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zpomaleně"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slowed"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlangsamt"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αργό"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ralentizado"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آهسته‌شده"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hidastettu"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinabagal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ralenti"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ધીમું કરેલું"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An Rage Gudu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מואט"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "धीमा किया हुआ"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lassított"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diperlambat"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rallentato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スロー"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಧಾನಗೊಳಿಸಿದ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "느리게 편집"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "പതുക്കെയാക്കിയത്"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हळू केलेले"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diperlahankan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slowed"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertraagd"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਹੌਲੀ ਕੀਤਾ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spowolnione"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desacelerado"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrandado"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încetinit"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nedsaktad"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iliyopunguzwa Kasi"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "மெதுவாக்கப்பட்டது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "నెమ్మదించినది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แบบช้า"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yavaşlatılmış"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сповільнено"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آہستہ کیا ہوا"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phát chậm"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "慢速版"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "慢速版"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "慢速版"
+          }
+        }
+      }
+    },
+    "Slower": {
+      "comment": "Controls menu item: play the music a step slower (playback speed).",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ቀስ ያለ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أبطأ"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ধীরে"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomaleji"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langsommere"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langsamer"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Πιο αργά"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más lento"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آهسته‌تر"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hitaammin"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mas Mabagal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus lent"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ધીમું"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Hankali"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לאט יותר"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "धीमा"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lassabban"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lebih Lambat"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Più lento"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遅く"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಧಾನ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "느리게"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "പതുക്കെ"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हळू"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lebih Perlahan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saktere"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langzamer"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਹੌਲੀ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wolniej"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais Lento"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais lento"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mai încet"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Långsammare"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polepole Zaidi"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "மெதுவாக"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "నెమ్మదిగా"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ช้าลง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha Yavaş"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повільніше"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آہستہ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chậm hơn"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "減速"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "减速"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "減速"
+          }
+        }
+      }
+    },
+    "SPEED": {
+      "comment": "Short label (uppercase): the playback speed button in the player. Keep it short.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ፍጥነት"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السرعة"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গতি"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RYCHLOST"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HASTIGHED"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TEMPO"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ΤΑΧΥΤΗΤΑ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VELOCIDAD"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سرعت"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOPEUS"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BILIS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VITESSE"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઝડપ"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GUDU"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מהירות"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गति"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SEBESSÉG"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KECEPATAN"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VELOCITÀ"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ವೇಗ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "속도"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "വേഗത"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वेग"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KELAJUAN"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HASTIGHET"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SNELHEID"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਗਤੀ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PRĘDKOŚĆ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VELOCIDADE"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VELOCIDADE"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VITEZĂ"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HASTIGHET"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KASI"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வேகம்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "వేగం"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ความเร็ว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HIZ"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ШВИДКІСТЬ"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رفتار"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TỐC ĐỘ"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度"
+          }
+        }
+      }
+    },
+    "Speed control": {
+      "comment": "Settings > Playback switch: shows the playback speed button and menu items.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "የፍጥነት መቆጣጠሪያ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التحكم في السرعة"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গতি নিয়ন্ত্রণ"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ovládání rychlosti"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hastighedskontrol"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschwindigkeitsregler"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έλεγχος ταχύτητας"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Control de velocidad"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کنترل سرعت"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nopeuden säätö"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol ng bilis"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglage de la vitesse"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઝડપ નિયંત્રણ"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sarrafa gudu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בקרת מהירות"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गति नियंत्रण"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sebességszabályzó"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol kecepatan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controllo velocità"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生速度コントロール"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ವೇಗ ನಿಯಂತ್ರಣ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "속도 조절"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "വേഗ നിയന്ത്രണം"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वेग नियंत्रण"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kawalan kelajuan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hastighetskontroll"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snelheidsregeling"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਗਤੀ ਕੰਟਰੋਲ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regulacja prędkości"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controle de velocidade"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlo de velocidade"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Control viteză"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hastighetsreglage"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udhibiti wa kasi"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வேகக் கட்டுப்பாடு"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "వేగ నియంత్రణ"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตัวควบคุมความเร็ว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hız denetimi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Керування швидкістю"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رفتار کنٹرول"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Điều khiển tốc độ"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度控制"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度控制"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度控制"
+          }
+        }
+      }
+    },
+    "SPEED · %@": {
+      "comment": "Status badge (short, uppercase): the song plays faster or slower than recorded; %@ is e.g. 0.85×.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ፍጥነት · %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السرعة · %@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গতি · %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RYCHLOST · %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HASTIGHED · %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TEMPO · %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ΤΑΧΥΤΗΤΑ · %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VELOCIDAD · %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سرعت · %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOPEUS · %@"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BILIS · %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VITESSE · %@"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઝડપ · %@"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GUDU · %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מהירות · %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गति · %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SEBESSÉG · %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KECEPATAN · %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VELOCITÀ · %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度 · %@"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ವೇಗ · %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "속도 · %@"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "വേഗത · %@"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वेग · %@"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KELAJUAN · %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HASTIGHET · %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SNELHEID · %@"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਗਤੀ · %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PRĘDKOŚĆ · %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VELOCIDADE · %@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VELOCIDADE · %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VITEZĂ · %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HASTIGHET · %@"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KASI · %@"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வேகம் · %@"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "వేగం · %@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ความเร็ว · %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HIZ · %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ШВИДКІСТЬ · %@"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رفتار · %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TỐC ĐỘ · %@"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度 · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度 · %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度 · %@"
           }
         }
       }
@@ -138064,6 +142368,544 @@
           "stringUnit": {
             "state": "translated",
             "value": "唱針特寫"
+          }
+        }
+      }
+    },
+    "The pitch moves with the speed, as on a turntable. Every launch starts at 1.00×.": {
+      "comment": "Note under the playback speed slider. Keep 1.00×.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ልክ እንደ ማዞሪያ ሳህን ቅላጼው ከፍጥነቱ ጋር ይንቀሳቀሳል። እያንዳንዱ ማስጀመሪያ በ1.00× ይጀምራል።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تتغير الطبقة مع السرعة كما في القرص الدوار. يبدأ كل تشغيل للتطبيق عند 1.00×."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "টার্নটেবলের মতো পিচ গতির সঙ্গে বদলায়। প্রতিবার চালু করলে 1.00× থেকে শুরু হয়।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Výška tónu se mění s rychlostí jako na gramofonu. Každé spuštění začíná na 1,00×."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonehøjden følger hastigheden som på en pladespiller. Hver start begynder på 1,00×."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Tonhöhe ändert sich mit dem Tempo, wie bei einem Plattenspieler. Jeder Start beginnt bei 1,00×."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο τόνος αλλάζει με την ταχύτητα, όπως σε πικάπ. Κάθε εκκίνηση ξεκινά από 1,00×."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El tono cambia con la velocidad, como en un tocadiscos. Cada inicio empieza en 1,00×."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زیروبمی مثل گرامافون با سرعت تغییر می‌کند. هر بار اجرا از 1.00× شروع می‌شود."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sävelkorkeus muuttuu nopeuden mukana kuin levysoittimessa. Jokainen käynnistys alkaa nopeudella 1,00×."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sumasabay ang pitch sa bilis, gaya sa turntable. Nagsisimula sa 1.00× ang bawat pagbukas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La hauteur suit la vitesse, comme sur une platine. Chaque lancement commence à 1,00×."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ટર્નટેબલની જેમ પિચ ઝડપ સાથે બદલાય છે. દરેક શરૂઆત 1.00× થી થાય છે."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sautin na canzawa tare da gudu, kamar a kan faifan garmaho. Kowace buɗewa tana farawa a 1.00×."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גובה הצליל משתנה עם המהירות, כמו בפטפון. כל הפעלה מתחילה ב־1.00×."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टर्नटेबल की तरह पिच गति के साथ बदलती है। हर बार खोलने पर 1.00× से शुरू होता है।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A hangmagasság a sebességgel együtt változik, mint egy lemezjátszón. Minden indítás 1,00×-on kezdődik."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada ikut berubah dengan kecepatan, seperti di turntable. Setiap kali dibuka dimulai dari 1,00×."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’intonazione cambia con la velocità, come su un giradischi. Ogni avvio parte da 1,00×."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ターンテーブルのように音程も速度とともに変わります。起動するたびに1.00×から始まります。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಟರ್ನ್‌ಟೇಬಲ್‌ನಂತೆ ಪಿಚ್ ವೇಗದೊಂದಿಗೆ ಬದಲಾಗುತ್ತದೆ. ಪ್ರತಿ ಬಾರಿ ತೆರೆದಾಗ 1.00× ನಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "턴테이블처럼 음높이가 속도와 함께 바뀝니다. 실행할 때마다 1.00×에서 시작합니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ടേൺടേബിളിലെ പോലെ പിച്ച് വേഗതയ്‌ക്കൊപ്പം മാറുന്നു. ഓരോ തവണ തുറക്കുമ്പോഴും 1.00× ൽ തുടങ്ങുന്നു."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टर्नटेबलप्रमाणे पिच वेगासोबत बदलते. प्रत्येक वेळी उघडल्यावर 1.00× पासून सुरू होते."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada berubah mengikut kelajuan, seperti pada pemain piring hitam. Setiap pelancaran bermula pada 1.00×."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonehøyden følger hastigheten som på en platespiller. Hver oppstart begynner på 1,00×."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De toonhoogte gaat mee met de snelheid, zoals op een platenspeler. Elke start begint op 1,00×."
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਟਰਨਟੇਬਲ ਵਾਂਗ ਪਿੱਚ ਗਤੀ ਨਾਲ ਬਦਲਦੀ ਹੈ। ਹਰ ਵਾਰ ਖੋਲ੍ਹਣ ’ਤੇ 1.00× ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wysokość dźwięku zmienia się z prędkością jak na gramofonie. Każde uruchomienie zaczyna od 1,00×."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O tom acompanha a velocidade, como num toca-discos. Cada abertura começa em 1,00×."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O tom acompanha a velocidade, como num gira-discos. Cada abertura começa em 1,00×."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonalitatea se schimbă odată cu viteza, ca la un pick-up. Fiecare pornire începe la 1,00×."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonhöjden följer hastigheten, som på en skivspelare. Varje start börjar på 1,00×."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiwango cha sauti hubadilika pamoja na kasi, kama kwenye santuri. Kila ufunguaji huanza kwenye 1.00×."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "டர்ன்டேபிளில் போல சுருதி வேகத்துடன் மாறும். ஒவ்வொரு முறை திறக்கும்போதும் 1.00× இல் தொடங்கும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "టర్న్‌టేబుల్‌లో లాగా పిచ్ వేగంతో పాటు మారుతుంది. ప్రతిసారి తెరిచినప్పుడు 1.00× నుండి మొదలవుతుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ระดับเสียงสูงต่ำเปลี่ยนตามความเร็วเหมือนเครื่องเล่นแผ่นเสียง ทุกครั้งที่เปิดจะเริ่มที่ 1.00×"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perde, bir pikapta olduğu gibi hızla birlikte değişir. Her açılış 1,00×'ta başlar."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Висота звуку змінюється разом зі швидкістю, як на програвачі платівок. Кожен запуск починається з 1,00×."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ٹرن ٹیبل کی طرح پچ رفتار کے ساتھ بدلتی ہے۔ ہر بار کھولنے پر 1.00× سے شروع ہوتا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cao độ thay đổi theo tốc độ, như trên mâm đĩa than. Mỗi lần mở đều bắt đầu ở 1,00×."
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音高隨速度改變，就像唱盤機一樣。每次啟動都從 1.00× 開始。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音高随速度变化，就像唱盘机那样。每次启动都从 1.00× 开始。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音高隨速度改變，就像唱盤機那樣。每次啟動都從 1.00× 開始。"
+          }
+        }
+      }
+    },
+    "The speed is changed in software, so the output is not bit-perfect until it is back at 1.00×.": {
+      "comment": "Note under the playback speed slider. Keep 1.00×.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ፍጥነቱ በሶፍትዌር ይቀየራል፣ ስለዚህ ወደ 1.00× እስኪመለስ ድረስ ውፅዓቱ ቢት-ፍጹም አይደለም።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُغيَّر السرعة برمجيًا، لذا لا يكون المخرج مطابقًا للبتات حتى تعود إلى 1.00×."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গতি সফটওয়্যারে বদলানো হয়, তাই 1.00× এ ফিরে না আসা পর্যন্ত আউটপুট বিট-পারফেক্ট নয়।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rychlost se mění softwarově, takže výstup není bit-perfect, dokud se nevrátí na 1,00×."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hastigheden ændres i software, så outputtet er ikke bitperfekt, før den er tilbage på 1,00×."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Tempo wird per Software verändert, daher ist die Ausgabe nicht bit-perfekt, bis es wieder bei 1,00× steht."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η ταχύτητα αλλάζει μέσω λογισμικού, οπότε η έξοδος δεν είναι bit-perfect μέχρι να επιστρέψει στο 1,00×."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La velocidad se cambia por software, así que la salida no es bit-perfect hasta que vuelve a 1,00×."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سرعت به‌صورت نرم‌افزاری تغییر می‌کند، بنابراین تا به 1.00× برنگردد خروجی بیت‌به‌بیت نیست."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nopeus muutetaan ohjelmallisesti, joten ulostulo ei ole bittitarkka ennen kuin se on taas 1,00×."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Binabago sa software ang bilis, kaya hindi bit-perfect ang output hanggang bumalik ito sa 1.00×."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La vitesse est modifiée par logiciel : la sortie n’est pas bit-perfect tant qu’elle n’est pas revenue à 1,00×."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઝડપ સૉફ્ટવેરમાં બદલાય છે, તેથી 1.00× પર પાછી ન આવે ત્યાં સુધી આઉટપુટ બિટ-પરફેક્ટ નથી."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana canza gudun ta software, don haka fitarwar ba bit-perfect ba ce har sai ta koma 1.00×."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המהירות משתנה בתוכנה, ולכן הפלט אינו מדויק לסיבית עד שהיא חוזרת ל־1.00×."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गति सॉफ़्टवेयर में बदली जाती है, इसलिए 1.00× पर लौटने तक आउटपुट बिट-परफ़ेक्ट नहीं है।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A sebességet szoftver állítja, így a kimenet nem bit-perfect, amíg vissza nem tér 1,00×-ra."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kecepatan diubah di perangkat lunak, sehingga output tidak bit-perfect sampai kembali ke 1,00×."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La velocità è modificata via software, quindi l’uscita non è bit-perfect finché non torna a 1,00×."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度はソフトウェアで変更されるため、1.00×に戻るまで出力はビットパーフェクトではありません。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ವೇಗವನ್ನು ಸಾಫ್ಟ್‌ವೇರ್‌ನಲ್ಲಿ ಬದಲಾಯಿಸಲಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ 1.00× ಗೆ ಮರಳುವವರೆಗೆ ಔಟ್‌ಪುಟ್ ಬಿಟ್-ಪರ್ಫೆಕ್ಟ್ ಅಲ್ಲ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "속도는 소프트웨어에서 바뀌므로 1.00×로 돌아올 때까지 출력은 비트 퍼펙트가 아닙니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "വേഗത സോഫ്റ്റ്‌വെയറിൽ മാറ്റുന്നതിനാൽ 1.00× ലേക്ക് തിരികെ എത്തുന്നതുവരെ ഔട്ട്‌പുട്ട് ബിറ്റ്-പെർഫെക്റ്റ് അല്ല."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वेग सॉफ्टवेअरमध्ये बदलला जातो, त्यामुळे 1.00× वर परत येईपर्यंत आउटपुट बिट-परफेक्ट नसते."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kelajuan diubah dalam perisian, jadi output tidak bit-perfect sehingga kembali ke 1.00×."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hastigheten endres i programvaren, så utgangen er ikke bitperfekt før den er tilbake på 1,00×."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De snelheid wordt in software veranderd, dus de uitvoer is niet bitperfect tot hij terug is op 1,00×."
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਗਤੀ ਸਾਫ਼ਟਵੇਅਰ ਵਿੱਚ ਬਦਲੀ ਜਾਂਦੀ ਹੈ, ਇਸ ਲਈ 1.00× ’ਤੇ ਵਾਪਸ ਆਉਣ ਤੱਕ ਆਉਟਪੁੱਟ ਬਿੱਟ-ਪਰਫ਼ੈਕਟ ਨਹੀਂ ਹੈ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prędkość jest zmieniana programowo, więc wyjście nie jest bit-perfect, dopóki nie wróci do 1,00×."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A velocidade é alterada por software, então a saída não é bit-perfect até voltar a 1,00×."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A velocidade é alterada por software, por isso a saída não é bit-perfect até voltar a 1,00×."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viteza este modificată prin software, așa că ieșirea nu este bit-perfect până nu revine la 1,00×."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hastigheten ändras i programvaran, så utgången är inte bitperfekt förrän den är tillbaka på 1,00×."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kasi hubadilishwa kwenye programu, kwa hivyo utoaji si bit-perfect hadi irudi kwenye 1.00×."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வேகம் மென்பொருளில் மாற்றப்படுவதால், 1.00× க்குத் திரும்பும் வரை வெளியீடு பிட்-பெர்ஃபெக்ட் அல்ல."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "వేగం సాఫ్ట్‌వేర్‌లో మార్చబడుతుంది, కాబట్టి 1.00× కి తిరిగి వచ్చే వరకు అవుట్‌పుట్ బిట్-పర్ఫెక్ట్ కాదు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ความเร็วถูกเปลี่ยนด้วยซอฟต์แวร์ ขาออกจึงไม่เป็นบิตเพอร์เฟกต์จนกว่าจะกลับไปที่ 1.00×"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hız yazılımla değiştirilir; bu yüzden 1,00×'a dönene kadar çıkış bit-perfect değildir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Швидкість змінюється програмно, тож вихід не біт-у-біт, доки вона не повернеться до 1,00×."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رفتار سافٹ ویئر میں بدلی جاتی ہے، اس لیے 1.00× پر واپس آنے تک آؤٹ پٹ بٹ پرفیکٹ نہیں ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tốc độ được thay đổi bằng phần mềm, vì vậy đầu ra không bit-perfect cho đến khi trở lại 1,00×."
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度由軟件改變，因此在回到 1.00× 之前，輸出不是位元完美。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度由软件改变，因此在回到 1.00× 之前，输出不是比特完美。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度由軟體改變，因此在回到 1.00× 之前，輸出不是位元完美。"
           }
         }
       }
@@ -537474,6 +542316,275 @@
           "stringUnit": {
             "state": "translated",
             "value": "寬度"
+          }
+        }
+      }
+    },
+    "Windowed-sinc interpolation, pitch follows, TPDF dither": {
+      "comment": "Signal path row detail for playback speed: how the speed is changed. Technical; keep TPDF.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "በመስኮት የተደረገ sinc ኢንተርፖሌሽን፣ ቅላጼው ይከተላል፣ TPDF dither"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استيفاء sinc ذو نافذة، الطبقة تتبع السرعة، TPDF dither"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "উইন্ডোড-sinc ইন্টারপোলেশন, পিচ অনুসরণ করে, TPDF dither"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interpolace sinc s oknem, výška tónu se mění, TPDF dither"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinc-interpolation med vindue, tonehøjden følger, TPDF-dither"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinc-Interpolation mit Fenster, Tonhöhe folgt, TPDF-Dither"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Παρεμβολή sinc με παράθυρο, ο τόνος ακολουθεί, TPDF dither"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interpolación sinc con ventana, el tono acompaña, dither TPDF"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "درون‌یابی sinc پنجره‌دار، زیروبمی همراه است، TPDF dither"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikkunoitu sinc-interpolointi, sävelkorkeus seuraa, TPDF-dither"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Windowed-sinc interpolation, sumusunod ang pitch, TPDF dither"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interpolation sinc fenêtrée, la hauteur suit, dither TPDF"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વિન્ડોવાળું sinc ઇન્ટરપોલેશન, પિચ અનુસરે છે, TPDF dither"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Windowed-sinc interpolation, sauti na bi, TPDF dither"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אינטרפולציית sinc עם חלון, גובה הצליל עוקב, TPDF dither"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विंडोड-sinc इंटरपोलेशन, पिच साथ चलती है, TPDF dither"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ablakozott sinc-interpoláció, a hangmagasság követi, TPDF dither"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interpolasi sinc berjendela, nada mengikuti, dither TPDF"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interpolazione sinc con finestra, l’intonazione segue, dither TPDF"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窓付きsinc補間、音程も変化、TPDFディザ"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ವಿಂಡೋಡ್-sinc ಇಂಟರ್‌ಪೋಲೇಶನ್, ಪಿಚ್ ಅನುಸರಿಸುತ್ತದೆ, TPDF dither"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "윈도 sinc 보간, 음높이 함께 변화, TPDF 디더"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "വിൻഡോഡ്-sinc ഇന്റർപൊളേഷൻ, പിച്ച് പിന്തുടരുന്നു, TPDF dither"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विंडोड-sinc इंटरपोलेशन, पिच सोबत बदलते, TPDF dither"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interpolasi sinc bertingkap, nada mengikut, dither TPDF"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinc-interpolering med vindu, tonehøyden følger, TPDF-dither"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinc-interpolatie met venster, toonhoogte gaat mee, TPDF-dither"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਵਿੰਡੋਡ-sinc ਇੰਟਰਪੋਲੇਸ਼ਨ, ਪਿੱਚ ਨਾਲ ਚੱਲਦੀ ਹੈ, TPDF dither"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interpolacja sinc z oknem, wysokość dźwięku podąża, dither TPDF"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interpolação sinc com janela, o tom acompanha, dither TPDF"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interpolação sinc com janela, o tom acompanha, dither TPDF"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interpolare sinc cu fereastră, tonalitatea urmează, dither TPDF"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinc-interpolering med fönster, tonhöjden följer, TPDF-dither"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Windowed-sinc interpolation, kiwango cha sauti hufuata, TPDF dither"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "சாளர sinc இடைக்கணிப்பு, சுருதி பின்தொடர்கிறது, TPDF dither"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "విండోడ్-sinc ఇంటర్‌పోలేషన్, పిచ్ అనుసరిస్తుంది, TPDF dither"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การประมาณค่า sinc แบบมีหน้าต่าง ระดับเสียงเปลี่ยนตาม TPDF dither"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pencereli sinc enterpolasyonu, perde izler, TPDF dither"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Інтерполяція sinc із вікном, висота звуку змінюється, дизеринг TPDF"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ونڈو والا sinc انٹرپولیشن، پچ ساتھ چلتی ہے، TPDF dither"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nội suy sinc có cửa sổ, cao độ thay đổi theo, dither TPDF"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加窗 sinc 內插，音高隨之改變，TPDF 抖動"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加窗 sinc 插值，音高随之变化，TPDF 抖动"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加窗 sinc 內插，音高隨之改變，TPDF 抖動"
           }
         }
       }

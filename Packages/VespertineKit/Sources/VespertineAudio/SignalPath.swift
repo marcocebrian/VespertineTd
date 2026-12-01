@@ -29,6 +29,10 @@ public struct SignalPath: Sendable, Hashable {
     public var balance: Double = 0
     /// Why the balance chosen for this output is not applied to this stream; nil = none chosen, or it is applied.
     public var bypassedBalance: BalanceBypass? = nil
+    /// Playback speed applied to this stream (varispeed): 1 = as recorded, and nothing is done to the samples.
+    public var speed: Double = 1
+    /// Why the speed chosen is not applied to this stream; nil = none chosen, or it is applied.
+    public var bypassedSpeed: SpeedBypass? = nil
     /// The room correction profile applied (its name), nil = none.
     public var roomCorrection: String? = nil
     /// The room correction chosen for this output that doesn't apply to this stream (native DSD kept, bitstream,
@@ -227,6 +231,7 @@ public struct SignalPath: Sendable, Hashable {
         if let rg = replayGainDB, rg != 0 { return true }
         if equalizer != nil { return true }
         if balance != 0 { return true }
+        if speed != 1 { return true }
         if roomCorrection != nil, group?.stage != .integerDelay { return true }
         if case .digital(let db) = volume, db != 0 { return true }
         return false
@@ -279,6 +284,7 @@ public struct SignalPath: Sendable, Hashable {
         if let group {
             if isBitPerfect { return String(localized: "BIT-PERFECT", comment: "Status badge (short, uppercase).") }
             if concealedFrames > 0 { return String(localized: "DAMAGED FRAMES SILENCED", comment: "Status badge (short, uppercase).") }
+            if speed != 1 { return Self.speedBadge(speed) }
             if faderRamping || modifiesSamples, group.stage == .none { return String(localized: "DIGITAL GAIN", comment: "Status badge (short, uppercase).") }
             return group.badges.first { $0 != "BIT-PERFECT" && $0 != "SPEAKER GROUP" } ?? "SPEAKER GROUP"
         }
@@ -314,11 +320,18 @@ public struct SignalPath: Sendable, Hashable {
         if isResampling { return String(localized: "RESAMPLED", comment: "Status badge (short, uppercase).") }
         if source.encoding == .lossy { return String(localized: "LOSSY SOURCE", comment: "Status badge (short, uppercase).") }
         if !applied.exclusive, otherAppsPlaying { return String(localized: "MIXED WITH OTHER APPS", comment: "Status badge (short, uppercase).") }
+        if speed != 1 { return Self.speedBadge(speed) }
         if roomCorrection != nil { return String(localized: "ROOM CORRECTION", comment: "Status badge (short, uppercase).") }
         if equalizer != nil { return String(localized: "EQUALIZER", comment: "Status badge (short, uppercase).") }
         if modifiesSamples || faderRamping { return String(localized: "DIGITAL GAIN", comment: "Status badge (short, uppercase).") }
         if !applied.physicalFormatKnown { return String(localized: "FORMAT UNCONFIRMED", comment: "Status badge (short, uppercase).") }
         return String(localized: "CONVERTED", comment: "Status badge (short, uppercase).")
+    }
+
+    /// The badge while the playback speed is changed: "SPEED · 0.85×".
+    static func speedBadge(_ speed: Double) -> String {
+        let value = PlaybackSpeed.caption(speed)
+        return String(localized: "SPEED · \(value)", comment: "Status badge (short, uppercase): the song plays faster or slower than recorded; %@ is e.g. 0.85×.")
     }
 
     /// The badge of a song its music server converted before sending.

@@ -280,6 +280,15 @@ struct SignalPathView: View {
                               : String(localized: "after this song", comment: "Signal path, Transitions row: the transition described happens at the end of the song playing."),
                           tone: transition.audible ? .changed : .plain))
         }
+        // Speed comes first after the decoder: the interpolator reads the ring, before room correction and the equalizer.
+        if path.speed != 1 {
+            s.append(Step(title: String(localized: "Playback Speed"),
+                          detail: String(localized: "Windowed-sinc interpolation, pitch follows, TPDF dither"),
+                          value: PlaybackSpeed.caption(path.speed), tone: .changed))
+        } else if let bypass = path.bypassedSpeed {
+            s.append(Step(title: String(localized: "Playback Speed"), detail: bypass.explanation,
+                          value: String(localized: "bypassed", comment: "A signal path step (equalizer) is chosen but not applied to this stream")))
+        }
         if let room = path.roomCorrection {
             s.append(Step(title: String(localized: "Room correction"), detail: String(localized: "\(room) · per speaker: delay, level, 64-bit filters"),
                           value: String(localized: "on", comment: "A signal path step (equalizer, Spatial Audio) is switched on"), tone: .changed))

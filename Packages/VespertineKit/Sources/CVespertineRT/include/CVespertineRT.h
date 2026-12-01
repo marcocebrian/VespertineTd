@@ -75,6 +75,20 @@ double nrt_context_gain(const NRTRenderContext *_Nonnull ctx);
 /// nothing is done and the copy path stays a copy.
 void nrt_context_set_balance(NRTRenderContext *_Nonnull ctx, double left, double right, uint32_t rampFrames);
 
+/// Slowest and fastest playback speed (varispeed: pitch moves with speed, as on a turntable).
+#define NRT_SPEED_MIN 0.5
+#define NRT_SPEED_MAX 2.0
+/// Playback speed: 1 = as recorded. Anything else reads the ring faster or slower through a windowed-sinc interpolator
+/// (low-passed below the output's Nyquist when faster), before room correction and the equalizer, and dithers like gain.
+/// A change glides toward `speed` by 1.0 per `rampFrames` frames (0: at once), as a platter's motor would. Back at 1, the
+/// interpolator lands on a whole frame, hands out what it read ahead as it is and leaves the path: the copy path is a copy
+/// again. Never applied to DoP, passthrough or integer words. Clamped to NRT_SPEED_MIN...NRT_SPEED_MAX; NaN is 1.
+void nrt_context_set_speed(NRTRenderContext *_Nonnull ctx, double speed, uint32_t rampFrames);
+/// The speed playing now (where a glide has reached at the end of the last slice).
+double nrt_context_speed(const NRTRenderContext *_Nonnull ctx);
+/// Whether the interpolator is in the path (false: every frame is the ring's own, untouched).
+bool nrt_context_speed_engaged(const NRTRenderContext *_Nonnull ctx);
+
 /// When set (DoP), samples are never modified and meters are not computed.
 void nrt_context_set_passthrough(NRTRenderContext *_Nonnull ctx, bool passthrough);
 
@@ -199,7 +213,7 @@ bool nrt_context_set_fir(NRTRenderContext *_Nonnull ctx, const float *_Nullable 
 uint32_t nrt_context_fir_latency(const NRTRenderContext *_Nonnull ctx);
 
 /// Clears what room correction holds from before (a seek or skip): delay lines, filter memory, convolution history.
-/// Only while the device is stopped.
+/// Only while the device is stopped. The speed interpolator's history starts over too.
 void nrt_context_reset_history(NRTRenderContext *_Nonnull ctx);
 
 /// Peak (absolute, linear) since the last call, per decoded channel (0 … NRT_METER_CHANNELS-1).
