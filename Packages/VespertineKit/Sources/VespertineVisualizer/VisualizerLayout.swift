@@ -83,7 +83,7 @@ enum VisualizerLayout {
     // centre, so the record shows half out of it; behind, the same sleeve further left, turned 4° anticlockwise, the
     // record lying over its right edge.
     static let recordRadius: CGFloat = 0.86
-    static let labelRadius: CGFloat = 0.31
+    static let labelRadius: CGFloat = 50 * 0.86 / 150
     static let platterRadius: CGFloat = 0.95
     static let sleeveHalf: CGFloat = 0.883
     /// The sleeve's centre in front (`place` 0) and behind (1), and how far it's turned behind (radians, anticlockwise).
@@ -91,7 +91,7 @@ enum VisualizerLayout {
     static let sleeveBehindCentre: CGFloat = -1.385
     static let sleeveBehindTilt: CGFloat = 4 * .pi / 180
     /// How far right the tonearm reaches (its pivot, plate and counterweight), and the ring of light either side.
-    static let armReach: CGFloat = 1.22
+    static let armReach: CGFloat = 1.36
     static let ringReach: CGFloat = 1.0
 
     /// The song's title and artist, bottom left (see `VisualizerOverlay`): the height the sleeve keeps clear of, in points.

@@ -329,11 +329,17 @@ struct VisualizerRendererTests {
 
     @Test("The tonearm puts the stylus on the record, at the radius asked for")
     func tonearm() {
+        let arm = TonearmGeometry.standard
         for r in [0.83, 0.6, 0.4] {
-            let a = VisualizerRenderer.armAngle(stylusRadius: r)
-            let s = VisualizerRenderer.armPivot + VisualizerRenderer.armLength * SIMD2(cos(a), sin(a))
+            let s = arm.stylus(yaw: arm.yaw(stylusRadius: r))
             #expect(abs((s.x * s.x + s.y * s.y).squareRoot() - r) < 1e-9)
             #expect(s.x > 0)   // on the right of the record, under the pivot
         }
+        // A real nine-inch arm: 211.5 mm from the spindle, an overhang of 18.5 mm.
+        let mounting = (arm.pivot.x * arm.pivot.x + arm.pivot.y * arm.pivot.y).squareRoot() / VinylGeometry.unitsPerMM
+        #expect(abs(mounting - 211.5) < 1.5)
+        // Parked, the stylus is off the platter.
+        let parked = arm.stylus(yaw: arm.restYaw)
+        #expect((parked.x * parked.x + parked.y * parked.y).squareRoot() > 0.95)
     }
 }

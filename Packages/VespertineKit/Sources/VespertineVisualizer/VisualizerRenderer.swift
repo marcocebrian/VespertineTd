@@ -30,12 +30,17 @@ public struct VisualizerScene: Sendable, Equatable {
     /// How far through the song, 0…1 (the tonearm follows it); nil when nothing is loaded.
     public var progress: Double?
     public var isPlaying: Bool
+    /// The side of the LP the song is on (Vinyl): where its songs are cut, so the stylus is where it would be. Nil:
+    /// the song alone, across the whole record.
+    public var side: VinylSide?
 
-    public init(title: String? = nil, artist: String? = nil, progress: Double? = nil, isPlaying: Bool = false) {
+    public init(title: String? = nil, artist: String? = nil, progress: Double? = nil, isPlaying: Bool = false,
+                side: VinylSide? = nil) {
         self.title = title
         self.artist = artist
         self.progress = progress
         self.isPlaying = isPlaying
+        self.side = side
     }
 }
 
@@ -142,6 +147,10 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
     private var lampDesign: MeterDesign?
     /// Everything in a design that stays still, drawn once into a texture; each frame draws only what moves over it.
     private var designStill: MTLTexture?
+    /// Vinyl: the key light's shadows of the tonearm, at half size, and what they were drawn for.
+    private var vinylShadowPipeline: MTLRenderPipelineState?
+    private var vinylShadows: MTLTexture?
+    private var vinylShadowsFor: VinylShadowKey?
     private var designStillKey = ""
 
     // Spectrogram history: one column of fine bins per step, written in place (a ring across the texture's width).
@@ -161,7 +170,11 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
     private var lastDraw: CFTimeInterval = 0
     private var recordAngle: Double = 0
     private var platterSpeed: Double = 0
-    private var armAngle: Double?
+    /// The tonearm (Vinyl): its geometry and looks (a model of turntable sets them), and its motion.
+    public var tonearmGeometry = TonearmGeometry.standard
+    private var arm = TonearmMotion(rest: TonearmGeometry.standard.restYaw)
+    /// The side of the record playing, as last drawn.
+    private var side = VinylSide.whole
     private var strobe: Float = 0
     /// Seconds since the last flash.
     private var sinceFlash: Double = 1
@@ -201,7 +214,8 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
         self.queue = queue
         super.init()
         do {
-            let library = try device.makeLibrary(source: VisualizerShaders.source + VisualizerMeterShaders.source, options: nil)
+            let library = try device.makeLibrary(source: VisualizerShaders.source + VisualizerVinylShaders.source + VisualizerMeterShaders.source,
+                                                options: nil)
             guard let vertex = library.makeFunction(name: "vz_vertex") else { return nil }
             let names: [VisualizerStyle: String] = [.bars: "vz_bars", .spectrogram: "vz_spectrogram", .vinyl: "vz_vinyl", .club: "vz_club",
                                                     .scope: "vz_scope", .meters: "vz_meters", .particles: "vz_particles",
@@ -219,6 +233,11 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
                 d.colorAttachments[0].pixelFormat = pixelFormat
                 pipelines[style] = try device.makeRenderPipelineState(descriptor: d)
             }
+            let shadows = MTLRenderPipelineDescriptor()
+            shadows.vertexFunction = vertex
+            shadows.fragmentFunction = library.makeFunction(name: "vz_vinyl_shadow")
+            shadows.colorAttachments[0].pixelFormat = .r8Unorm
+            vinylShadowPipeline = try device.makeRenderPipelineState(descriptor: shadows)
             let designs = MTLRenderPipelineDescriptor()
             designs.vertexFunction = vertex
             designs.fragmentFunction = library.makeFunction(name: "vz_meters_real")
@@ -397,7 +416,7 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
         u.a = SIMD4(Float(size.width), Float(size.height), Float(frame.time), Float(scale))
         u.b = SIMD4(frame.bass, frame.mid, frame.treble, frame.beatPulse)
         let level = max(0, (max(frame.rmsDB.x, frame.rmsDB.y) + 60) / 60)
-        u.c = SIMD4(level, Float(recordAngle), Float(armAngle ?? Self.armRest), settings.tonearm ? 1 : 0)
+        u.c = SIMD4(level, Float(recordAngle), Float(arm.yaw), settings.tonearm ? 1 : 0)
         u.d = SIMD4(Float(frame.bands.count), Float(frame.fine.count), Float(Self.historyWidth),
                     Float(Double(historyHead) + historyFraction))
         // Peak caps: Spectrum's come with its Classic mode; Mirrored has its own switch.
@@ -416,6 +435,7 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
             for i in 0..<16 { slots[i] = i < rings.count ? rings[i] : .zero }
         }
 
+        var vinyl: VinylUniforms?
         // The styles with passes of their own before the picture.
         let px = { (r: CGRect) in SIMD4<Float>(Float(r.minX * scale), Float(r.minY * scale), Float(r.width * scale), Float(r.height * scale)) }
         let points = CGSize(width: size.width / scale, height: size.height / scale)
@@ -458,6 +478,13 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
             let rest = VisualizerLayout.sleeveRest(place: CGFloat(pose.place))
             u.g = SIMD4(Float(layout.centre.x), Float(layout.centre.y), Float(layout.unit), 0)
             u.h = SIMD4(Float(rest.x + CGFloat(pose.offset)), Float(pose.front), Float(pose.opacity), Float(rest.tilt))
+            u.k = SIMD4(settings.lightRing ? 1 : 0, 0, 0, 0)
+            vinyl = VinylUniforms(angle: recordAngle, side: side, hasArt: artwork != nil, arm: tonearmGeometry,
+                                  yaw: arm.yaw, lift: arm.lift, armShown: settings.tonearm)
+            if settings.tonearm, var v = vinyl, updateVinylShadows(buffer: buffer, uniforms: u, vinyl: v, size: size) {
+                v.pose.w = 1
+                vinyl = v
+            }
         case .club where settings.clubMode == .waves:
             // The ripples grow with the mids and with the beat's punch; with Reduce Motion they're half the size.
             let amp = (0.03 + 0.09 * frame.mid * signal + 0.07 * Float(max(0, club.punch))) * (reduceMotion ? 0.5 : 1)
@@ -491,12 +518,14 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
         encoder.setFragmentBytes(&bands, length: bands.count * 4, index: 1)
         encoder.setFragmentBytes(&peaks, length: peaks.count * 4, index: 2)
         encoder.setFragmentBytes(&fine, length: fine.count * 4, index: 3)
+        if var vinyl { encoder.setFragmentBytes(&vinyl, length: MemoryLayout<VinylUniforms>.stride, index: 4) }
         encoder.setFragmentTexture(overlay ?? blank, index: 0)
         encoder.setFragmentTexture(history, index: 1)
         encoder.setFragmentTexture(artwork ?? blank, index: 2)
         encoder.setFragmentTexture(trail ?? blank, index: 3)
         encoder.setFragmentTexture(meterFace ?? blank, index: 4)
         encoder.setFragmentTexture(designStill ?? blank, index: 5)
+        encoder.setFragmentTexture(vinylShadows ?? blank, index: 9)
         encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
         encoder.endEncoding()
         let gpu = self.gpu
@@ -547,23 +576,6 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
     /// The cover as drawn this frame (tests).
     var coverPose: VisualizerCoverPose { cover.pose }
 
-    /// Where the tonearm rests, off the record (radians from its pivot).
-    static let armRest = atan2(-1.0, -0.04)
-    static let armPivot = SIMD2<Double>(1.08, 0.72)
-    static let armLength = 1.02
-
-    /// The tonearm's angle that puts the stylus on the record at radius `r` (the outer of the two solutions).
-    static func armAngle(stylusRadius r: Double) -> Double {
-        let p = armPivot, l = armLength
-        let d = (p.x * p.x + p.y * p.y).squareRoot()
-        let a = (r * r - l * l + d * d) / (2 * d)
-        let h = max(0, r * r - a * a).squareRoot()
-        let base = p / d * a
-        let perpendicular = SIMD2(-p.y, p.x) / d
-        let s = base - perpendicular * h
-        return atan2(s.y - p.y, s.x - p.x)
-    }
-
     /// The beats that began since the last frame drawn. The analysis runs on its own clock, so a frame can be drawn
     /// twice or never: its count of beats is what's compared, not its one-frame flag. None on the first frame (what
     /// came before the window showed isn't news), nor when the count starts again.
@@ -601,9 +613,14 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
         platterSpeed += (target - platterSpeed) * Double(VisualizerAnalyzer.coefficient(dt, target > platterSpeed ? 0.35 : 0.8))
         if platterSpeed < 0.002 && target == 0 { platterSpeed = 0 }
         recordAngle = (recordAngle + platterSpeed * settings.rpm / 60 * 2 * .pi * dt).truncatingRemainder(dividingBy: 2 * .pi)
-        let armTarget = scene.progress.map { Self.armAngle(stylusRadius: 0.83 - min(max($0, 0), 1) * (0.83 - 0.40)) } ?? Self.armRest
-        let arm = armAngle ?? Self.armRest
-        armAngle = arm + (armTarget - arm) * Double(VisualizerAnalyzer.coefficient(dt, 0.45))
+        // The tonearm: where the song is on its side of the record, give or take the record's sway on a spindle hole
+        // a hair too big; down while it plays, lifted on its cue while paused or on its way.
+        side = scene.side ?? .whole
+        let geometry = tonearmGeometry
+        let sway = 0.22 * VinylGeometry.unitsPerMM * cos(recordAngle + 0.7)
+        let armTarget = scene.progress.map { geometry.yaw(stylusRadius: side.stylusRadius(progress: $0) + sway) }
+        let ride = 0.25 * sin(2 * recordAngle + 1.1)
+        arm.step(toward: armTarget, rest: geometry.restYaw, playing: scene.isPlaying, ride: ride, dt: dt, calm: reduceMotion)
 
         // Spectrum's Smooth mode: springs that follow the bars (only while it's shown, so it starts where the music is).
         if settings.style == .bars && settings.spectrumMode == .smooth {
@@ -941,6 +958,36 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
             let m = raw.bindMemory(to: SIMD4<Float>.self)
             for i in 0..<24 { m[i] = slots[i] }
         }
+    }
+
+    /// Vinyl: draws the tonearm's shadows again if it has moved enough to show (about half a millimetre at the stylus,
+    /// so the record's sway and warp don't redraw them every frame), or the window or the arm changed. Returns whether
+    /// they're there to read.
+    private func updateVinylShadows(buffer: MTLCommandBuffer, uniforms: VisualizerUniforms, vinyl: VinylUniforms, size: CGSize) -> Bool {
+        let w = max(Int(size.width) / 2, 1), h = max(Int(size.height) / 2, 1)
+        if vinylShadows?.width != w || vinylShadows?.height != h {
+            let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .r8Unorm, width: w, height: h, mipmapped: false)
+            d.usage = [.renderTarget, .shaderRead]
+            d.storageMode = .private
+            vinylShadows = device.makeTexture(descriptor: d)
+            vinylShadowsFor = nil
+        }
+        guard let vinylShadows, let vinylShadowPipeline else { return false }
+        let key = VinylShadowKey(size: SIMD2(w, h), place: uniforms.g, arm: tonearmGeometry, yaw: arm.yaw, lift: arm.lift)
+        if let drawn = vinylShadowsFor, drawn.stillGood(for: key) { return true }
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = vinylShadows
+        pass.colorAttachments[0].loadAction = .dontCare
+        pass.colorAttachments[0].storeAction = .store
+        guard let encoder = buffer.makeRenderCommandEncoder(descriptor: pass) else { return false }
+        var u = uniforms, v = vinyl
+        encoder.setRenderPipelineState(vinylShadowPipeline)
+        encoder.setFragmentBytes(&u, length: MemoryLayout<VisualizerUniforms>.stride, index: 0)
+        encoder.setFragmentBytes(&v, length: MemoryLayout<VinylUniforms>.stride, index: 4)
+        encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
+        encoder.endEncoding()
+        vinylShadowsFor = key
+        return true
     }
 
     private func drawStill(buffer: MTLCommandBuffer, uniforms: VisualizerUniforms, slots: [SIMD4<Float>], size: CGSize) {

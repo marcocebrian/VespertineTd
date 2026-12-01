@@ -198,6 +198,8 @@ public struct VisualizerSettings: Codable, Sendable, Equatable {
     /// Seconds of history across the spectrogram.
     public var spectrogramSeconds: Double = 12
     public var tonearm = true
+    /// Vinyl: the ring of light round the platter that the music lights (off: the turntable alone, as in a photograph).
+    public var lightRing = true
     /// Record speed: 33⅓ or 45.
     public var rpm: Double = 100.0 / 3
     public var vinylCover: VisualizerVinylCover = .label
@@ -231,7 +233,7 @@ public struct VisualizerSettings: Codable, Sendable, Equatable {
     enum CodingKeys: String, CodingKey {
         case style, theme, sensitivity, decibelScale, bandCount, peakCaps, spectrogramSeconds, tonearm, rpm, strobe, showsTrackInfo
         case strobeWarningAccepted, scopeMode, meterKind, meterReference, mirrorLayout, particleTrails
-        case spectrumMode, clubMode, vinylCover
+        case spectrumMode, clubMode, vinylCover, lightRing
         case vuDesign, ppmDesign
     }
 
@@ -246,6 +248,7 @@ public struct VisualizerSettings: Codable, Sendable, Equatable {
         peakCaps = (try? c.decodeIfPresent(Bool.self, forKey: .peakCaps)) ?? d.peakCaps
         spectrogramSeconds = (try? c.decodeIfPresent(Double.self, forKey: .spectrogramSeconds)) ?? d.spectrogramSeconds
         tonearm = (try? c.decodeIfPresent(Bool.self, forKey: .tonearm)) ?? d.tonearm
+        lightRing = (try? c.decodeIfPresent(Bool.self, forKey: .lightRing)) ?? d.lightRing
         rpm = (try? c.decodeIfPresent(Double.self, forKey: .rpm)) ?? d.rpm
         strobe = (try? c.decodeIfPresent(Bool.self, forKey: .strobe)) ?? d.strobe
         showsTrackInfo = (try? c.decodeIfPresent(Bool.self, forKey: .showsTrackInfo)) ?? d.showsTrackInfo
