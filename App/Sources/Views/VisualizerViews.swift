@@ -123,6 +123,15 @@ extension VisualizerTurntable {
     }
 }
 
+extension VisualizerVinylCut {
+    var label: String {
+        switch self {
+        case .song: String(localized: "This Song", comment: "Visualizer Vinyl option for the record: the song playing is cut alone on the record, so the needle starts at the record's edge when the song starts and reaches the end of the grooves as it ends.")
+        case .albumSide: String(localized: "Album Side", comment: "Visualizer Vinyl option for the record: the album is cut into the sides of an LP, so a song late on its side starts part of the way in, as on a real record.")
+        }
+    }
+}
+
 extension VisualizerVinylView {
     var label: String {
         switch self {
@@ -413,6 +422,10 @@ struct VisualizerControls: View {
             Picker("Cover", selection: $settings.vinylCover) {
                 ForEach(VisualizerVinylCover.allCases) { Text($0.label).tag($0) }
             }
+            // This Song: the needle from the record's edge at 0:00. Album Side: where the song would be pressed on its LP.
+            Picker("Record Layout", selection: $settings.vinylCut) {
+                ForEach(VisualizerVinylCut.allCases) { Text($0.label).tag($0) }
+            }
             Toggle("Tonearm", isOn: $settings.tonearm)
             // Only Vespertine's own deck has the ring.
             if settings.turntable == .vespertine { Toggle("Light Ring", isOn: $settings.lightRing) }
@@ -482,7 +495,12 @@ struct VisualizerMetalView: NSViewRepresentable {
         view.coverHit = { [weak renderer] point, size in renderer?.vinylCoverHit(at: point, in: size) ?? false }
         view.coverClicked = { [weak model] in
             guard let model else { return }
-            model.settings.visualizer.vinylCover = model.settings.visualizer.vinylCover.next
+            var visualizer = model.settings.visualizer
+            // From above, the sleeve has two places (in front of the record, behind it); in the angled views it has
+            // one, on its stand, so a click there just shows or hides it.
+            let angled = visualizer.vinylView == .threeQuarter || visualizer.vinylView == .eyeLevel
+            visualizer.vinylCover = angled ? (visualizer.vinylCover == .label ? .sleeveFront : .label) : visualizer.vinylCover.next
+            model.settings.visualizer = visualizer
         }
         let sides = VinylSideCache()
         renderer.frameSource = { [weak model, weak view] in
@@ -494,7 +512,9 @@ struct VisualizerMetalView: NSViewRepresentable {
             let scene = VisualizerScene(title: track?.title, artist: track?.displayArtist.libraryDisplayName,
                                         progress: track == nil ? nil : duration > 0 ? player.position / duration : 0,
                                         isPlaying: player.isPlaying,
-                                        side: model.settings.visualizer.style == .vinyl ? sides.side(for: track, library: model.library) : nil,
+                                        side: model.settings.visualizer.style == .vinyl
+                                            ? sides.side(for: track, duration: duration, cut: model.settings.visualizer.vinylCut,
+                                                         library: model.library) : nil,
                                         speed: player.playbackSpeed)
             return (model.visualizer.feed.frame, scene)
         }
@@ -508,18 +528,39 @@ struct VisualizerMetalView: NSViewRepresentable {
     }
 }
 
-/// The side of an LP the song playing would be on (the Vinyl style cuts its album that way), worked out once a song.
+/// The record under the needle for the song playing (the Vinyl style), worked out once a song: the song alone on its
+/// side (its start at the record's edge), or the side of an LP its album would be cut into.
 @MainActor
 final class VinylSideCache {
-    private var trackID: Int64?
+    private struct Key: Equatable {
+        var trackID: Int64?
+        var cut: VisualizerVinylCut
+        var seconds: Int
+    }
+    private var key: Key?
     private var side: VinylSide?
 
-    func side(for track: Track?, library: LibraryStore) -> VinylSide? {
-        guard let track, let id = track.id else { trackID = nil; side = nil; return nil }
-        if id == trackID { return side }
-        trackID = id
-        side = nil
-        guard !(track.album ?? "").isEmpty else { return nil }
+    func side(for track: Track?, duration: Double, cut: VisualizerVinylCut, library: LibraryStore) -> VinylSide? {
+        guard let track else { key = nil; side = nil; return nil }
+        // The length the player reports once it knows it (a second either way changes nothing).
+        let seconds = duration.isFinite && duration > 0 ? duration : track.duration
+        let now = Key(trackID: track.id, cut: cut, seconds: Int(seconds.rounded()))
+        if now == key, let side { return side }
+        key = now
+        side = Self.side(for: track, seconds: seconds, cut: cut, library: library)
+        return side
+    }
+
+    /// A seed that's the same for the album every time (the record's dust and the texture of its music).
+    private static func seed(_ track: Track) -> UInt32 {
+        var seed: UInt32 = 2_166_136_261
+        for byte in ((track.album ?? "").isEmpty ? track.title : track.albumKey).utf8 { seed = (seed ^ UInt32(byte)) &* 16_777_619 }
+        return seed
+    }
+
+    private static func side(for track: Track, seconds: Double, cut: VisualizerVinylCut, library: LibraryStore) -> VinylSide {
+        let single = VinylSide.single(duration: seconds, seed: seed(track))
+        guard cut == .albumSide, let id = track.id, !(track.album ?? "").isEmpty else { return single }
         // The album's songs on the same disc, one copy of each (an album in several formats lists a song once a copy):
         // the one playing where it's among them.
         var order: [Int] = []
@@ -530,12 +571,11 @@ final class VinylSideCache {
             if chosen[n] == nil { order.append(n); chosen[n] = t } else if t.id == id { chosen[n] = t }
         }
         let songs = order.compactMap { chosen[$0] } + loose
-        guard let index = songs.firstIndex(where: { $0.id == id }) else { return nil }
-        // A seed that's the same for the album every time (the record's dust and the texture of its music).
-        var seed: UInt32 = 2_166_136_261
-        for byte in track.albumKey.utf8 { seed = (seed ^ UInt32(byte)) &* 16_777_619 }
-        side = VinylSide.side(of: songs.map(\.duration), playing: index, seed: seed)
-        return side
+        // A song the library doesn't hold with its album (played from a file, or streamed) is cut on its own.
+        guard let index = songs.firstIndex(where: { $0.id == id }) else { return single }
+        var durations = songs.map(\.duration)
+        durations[index] = seconds
+        return VinylSide.side(of: durations, playing: index, seed: seed(track))
     }
 }
 

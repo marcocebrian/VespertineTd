@@ -597,7 +597,9 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
     /// label, or the part of its sleeve that shows.
     public func vinylCoverHit(at point: CGPoint, in size: CGSize) -> Bool {
         guard settings.style == .vinyl else { return false }
-        if usesVinylDeck, let camera = vinylDeck?.camera {
+        if usesVinylDeck, let vinylDeck, let camera = vinylDeck.camera {
+            // The angled views: the sleeve on its stand beside the deck, or the label.
+            if vinylDeck.standHit(at: point, in: size) { return true }
             guard let q = camera.recordPoint(at: point, in: size) else { return false }
             return VisualizerLayout.vinylCoverHit(record: CGPoint(x: q.x, y: q.y), pose: cover.pose, sleeve: settings.vinylView == .top)
         }

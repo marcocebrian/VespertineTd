@@ -97,10 +97,49 @@ public struct TurntableDeck: Sendable, Equatable {
     public var centre: SIMD2<Double> { (plinthMin + plinthMax) * 0.5 }
     public var halfSize: SIMD2<Double> { (plinthMax - plinthMin) * 0.5 }
 
+    /// The album's cover on its stand to the deck's left, in the angled views, `amount` (0…1) of the way in from the
+    /// left where it slides in. Mirrors `vdStandFrame` (VisualizerDeckShaders).
+    public func coverStand(_ amount: Double) -> CoverStand {
+        let slide = 1 - min(max(amount.isFinite ? amount : 0, 0), 1)
+        let base = SIMD3(plinthMin.x - 0.98 - slide * 3.4, plinthMax.y - 0.78, floor)
+        let f = simd_normalize(SIMD2(-0.12, -0.99))
+        let across = SIMD3(-f.y, f.x, 0)
+        let up = SIMD3(-f.x * sin(CoverStand.lean), -f.y * sin(CoverStand.lean), cos(CoverStand.lean))
+        let face = simd_cross(across, up)
+        let ledge = model == 4 ? 0.30 : model == 3 ? 0.026 : model == 2 ? 0.035 : 0.05
+        let centre = base + SIMD3(0, 0, ledge) + up * CoverStand.halfSize + face * CoverStand.halfThickness
+        return CoverStand(centre: centre, across: across, up: up, face: face)
+    }
+
     public var tonearm: TonearmGeometry {
         TonearmGeometry(pivot: pivot, effectiveLength: effectiveLength, offsetAngle: 22 * .pi / 180,
                         plinthDepth: recordHeight / VinylGeometry.unitsPerMM, tube: tube, finish: finish, cartridge: cartridge,
                         counterweight: counterweight, headshell: headshell)
+    }
+}
+
+/// The album's sleeve standing beside the deck (deck space: the plinth's top at z = 0).
+public struct CoverStand: Sendable, Equatable {
+    /// A 12-inch sleeve's half-width, its half-thickness, and how far back it leans (radians).
+    public static let halfSize = 0.883
+    public static let halfThickness = 0.0086
+    public static let lean = 0.26
+    public var centre: SIMD3<Double>
+    /// Across its face, up it, and out of it.
+    public var across: SIMD3<Double>
+    public var up: SIMD3<Double>
+    public var face: SIMD3<Double>
+
+    /// Where a ray (deck space) meets its face, as across and up from its middle; nil if it misses.
+    public func facePoint(origin: SIMD3<Double>, direction: SIMD3<Double>) -> SIMD2<Double>? {
+        let denom = simd_dot(direction, face)
+        guard denom < -1e-6 else { return nil }
+        let plane = centre + face * Self.halfThickness
+        let t = simd_dot(plane - origin, face) / denom
+        guard t > 0 else { return nil }
+        let w = origin + direction * t - centre
+        let q = SIMD2(simd_dot(w, across), simd_dot(w, up))
+        return abs(q.x) <= Self.halfSize && abs(q.y) <= Self.halfSize ? q : nil
     }
 }
 
@@ -157,14 +196,20 @@ public struct VinylCamera: Sendable, Equatable {
                            fov: 2 * atan(exp(mix(tanA, tanB))))
     }
 
-    /// Where a point of the window (y down, in the same units as `size`) looks, onto the record's top plane (z = 0);
-    /// nil where it looks away from it.
-    public func recordPoint(at point: CGPoint, in size: CGSize) -> SIMD2<Double>? {
+    /// The ray through a point of the window (y down, in the same units as `size`): where from and which way (record
+    /// space).
+    public func ray(at point: CGPoint, in size: CGSize) -> (origin: SIMD3<Double>, direction: SIMD3<Double>)? {
         guard size.width > 0, size.height > 0 else { return nil }
         let b = basis
         let x = (2 * point.x - size.width) / size.height, y = (size.height - 2 * point.y) / size.height
-        let rd = simd_normalize(b.forward + (b.right * x + b.up * y) * b.tanHalf)
-        guard rd.z < -1e-6 else { return nil }
+        return (b.position, simd_normalize(b.forward + (b.right * x + b.up * y) * b.tanHalf))
+    }
+
+    /// Where a point of the window (y down, in the same units as `size`) looks, onto the record's top plane (z = 0);
+    /// nil where it looks away from it.
+    public func recordPoint(at point: CGPoint, in size: CGSize) -> SIMD2<Double>? {
+        guard let rd = ray(at: point, in: size)?.direction, rd.z < -1e-6 else { return nil }
+        let b = basis
         let t = -b.position.z / rd.z
         guard t > 0 else { return nil }
         let p = b.position + rd * t
@@ -173,12 +218,17 @@ public struct VinylCamera: Sendable, Equatable {
 
     /// The camera for `view` of `deck` in a window of `size` (any units). Top: the whole deck framed straight down
     /// (with the sleeve beside it as far as `sleeve` says, 0…1, resting at `place`, and the song's title kept clear
-    /// below, in the window's units); the stylus view looks at `stylus` (record space).
+    /// below, in the window's units); the stylus view looks at `stylus` (record space). The angled views take in the
+    /// cover on its stand beside the deck as far as `stand` (0…1) says.
     public static func view(_ view: VisualizerVinylView, deck: TurntableDeck, size: CGSize, stylus: SIMD3<Double>,
-                            sleeve: Double = 0, place: Double = 0, titleRoom: Double = 0) -> VinylCamera {
+                            sleeve: Double = 0, place: Double = 0, titleRoom: Double = 0, stand: Double = 0) -> VinylCamera {
         let aspect = max(Double(size.width), 1) / max(Double(size.height), 1)
         let h = deck.recordHeight
-        let c = deck.centre, half = deck.halfSize + 0.16
+        let s = min(max(stand.isFinite ? stand : 0, 0), 1)
+        let e = s * s * (3 - 2 * s)
+        // With the stand: the middle moves toward it, and up to its sleeve; the frame widens to hold both.
+        let c = deck.centre + SIMD2(-0.7, 0.15) * e
+        let half = deck.halfSize + 0.16 + SIMD2(0.4, 0.15) * e
         switch view {
         case .top:
             let (centre, unit) = topFrame(deck: deck, size: size, sleeve: sleeve, place: place, titleRoom: titleRoom)
@@ -187,12 +237,13 @@ public struct VinylCamera: Sendable, Equatable {
             let fov = 30 * Double.pi / 180
             let radius = simd_length(half) * 0.92
             let fit = min(fov, 2 * atan(tan(fov / 2) * aspect))
-            return VinylCamera(target: SIMD3(c.x + 0.05, c.y - 0.05, -h - 0.05), azimuth: -2.05, elevation: 0.62,
+            return VinylCamera(target: SIMD3(c.x + 0.05, c.y - 0.05, -h - 0.05 + 0.1 * e), azimuth: -2.05, elevation: 0.62 - 0.08 * e,
                                distance: radius / sin(fit / 2), fov: fov)
         case .eyeLevel:
             let fov = 26 * Double.pi / 180
             let fit = min(1.25, max(0.7, aspect / 1.6))
-            return VinylCamera(target: SIMD3(0.25, 0, 0.05), azimuth: -1.35, elevation: 0.16, distance: 4.6 / fit, fov: fov)
+            return VinylCamera(target: SIMD3(0.25 - 0.75 * e, 0.05 * e, 0.05 + 0.42 * e), azimuth: -1.35 - 0.1 * e,
+                               elevation: 0.16 + 0.02 * e, distance: (4.6 + 2.9 * e) / fit, fov: fov)
         case .stylus:
             return VinylCamera(target: stylus + SIMD3(-0.05, 0, 0.035), azimuth: -2.45, elevation: 0.20, distance: 0.85,
                                fov: 30 * Double.pi / 180)

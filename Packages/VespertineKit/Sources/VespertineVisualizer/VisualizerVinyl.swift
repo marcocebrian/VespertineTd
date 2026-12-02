@@ -24,6 +24,9 @@ public enum VinylGeometry {
     public static let shortestShare = 0.42
     /// A side is about this long at most, when an album is split into sides.
     public static let sideLength = 22.0 * 60
+    /// A song cut alone on its side (a 12-inch single) spreads wider than it would on an LP, as a single's wider
+    /// pitch does: at least this share of the way in, more for a longer song, the whole side from about 13 minutes.
+    public static let singleShare = 0.45
 }
 
 /// One side of an LP: the songs cut on it, in order, and the one playing.
@@ -35,12 +38,20 @@ public struct VinylSide: Sendable, Equatable {
     /// Which record and side this is (an album's songs give the same seed every time): its dust, its scratches and
     /// the texture of its music.
     public var seed: UInt32
+    /// The song is alone on the side (a single), cut wider than on an LP.
+    public var single: Bool
 
-    public init(durations: [Double], current: Int, seed: UInt32 = 0) {
+    public init(durations: [Double], current: Int, seed: UInt32 = 0, single: Bool = false) {
         let clean = durations.map { $0.isFinite && $0 > 0 ? $0 : 1 }
         self.durations = clean.isEmpty ? [1] : clean
         self.current = min(max(current, 0), self.durations.count - 1)
         self.seed = seed
+        self.single = single && self.durations.count == 1
+    }
+
+    /// A song cut alone on its side: the needle starts at the edge at its start and reaches the run-out at its end.
+    public static func single(duration: Double, seed: UInt32 = 0) -> VinylSide {
+        VinylSide(durations: [duration], current: 0, seed: seed, single: true)
     }
 
     /// A side with one song on it, cut across the whole record (when nothing tells the songs around it).
@@ -103,7 +114,8 @@ public struct VinylSide: Sendable, Equatable {
     /// Where the music starts and ends (record units).
     var outer: Double { VinylGeometry.musicOuterMM * VinylGeometry.unitsPerMM }
     var inner: Double {
-        let share = min(max(total / VinylGeometry.sideCapacity, VinylGeometry.shortestShare), 1)
+        let share = single ? min(VinylGeometry.singleShare + total / VinylGeometry.sideCapacity, 1)
+                           : min(max(total / VinylGeometry.sideCapacity, VinylGeometry.shortestShare), 1)
         return (VinylGeometry.musicOuterMM - (VinylGeometry.musicOuterMM - VinylGeometry.musicInnermostMM) * share) * VinylGeometry.unitsPerMM
     }
 

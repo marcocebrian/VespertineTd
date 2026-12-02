@@ -1,6 +1,8 @@
 # The turntable preview's scene (see render.js): python3 cfg.py [key=value …] > scene.json
 # Keys: model (0 Vespertine, 1 Studio, 2 Walnut, 3 Acrylic, 4 Console), view (0 top, 1 three-quarter, 2 eye level,
-# 3 stylus), progress (0…1 through the side; -1 parked), angle, lift (mm), width, height. Mirrors
+# 3 stylus), progress (0…1 through the side; -1 parked), angle, lift (mm), width, height, stand (0…1: the cover on its
+# stand beside the deck, in the angled views), rays (a kept pixel's, 1/2/4) and keep (the kept picture's size against
+# the window's: 1 now; the app before kept at most 2.4 million pixels, a single ray each). Mirrors
 # VisualizerTurntables.swift's models and cameras.
 # SPDX-License-Identifier: GPL-3.0-or-later
 import json, math, sys
@@ -18,7 +20,10 @@ M = [
 ][model]
 plMin, plMax, plH, edge, feet, platR, platZ0, platTop, matR, matT, P, L, tube, finish, cart, weight, head = M
 recZ = platTop + matT + 1.5 * MM
-cfg = dict(width=W, height=H, tint=[0.012, 0.012, 0.013, 1.0], misc=[0.5, 0.8, 0, 0])
+stand = float(args.get('stand', 0))
+cfg = dict(width=W, height=H, tint=[0.012, 0.012, 0.013, 1.0], misc=[0.5, 0.8, stand, 0],
+           keep=[float(args.get('rays', 4)), float(args.get('keep', 1)), 0, 0])
+e = stand * stand * (3 - 2 * stand)
 outer, inner = 146 * MM, 70 * MM
 songs = [5.2, 4.1, 6.3, 3.8, 4.4]
 tot = sum(songs); gaps = []; acc = 0
@@ -41,8 +46,8 @@ cfg['deck2'] = [platR, platZ0, platTop, feet]; cfg['deck3'] = [matR, matT, *P]
 
 # The camera (VinylCamera.view).
 aspect = W / H
-c = ((plMin[0] + plMax[0]) / 2, (plMin[1] + plMax[1]) / 2)
-half = ((plMax[0] - plMin[0]) / 2 + 0.16, (plMax[1] - plMin[1]) / 2 + 0.16)
+c = ((plMin[0] + plMax[0]) / 2 - 0.7 * e, (plMin[1] + plMax[1]) / 2 + 0.15 * e)
+half = ((plMax[0] - plMin[0]) / 2 + 0.16 + 0.4 * e, (plMax[1] - plMin[1]) / 2 + 0.16 + 0.15 * e)
 stylus = (P[0] + L * MM * math.cos(yaw), P[1] + L * MM * math.sin(yaw), lift * MM)
 if view == 0:
     m = 0.08
@@ -55,10 +60,12 @@ if view == 0:
 elif view == 1:
     fov = math.radians(30); radius = math.hypot(*half) * 0.92
     fit = min(fov, 2 * math.atan(math.tan(fov / 2) * aspect))
-    cam = dict(target=(c[0] + 0.05, c[1] - 0.05, -recZ - 0.05), az=-2.05, el=0.62, dist=radius / math.sin(fit / 2), fov=fov)
+    cam = dict(target=(c[0] + 0.05, c[1] - 0.05, -recZ - 0.05 + 0.1 * e), az=-2.05, el=0.62 - 0.08 * e,
+               dist=radius / math.sin(fit / 2), fov=fov)
 elif view == 2:
     fit = min(1.25, max(0.7, aspect / 1.6))
-    cam = dict(target=(0.25, 0, 0.05), az=-1.35, el=0.16, dist=4.6 / fit, fov=math.radians(26))
+    cam = dict(target=(0.25 - 0.75 * e, 0.05 * e, 0.05 + 0.42 * e), az=-1.35 - 0.1 * e, el=0.16 + 0.02 * e,
+               dist=(4.6 + 2.9 * e) / fit, fov=math.radians(26))
 else:
     cam = dict(target=(stylus[0] - 0.05, stylus[1], stylus[2] + 0.035), az=-2.45, el=0.20, dist=0.85, fov=math.radians(30))
 ce = math.cos(cam['el'])

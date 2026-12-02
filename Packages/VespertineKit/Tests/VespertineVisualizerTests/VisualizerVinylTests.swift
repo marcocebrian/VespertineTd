@@ -46,6 +46,40 @@ struct VisualizerVinylTests {
         #expect(third.durations[third.current] == 300)
     }
 
+    @Test("A song cut alone starts at the record's edge at 0:00 and ends at the run-out, its side wider for a longer song")
+    func single() {
+        let song = VinylSide.single(duration: 240)
+        #expect(song.single)
+        #expect(abs(song.stylusRadius(progress: 0) - song.outer) < 1e-12)
+        #expect(abs(song.stylusRadius(progress: 1) - song.inner) < 1e-12)
+        #expect(abs(song.outer - VinylGeometry.musicOuterMM * VinylGeometry.unitsPerMM) < 1e-12)
+        // Half way through the song, half way across its grooves.
+        #expect(abs(song.stylusRadius(progress: 0.5) - (song.outer + song.inner) / 2) < 1e-12)
+        // A longer song reaches further in; from about 13 minutes, all the way to the innermost groove.
+        let long = VinylSide.single(duration: 600)
+        #expect(long.inner < song.inner)
+        let epic = VinylSide.single(duration: 1200)
+        #expect(abs(epic.inner - VinylGeometry.musicInnermostMM * VinylGeometry.unitsPerMM) < 1e-12)
+        // A single is cut wider than the same song as the only one on an LP side.
+        #expect(song.inner < VinylSide(durations: [240], current: 0).inner)
+        // Every song starts at the edge, wherever it is on its album.
+        for d in [95.0, 180, 333, 512] {
+            #expect(abs(VinylSide.single(duration: d).stylusRadius(progress: 0) - song.outer) < 1e-12)
+        }
+    }
+
+    @Test("Settings without a record layout load as This Song; the album's sides are kept when chosen")
+    func cutSetting() throws {
+        let old = try JSONDecoder().decode(VisualizerSettings.self, from: Data(#"{"style":"vinyl"}"#.utf8))
+        #expect(old.vinylCut == .song)
+        var s = VisualizerSettings()
+        s.vinylCut = .albumSide
+        let back = try JSONDecoder().decode(VisualizerSettings.self, from: JSONEncoder().encode(s))
+        #expect(back.vinylCut == .albumSide)
+        let odd = try JSONDecoder().decode(VisualizerSettings.self, from: Data(#"{"vinylCut":"cassette"}"#.utf8))
+        #expect(odd.vinylCut == .song)
+    }
+
     @Test("The tonearm lifts on its cue to move, swings across, lowers gently, and rides the groove while it plays")
     func motion() {
         let geometry = TonearmGeometry.standard

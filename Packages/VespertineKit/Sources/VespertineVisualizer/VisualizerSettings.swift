@@ -131,6 +131,18 @@ public enum VisualizerVinylCover: String, CaseIterable, Codable, Sendable, Ident
     }
 }
 
+/// Vinyl: how the record under the needle is cut, which sets where the needle is through a song.
+public enum VisualizerVinylCut: String, CaseIterable, Codable, Sendable, Identifiable {
+    /// The song playing alone on its side, as on a 12-inch single: the needle sets down at the edge at 0:00, crosses
+    /// the music as the song plays, and reaches the run-out as it ends. The record is cut for the song each time.
+    case song
+    /// The album split into the sides of an LP, each song where it would be pressed: a song late on its side starts
+    /// part of the way in, and its grooves are a narrower band of the side.
+    case albumSide
+
+    public var id: String { rawValue }
+}
+
 /// How the mirrored bars are laid out.
 public enum VisualizerMirrorLayout: String, CaseIterable, Codable, Sendable, Identifiable {
     /// Around a circle, low notes at the top, the album cover in the middle.
@@ -206,6 +218,8 @@ public struct VisualizerSettings: Codable, Sendable, Equatable {
     /// Vinyl: the model of turntable, and where it's seen from.
     public var turntable: VisualizerTurntable = .vespertine
     public var vinylView: VisualizerVinylView = .top
+    /// Vinyl: the song alone on its record (the needle from the edge at 0:00), or the album's LP sides.
+    public var vinylCut: VisualizerVinylCut = .song
     /// Full-window flashes on strong beats (club). Off by default; only on once the photosensitivity warning has been
     /// accepted, and never while Reduce Motion or Dim Flashing Lights is on.
     public var strobe = false
@@ -236,7 +250,7 @@ public struct VisualizerSettings: Codable, Sendable, Equatable {
     enum CodingKeys: String, CodingKey {
         case style, theme, sensitivity, decibelScale, bandCount, peakCaps, spectrogramSeconds, tonearm, rpm, strobe, showsTrackInfo
         case strobeWarningAccepted, scopeMode, meterKind, meterReference, mirrorLayout, particleTrails
-        case spectrumMode, clubMode, vinylCover, lightRing, turntable, vinylView
+        case spectrumMode, clubMode, vinylCover, lightRing, turntable, vinylView, vinylCut
         case vuDesign, ppmDesign
     }
 
@@ -269,6 +283,7 @@ public struct VisualizerSettings: Codable, Sendable, Equatable {
         vinylCover = (try? c.decodeIfPresent(VisualizerVinylCover.self, forKey: .vinylCover)) ?? d.vinylCover
         turntable = (try? c.decodeIfPresent(VisualizerTurntable.self, forKey: .turntable)) ?? d.turntable
         vinylView = (try? c.decodeIfPresent(VisualizerVinylView.self, forKey: .vinylView)) ?? d.vinylView
+        vinylCut = (try? c.decodeIfPresent(VisualizerVinylCut.self, forKey: .vinylCut)) ?? d.vinylCut
         self = normalized
     }
 

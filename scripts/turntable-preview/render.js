@@ -41,7 +41,7 @@ const src = fs.readFileSync(path.join(__dirname, '../vinyl-preview/prelude.glsl'
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     const u = n => gl.getUniformLocation(prog, n);
     gl.uniform2f(u('uSize'), W, H);
-    for (const k of ['cam0', 'cam1', 'cam2', 'cam3', 'deck0', 'deck1', 'deck2', 'deck3', 'misc']) gl.uniform4fv(u('u' + k[0].toUpperCase() + k.slice(1)), cfg[k]);
+    for (const k of ['cam0', 'cam1', 'cam2', 'cam3', 'deck0', 'deck1', 'deck2', 'deck3', 'misc', 'keep']) gl.uniform4fv(u('u' + k[0].toUpperCase() + k.slice(1)), cfg[k]);
     gl.uniform4fv(u('uRec0'), cfg.rec0); gl.uniform4fv(u('uRec1'), cfg.rec1); gl.uniform4fv(u('uTint'), cfg.tint);
     const gaps = new Float32Array(32); cfg.gaps.forEach((v, i) => gaps[i] = v); gl.uniform4fv(u('uGaps'), gaps);
     gl.uniform4fv(u('uArm0'), cfg.arm0); gl.uniform4fv(u('uArm1'), cfg.arm1); gl.uniform4fv(u('uArm2'), cfg.arm2); gl.uniform4fv(u('uPose'), cfg.pose); gl.uniform4fv(u('uArm3'), cfg.arm3 || [0, 0, 0, 0]);
