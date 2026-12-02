@@ -158,6 +158,28 @@ extension SavedShare {
     }
 }
 
+/// What happens to a share's index when the share is edited.
+enum SharedIndex {
+    /// A share whose server, share, folder or account changed is not the library its index was made from: the index,
+    /// its favorites and its covers go, so the share is read again as a new one is. A new name or password, or the same
+    /// address typed again, keeps it. True when the index was dropped.
+    @discardableResult
+    static func dropIfMoved(_ store: ShareStore, from old: SavedShare?, to new: SavedShare) -> Bool {
+        guard let old, !new.readsTheLibrary(of: old) else { return false }
+        store.remove()
+        return true
+    }
+}
+
+extension SavedShare {
+    /// Both read the same files with the same account (a server's name and a share's are not case sensitive).
+    func readsTheLibrary(of other: SavedShare) -> Bool {
+        func same(_ a: String, _ b: String) -> Bool { a.compare(b, options: .caseInsensitive) == .orderedSame }
+        return same(address.host, other.address.host) && address.port == other.address.port && same(address.share, other.address.share)
+            && address.folder == other.address.folder && address.user == other.address.user
+    }
+}
+
 /// What several libraries open as one say when something can't be done.
 enum LibraryWording {
     static var sayings: JoinedSayings {

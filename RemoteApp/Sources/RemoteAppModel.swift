@@ -548,6 +548,13 @@ final class RemoteAppModel {
 
     /// Keeps a share that was added or changed (its password in the Keychain, on this device only) and opens it.
     func save(_ share: SavedShare) {
+        let previous = shares.first { $0.id == share.id }
+        if let previous, !share.readsTheLibrary(of: previous) {
+            // Where the share is, or who it is read as, changed: what is open is stopped first (a scan under way would
+            // write its partial index back), and the old index goes, so the share is read again as a new one is.
+            shareMacs[share.id]?.close()
+            SharedIndex.dropIfMoved(share.store, from: previous, to: share)
+        }
         shareKeychain.upsert(share)
         shares.removeAll { $0.id == share.id }
         shares.append(share)

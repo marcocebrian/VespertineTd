@@ -62,3 +62,55 @@ import VespertineShare
         #expect(ShareCovers.shrink(Data("not a picture".utf8), to: 300) == nil)
     }
 }
+
+@MainActor
+@Suite struct SharesEdited {
+    private func store() -> ShareStore {
+        ShareStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent("share-edit-\(UUID().uuidString)", isDirectory: true))
+    }
+
+    private func share(_ typed: String, user: String = "sam", password: String = "pw", name: String = "Music Share") throws -> SavedShare {
+        SavedShare(id: "share-edit-test", name: name, address: try #require(ShareAddress(typed: typed, user: user)), password: password)
+    }
+
+    /// A share whose first scan finished: its index and favorites are on the phone.
+    private func scanned(_ store: ShareStore) {
+        var library = ShareLibrary()
+        library.scanned = Date()
+        store.save(library)
+        store.save(favorites: [1, 2])
+    }
+
+    @Test func changingASharesAddressDropsTheIndexItHad() throws {
+        let store = store()
+        defer { store.remove() }
+        scanned(store)
+        let old = try share("smb://nas.local/music")
+        #expect(SharedIndex.dropIfMoved(store, from: old, to: try share("smb://other.local/music")))
+        #expect(store.library() == nil)
+        #expect(store.favorites().isEmpty)
+    }
+
+    @Test func changingTheShareOrFolderOrAccountDropsTheIndexToo() throws {
+        let old = try share("smb://nas.local/music/Albums")
+        for changed in [try share("smb://nas.local/other/Albums"), try share("smb://nas.local/music/Live"), try share("smb://nas.local/music/Albums", user: "kim")] {
+            let store = store()
+            defer { store.remove() }
+            scanned(store)
+            #expect(SharedIndex.dropIfMoved(store, from: old, to: changed))
+            #expect(store.library() == nil)
+        }
+    }
+
+    @Test func aNewNameOrPasswordOrTheSameAddressTypedAgainKeepsTheIndex() throws {
+        let store = store()
+        defer { store.remove() }
+        scanned(store)
+        let old = try share("smb://nas.local/music")
+        #expect(!SharedIndex.dropIfMoved(store, from: old, to: try share("smb://nas.local/music", password: "new", name: "Renamed")))
+        #expect(!SharedIndex.dropIfMoved(store, from: old, to: try share("smb://NAS.local/music")))
+        #expect(!SharedIndex.dropIfMoved(store, from: nil, to: old))
+        #expect(store.library() != nil)
+        #expect(store.favorites() == [1, 2])
+    }
+}
