@@ -928,5 +928,54 @@ fragment float4 vz_mirror(VOut in [[stage_in]], constant U &u [[buffer(0)]], con
     float4 ov = overlay.sample(linearClamp, in.uv);
     return overlayOver(col + dither(px), ov);
 }
+
+// MARK: Lyrics
+// What's behind the words: the cover blurred down to its colours, in three layers that turn slowly past each other
+// like light through frosted glass, dark enough for white words to read on, a little brighter with the bass. Without a
+// cover, the theme's colours drift the same way. The app draws the words over it.
+
+constexpr sampler lyricsMirror(filter::linear, mip_filter::linear, address::mirrored_repeat);
+
+// g: drift (seconds of the slow clock), unused, unused, unused
+
+fragment float4 vz_lyrics(VOut in [[stage_in]], constant U &u [[buffer(0)]], texture2d<float> art [[texture(2)]]) {
+    float2 size = u.a.xy;
+    float2 px = in.uv * size;
+    float2 q = (px - size * 0.5) / max(size.x, size.y);   // -0.5…0.5 along the longer side
+    float t = u.g.x;
+    float glow = u.b.x * u.e.w;
+    float3 col;
+    if (u.e.y > 0.5) {
+        // A version of the cover a few pixels across: only its colours are left.
+        float lod = max(0.0, float(art.get_num_mip_levels()) - 4.0);
+        float3 sum = float3(0);
+        float total = 0;
+        for (int i = 0; i < 3; i++) {
+            float fi = float(i);
+            float a = (i == 1 ? -1.0 : 1.0) * t * (0.045 + 0.02 * fi) + fi * 2.1;
+            float2x2 turn = float2x2(cos(a), sin(a), -sin(a), cos(a));
+            float2 centre = 0.22 * float2(sin(t * 0.031 + fi * 1.7), cos(t * 0.023 + fi * 2.3));
+            float2 auv = turn * (q - centre) * (0.9 + 0.3 * fi) + 0.5;
+            float3 layer = art.sample(lyricsMirror, auv, level(lod + 0.5 * fi)).rgb;
+            // Each layer shows most in a broad patch of its own that wanders with it.
+            float w = 0.35 + noise(q * 1.6 + float2(fi * 5.3 + t * 0.02, fi * 3.1 - t * 0.017));
+            sum += layer * w;
+            total += w;
+        }
+        col = sum / total;
+        // Blurring greys a cover's colours; some of their strength is given back.
+        float grey = dot(col, float3(0.2126, 0.7152, 0.0722));
+        col = max(float3(0), mix(float3(grey), col, 1.45));
+        // Bright covers are brought down further than dark ones, so the words read on either.
+        col *= 0.62 / (1.0 + 1.2 * grey);
+    } else {
+        float n1 = noise(q * 2.4 + float2(t * 0.05, -t * 0.04));
+        float n2 = noise(q * 3.3 - float2(t * 0.03, t * 0.06) + 7.0);
+        col = mix(ramp(u, 0.1 + 0.45 * n1), ramp(u, 0.55 + 0.3 * n2), n2 * n2) * 0.42;
+    }
+    col *= 1.0 + 0.14 * glow;
+    col *= 1.0 - 0.9 * dot(q, q);   // darker towards the corners
+    return float4(col + dither(px), 1);
+}
 """#
 }

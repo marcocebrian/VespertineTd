@@ -304,6 +304,8 @@ struct PlaybackSettings: View {
                 Toggle("Show lyrics in Now Playing", isOn: $s.showLyrics)
                 Text("Shows the lyrics saved in the song’s file, or in a .lrc file with the same name next to it, under the song in Now Playing. Synced lyrics follow the song: click a line to play from there.")
                     .font(.caption).foregroundStyle(.secondary)
+                Text("A song without lyrics takes no room. The visualizer’s Lyrics style shows them full size, and shows the cover for a song without them.")
+                    .font(.caption).foregroundStyle(.secondary)
             }
             Section("ReplayGain") {
                 Picker("Mode", selection: $s.replayGain) { ForEach(ReplayGainMode.allCases) { Text($0.label).tag($0) } }

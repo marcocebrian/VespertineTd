@@ -24,6 +24,25 @@ public enum VisualizerStyle: String, CaseIterable, Codable, Sendable, Identifiab
     case particles
     /// The bar spectrum mirrored: around a circle, or up and down from a line across the middle.
     case mirrored
+    /// The song's words, big, over its cover's colours: synced lines follow the song. A song without lyrics shows its
+    /// cover and title instead. The window's app draws the words; the renderer draws what's behind them.
+    case lyrics
+
+    public var id: String { rawValue }
+}
+
+/// How big the Lyrics style sets the words.
+public enum VisualizerLyricsSize: String, CaseIterable, Codable, Sendable, Identifiable {
+    case small, medium, large
+
+    /// The words' size against the standard one.
+    public var scale: Double {
+        switch self {
+        case .small: 0.8
+        case .medium: 1
+        case .large: 1.25
+        }
+    }
 
     public var id: String { rawValue }
 }
@@ -238,6 +257,8 @@ public struct VisualizerSettings: Codable, Sendable, Equatable {
     public var particleTrails = true
     /// The song's title and artist in a corner of the window.
     public var showsTrackInfo = true
+    /// Lyrics: how big the words are.
+    public var lyricsSize: VisualizerLyricsSize = .medium
 
     public static let bandCounts = [32, 48, 64, 96, 128]
     public static let sensitivityRange = 0.25...4.0
@@ -251,7 +272,7 @@ public struct VisualizerSettings: Codable, Sendable, Equatable {
         case style, theme, sensitivity, decibelScale, bandCount, peakCaps, spectrogramSeconds, tonearm, rpm, strobe, showsTrackInfo
         case strobeWarningAccepted, scopeMode, meterKind, meterReference, mirrorLayout, particleTrails
         case spectrumMode, clubMode, vinylCover, lightRing, turntable, vinylView, vinylCut
-        case vuDesign, ppmDesign
+        case vuDesign, ppmDesign, lyricsSize
     }
 
     public init(from decoder: Decoder) throws {
@@ -284,6 +305,7 @@ public struct VisualizerSettings: Codable, Sendable, Equatable {
         turntable = (try? c.decodeIfPresent(VisualizerTurntable.self, forKey: .turntable)) ?? d.turntable
         vinylView = (try? c.decodeIfPresent(VisualizerVinylView.self, forKey: .vinylView)) ?? d.vinylView
         vinylCut = (try? c.decodeIfPresent(VisualizerVinylCut.self, forKey: .vinylCut)) ?? d.vinylCut
+        lyricsSize = (try? c.decodeIfPresent(VisualizerLyricsSize.self, forKey: .lyricsSize)) ?? d.lyricsSize
         self = normalized
     }
 

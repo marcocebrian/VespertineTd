@@ -74,6 +74,22 @@ struct VisualizerSettingsTests {
         #expect(VisualizerSettings.load(from: d) == s)
     }
 
+    @Test("The Lyrics style and its word size come back; an unknown size is the standard one")
+    func lyrics() {
+        let d = defaults()
+        var s = VisualizerSettings()
+        #expect(s.lyricsSize == .medium)
+        s.style = .lyrics
+        s.lyricsSize = .large
+        s.save(to: d)
+        #expect(VisualizerSettings.load(from: d) == s)
+        d.set(#"{"style":"lyrics","lyricsSize":"huge"}"#.data(using: .utf8), forKey: VisualizerSettings.defaultsKey)
+        let read = VisualizerSettings.load(from: d)
+        #expect(read.style == .lyrics)
+        #expect(read.lyricsSize == .medium)
+        #expect(VisualizerLyricsSize.allCases.map(\.scale) == VisualizerLyricsSize.allCases.map(\.scale).sorted())
+    }
+
     @Test("Missing, unknown and out-of-range values fall back or are pulled into range")
     func lenient() throws {
         let d = defaults()

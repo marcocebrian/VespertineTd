@@ -80799,6 +80799,275 @@
         }
       }
     },
+    "A song without lyrics takes no room. The visualizer’s Lyrics style shows them full size, and shows the cover for a song without them.": {
+      "comment": "Settings > Playback > Lyrics, under the switch: a song without lyrics leaves no empty space in Now Playing; the visualizer window's Lyrics style shows lyrics big, and the album cover for a song that has none.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ግጥም የሌለው ዘፈን ቦታ አይወስድም። የምስላዊ ማሳያው የግጥም ዘይቤ ግጥሞቹን በሙሉ መጠን ያሳያል፣ ግጥም ለሌለው ዘፈን ደግሞ ሽፋኑን ያሳያል።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تشغل الأغنية التي ليس لها كلمات أي مساحة. يعرض نمط «كلمات الأغنية» في المؤثرات المرئية الكلمات بالحجم الكامل، ويعرض الغلاف للأغنية التي ليس لها كلمات."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গানের কথা নেই এমন গান কোনো জায়গা নেয় না। ভিজ্যুয়ালাইজারের গানের কথা স্টাইল কথাগুলো পূর্ণ আকারে দেখায়, আর কথা নেই এমন গানের জন্য কভার দেখায়।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skladba bez textu nezabírá žádné místo. Styl Text ve vizualizéru zobrazí text v plné velikosti a u skladby bez textu zobrazí obal."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En sang uden sangtekst fylder ingenting. Visualiseringens Sangtekst-stil viser teksten i fuld størrelse og viser omslaget for en sang uden tekst."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Song ohne Liedtext nimmt keinen Platz ein. Der Visualizer-Stil „Liedtext“ zeigt ihn in voller Größe und bei einem Song ohne Liedtext das Cover."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ένα τραγούδι χωρίς στίχους δεν πιάνει χώρο. Το στυλ Στίχοι του οπτικοποιητή δείχνει τους στίχους σε πλήρες μέγεθος και, για τραγούδι χωρίς στίχους, το εξώφυλλο."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una canción sin letra no ocupa espacio. El estilo Letra del visualizador la muestra a tamaño completo y, para una canción sin letra, muestra la portada."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آهنگی که متن ندارد جایی نمی‌گیرد. سبک «متن ترانه» در نمایشگر تصویری متن را در اندازهٔ کامل نشان می‌دهد و برای آهنگ بدون متن، جلد را نشان می‌دهد."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kappale ilman sanoituksia ei vie tilaa. Visualisoijan Sanoitukset-tyyli näyttää sanat täysikokoisina ja kappaleelle ilman sanoja kansikuvan."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walang espasyong kinukuha ang kantang walang lyrics. Ipinapakita ng Lyrics na estilo ng visualizer ang lyrics sa buong laki, at ang cover para sa kantang walang lyrics."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un morceau sans paroles ne prend aucune place. Le style Paroles du visualiseur les affiche en grand, et affiche la pochette pour un morceau qui n’en a pas."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ગીતના શબ્દો વગરનું ગીત કોઈ જગ્યા લેતું નથી. વિઝ્યુઅલાઇઝરની ગીતના શબ્દો શૈલી શબ્દોને પૂર્ણ કદમાં બતાવે છે, અને શબ્દો વગરના ગીત માટે કવર બતાવે છે."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waƙar da ba ta da kalmomi ba ta ɗaukar wuri. Salon Kalmomin waƙa na mai nuna sauti yana nuna kalmomin cikin cikakken girma, kuma yana nuna bangon kundi ga waƙar da ba ta da su."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיר בלי מילים לא תופס מקום. סגנון המילים של הוויזואלייזר מציג אותן בגודל מלא, ומציג את העטיפה לשיר שאין לו מילים."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिना बोल वाला गीत कोई जगह नहीं लेता। विज़ुअलाइज़र की बोल शैली बोल पूरे आकार में दिखाती है, और बिना बोल वाले गीत के लिए कवर दिखाती है।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A dalszöveg nélküli dal nem foglal helyet. A vizualizáló Dalszöveg stílusa teljes méretben mutatja a szöveget, dalszöveg nélküli dalnál pedig a borítót."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagu tanpa lirik tidak memakan tempat. Gaya Lirik pada visualizer menampilkan lirik dalam ukuran penuh, dan menampilkan sampul untuk lagu tanpa lirik."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un brano senza testo non occupa spazio. Lo stile Testo del visualizzatore lo mostra a grandezza piena e, per un brano senza testo, mostra la copertina."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌詞のない曲ではスペースを取りません。ビジュアライザの「歌詞」スタイルは歌詞を大きく表示し、歌詞のない曲ではジャケットを表示します。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಸಾಹಿತ್ಯವಿಲ್ಲದ ಹಾಡು ಯಾವುದೇ ಜಾಗ ತೆಗೆದುಕೊಳ್ಳುವುದಿಲ್ಲ. ದೃಶ್ಯೀಕರಣದ ಸಾಹಿತ್ಯ ಶೈಲಿ ಸಾಹಿತ್ಯವನ್ನು ಪೂರ್ಣ ಗಾತ್ರದಲ್ಲಿ ತೋರಿಸುತ್ತದೆ, ಮತ್ತು ಸಾಹಿತ್ಯವಿಲ್ಲದ ಹಾಡಿಗೆ ಕವರ್ ತೋರಿಸುತ್ತದೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가사가 없는 노래는 공간을 차지하지 않습니다. 비주얼라이저의 가사 스타일은 가사를 크게 보여 주고, 가사가 없는 노래는 앨범 커버를 보여 줍니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "വരികളില്ലാത്ത പാട്ട് സ്ഥലം എടുക്കില്ല. വിഷ്വലൈസറിന്റെ വരികൾ ശൈലി വരികൾ പൂർണ്ണ വലുപ്പത്തിൽ കാണിക്കുന്നു, വരികളില്ലാത്ത പാട്ടിന് കവർ കാണിക്കുന്നു."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गीत नसलेले गाणे कोणतीही जागा घेत नाही. व्हिज्युअलायझरची गीत शैली गीत पूर्ण आकारात दाखवते, आणि गीत नसलेल्या गाण्यासाठी कव्हर दाखवते."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagu tanpa lirik tidak mengambil ruang. Gaya Lirik pemvisual menunjukkan lirik dalam saiz penuh, dan menunjukkan kulit album untuk lagu tanpa lirik."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En sang uten sangtekst tar ingen plass. Visualiseringens Sangtekst-stil viser teksten i full størrelse, og viser omslaget for en sang uten tekst."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een nummer zonder songtekst neemt geen ruimte in. De stijl Songtekst van de visualizer toont de tekst op volle grootte, en de hoes voor een nummer zonder tekst."
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬੋਲਾਂ ਤੋਂ ਬਿਨਾਂ ਗੀਤ ਕੋਈ ਥਾਂ ਨਹੀਂ ਲੈਂਦਾ। ਵਿਜ਼ੂਅਲਾਈਜ਼ਰ ਦੀ ਬੋਲ ਸ਼ੈਲੀ ਬੋਲਾਂ ਨੂੰ ਪੂਰੇ ਆਕਾਰ ਵਿੱਚ ਦਿਖਾਉਂਦੀ ਹੈ, ਅਤੇ ਬੋਲਾਂ ਤੋਂ ਬਿਨਾਂ ਗੀਤ ਲਈ ਕਵਰ ਦਿਖਾਉਂਦੀ ਹੈ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utwór bez tekstu nie zajmuje miejsca. Styl Tekst w wizualizatorze pokazuje tekst w pełnym rozmiarze, a dla utworu bez tekstu pokazuje okładkę."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma música sem letra não ocupa espaço. O estilo Letra do visualizador mostra a letra em tamanho grande e, para uma música sem letra, mostra a capa."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma música sem letra não ocupa espaço. O estilo Letra do visualizador mostra a letra em tamanho grande e, para uma música sem letra, mostra a capa."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O melodie fără versuri nu ocupă spațiu. Stilul Versuri al vizualizatorului le arată la dimensiune completă, iar pentru o melodie fără versuri arată coperta."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En låt utan sångtext tar ingen plats. Visualiserarens Sångtext-stil visar texten i full storlek och visar omslaget för en låt utan text."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wimbo usio na maneno hauchukui nafasi. Mtindo wa Maneno ya wimbo wa kionyeshi huonyesha maneno kwa ukubwa kamili, na huonyesha jalada kwa wimbo usio na maneno."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பாடல் வரிகள் இல்லாத பாடல் இடம் எடுக்காது. காட்சிப்படுத்தியின் பாடல் வரிகள் பாணி வரிகளை முழு அளவில் காட்டுகிறது, வரிகள் இல்லாத பாடலுக்கு அட்டையைக் காட்டுகிறது."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సాహిత్యం లేని పాట ఏ స్థలాన్నీ తీసుకోదు. విజువలైజర్ యొక్క పాట సాహిత్యం శైలి సాహిత్యాన్ని పూర్తి పరిమాణంలో చూపుతుంది, సాహిత్యం లేని పాటకు కవర్‌ను చూపుతుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เพลงที่ไม่มีเนื้อเพลงจะไม่กินพื้นที่ รูปแบบเนื้อเพลงของภาพเคลื่อนไหวตามเสียงแสดงเนื้อเพลงขนาดเต็ม และแสดงปกอัลบั้มสำหรับเพลงที่ไม่มีเนื้อเพลง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sözü olmayan bir şarkı yer kaplamaz. Görselleştiricinin Şarkı Sözleri stili sözleri tam boyutta gösterir, sözü olmayan bir şarkı için de kapağı gösterir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пісня без тексту не займає місця. Стиль «Текст пісні» у візуалізаторі показує текст на повний розмір, а для пісні без тексту показує обкладинку."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بغیر بول والا گانا کوئی جگہ نہیں لیتا۔ بصری نمائش کا بول انداز بولوں کو پورے سائز میں دکھاتا ہے، اور بغیر بول والے گانے کے لیے کور دکھاتا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bài hát không có lời sẽ không chiếm chỗ. Kiểu Lời bài hát của trình hiển thị hiện lời ở cỡ lớn, và hiện ảnh bìa cho bài hát không có lời."
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有歌詞的歌曲不會佔用空間。視覺效果的「歌詞」樣式會以全尺寸顯示歌詞，沒有歌詞的歌曲則顯示封面。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有歌词的歌曲不会占用空间。可视化的“歌词”样式会以完整大小显示歌词，没有歌词的歌曲则显示封面。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有歌詞的歌曲不會佔用空間。視覺效果的「歌詞」樣式會以完整大小顯示歌詞，沒有歌詞的歌曲則顯示封面。"
+          }
+        }
+      }
+    },
     "A speaker is at the listener's seat.": {
       "localizations": {
         "am": {
@@ -138878,6 +139147,275 @@
         }
       }
     },
+    "Large": {
+      "comment": "Visualizer Lyrics option: the size of the words.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ትልቅ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كبير"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বড়"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velký"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stor"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groß"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μεγάλο"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grande"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بزرگ"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suuri"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Malaki"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grande"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મોટું"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Babba"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גדול"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बड़ा"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagy"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Besar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grande"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ದೊಡ್ಡದು"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "크게"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "വലുത്"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मोठा"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Besar"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stor"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groot"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਵੱਡਾ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duży"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grande"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grande"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mare"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stor"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kubwa"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பெரியது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పెద్దది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใหญ่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Büyük"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Великий"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بڑا"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lớn"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大"
+          }
+        }
+      }
+    },
     "Last Played": {
       "localizations": {
         "am": {
@@ -139410,6 +139948,275 @@
           "stringUnit": {
             "state": "translated",
             "value": "上次略過"
+          }
+        }
+      }
+    },
+    "Medium": {
+      "comment": "Visualizer Lyrics option: the size of the words.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "መካከለኛ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوسط"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মাঝারি"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Střední"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mellem"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittel"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μεσαίο"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mediano"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوسط"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keskikokoinen"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katamtaman"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મધ્યમ"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matsakaici"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בינוני"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मध्यम"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Közepes"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sedang"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಮಧ್ಯಮ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보통"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഇടത്തരം"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मध्यम"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sederhana"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Middels"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Middel"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਦਰਮਿਆਨਾ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Średni"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Médio"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Médio"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mediu"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mellan"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wastani"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "நடுத்தரம்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మధ్యస్థం"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กลาง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orta"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Середній"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "درمیانہ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vừa"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中"
           }
         }
       }
@@ -141028,6 +141835,275 @@
         }
       }
     },
+    "Show in Visualizer": {
+      "comment": "Tooltip of the button beside the lyrics in Now Playing: shows the same lyrics full size in the visualizer window.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "በምስላዊ ማሳያ አሳይ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار في المؤثرات المرئية"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ভিজ্যুয়ালাইজারে দেখান"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazit ve vizualizéru"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis i visualisering"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Visualizer zeigen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εμφάνιση στον οπτικοποιητή"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar en el visualizador"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نمایش در نمایشگر تصویری"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytä visualisoijassa"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ipakita sa Visualizer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher dans le visualiseur"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વિઝ્યુઅલાઇઝરમાં બતાવો"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuna a mai nuna sauti"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגה בוויזואלייזר"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विज़ुअलाइज़र में दिखाएँ"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Megjelenítés a vizualizálóban"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan di Visualizer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra nel visualizzatore"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ビジュアライザで表示"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ದೃಶ್ಯೀಕರಣದಲ್ಲಿ ತೋರಿಸಿ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "비주얼라이저에서 보기"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "വിഷ്വലൈസറിൽ കാണിക്കുക"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "व्हिज्युअलायझरमध्ये दाखवा"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunjukkan dalam Pemvisual"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis i visualisering"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toon in visualizer"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਵਿਜ਼ੂਅਲਾਈਜ਼ਰ ਵਿੱਚ ਦਿਖਾਓ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż w wizualizatorze"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar no visualizador"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar no visualizador"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afișează în vizualizator"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visa i visualiseraren"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onyesha kwenye kionyeshi"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "காட்சிப்படுத்தியில் காட்டு"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "విజువలైజర్‌లో చూపు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงในภาพเคลื่อนไหวตามเสียง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görselleştiricide göster"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показати у візуалізаторі"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بصری نمائش میں دکھائیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiện trong trình hiển thị"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在視覺效果中顯示"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在可视化中显示"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在視覺效果中顯示"
+          }
+        }
+      }
+    },
     "Skips": {
       "localizations": {
         "am": {
@@ -141830,6 +142906,275 @@
           "stringUnit": {
             "state": "translated",
             "value": "減速"
+          }
+        }
+      }
+    },
+    "Small": {
+      "comment": "Visualizer Lyrics option: the size of the words.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ትንሽ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صغير"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ছোট"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Malý"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lille"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klein"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μικρό"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pequeño"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کوچک"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pieni"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maliit"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Petite"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "નાનું"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ƙarami"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטן"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "छोटा"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kicsi"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kecil"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piccolo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಚಿಕ್ಕದು"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작게"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ചെറുത്"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लहान"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kecil"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liten"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klein"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਛੋਟਾ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mały"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pequeno"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pequeno"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mic"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liten"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ndogo"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "சிறியது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "చిన్నది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เล็ก"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Küçük"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Малий"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "چھوٹا"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhỏ"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小"
           }
         }
       }

@@ -21,6 +21,7 @@ extension VisualizerStyle {
         case .meters: String(localized: "Meters", comment: "Visualizer style: a pair of analogue VU or PPM meters with needles.")
         case .particles: String(localized: "Particles", comment: "Visualizer style: a field of particles moving with the music.")
         case .mirrored: String(localized: "Mirrored", comment: "Visualizer style: the bar spectrum mirrored, around a circle or across a line.")
+        case .lyrics: String(localized: "Lyrics")
         }
     }
 }
@@ -248,6 +249,11 @@ struct VisualizerWindow: View {
                     .font(Typeface.ui(13)).foregroundStyle(Palette.text2)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+            // Lyrics: the renderer draws the cover's colours; the words go over them.
+            if model.settings.visualizer.style == .lyrics {
+                LyricsStage(settings: model.settings.visualizer)
+                    .transition(.opacity)
+            }
             if controlsShown {
                 VisualizerControls(settings: $settings.visualizer, askingStrobe: $askingStrobe, fullScreen: fullScreen,
                                    reduceMotion: reduceMotion, dimFlashing: dimFlashing) {
@@ -460,6 +466,10 @@ struct VisualizerControls: View {
             Picker("Reference Level", selection: $settings.meterReference) {
                 Text("Automatic").tag(Double?.none)
                 ForEach(VisualizerSettings.meterReferences, id: \.self) { Text("\(String(Int($0))) dBFS").tag(Double?.some($0)) }
+            }
+        case .lyrics:
+            Picker("Size", selection: $settings.lyricsSize) {
+                ForEach(VisualizerLyricsSize.allCases) { Text($0.label).tag($0) }
             }
         case .particles:
             Toggle("Trails", isOn: $settings.particleTrails)

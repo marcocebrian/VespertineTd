@@ -98,7 +98,8 @@ enum VisualizerOverlay {
             break
         }
 
-        guard settings.showsTrackInfo, let title = scene.title, !title.isEmpty else { return }
+        // Lyrics: the window's own view shows the song's title beside its words.
+        guard settings.showsTrackInfo, settings.style != .lyrics, let title = scene.title, !title.isEmpty else { return }
         let shadow = NSShadow()
         shadow.shadowColor = NSColor.black.withAlphaComponent(0.6)
         shadow.shadowBlurRadius = 6

@@ -204,6 +204,8 @@ final class AppModel {
     let analysis: AnalysisQueue
     let loopback: LoopbackTest
     let visualizer: VisualizerModel
+    /// The lyrics of the song playing, for Now Playing and the Lyrics visualizer.
+    let nowPlayingLyrics = NowPlayingLyrics()
     /// DoP auto-setup: the hint, the one-tap test and the DAC list's refresh.
     let dopSetup: DoPSetupModel
     /// The phone remote's server (off until Settings › Remote turns it on).

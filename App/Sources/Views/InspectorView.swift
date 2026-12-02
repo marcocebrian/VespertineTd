@@ -45,7 +45,8 @@ struct NowPlayingPanel: View {
         GeometryReader { geo in
         // The cover gives way so the title, badges and signal path fit the panel without scrolling
         // (about 560 pt of them, and the lyrics when they're shown); on a tall window it grows back to the full width.
-        let lyricsRoom = model.settings.showLyrics && player.current != nil ? LyricsPanel.height + 46 : 0
+        let lyrics = player.current.flatMap { model.nowPlayingLyrics.lyrics(for: $0.track) }
+        let lyricsRoom = model.settings.showLyrics && lyrics != nil ? LyricsPanel.height + 46 : 0
         let artSide = min(geo.size.width - 40, max(160, geo.size.height - 560 - lyricsRoom))
         ScrollViewReader { scroller in
         ScrollView {
@@ -58,7 +59,8 @@ struct NowPlayingPanel: View {
                         if let i = player.currentIndex {
                             Text("\(i + 1) OF \(player.queue.count)").font(Typeface.ui(10.5, weight: .semibold)).letterSpacing(0.9).foregroundStyle(Palette.text3)
                         }
-                        LyricsButton()
+                        // Only a song with lyrics has the button (View > Show Lyrics is always there).
+                        if lyrics != nil { LyricsButton() }
                     }
                     ArtworkView(key: model.artworkKey(track), size: 600, cornerRadius: 8)
                         .frame(width: artSide, height: artSide)
@@ -86,8 +88,8 @@ struct NowPlayingPanel: View {
                     if let mark = track.formatMark {
                         FormatMarkView(mark: mark).padding(.top, 14)
                     }
-                    if model.settings.showLyrics {
-                        LyricsPanel(track: track).id(track.location).padding(.top, 18)
+                    if model.settings.showLyrics, let lyrics {
+                        LyricsPanel(lyrics: lyrics).id(track.location).padding(.top, 18)
                     }
 
                     if let path = player.signalPath {
@@ -157,6 +159,7 @@ struct NowPlayingPanel: View {
                 .blur(radius: 20)
                 .allowsHitTesting(false)
         }
+        .readsNowPlayingLyrics(model)
         .task(id: model.artworkKey(player.current?.track)) {
             if let key = model.artworkKey(player.current?.track), let c = await ArtworkCache.shared.averageColor(key) {
                 withAnimation(.easeInOut(duration: 0.8)) { glow = c }

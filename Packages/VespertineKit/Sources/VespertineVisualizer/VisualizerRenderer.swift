@@ -180,6 +180,9 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
     // Motion
     private var lastDraw: CFTimeInterval = 0
     private var recordAngle: Double = 0
+    /// Lyrics: how far the cover's colours behind the words have drifted, in seconds of a slow clock that runs at a
+    /// third of its pace while the music is paused and stands still with Reduce Motion.
+    private var lyricsDrift: Double = 0
     private var platterSpeed: Double = 0
     /// The tonearm (Vinyl): its geometry and looks (a model of turntable sets them), and its motion.
     public var tonearmGeometry = TonearmGeometry.standard
@@ -231,7 +234,7 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
             guard let vertex = library.makeFunction(name: "vz_vertex") else { return nil }
             let names: [VisualizerStyle: String] = [.bars: "vz_bars", .spectrogram: "vz_spectrogram", .vinyl: "vz_vinyl", .club: "vz_club",
                                                     .scope: "vz_scope", .meters: "vz_meters", .particles: "vz_particles",
-                                                    .mirrored: "vz_mirror"]
+                                                    .mirrored: "vz_mirror", .lyrics: "vz_lyrics"]
             func specialized(_ name: String, smooth: Bool) throws -> MTLFunction {
                 let constants = MTLFunctionConstantValues()
                 var on = smooth
@@ -511,6 +514,8 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
                 v.pose.w = 1
                 vinyl = v
             }
+        case .lyrics:
+            u.g = SIMD4(Float(lyricsDrift), 0, 0, 0)
         case .club where settings.clubMode == .waves:
             // The ripples grow with the mids and with the beat's punch; with Reduce Motion they're half the size.
             let amp = (0.03 + 0.09 * frame.mid * signal + 0.07 * Float(max(0, club.punch))) * (reduceMotion ? 0.5 : 1)
@@ -656,6 +661,9 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
         platterSpeed += (target - platterSpeed) * Double(VisualizerAnalyzer.coefficient(dt, target > platterSpeed ? 0.35 : 0.8))
         if platterSpeed < 0.002 && target == 0 { platterSpeed = 0 }
         recordAngle = (recordAngle + platterSpeed * settings.rpm / 60 * 2 * .pi * dt).truncatingRemainder(dividingBy: 2 * .pi)
+        if settings.style == .lyrics && !reduceMotion {
+            lyricsDrift = (lyricsDrift + dt * (0.35 + 0.65 * min(platterSpeed, 1))).truncatingRemainder(dividingBy: 100_000)
+        }
         // The tonearm: where the song is on its side of the record, give or take the record's sway on a spindle hole
         // a hair too big; down while it plays, lifted on its cue while paused or on its way.
         side = scene.side ?? .whole
