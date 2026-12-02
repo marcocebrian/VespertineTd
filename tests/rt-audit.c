@@ -1066,7 +1066,9 @@ static void test_concurrent_speed(void) {
     assert(!started); (void)started;
     float in[2 * 512], out[2 * 512];
     uint64_t n = 0;
-    for (int round = 0; round < 20000; round++) {
+    // 4000 slices (about 46 s of music at 44.1 kHz) cross every speed and discard many times over. 20000 made the
+    // ThreadSanitizer run outlast the watchdog on GitHub's 3-core Macs (the sinc is ~10x slower under TSan).
+    for (int round = 0; round < 4000; round++) {
         for (int f = 0; f < 512; f++, n++) { in[2 * f] = (float)(0.5 * sin(0.03 * (double)n)); in[2 * f + 1] = -in[2 * f]; }
         while (nrt_ring_writable(ring) < 512) nrt_context_render_interleaved(speed_ctx, out, 512, 2);
         nrt_ring_write(ring, in, 512);

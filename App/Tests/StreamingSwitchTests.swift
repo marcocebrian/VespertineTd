@@ -395,6 +395,8 @@ struct StreamingSwitchTests {
         app.setOn(true, id)
         let failure = await app.signIn(id, name: "", request: ProviderSignIn(server: "http://127.0.0.1:\(port)", user: "listener", secret: .password(password)))
         #expect(failure == nil)
+        // The library lists a new account a moment after the database has it.
+        #expect(await until { !app.accounts(id).isEmpty })
         let account = try #require(app.accounts(id).first)
         #expect(await until { !app.state(account).syncing && app.state(account).lastSync != nil })
         #expect(!server.requests.isEmpty)
