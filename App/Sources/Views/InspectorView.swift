@@ -44,8 +44,9 @@ struct NowPlayingPanel: View {
         let player = model.player
         GeometryReader { geo in
         // The cover gives way so the title, badges and signal path fit the panel without scrolling
-        // (about 560 pt of them); on a tall window it grows back to the full width.
-        let artSide = min(geo.size.width - 40, max(160, geo.size.height - 560))
+        // (about 560 pt of them, and the lyrics when they're shown); on a tall window it grows back to the full width.
+        let lyricsRoom = model.settings.showLyrics && player.current != nil ? LyricsPanel.height + 46 : 0
+        let artSide = min(geo.size.width - 40, max(160, geo.size.height - 560 - lyricsRoom))
         ScrollViewReader { scroller in
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
@@ -57,6 +58,7 @@ struct NowPlayingPanel: View {
                         if let i = player.currentIndex {
                             Text("\(i + 1) OF \(player.queue.count)").font(Typeface.ui(10.5, weight: .semibold)).letterSpacing(0.9).foregroundStyle(Palette.text3)
                         }
+                        LyricsButton()
                     }
                     ArtworkView(key: model.artworkKey(track), size: 600, cornerRadius: 8)
                         .frame(width: artSide, height: artSide)
@@ -83,6 +85,9 @@ struct NowPlayingPanel: View {
                     }
                     if let mark = track.formatMark {
                         FormatMarkView(mark: mark).padding(.top, 14)
+                    }
+                    if model.settings.showLyrics {
+                        LyricsPanel(track: track).id(track.location).padding(.top, 18)
                     }
 
                     if let path = player.signalPath {

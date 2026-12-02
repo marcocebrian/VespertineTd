@@ -679387,6 +679387,2158 @@
           }
         }
       }
+    },
+    "Hide Lyrics": {
+      "comment": "View menu item: hides the lyrics shown in the Inspector's Now Playing.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ግጥሙን ደብቅ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إخفاء كلمات الأغنية"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গানের কথা লুকান"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skrýt text písně"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skjul sangtekst"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liedtext ausblenden"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Απόκρυψη στίχων"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar letra"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پنهان کردن متن ترانه"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kätke sanoitukset"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Itago ang Lyrics"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer les paroles"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ગીતના શબ્દો છુપાવો"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ɓoye Kalmomin Waƙa"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסתר מילים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बोल छिपाएँ"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalszöveg elrejtése"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sembunyikan Lirik"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nascondi testo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌詞を隠す"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಸಾಹಿತ್ಯ ಮರೆಮಾಡಿ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가사 가리기"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "വരികൾ മറയ്ക്കുക"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गीत लपवा"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sembunyikan Lirik"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skjul sangtekst"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verberg songtekst"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬੋਲ ਲੁਕਾਓ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukryj tekst"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar Letra"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar letra"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ascunde versurile"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Göm sångtext"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ficha Maneno ya Wimbo"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பாடல் வரிகளை மறை"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సాహిత్యం దాచు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ซ่อนเนื้อเพลง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şarkı Sözlerini Gizle"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сховати текст пісні"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بول چھپائیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ẩn lời bài hát"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隱藏歌詞"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏歌词"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隱藏歌詞"
+          }
+        }
+      }
+    },
+    "Lyrics (⌥⌘L)": {
+      "comment": "Tooltip of the lyrics button beside \"Now Playing\" in the Inspector, with its keyboard shortcut.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ግጥም (⌥⌘L)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كلمات الأغنية (⌥⌘L)"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গানের কথা (⌥⌘L)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text písně (⌥⌘L)"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sangtekst (⌥⌘L)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liedtext (⌥⌘L)"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Στίχοι (⌥⌘L)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letra (⌥⌘L)"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متن ترانه (⌥⌘L)"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sanoitukset (⌥⌘L)"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyrics (⌥⌘L)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paroles (⌥⌘L)"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ગીતના શબ્દો (⌥⌘L)"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalmomin waƙa (⌥⌘L)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מילים (⌥⌘L)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बोल (⌥⌘L)"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalszöveg (⌥⌘L)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lirik (⌥⌘L)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testo (⌥⌘L)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌詞（⌥⌘L）"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಸಾಹಿತ್ಯ (⌥⌘L)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가사(⌥⌘L)"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "വരികൾ (⌥⌘L)"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गीत (⌥⌘L)"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lirik (⌥⌘L)"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sangtekst (⌥⌘L)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Songtekst (⌥⌘L)"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬੋਲ (⌥⌘L)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekst (⌥⌘L)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letra (⌥⌘L)"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letra (⌥⌘L)"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versuri (⌥⌘L)"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sångtext (⌥⌘L)"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maneno ya wimbo (⌥⌘L)"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பாடல் வரிகள் (⌥⌘L)"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పాట సాహిత్యం (⌥⌘L)"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เนื้อเพลง (⌥⌘L)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şarkı Sözleri (⌥⌘L)"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Текст пісні (⌥⌘L)"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بول (⌥⌘L)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời bài hát (⌥⌘L)"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌詞（⌥⌘L）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌词（⌥⌘L）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌詞（⌥⌘L）"
+          }
+        }
+      }
+    },
+    "Lyrics come from the song’s file, or from a .lrc file with the same name next to it.": {
+      "comment": "Inspector › Now Playing › Lyrics: under \"No lyrics for this song\", where lyrics are read from. Keep \".lrc\" as it is.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ግጥም ከዘፈኑ ፋይል፣ ወይም ከጎኑ ካለ ተመሳሳይ ስም ያለው .lrc ፋይል ይመጣል።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تأتي كلمات الأغنية من ملف الأغنية، أو من ملف .lrc يحمل الاسم نفسه بجانبه."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গানের কথা আসে গানের ফাইল থেকে, অথবা পাশে থাকা একই নামের .lrc ফাইল থেকে।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text písně se bere ze souboru skladby nebo ze souboru .lrc se stejným názvem vedle něj."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sangtekster kommer fra sangens fil eller fra en .lrc-fil med samme navn ved siden af den."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liedtexte stammen aus der Datei des Titels oder aus einer gleichnamigen .lrc-Datei daneben."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι στίχοι προέρχονται από το αρχείο του τραγουδιού ή από ένα αρχείο .lrc με το ίδιο όνομα δίπλα του."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La letra viene del archivo de la canción o de un archivo .lrc con el mismo nombre junto a él."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متن ترانه از فایل آهنگ، یا از یک فایل .lrc هم‌نام در کنار آن، می‌آید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sanoitukset tulevat kappaleen tiedostosta tai sen vieressä olevasta samannimisestä .lrc-tiedostosta."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nanggagaling ang lyrics sa file ng kanta, o sa isang .lrc file na may parehong pangalan sa tabi nito."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les paroles proviennent du fichier du morceau, ou d’un fichier .lrc du même nom placé à côté."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ગીતના શબ્દો ગીતની ફાઇલમાંથી, અથવા તેની બાજુમાં એ જ નામની .lrc ફાઇલમાંથી આવે છે."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalmomin waƙa suna fitowa daga fayil ɗin waƙar, ko daga fayil ɗin .lrc mai suna iri ɗaya a gefensa."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המילים מגיעות מקובץ השיר, או מקובץ .lrc באותו שם שלצידו."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बोल गाने की फ़ाइल से, या उसके पास उसी नाम की .lrc फ़ाइल से आते हैं।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A dalszöveg a dal fájljából vagy a mellette lévő, azonos nevű .lrc fájlból származik."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lirik berasal dari file lagu, atau dari file .lrc bernama sama di sebelahnya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il testo proviene dal file del brano o da un file .lrc con lo stesso nome accanto a esso."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌詞は曲のファイル、または隣にある同じ名前の .lrc ファイルから読み込まれます。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಸಾಹಿತ್ಯವು ಹಾಡಿನ ಫೈಲ್‌ನಿಂದ, ಅಥವಾ ಅದರ ಪಕ್ಕದಲ್ಲಿರುವ ಅದೇ ಹೆಸರಿನ .lrc ಫೈಲ್‌ನಿಂದ ಬರುತ್ತದೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가사는 노래 파일이나 옆에 있는 같은 이름의 .lrc 파일에서 가져옵니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "വരികൾ പാട്ടിന്റെ ഫയലിൽ നിന്നോ അതിനടുത്തുള്ള അതേ പേരിലുള്ള .lrc ഫയലിൽ നിന്നോ ആണ് വരുന്നത്."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गीत गाण्याच्या फाइलमधून, किंवा तिच्या शेजारी त्याच नावाच्या .lrc फाइलमधून येते."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lirik datang daripada fail lagu, atau daripada fail .lrc yang sama nama di sebelahnya."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sangtekster kommer fra sangens fil, eller fra en .lrc-fil med samme navn ved siden av den."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Songteksten komen uit het bestand van het nummer, of uit een .lrc-bestand met dezelfde naam ernaast."
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬੋਲ ਗੀਤ ਦੀ ਫ਼ਾਈਲ ਤੋਂ, ਜਾਂ ਉਸਦੇ ਨਾਲ ਉਸੇ ਨਾਮ ਵਾਲੀ .lrc ਫ਼ਾਈਲ ਤੋਂ ਆਉਂਦੇ ਹਨ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekst pochodzi z pliku utworu lub z pliku .lrc o tej samej nazwie obok niego."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A letra vem do arquivo da música ou de um arquivo .lrc com o mesmo nome ao lado dele."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A letra vem do ficheiro da música ou de um ficheiro .lrc com o mesmo nome ao lado dele."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versurile provin din fișierul melodiei sau dintr-un fișier .lrc cu același nume aflat lângă el."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sångtexter kommer från låtens fil, eller från en .lrc-fil med samma namn bredvid den."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maneno ya wimbo hutoka kwenye faili la wimbo, au kwenye faili la .lrc lenye jina lilelile kando yake."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பாடல் வரிகள் பாடலின் கோப்பிலிருந்து, அல்லது அதன் அருகில் உள்ள அதே பெயருடைய .lrc கோப்பிலிருந்து வருகின்றன."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సాహిత్యం పాట ఫైల్ నుండి, లేదా దాని పక్కన అదే పేరుతో ఉన్న .lrc ఫైల్ నుండి వస్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เนื้อเพลงมาจากไฟล์เพลง หรือจากไฟล์ .lrc ชื่อเดียวกันที่อยู่ข้างๆ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şarkı sözleri şarkının dosyasından ya da yanındaki aynı adlı .lrc dosyasından gelir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Текст пісні береться з файлу пісні або з файлу .lrc з такою самою назвою поруч із ним."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بول گانے کی فائل سے، یا اس کے ساتھ اسی نام کی .lrc فائل سے آتے ہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời bài hát lấy từ tệp của bài, hoặc từ tệp .lrc cùng tên đặt cạnh nó."
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌詞來自歌曲檔案，或旁邊同名的 .lrc 檔案。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌词来自歌曲文件，或旁边同名的 .lrc 文件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌詞來自歌曲檔案，或旁邊同名的 .lrc 檔案。"
+          }
+        }
+      }
+    },
+    "No lyrics for this song": {
+      "comment": "Inspector › Now Playing › Lyrics: shown when the playing song has no lyrics.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ለዚህ ዘፈን ግጥም የለም"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد كلمات لهذه الأغنية"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এই গানের কোনো কথা নেই"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tato skladba nemá text"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen sangtekst til denne sang"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Liedtext für diesen Titel"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεν υπάρχουν στίχοι για αυτό το τραγούδι"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta canción no tiene letra"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "این آهنگ متن ترانه ندارد"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tällä kappaleella ei ole sanoituksia"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walang lyrics ang kantang ito"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune parole pour ce morceau"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ ગીતના કોઈ શબ્દો નથી"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Babu kalmomin waƙa ga wannan waƙar"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין מילים לשיר הזה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस गाने के बोल नहीं हैं"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ehhez a dalhoz nincs dalszöveg"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada lirik untuk lagu ini"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun testo per questo brano"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この曲には歌詞がありません"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಈ ಹಾಡಿಗೆ ಸಾಹಿತ್ಯ ಇಲ್ಲ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 노래에는 가사가 없습니다"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഈ പാട്ടിന് വരികളില്ല"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "या गाण्याचे गीत नाही"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiada lirik untuk lagu ini"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen sangtekst for denne sangen"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen songtekst voor dit nummer"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਇਸ ਗੀਤ ਦੇ ਕੋਈ ਬੋਲ ਨਹੀਂ ਹਨ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak tekstu dla tego utworu"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta música não tem letra"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta música não tem letra"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu există versuri pentru această melodie"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen sångtext för den här låten"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hakuna maneno ya wimbo huu"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இந்தப் பாடலுக்கு வரிகள் இல்லை"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ పాటకు సాహిత్యం లేదు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เพลงนี้ไม่มีเนื้อเพลง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu şarkının sözleri yok"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для цієї пісні немає тексту"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اس گانے کے بول نہیں ہیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bài hát này không có lời"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這首歌沒有歌詞"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这首歌没有歌词"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這首歌沒有歌詞"
+          }
+        }
+      }
+    },
+    "Plays the song from this line": {
+      "comment": "VoiceOver hint of a line of synced lyrics: activating it seeks the song to where that line is sung.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ዘፈኑን ከዚህ መስመር ያጫውታል"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يشغّل الأغنية من هذا السطر"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এই লাইন থেকে গানটি বাজায়"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přehraje skladbu od tohoto řádku"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afspiller sangen fra denne linje"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spielt den Titel ab dieser Zeile"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Παίζει το τραγούδι από αυτή τη γραμμή"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproduce la canción desde esta línea"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آهنگ را از این خط پخش می‌کند"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toistaa kappaleen tältä riviltä"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pine-play ang kanta mula sa linyang ito"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lit le morceau à partir de cette ligne"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ લાઇનથી ગીત વગાડે છે"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yana kunna waƙar daga wannan layi"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מנגן את השיר מהשורה הזו"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गाने को इस पंक्ति से चलाता है"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lejátssza a dalt ettől a sortól"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memutar lagu dari baris ini"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riproduce il brano da questa riga"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この行から曲を再生します"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಈ ಸಾಲಿನಿಂದ ಹಾಡನ್ನು ಪ್ಲೇ ಮಾಡುತ್ತದೆ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 줄부터 노래를 재생합니다"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഈ വരിയിൽ നിന്ന് പാട്ട് പ്ലേ ചെയ്യുന്നു"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गाणे या ओळीपासून वाजवते"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memainkan lagu dari baris ini"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiller sangen fra denne linjen"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speelt het nummer af vanaf deze regel"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਗੀਤ ਨੂੰ ਇਸ ਲਾਈਨ ਤੋਂ ਚਲਾਉਂਦਾ ਹੈ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odtwarza utwór od tego wiersza"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca a música a partir desta linha"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproduz a música a partir desta linha"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redă melodia de la acest rând"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spelar låten från den här raden"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hucheza wimbo kuanzia mstari huu"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இந்த வரியிலிருந்து பாடலை இயக்கும்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ లైన్ నుండి పాటను ప్లే చేస్తుంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เล่นเพลงจากบรรทัดนี้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şarkıyı bu satırdan çalar"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відтворює пісню з цього рядка"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گانا اس سطر سے چلاتا ہے"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phát bài hát từ dòng này"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從這一行開始播放歌曲"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从这一行开始播放歌曲"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從這一行開始播放歌曲"
+          }
+        }
+      }
+    },
+    "Show Lyrics": {
+      "comment": "View menu item: shows the playing song's lyrics in the Inspector's Now Playing.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ግጥሙን አሳይ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار كلمات الأغنية"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গানের কথা দেখান"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazit text písně"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis sangtekst"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liedtext einblenden"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εμφάνιση στίχων"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar letra"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نمایش متن ترانه"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytä sanoitukset"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ipakita ang Lyrics"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les paroles"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ગીતના શબ્દો બતાવો"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuna Kalmomin Waƙa"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצג מילים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बोल दिखाएँ"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalszöveg megjelenítése"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan Lirik"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra testo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌詞を表示"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಸಾಹಿತ್ಯ ತೋರಿಸಿ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가사 보기"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "വരികൾ കാണിക്കുക"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गीत दाखवा"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunjukkan Lirik"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis sangtekst"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toon songtekst"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬੋਲ ਦਿਖਾਓ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż tekst"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar Letra"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar letra"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afișează versurile"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visa sångtext"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onyesha Maneno ya Wimbo"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பாடல் வரிகளைக் காட்டு"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సాహిత్యం చూపించు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงเนื้อเพลง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şarkı Sözlerini Göster"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показати текст пісні"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بول دکھائیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiển thị lời bài hát"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示歌詞"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示歌词"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示歌詞"
+          }
+        }
+      }
+    },
+    "Show lyrics in Now Playing": {
+      "comment": "Settings › Playback › Lyrics: a switch. On, the playing song's lyrics are shown under it in the Inspector's Now Playing.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ግጥሙን በ«አሁን በመጫወት ላይ» ውስጥ አሳይ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار كلمات الأغنية في «قيد التشغيل»"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“এখন চলছে”-তে গানের কথা দেখান"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazovat text písně v panelu Právě hraje"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis sangtekst i Spiller nu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liedtext in „Jetzt läuft“ anzeigen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εμφάνιση στίχων στο «Παίζει τώρα»"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar la letra en Ahora suena"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نمایش متن ترانه در «در حال پخش»"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytä sanoitukset Toistetaan nyt -näkymässä"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ipakita ang lyrics sa Nagpe-play Ngayon"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les paroles dans À l’écoute"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“હમણાં વાગી રહ્યું છે”માં ગીતના શબ્દો બતાવો"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuna kalmomin waƙa a Ana Kunnawa Yanzu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצג מילים ב״מתנגן כעת״"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“अभी चल रहा है” में बोल दिखाएँ"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalszöveg megjelenítése a Most játszott panelen"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan lirik di Sedang Diputar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra il testo in In riproduzione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「再生中」に歌詞を表示"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“ಈಗ ಪ್ಲೇ ಆಗುತ್ತಿದೆ”ಯಲ್ಲಿ ಸಾಹಿತ್ಯ ತೋರಿಸಿ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금 재생 중에 가사 보기"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“ഇപ്പോൾ പ്ലേ ചെയ്യുന്നത്” എന്നതിൽ വരികൾ കാണിക്കുക"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“आता वाजत आहे” मध्ये गीत दाखवा"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunjukkan lirik dalam Sedang Dimainkan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis sangtekst i Spilles nå"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toon songtekst in Speelt nu"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“ਹੁਣ ਚੱਲ ਰਿਹਾ ਹੈ” ਵਿੱਚ ਬੋਲ ਦਿਖਾਓ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokazuj tekst w panelu Teraz odtwarzane"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar a letra em Tocando Agora"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar a letra em A reproduzir"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afișează versurile în În redare"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visa sångtext i Spelas nu"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onyesha maneno ya wimbo katika Inacheza Sasa"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“இப்போது இயங்குவது” பகுதியில் பாடல் வரிகளைக் காட்டு"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“ఇప్పుడు ప్లే అవుతోంది”లో సాహిత్యం చూపించు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงเนื้อเพลงใน “กำลังเล่น”"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şarkı sözlerini Şu An Çalan’da göster"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показувати текст пісні в «Зараз грає»"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“ابھی چل رہا ہے” میں بول دکھائیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiển thị lời bài hát trong Đang phát"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在「正在播放」中顯示歌詞"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“正在播放”中显示歌词"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在「正在播放」中顯示歌詞"
+          }
+        }
+      }
+    },
+    "Shows the lyrics saved in the song’s file, or in a .lrc file with the same name next to it, under the song in Now Playing. Synced lyrics follow the song: click a line to play from there.": {
+      "comment": "Settings › Playback › Lyrics: explains the switch above. A .lrc file is a lyrics file with time stamps; keep \".lrc\" as it is.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "በዘፈኑ ፋይል ውስጥ የተቀመጠውን ግጥም፣ ወይም ከጎኑ ባለ ተመሳሳይ ስም ያለው .lrc ፋይል ውስጥ ያለውን ግጥም፣ በ«አሁን በመጫወት ላይ» ከዘፈኑ በታች ያሳያል። የተመሳሰለ ግጥም ዘፈኑን ይከተላል፤ ከዚያ ለማጫወት መስመር ጠቅ ያድርጉ።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعرض كلمات الأغنية المحفوظة في ملف الأغنية، أو في ملف .lrc يحمل الاسم نفسه بجانبه، أسفل الأغنية في «قيد التشغيل». الكلمات المتزامنة تتبع الأغنية: انقر على سطر للتشغيل من عنده."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গানের ফাইলে সংরক্ষিত কথা, অথবা পাশে থাকা একই নামের .lrc ফাইলের কথা, “এখন চলছে”-তে গানের নিচে দেখায়। সিঙ্ক করা কথা গানের সঙ্গে এগোয়: সেখান থেকে বাজাতে একটি লাইনে ক্লিক করুন।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazí text písně uložený v souboru skladby nebo v souboru .lrc se stejným názvem vedle něj pod skladbou v panelu Právě hraje. Synchronizovaný text sleduje skladbu: kliknutím na řádek přehrajete skladbu od tohoto místa."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viser sangteksten, der er gemt i sangens fil eller i en .lrc-fil med samme navn ved siden af den, under sangen i Spiller nu. Synkroniserede sangtekster følger sangen: Klik på en linje for at afspille derfra."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt den Liedtext aus der Datei des Titels oder aus einer gleichnamigen .lrc-Datei daneben unter dem Titel in „Jetzt läuft“. Synchronisierte Liedtexte laufen mit dem Titel mit: Klicke auf eine Zeile, um ab dort zu spielen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εμφανίζει τους στίχους που είναι αποθηκευμένοι στο αρχείο του τραγουδιού, ή σε ένα αρχείο .lrc με το ίδιο όνομα δίπλα του, κάτω από το τραγούδι στο «Παίζει τώρα». Οι συγχρονισμένοι στίχοι ακολουθούν το τραγούδι: κάντε κλικ σε μια γραμμή για αναπαραγωγή από εκεί."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra la letra guardada en el archivo de la canción, o en un archivo .lrc con el mismo nombre junto a él, debajo de la canción en Ahora suena. La letra sincronizada sigue la canción: haz clic en una línea para reproducir desde ahí."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متن ترانه‌ای را که در فایل آهنگ ذخیره شده، یا در یک فایل .lrc هم‌نام در کنار آن، زیر آهنگ در «در حال پخش» نشان می‌دهد. متن همگام‌شده همراه آهنگ پیش می‌رود: برای پخش از همان‌جا روی یک خط کلیک کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näyttää kappaleen tiedostoon tallennetut sanoitukset tai sen vieressä olevan samannimisen .lrc-tiedoston sanoitukset kappaleen alla Toistetaan nyt -näkymässä. Synkronoidut sanoitukset seuraavat kappaletta: klikkaa riviä, niin toisto alkaa siitä."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ipinapakita ang lyrics na naka-save sa file ng kanta, o sa isang .lrc file na may parehong pangalan sa tabi nito, sa ilalim ng kanta sa Nagpe-play Ngayon. Sumusunod sa kanta ang naka-sync na lyrics: mag-click sa isang linya para mag-play mula roon."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche les paroles enregistrées dans le fichier du morceau, ou dans un fichier .lrc du même nom placé à côté, sous le morceau dans À l’écoute. Les paroles synchronisées suivent le morceau : cliquez sur une ligne pour lire à partir de là."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ગીતની ફાઇલમાં સાચવેલા શબ્દો, અથવા તેની બાજુમાં એ જ નામની .lrc ફાઇલના શબ્દો, “હમણાં વાગી રહ્યું છે”માં ગીતની નીચે બતાવે છે. સિંક કરેલા શબ્દો ગીતની સાથે આગળ વધે છે: ત્યાંથી વગાડવા માટે કોઈ લાઇન પર ક્લિક કરો."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yana nuna kalmomin waƙar da aka adana a fayil ɗin waƙar, ko a cikin fayil ɗin .lrc mai suna iri ɗaya a gefensa, a ƙarƙashin waƙar a Ana Kunnawa Yanzu. Kalmomin da aka daidaita suna bin waƙar: danna layi don kunnawa daga can."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מציג את המילים השמורות בקובץ השיר, או בקובץ .lrc באותו שם שלצידו, מתחת לשיר ב״מתנגן כעת״. מילים מסונכרנות עוקבות אחרי השיר: לחץ על שורה כדי לנגן ממנה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गाने की फ़ाइल में सहेजे गए बोल, या उसके पास उसी नाम की .lrc फ़ाइल के बोल, “अभी चल रहा है” में गाने के नीचे दिखाता है। सिंक किए गए बोल गाने के साथ चलते हैं: वहाँ से चलाने के लिए किसी पंक्ति पर क्लिक करें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A dal fájljában vagy a mellette lévő, azonos nevű .lrc fájlban tárolt dalszöveget mutatja a dal alatt a Most játszott panelen. A szinkronizált dalszöveg követi a dalt: kattintson egy sorra, hogy onnan játssza le."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menampilkan lirik yang tersimpan di file lagu, atau di file .lrc bernama sama di sebelahnya, di bawah lagu di Sedang Diputar. Lirik tersinkron mengikuti lagu: klik sebuah baris untuk memutar dari sana."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra il testo salvato nel file del brano, o in un file .lrc con lo stesso nome accanto a esso, sotto il brano in In riproduzione. Il testo sincronizzato segue il brano: fai clic su una riga per riprodurre da lì."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "曲のファイルに保存された歌詞、または隣にある同じ名前の .lrc ファイルの歌詞を、「再生中」の曲の下に表示します。同期歌詞は曲に合わせて進みます。行をクリックするとそこから再生します。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಹಾಡಿನ ಫೈಲ್‌ನಲ್ಲಿ ಉಳಿಸಿದ ಸಾಹಿತ್ಯವನ್ನು, ಅಥವಾ ಅದರ ಪಕ್ಕದಲ್ಲಿರುವ ಅದೇ ಹೆಸರಿನ .lrc ಫೈಲ್‌ನ ಸಾಹಿತ್ಯವನ್ನು, “ಈಗ ಪ್ಲೇ ಆಗುತ್ತಿದೆ”ಯಲ್ಲಿ ಹಾಡಿನ ಕೆಳಗೆ ತೋರಿಸುತ್ತದೆ. ಸಿಂಕ್ ಮಾಡಿದ ಸಾಹಿತ್ಯ ಹಾಡನ್ನು ಅನುಸರಿಸುತ್ತದೆ: ಅಲ್ಲಿಂದ ಪ್ಲೇ ಮಾಡಲು ಒಂದು ಸಾಲನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "노래 파일에 저장된 가사나 옆에 있는 같은 이름의 .lrc 파일의 가사를 지금 재생 중의 노래 아래에 보여 줍니다. 동기화된 가사는 노래를 따라갑니다. 줄을 클릭하면 그 부분부터 재생합니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "പാട്ടിന്റെ ഫയലിൽ സേവ് ചെയ്ത വരികൾ, അല്ലെങ്കിൽ അതിനടുത്തുള്ള അതേ പേരിലുള്ള .lrc ഫയലിലെ വരികൾ, “ഇപ്പോൾ പ്ലേ ചെയ്യുന്നത്” എന്നതിൽ പാട്ടിന് താഴെ കാണിക്കുന്നു. സമന്വയിപ്പിച്ച വരികൾ പാട്ടിനൊപ്പം നീങ്ങുന്നു: അവിടെ നിന്ന് പ്ലേ ചെയ്യാൻ ഒരു വരിയിൽ ക്ലിക്ക് ചെയ്യുക."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गाण्याच्या फाइलमध्ये सेव्ह केलेले गीत, किंवा तिच्या शेजारी त्याच नावाच्या .lrc फाइलमधील गीत, “आता वाजत आहे” मध्ये गाण्याखाली दाखवते. सिंक केलेले गीत गाण्यासोबत पुढे जाते: तिथून वाजवण्यासाठी एखाद्या ओळीवर क्लिक करा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menunjukkan lirik yang disimpan dalam fail lagu, atau dalam fail .lrc yang sama nama di sebelahnya, di bawah lagu dalam Sedang Dimainkan. Lirik yang disegerakkan mengikut lagu: klik satu baris untuk memainkan dari situ."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viser sangteksten som er lagret i sangens fil, eller i en .lrc-fil med samme navn ved siden av den, under sangen i Spilles nå. Synkroniserte sangtekster følger sangen: Klikk på en linje for å spille derfra."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toont de songtekst die in het bestand van het nummer staat, of in een .lrc-bestand met dezelfde naam ernaast, onder het nummer in Speelt nu. Gesynchroniseerde songteksten volgen het nummer: klik op een regel om vanaf daar af te spelen."
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਗੀਤ ਦੀ ਫ਼ਾਈਲ ਵਿੱਚ ਸੰਭਾਲੇ ਬੋਲ, ਜਾਂ ਉਸਦੇ ਨਾਲ ਉਸੇ ਨਾਮ ਵਾਲੀ .lrc ਫ਼ਾਈਲ ਦੇ ਬੋਲ, “ਹੁਣ ਚੱਲ ਰਿਹਾ ਹੈ” ਵਿੱਚ ਗੀਤ ਦੇ ਹੇਠਾਂ ਦਿਖਾਉਂਦਾ ਹੈ। ਸਿੰਕ ਕੀਤੇ ਬੋਲ ਗੀਤ ਦੇ ਨਾਲ ਚੱਲਦੇ ਹਨ: ਉੱਥੋਂ ਚਲਾਉਣ ਲਈ ਕਿਸੇ ਲਾਈਨ ’ਤੇ ਕਲਿੱਕ ਕਰੋ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokazuje tekst zapisany w pliku utworu lub w pliku .lrc o tej samej nazwie obok niego, pod utworem w panelu Teraz odtwarzane. Tekst zsynchronizowany podąża za utworem: kliknij wiersz, aby odtwarzać od tego miejsca."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra a letra salva no arquivo da música, ou em um arquivo .lrc com o mesmo nome ao lado dele, abaixo da música em Tocando Agora. A letra sincronizada acompanha a música: clique em uma linha para tocar a partir dali."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra a letra guardada no ficheiro da música, ou num ficheiro .lrc com o mesmo nome ao lado dele, por baixo da música em A reproduzir. A letra sincronizada acompanha a música: clique numa linha para reproduzir a partir daí."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afișează versurile salvate în fișierul melodiei sau într-un fișier .lrc cu același nume aflat lângă el, sub melodie în În redare. Versurile sincronizate urmăresc melodia: faceți clic pe un rând pentru a reda de acolo."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visar sångtexten som finns sparad i låtens fil, eller i en .lrc-fil med samma namn bredvid den, under låten i Spelas nu. Synkroniserade sångtexter följer låten: klicka på en rad för att spela därifrån."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huonyesha maneno ya wimbo yaliyohifadhiwa katika faili la wimbo, au katika faili la .lrc lenye jina lilelile kando yake, chini ya wimbo katika Inacheza Sasa. Maneno yaliyosawazishwa hufuata wimbo: bofya mstari ili kucheza kuanzia hapo."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பாடலின் கோப்பில் சேமிக்கப்பட்ட வரிகளை, அல்லது அதன் அருகில் உள்ள அதே பெயருடைய .lrc கோப்பின் வரிகளை, “இப்போது இயங்குவது” பகுதியில் பாடலின் கீழே காட்டும். ஒத்திசைக்கப்பட்ட வரிகள் பாடலைப் பின்தொடரும்: அங்கிருந்து இயக்க ஒரு வரியைக் கிளிக் செய்யவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పాట ఫైల్‌లో సేవ్ చేసిన సాహిత్యాన్ని, లేదా దాని పక్కన అదే పేరుతో ఉన్న .lrc ఫైల్‌లోని సాహిత్యాన్ని, “ఇప్పుడు ప్లే అవుతోంది”లో పాట కింద చూపిస్తుంది. సింక్ చేసిన సాహిత్యం పాటను అనుసరిస్తుంది: అక్కడి నుండి ప్లే చేయడానికి ఒక లైన్‌పై క్లిక్ చేయండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงเนื้อเพลงที่บันทึกไว้ในไฟล์เพลง หรือในไฟล์ .lrc ชื่อเดียวกันที่อยู่ข้างๆ ไว้ใต้เพลงใน “กำลังเล่น” เนื้อเพลงแบบซิงค์จะเลื่อนตามเพลง: คลิกที่บรรทัดเพื่อเล่นจากตรงนั้น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şarkının dosyasına kaydedilmiş sözleri ya da yanındaki aynı adlı .lrc dosyasındaki sözleri, Şu An Çalan’da şarkının altında gösterir. Eşzamanlı sözler şarkıyı takip eder: oradan çalmak için bir satıra tıklayın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показує текст, збережений у файлі пісні або у файлі .lrc з такою самою назвою поруч із ним, під піснею в «Зараз грає». Синхронізований текст іде за піснею: натисніть рядок, щоб відтворити з нього."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گانے کی فائل میں محفوظ بول، یا اس کے ساتھ اسی نام کی .lrc فائل کے بول، “ابھی چل رہا ہے” میں گانے کے نیچے دکھاتا ہے۔ ہم آہنگ بول گانے کے ساتھ چلتے ہیں: وہاں سے چلانے کے لیے کسی سطر پر کلک کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiển thị lời bài hát lưu trong tệp của bài, hoặc trong tệp .lrc cùng tên đặt cạnh nó, bên dưới bài hát trong Đang phát. Lời đồng bộ chạy theo bài hát: bấm vào một dòng để phát từ đó."
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在「正在播放」中歌曲下方顯示儲存在歌曲檔案中的歌詞，或旁邊同名 .lrc 檔案中的歌詞。同步歌詞會跟隨歌曲捲動：按一下某一行即可從該處開始播放。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“正在播放”中歌曲下方显示保存在歌曲文件中的歌词，或旁边同名 .lrc 文件中的歌词。同步歌词会跟随歌曲滚动：点按某一行即可从那里开始播放。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在「正在播放」中歌曲下方顯示儲存在歌曲檔案中的歌詞，或旁邊同名 .lrc 檔案中的歌詞。同步歌詞會跟著歌曲捲動：按一下某一行即可從那裡開始播放。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

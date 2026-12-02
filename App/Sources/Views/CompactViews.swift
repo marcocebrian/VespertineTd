@@ -300,6 +300,11 @@ struct PlaybackSettings: View {
                 Text("The beat strobe flashes the whole screen on strong beats. Flashing lights may trigger seizures in people with photosensitive epilepsy. If you or anyone watching has epilepsy or has ever had a seizure, leave it off. If you feel dizzy or unwell while it flashes, look away and turn it off.")
                     .font(.caption).foregroundStyle(.secondary)
             }
+            Section("Lyrics") {
+                Toggle("Show lyrics in Now Playing", isOn: $s.showLyrics)
+                Text("Shows the lyrics saved in the song’s file, or in a .lrc file with the same name next to it, under the song in Now Playing. Synced lyrics follow the song: click a line to play from there.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             Section("ReplayGain") {
                 Picker("Mode", selection: $s.replayGain) { ForEach(ReplayGainMode.allCases) { Text($0.label).tag($0) } }
                 Slider(value: $s.replayGainPreampDB, in: -12...6, step: 0.5) { Text("Pre-amp \(s.replayGainPreampDB, specifier: "%+.1f") dB") }

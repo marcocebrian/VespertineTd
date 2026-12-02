@@ -187,6 +187,8 @@ final class AppSettings {
     var roomNativeDSDDeviceUIDs: Set<String> { didSet { defaults.set(roomNativeDSDDeviceUIDs.sorted(), forKey: "roomNativeDSD") } }
     /// The visualizer window (Window > Visualizer): off unless switched on in Settings.
     var visualizerEnabled: Bool { didSet { defaults.set(visualizerEnabled, forKey: "visualizerEnabled") } }
+    /// The song's lyrics in Now Playing (View > Show Lyrics, the button there, or Settings): off until switched on.
+    var showLyrics: Bool { didSet { defaults.set(showLyrics, forKey: "showLyrics") } }
     /// How the visualizer draws: style, colours and options.
     var visualizer: VisualizerSettings { didSet { if visualizer != oldValue { visualizer.save(to: defaults) } } }
     /// Where the visualizer window was (display, frame, full screen).
@@ -267,7 +269,7 @@ final class AppSettings {
             "watchFolders": false, LocalLibrarySwitch.key: true, "fetchArtworkOnline": true, "scrobble": false, "discordPresence": false, "dopListUpdates": true, "discordArtwork": true, "miniPlayerFloats": true, "skipNonMusic": true,
             "networkCache": true, "networkCacheLimitGB": 20.0, "networkPrefetch": 3,
             "autoAnalyze": false, "analyzeNetworkShares": false, "systemOutputFollowsPlayback": true, "relayVolumeKeys": false,
-            "deviceOnQuit": "restore", "visualizerEnabled": false, "transitionsFeature": false, "speakerGroupsFeature": false, "upnpRenderersFeature": false, "airPlayPlayersFeature": false,
+            "deviceOnQuit": "restore", "visualizerEnabled": false, "showLyrics": false, "transitionsFeature": false, "speakerGroupsFeature": false, "upnpRenderersFeature": false, "airPlayPlayersFeature": false,
             "upnpReceiverFeature": false, "upnpReceiverVolume": false, "upnpReceiverOwnNetworks": true, "bundleCopies": false, "combineVersions": true,
         ])
         // Every streaming provider's switch, and its play reports, start off.
@@ -350,6 +352,7 @@ final class AppSettings {
         roomNativeDSDDeviceUIDs = Set(defaults.stringArray(forKey: "roomNativeDSD") ?? [])
         setupCompleted = defaults.bool(forKey: "setupCompleted")
         visualizerEnabled = defaults.bool(forKey: "visualizerEnabled")
+        showLyrics = defaults.bool(forKey: "showLyrics")
         visualizer = VisualizerSettings.load(from: defaults)
         visualizerWindow = VisualizerWindowState.load(from: defaults)
         transitionsFeature = defaults.bool(forKey: "transitionsFeature")

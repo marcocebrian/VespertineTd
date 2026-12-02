@@ -257,6 +257,15 @@ final class AppModel {
     func toggleQueue(_ tab: QueueTab) {
         if showQueue, queueTab == tab { showQueue = false } else { queueTab = tab; showQueue = true }
     }
+    /// The song's lyrics are on screen: switched on, in the Inspector's Now Playing.
+    var lyricsVisible: Bool { settings.showLyrics && showInspector && inspectorTab == .nowPlaying }
+    /// Hides the lyrics when they are on screen; otherwise switches them on and opens the Inspector's Now Playing on them.
+    func toggleLyrics() {
+        if lyricsVisible { settings.showLyrics = false; return }
+        settings.showLyrics = true
+        inspectorTab = .nowPlaying
+        showInspector = true
+    }
     var showImporter = false
     var pendingImportMode: ImportMode = .reference
     var lookupTracks: [Track]?     // MusicBrainz sheet
