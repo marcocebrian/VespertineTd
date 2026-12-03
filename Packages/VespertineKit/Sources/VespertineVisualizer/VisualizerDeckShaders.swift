@@ -778,7 +778,7 @@ fragment float4 vz_deck_shadow(VOut in [[stage_in]], constant VyU &v [[buffer(4)
     return float4(vyArmShadow(p, vyArmFrom(v), pose), 0.0, 0.0, 1.0);
 }
 
-fragment float4 vz_vinyl_deck(VOut in [[stage_in]], constant U &u [[buffer(0)]], constant float *fine [[buffer(3)]],
+fragment float4 vz_vinyl_deck(VOut in [[stage_in]], constant U &u [[buffer(0)]],
                               constant VyU &v [[buffer(4)]], constant VdU &w [[buffer(5)]],
                               texture2d<float> overlay [[texture(0)]], texture2d<float> art [[texture(2)]],
                               texture2d<float> gColour [[texture(6)]], texture2d<float> gDepth [[texture(7)]],
@@ -822,8 +822,8 @@ fragment float4 vz_vinyl_deck(VOut in [[stage_in]], constant U &u [[buffer(0)]],
     bool showArm = v.pose.z > 0.5;
     bool keptShadow = w.view1.z > 0.5;
     int model = int(d.model + 0.5);
-    float signal = u.e.w, pulse = u.b.w;
     float ring = u.k.x;                                      // the ring of light: on 1, off 0
+    float3 led = vyLinear(ramp(u, 0.45 + 0.55 * VY_RING_LEVEL));   // its colour: a steady glow, whatever the music
 
     // The room behind: the theme's darkest colour, faintly.
     float3 room = mix(float3(0.006, 0.006, 0.007), vyLinear(u.stops[0].rgb) * 0.5, 0.5)
@@ -864,9 +864,8 @@ fragment float4 vz_vinyl_deck(VOut in [[stage_in]], constant U &u [[buffer(0)]],
             moving = s.colour * (0.3 + 0.7 * open);
         } else if (id == VD_LED) {
             // Unlit with the ring switched off: a frosted diffuser in its groove.
-            float level = vyCircular(fine, int(u.d.y), atan2(dp.x, dp.y)) * signal;
             moving = mix(vyShade(n, -rd, float3(0.05), float3(0.04), 0.35, vis) * (0.3 + 0.7 * open),
-                         vyLinear(ramp(u, 0.45 + 0.55 * level)) * (0.12 + 2.2 * level), ring);
+                         led * (0.12 + 2.2 * VY_RING_LEVEL), ring);
         } else if (id == VD_STROBE_LAMP) {
             float3 shell = vyShade(n, -rd, float3(0.05, 0.02, 0.01), float3(0.04), 0.2, vis);
             moving = shell + float3(1.0, 0.36, 0.07) * 1.6 * w.view1.x;
@@ -892,9 +891,8 @@ fragment float4 vz_vinyl_deck(VOut in [[stage_in]], constant U &u [[buffer(0)]],
         // The ring of light on what's near it.
         float3 dp = ro + rd * t + float3(0.0, 0.0, d.recordZ);
         float dr = length(float2(length(dp.xy) - VD_LED_R, dp.z + 0.008));
-        float level = vyCircular(fine, int(u.d.y), atan2(dp.x, dp.y)) * signal;
-        col += vyLinear(ramp(u, 0.45 + 0.55 * level)) * (0.02 + 0.9 * level)
-             * (exp(-dr / 0.045) * 0.5 + exp(-dr / 0.012) * 0.6) * (0.7 + 0.6 * pulse) * ring * (1.0 - ax.w);
+        col += led * (0.02 + 0.9 * VY_RING_LEVEL)
+             * (exp(-dr / 0.045) * 0.5 + exp(-dr / 0.012) * 0.6) * 0.7 * ring * (1.0 - ax.w);
     }
 
     // From above, the album's sleeve: on the table beside the deck, or laid over it.
@@ -926,7 +924,6 @@ fragment float4 vz_vinyl_deck(VOut in [[stage_in]], constant U &u [[buffer(0)]],
         }
     }
 
-    col += vyLinear(u.stops[2].rgb) * pulse * 0.010 * signal * ring;
     col *= 1.0 - 0.30 * pow(length(uv - 0.5) * 1.25, 2.5);
     float3 display = vyToneMap(col * 1.15);
     float4 ov = overlay.sample(linearClamp, in.uv);

@@ -11,7 +11,8 @@ public enum VisualizerStyle: String, CaseIterable, Codable, Sendable, Identifiab
     case bars
     /// Scrolling spectrogram: frequency up, time across, level as colour.
     case spectrogram
-    /// The album on a spinning record: grooves, a tonearm, a platter rim lit by the music.
+    /// The album on a spinning record: grooves, a tonearm, a platter with a steady ring of light. Nothing in it flashes
+    /// or pulses with the music.
     case vinyl
     /// Club: rings and lasers pulsing with the beat.
     case club
@@ -229,7 +230,8 @@ public struct VisualizerSettings: Codable, Sendable, Equatable {
     /// Seconds of history across the spectrogram.
     public var spectrogramSeconds: Double = 12
     public var tonearm = true
-    /// Vinyl: the ring of light round the platter that the music lights (off: the turntable alone, as in a photograph).
+    /// Vinyl: the ring of light round the platter, a steady glow that the music doesn't move (off: the turntable alone,
+    /// as in a photograph).
     public var lightRing = true
     /// Record speed: 33⅓ or 45.
     public var rpm: Double = 100.0 / 3

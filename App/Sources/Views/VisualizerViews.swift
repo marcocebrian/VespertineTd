@@ -347,7 +347,7 @@ struct VisualizerWindow: View {
     }
 }
 
-/// The controls along the bottom of the visualizer: style, colours, sensitivity, options and full screen.
+/// The controls along the bottom of the visualizer: style, colours, sensitivity (not for Vinyl), options and full screen.
 struct VisualizerControls: View {
     @Binding var settings: VisualizerSettings
     @Binding var askingStrobe: Bool
@@ -373,14 +373,17 @@ struct VisualizerControls: View {
             .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
             .help("Colors")
             .accessibilityLabel(Text("Colors"))
-            HStack(spacing: 6) {
-                Image(systemName: "dial.low").foregroundStyle(Palette.text2)
-                // Logarithmic: the middle is 1 (as measured), the ends a quarter and four times.
-                Slider(value: Binding(get: { log2(settings.sensitivity) }, set: { settings.sensitivity = pow(2, $0) }), in: -2...2)
-                    .frame(width: 110)
-                    .accessibilityLabel(Text("Sensitivity"))
+            // Vinyl has no sensitivity: nothing in it moves with the music's level.
+            if settings.style != .vinyl {
+                HStack(spacing: 6) {
+                    Image(systemName: "dial.low").foregroundStyle(Palette.text2)
+                    // Logarithmic: the middle is 1 (as measured), the ends a quarter and four times.
+                    Slider(value: Binding(get: { log2(settings.sensitivity) }, set: { settings.sensitivity = pow(2, $0) }), in: -2...2)
+                        .frame(width: 110)
+                        .accessibilityLabel(Text("Sensitivity"))
+                }
+                .help("Sensitivity")
             }
-            .help("Sensitivity")
             Menu {
                 options
             } label: {

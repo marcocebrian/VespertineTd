@@ -759,14 +759,15 @@ VY_FN VyArmSample vyArmRay(float3 ro, float3 rd, float aa, VyArm arm, VyArmPose 
 
 // ---- A plain deck, from above ---------------------------------------------------------------------------------------
 // The Vinyl style's own deck until a model of turntable draws one: a dark plinth, a ring of light round the platter
-// that the music lights, and a lathe-turned platter with its strobe dots and a rubber mat.
+// (a steady glow: nothing here moves with the music), and a lathe-turned platter with its strobe dots and a rubber mat.
+
+// How brightly the ring of light glows, 0…1, and so where on the theme's colours it sits. Always the same.
+#define VY_RING_LEVEL 0.35
 
 struct VyDeck {
     float3 plinth;      // the plinth's colour (linear)
     float3 glow;        // a faint light from under the platter (linear)
-    float3 led;         // the light ring's colour here (linear)
-    float ledLevel;     // how brightly the music lights it here, 0…1
-    float pulse;        // the beat, 0…1
+    float3 led;         // the light ring's colour (linear)
     float strobe;       // the platter's speed, 0…1: the strobe lamp lights when it turns
     float ring;         // the light ring shown, 0…1
 };
@@ -783,8 +784,8 @@ VY_FN float3 vyDeckTopDown(float2 q, float aa, float2 uv, float vis, VyRecord re
 
     float platterR = 0.95, ledR = 0.985;
     float ledBand = exp(-pow((r - ledR) / 0.008, 2.0));
-    float ledGlow = exp(-abs(r - ledR) / (0.030 + 0.05 * deck.ledLevel));
-    col += deck.ring * deck.led * (ledBand * (0.10 + 1.4 * deck.ledLevel) + ledGlow * (0.03 + 0.5 * deck.ledLevel) * (0.7 + 0.6 * deck.pulse));
+    float ledGlow = exp(-abs(r - ledR) / (0.030 + 0.05 * VY_RING_LEVEL));
+    col += deck.ring * deck.led * (ledBand * (0.10 + 1.4 * VY_RING_LEVEL) + ledGlow * (0.03 + 0.5 * VY_RING_LEVEL) * 0.7);
 
     if (r < platterR + aa) {
         float edge = 1.0 - smoothstep(platterR - aa, platterR + aa, r);
@@ -862,14 +863,6 @@ static VyArm vyArmFrom(constant VyU &v) {
     return a;
 }
 
-static float vyCircular(constant float *fine, int count, float angle) {
-    float a = fract(angle / VY_TAU);
-    float m = a < 0.5 ? a * 2.0 : (1.0 - a) * 2.0;
-    float f = m * float(count - 1);
-    int i = int(f);
-    return mix(fine[i], fine[min(i + 1, count - 1)], f - float(i));
-}
-
 struct VySleeve {
     float coverage;
     float3 colour;
@@ -922,8 +915,7 @@ fragment float4 vz_vinyl_shadow(VOut in [[stage_in]], constant U &u [[buffer(0)]
     return float4(vyArmShadow(float3(q, vySurfaceZ(length(q), arm)), arm, pose), 0, 0, 1);
 }
 
-fragment float4 vz_vinyl(VOut in [[stage_in]], constant U &u [[buffer(0)]], constant float *fine [[buffer(3)]],
-                         constant VyU &v [[buffer(4)]],
+fragment float4 vz_vinyl(VOut in [[stage_in]], constant U &u [[buffer(0)]], constant VyU &v [[buffer(4)]],
                          texture2d<float> art [[texture(2)]], texture2d<float> overlay [[texture(0)]],
                          texture2d<float> shadows [[texture(9)]]) {
     // g: the record's centre (px, y down), px per unit; h: the sleeve's centre (x, record units), in front 0 or 1,
@@ -936,11 +928,7 @@ fragment float4 vz_vinyl(VOut in [[stage_in]], constant U &u [[buffer(0)]], cons
     float2 q = (px - centre) / unit;
     q.y = -q.y;
     float r = length(q);
-    float theta = atan2(q.x, q.y);                 // 0 at the top, clockwise
     float aa = 1.0 / unit;
-    int fineCount = int(u.d.y);
-    float bass = u.b.x, pulse = u.b.w;
-    float signal = u.e.w;
     const float3 V = float3(0, 0, 1);
     VyRecord rec = vyRecordFrom(v);
     VyArm arm = vyArmFrom(v);
@@ -955,11 +943,8 @@ fragment float4 vz_vinyl(VOut in [[stage_in]], constant U &u [[buffer(0)]], cons
 
     VyDeck deck;
     deck.plinth = mix(float3(0.016, 0.015, 0.016), vyLinear(u.stops[0].rgb) * 0.6, 0.5);
-    deck.glow = vyLinear(u.stops[1].rgb) * 0.02 * (0.6 + 0.8 * bass) * u.k.x;
-    float spec = vyCircular(fine, fineCount, theta) * signal;
-    deck.led = vyLinear(ramp(u, 0.45 + 0.55 * spec));
-    deck.ledLevel = spec;
-    deck.pulse = pulse;
+    deck.glow = vyLinear(u.stops[1].rgb) * 0.02 * (0.6 + 0.8 * VY_RING_LEVEL) * u.k.x;
+    deck.led = vyLinear(ramp(u, 0.45 + 0.55 * VY_RING_LEVEL));
     deck.strobe = u.f.y;
     deck.ring = u.k.x;
     float3 col = vyDeckTopDown(q, aa, in.uv, vis, rec, deck);
@@ -998,8 +983,7 @@ fragment float4 vz_vinyl(VOut in [[stage_in]], constant U &u [[buffer(0)]], cons
         }
     }
 
-    // A breath of the theme's light on a beat, a vignette, the film curve.
-    col += vyLinear(u.stops[2].rgb) * pulse * 0.010 * signal * u.k.x;
+    // A vignette, the film curve.
     col *= 1 - 0.30 * pow(length(in.uv - 0.5) * 1.25, 2.5);
     float3 display = vyToneMap(col * 1.15);
     float4 ov = overlay.sample(linearClamp, in.uv);

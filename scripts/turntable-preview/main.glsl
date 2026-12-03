@@ -8,7 +8,7 @@ uniform vec4 uDeck0, uDeck1, uDeck2, uDeck3;
 uniform vec4 uRec0, uRec1, uTint;
 uniform vec4 uGaps[8];
 uniform vec4 uArm0, uArm1, uArm2, uPose, uArm3;
-uniform vec4 uMisc;  // led level, strobe lamp, the cover's stand 0…1, unused
+uniform vec4 uMisc;  // unused, strobe lamp, the cover's stand 0…1, unused
 uniform vec4 uKeep;  // rays a kept pixel, kept size / window size, unused, unused
 out vec4 outColour;
 
@@ -45,7 +45,7 @@ void main() {
     float t = k.t, id = k.id;
     vec3 n = k.n;
     vec3 room = vec3(0.006, 0.006, 0.007) * (1.15 - 0.6 * length(uv - vec2(0.35, 0.3)));
-    float level = uMisc.x;
+    vec3 led = vyLinear(mix(vec3(0.35, 0.25, 0.75), vec3(0.95, 0.7, 0.4), VY_RING_LEVEL));
     vec3 still = k.colour;
     if (t > 0.0) {
         vec3 p = ro + rd * t;
@@ -73,8 +73,7 @@ void main() {
             VySurface sf = vyRecordSurface(q.xy, aa, -rd, rec, vis);
             moving = sf.colour * (0.3 + 0.7 * k.movingOpen);
         } else if (id == VD_LED) {
-            float lv = level * (0.5 + 0.5 * sin(atan(dp.x, dp.y) * 3.0));
-            moving = vyLinear(mix(vec3(0.35, 0.25, 0.75), vec3(0.95, 0.7, 0.4), lv)) * (0.12 + 2.2 * lv);
+            moving = led * (0.12 + 2.2 * VY_RING_LEVEL);
         } else if (id == VD_STROBE_LAMP) {
             vec3 shell = vyShade(n, -rd, vec3(0.05, 0.02, 0.01), vec3(0.04), 0.2, k.movingVis);
             moving = shell + vec3(1.0, 0.36, 0.07) * 1.6 * uMisc.y;
@@ -97,9 +96,8 @@ void main() {
     if (t > 0.0 && model == 0) {
         vec3 dp = ro + rd * t + vec3(0.0, 0.0, d.recordZ);
         float dr = length(vec2(length(dp.xy) - VD_LED_R, dp.z + 0.008));
-        float lv = level * (0.5 + 0.5 * sin(atan(dp.x, dp.y) * 3.0));
-        col += vyLinear(mix(vec3(0.35, 0.25, 0.75), vec3(0.95, 0.7, 0.4), lv)) * (0.02 + 0.9 * lv)
-             * (exp(-dr / 0.045) * 0.5 + exp(-dr / 0.012) * 0.6) * (1.0 - k.room);
+        col += led * (0.02 + 0.9 * VY_RING_LEVEL)
+             * (exp(-dr / 0.045) * 0.5 + exp(-dr / 0.012) * 0.6) * 0.7 * (1.0 - k.room);
     }
     if (showArm) {
         float tDeck = id == VD_RECORD && rd.z < -1e-5 ? -ro.z / rd.z : t;

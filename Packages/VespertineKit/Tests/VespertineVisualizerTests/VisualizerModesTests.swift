@@ -435,14 +435,14 @@ struct VisualizerModeRenderTests {
     }
 
     private func render(_ configure: (inout VisualizerSettings) -> Void, calm: Bool = false, frames: Int = 30,
-                        size: CGSize = CGSize(width: 320, height: 180)) -> [UInt8]? {
+                        size: CGSize = CGSize(width: 320, height: 180), frame: VisualizerFrame? = nil) -> [UInt8]? {
         guard let renderer = VisualizerRenderer() else { return nil }
         var s = VisualizerSettings()
         configure(&s)
         renderer.settings = s
         renderer.reduceMotion = calm
         var bytes: [UInt8]?
-        let frame = musicFrame()
+        let frame = frame ?? musicFrame()
         for _ in 0..<frames {
             bytes = renderer.renderOffscreen(frame: frame, scene: VisualizerScene(title: "Song", artist: "Artist", progress: 0.3, isPlaying: true),
                                              size: size, scale: 1, dt: 1 / 60)
@@ -480,6 +480,22 @@ struct VisualizerModeRenderTests {
         for picture in [noPeaks, smooth, waves, front, behind] {
             #expect(Set(stride(from: 0, to: picture.count, by: 4 * 97).map { picture[$0] }).count > 8)
         }
+    }
+
+    @Test("Vinyl doesn't move with the music: loud with a beat or silent, the picture is the same, light ring and all")
+    func vinylIgnoresTheMusic() throws {
+        var loud = musicFrame()
+        loud.bass = 1
+        loud.beatPulse = 1
+        loud.fine = [Float](repeating: 1, count: 512)
+        var silent = VisualizerFrame.silent(bands: 64, fine: 512)
+        silent.time = loud.time
+        guard let withMusic = render({ $0.style = .vinyl }, frame: loud) else { return }   // no Metal device
+        let without = try #require(render({ $0.style = .vinyl }, frame: silent))
+        #expect(difference(withMusic, without) == 0)
+        // And the ring is still a light: switched off, the picture is darker round the platter.
+        let ringOff = try #require(render({ $0.style = .vinyl; $0.lightRing = false }, frame: loud))
+        #expect(difference(withMusic, ringOff) > 0.05)
     }
 
     @Test("No Peaks and Smooth draw no peak caps, even with Peak Caps (Mirrored's switch) on; Classic draws them even with it off")
