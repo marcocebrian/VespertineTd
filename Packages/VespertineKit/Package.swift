@@ -109,6 +109,8 @@ let package = Package(
         ),
         // Renders the visualizer offline from a decoded file, frame by frame (screenshots, recordings, timing).
         .executableTarget(name: "vespertine-visualize", dependencies: ["VespertineVisualizer"]),
+        // Renders the album stage (the 3D ways of browsing albums) offline, to a PNG (screenshots, timing).
+        .executableTarget(name: "vespertine-stage", dependencies: ["VespertineVisualizer"]),
         // Generates a demo library of original, synthesized music with artwork (for development and screenshots).
         .executableTarget(
             name: "vespertine-demo",

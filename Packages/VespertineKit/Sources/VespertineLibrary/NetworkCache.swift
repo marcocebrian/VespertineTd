@@ -449,8 +449,14 @@ public final class NetworkCache: @unchecked Sendable {
         }
     }
 
+    /// One save at a time, each writing what the index is when its turn comes: a save begun earlier on another thread
+    /// (a copy just finished) can't land after a later one and put an older index on disk.
+    private let saving = NSLock()
+
     private func save() {
-        let list = lock.withLock { Array(entries.values) }
-        if let data = try? JSONEncoder().encode(list) { try? data.write(to: indexURL, options: .atomic) }
+        saving.withLock {
+            let list = lock.withLock { Array(entries.values) }
+            if let data = try? JSONEncoder().encode(list) { try? data.write(to: indexURL, options: .atomic) }
+        }
     }
 }

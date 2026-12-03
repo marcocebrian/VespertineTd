@@ -59,49 +59,71 @@ struct AlbumsGridView: View {
 
     private let columns = [GridItem(.adaptive(minimum: 164, maximum: 220), spacing: 22, alignment: .top)]
 
+    /// How the albums are shown: this grid, or one of the 3D ways (AlbumStageViews).
+    @AppStorage(AlbumDisplay.defaultsKey) private var displayName = AlbumDisplay.grid.rawValue
+
     var body: some View {
-        @Bindable var library = model.library
         let base = model.baseAlbums(scope)
         let filter = model.filter(scope)
         let albums = model.filtered(base, by: filter)
         let families = AlbumFamilies.visibleGroups(albums, among: model.library.albums)
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                PageHeader(title: title, meta: meta(families, base: base, filter: filter)) {
-                    if isLibrary {
-                        Picker("Sort", selection: $library.albumSort) {
-                            Text("Artist").tag(AlbumSort.artist)
-                            Text("Title").tag(AlbumSort.title)
-                            Text("Year").tag(AlbumSort.year)
-                            Text("Added").tag(AlbumSort.recentlyAdded)
-                        }
-                        .pickerStyle(.segmented)
-                        .labelsHidden()
-                        .fixedSize()
-                    }
-                    PlayShuffleButtons(disabled: families.isEmpty) { model.play(scope, shuffled: $0) }
+        let stage = AlbumDisplay(rawValue: displayName)?.stage
+        Group {
+            if let stage, !families.isEmpty, AlbumStageShared.renderer != nil {
+                // In 3D the page doesn't scroll: the stage fills what the header leaves.
+                VStack(alignment: .leading, spacing: 0) {
+                    header(families, base: base, filter: filter)
+                    AlbumStagePage(style: stage, families: families, pageKey: String(describing: scope),
+                                   sortedByTitle: isLibrary && model.library.albumSort != .artist)
                 }
-                FilterBar(scope: scope, items: .albums(base, model: model))
-                    .padding(.bottom, 6)
-                if albums.isEmpty && !base.isEmpty {
-                    NoMatchesView(title: "No albums match these filters") { model.setFilter(LibraryFilter(), for: scope) }
-                } else {
-                    LazyVGrid(columns: columns, alignment: .leading, spacing: 28) {
-                        ForEach(families) { family in
-                            if family.editions.count > 1 {
-                                AlbumFamilyCard(family: family)
-                            } else {
-                                AlbumCard(album: family.representative)
+            } else {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 0) {
+                        header(families, base: base, filter: filter)
+                        if albums.isEmpty && !base.isEmpty {
+                            NoMatchesView(title: "No albums match these filters") { model.setFilter(LibraryFilter(), for: scope) }
+                        } else {
+                            LazyVGrid(columns: columns, alignment: .leading, spacing: 28) {
+                                ForEach(families) { family in
+                                    if family.editions.count > 1 {
+                                        AlbumFamilyCard(family: family)
+                                    } else {
+                                        AlbumCard(album: family.representative)
+                                    }
+                                }
                             }
+                            .padding(.horizontal, 24)
+                            .padding(.vertical, 16)
                         }
                     }
-                    .padding(.horizontal, 24)
-                    .padding(.vertical, 16)
                 }
+                .scrollContentBackground(.hidden)
             }
         }
-        .scrollContentBackground(.hidden)
         .background(Palette.window)
+    }
+
+    /// The page's title, its order, how its albums are shown, Play and Shuffle, and its filters.
+    @ViewBuilder
+    private func header(_ families: [AlbumFamily], base: [Album], filter: LibraryFilter) -> some View {
+        @Bindable var library = model.library
+        PageHeader(title: title, meta: meta(families, base: base, filter: filter)) {
+            if isLibrary {
+                Picker("Sort", selection: $library.albumSort) {
+                    Text("Artist").tag(AlbumSort.artist)
+                    Text("Title").tag(AlbumSort.title)
+                    Text("Year").tag(AlbumSort.year)
+                    Text("Added").tag(AlbumSort.recentlyAdded)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .fixedSize()
+            }
+            AlbumDisplayPicker()
+            PlayShuffleButtons(disabled: families.isEmpty) { model.play(scope, shuffled: $0) }
+        }
+        FilterBar(scope: scope, items: .albums(base, model: model))
+            .padding(.bottom, 6)
     }
 
     private func meta(_ families: [AlbumFamily], base: [Album], filter: LibraryFilter) -> String {
