@@ -344,6 +344,10 @@ jobs:
       - name: macOS runner choice tests
         if: ${{ !cancelled() }}
         run: python3 scripts/test-ci-pick-runners.py
+      # Nor this: which failed jobs lost their runner (and are run again by ci-rerun-killed.yml).
+      - name: Lost-runner rerun tests
+        if: ${{ !cancelled() }}
+        run: python3 scripts/test-ci-rerun-killed.py
       # And the check that the app's tests didn't flood the log (run by "App (macOS)").
       - name: Log flood check tests
         if: ${{ !cancelled() }}

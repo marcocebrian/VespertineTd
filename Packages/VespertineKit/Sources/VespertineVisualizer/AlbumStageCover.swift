@@ -71,8 +71,10 @@ public struct AlbumStageCover: @unchecked Sendable {
                                   bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
         ctx.interpolationQuality = .medium
         ctx.draw(image, in: CGRect(x: 0, y: 0, width: n, height: n))
-        let cells = (0..<(n * n)).map { i in
-            SIMD3(Float(pixels[i * 4]), Float(pixels[i * 4 + 1]), Float(pixels[i * 4 + 2])) / 255
+        let cells: [SIMD3<Float>] = (0..<(n * n)).map { (i: Int) -> SIMD3<Float> in
+            let base = i * 4
+            let rgb = SIMD3<Float>(Float(pixels[base]), Float(pixels[base + 1]), Float(pixels[base + 2]))
+            return rgb / 255
         }
         return colours(ofCells: cells)
     }
