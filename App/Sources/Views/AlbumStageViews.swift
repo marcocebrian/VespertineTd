@@ -124,8 +124,10 @@ struct AlbumStagePage: View {
             if let renderer = AlbumStageShared.renderer {
                 AlbumStageMetalView(
                     renderer: renderer, proxy: proxy, style: style,
-                    items: families.map { AlbumStageItem(id: $0.id, title: $0.title.libraryDisplayName, artist: $0.artist.libraryDisplayName) },
-                    artwork: Dictionary(families.map { ($0.id, $0.representative.artworkKey) }, uniquingKeysWith: { a, _ in a }),
+                    items: families.map {
+                        AlbumStageItem(id: $0.id, title: $0.title.libraryDisplayName, artist: $0.artist.libraryDisplayName,
+                                       artworkKey: $0.representative.artworkKey)
+                    },
                     playing: playing, isPlaying: model.player.isPlaying, calm: reduceMotion, sortedByTitle: sortedByTitle,
                     start: AlbumStageShared.lastAlbum[pageKey] ?? qaStart,
                     onFocus: { index in
@@ -270,7 +272,6 @@ struct AlbumStageMetalView: NSViewRepresentable {
     let proxy: AlbumStageProxy
     let style: AlbumStageStyle
     let items: [AlbumStageItem]
-    let artwork: [String: String?]
     let playing: String?
     let isPlaying: Bool
     let calm: Bool
@@ -304,7 +305,6 @@ struct AlbumStageMetalView: NSViewRepresentable {
         view.onFocus = onFocus
         view.onOpen = onOpen
         view.onPlay = onPlay
-        view.artwork = artwork
         view.sortedByTitle = sortedByTitle
         renderer.style = style
         renderer.calm = calm
@@ -336,7 +336,6 @@ final class AlbumStageMTKView: MTKView {
     var onFocus: ((Int) -> Void)?
     var onOpen: ((Int) -> Void)?
     var onPlay: ((Int) -> Void)?
-    var artwork: [String: String?] = [:]
     var sortedByTitle = false
 
     private var link: CADisplayLink?
@@ -404,18 +403,18 @@ final class AlbumStageMTKView: MTKView {
     /// album first).
     func load(_ item: AlbumStageItem, side: Int, spine: Bool) {
         guard let renderer else { return }
-        let key = artwork[item.id] ?? nil
-        let url = key.flatMap { key in ArtworkCache.shared.store.map { $0.url(for: key, minimumSize: side) } }
+        let url = item.artworkKey.flatMap { key in ArtworkCache.shared.store.map { $0.url(for: key, minimumSize: side) } }
         let device = UncheckedDevice(device: renderer.device)
+        // The answer always goes to the renderer, even if this view has gone by then (the page was left): the renderer
+        // is shared between pages, and a request it never hears back about would count against it for good.
         Task { @MainActor [weak self] in
             let cover = await Task.detached(priority: .utility) {
                 let image = url.flatMap { VisualizerArtworkImage.load(contentsOf: $0) }
                 return AlbumStageCover.prepare(image: image, title: item.title, artist: item.artist, seed: item.seed, side: side,
                                                spine: spine, device: device.device)
             }.value
-            guard let self else { return }
-            self.renderer?.setCover(cover, for: item.id)
-            self.wake()
+            renderer.setCover(cover, for: item.id)
+            self?.wake()
         }
     }
 

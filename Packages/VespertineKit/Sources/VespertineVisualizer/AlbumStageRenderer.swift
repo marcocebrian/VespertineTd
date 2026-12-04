@@ -131,10 +131,28 @@ public final class AlbumStageRenderer: NSObject, MTKViewDelegate {
         var cover: AlbumStageCover
         var used = 0
         var shown: Float = 0
+        /// The picture key the cover was made for (nil: the album had none then).
+        var key: String?
+        /// How many times a cover for this key has come without its picture, and the frame of the last one.
+        var misses = 0
+        var answered = 0
     }
     private var covers: [String: Entry] = [:]
-    /// The side each cover has been asked for at, until it arrives.
-    private var pending: [String: Int] = [:]
+    private struct Pending {
+        var side: Int
+        var key: String?
+        var since: Int
+    }
+    /// What each cover has been asked for, until it arrives.
+    private var pending: [String: Pending] = [:]
+    /// A request nobody has answered for this many frames is forgotten (the page that made it may be gone), so a
+    /// lost answer can't use up the requests allowed at once for good.
+    static let answerFrames = 600
+    /// A cover that came without its picture, though the album has one, is asked for again after this many frames, at
+    /// most `attempts` times in all.
+    static let retryFrames = 120
+    static let attempts = 4
+    private var waitingToRetry = false
     static let coverLimit = 280
     /// How many covers may be on their way at once.
     static let requestsAtOnce = 8
@@ -199,10 +217,15 @@ public final class AlbumStageRenderer: NSObject, MTKViewDelegate {
 
     /// A cover that was asked for has been made ready (`AlbumStageCover.prepare`).
     public func setCover(_ cover: AlbumStageCover, for id: String) {
+        let key = pending[id]?.key ?? items.first { $0.id == id }?.artworkKey
         pending[id] = nil
         // A bigger picture of a cover already showing takes its place without fading in again.
         let shown = covers[id].map { $0.cover.hasPicture ? $0.shown : 0 } ?? 0
-        covers[id] = Entry(cover: cover, used: frame, shown: shown)
+        var entry = Entry(cover: cover, used: frame, shown: shown, key: key, misses: 0, answered: frame)
+        if !cover.hasPicture, key != nil {
+            entry.misses = (covers[id].map { $0.key == key ? $0.misses : 0 } ?? 0) + 1
+        }
+        covers[id] = entry
         dirty = true
     }
 
@@ -215,12 +238,14 @@ public final class AlbumStageRenderer: NSObject, MTKViewDelegate {
 
     /// The chosen album's main colour (sRGB), once its cover is in.
     public func colour(of id: String) -> SIMD3<Float>? { covers[id]?.cover.colour }
+    /// Whether an album's cover is in hand with its picture (not just its colours).
+    public func hasPicture(of id: String) -> Bool { covers[id]?.cover.hasPicture ?? false }
 
     // MARK: When to draw
 
     /// Something is still moving: the view should draw another frame.
     public var needsFrame: Bool {
-        if dirty || !motion.isResting { return true }
+        if dirty || !motion.isResting || waitingToRetry { return true }
         if simd_length(lean - (calm ? .zero : pointer)) > 0.002 { return true }
         if turning { return true }
         return false
@@ -590,6 +615,8 @@ public final class AlbumStageRenderer: NSObject, MTKViewDelegate {
         let others = style == .shelf ? 128 : style == .crate ? 384 : front >= 1024 ? 512 : 384
         let wantsSpine = style == .shelf
         let focus = motion.focused
+        for (id, request) in pending where frame - request.since > Self.answerFrames { pending[id] = nil }
+        waitingToRetry = false
         // Nearest the chosen album first.
         let order = range.sorted { abs($0 - focus) < abs($1 - focus) }
         for index in order {
@@ -598,12 +625,20 @@ public final class AlbumStageRenderer: NSObject, MTKViewDelegate {
             let item = items[index]
             let near = abs(index - focus) <= 1
             let want = near ? front : others
-            let have = covers[item.id].map { $0.cover.hasPicture ? $0.cover.side : want } ?? 0
-            let spineMissing = wantsSpine && covers[item.id] != nil && covers[item.id]?.cover.spine == nil
-            guard have < want || spineMissing, pending[item.id] == nil else { continue }
+            let entry = covers[item.id]
+            // The album's picture is not the one the cover was made for (it had none then, or it was changed).
+            let keyChanged = entry.map { $0.key != item.artworkKey } ?? false
+            // The album has a picture but the cover came without it: the file may not have been there yet.
+            let missed = item.artworkKey != nil && !keyChanged && entry.map { !$0.cover.hasPicture && $0.misses > 0 && $0.misses < Self.attempts } ?? false
+            let due = missed && entry.map { frame - $0.answered >= Self.retryFrames } ?? false
+            if missed && !due { waitingToRetry = true }
+            let have = entry.map { $0.cover.hasPicture ? $0.cover.side : want } ?? 0
+            let spineMissing = wantsSpine && entry != nil && entry?.cover.spine == nil
+            let wanted = have < want || spineMissing || (keyChanged && item.artworkKey != nil) || due
+            guard wanted, pending[item.id] == nil else { continue }
             // While the row flies past, only the small pictures are worth fetching.
-            if near && have > 0 && motion.settled < 0.5 && !spineMissing { continue }
-            pending[item.id] = want
+            if near && have > 0 && motion.settled < 0.5 && !spineMissing && !due { continue }
+            pending[item.id] = Pending(side: want, key: item.artworkKey, since: frame)
             coverRequest(item, want, wantsSpine)
         }
     }
