@@ -46,21 +46,32 @@ enum AlbumDisplay: String, CaseIterable, Identifiable {
     }
 }
 
-/// The menu on an albums page that chooses how its albums are shown.
+/// The menu on a page that chooses how its albums are shown. Favorites keeps its own choice, and its plain way is
+/// the list of songs.
 struct AlbumDisplayPicker: View {
-    @AppStorage(AlbumDisplay.defaultsKey) private var name = AlbumDisplay.grid.rawValue
+    @AppStorage private var name: String
+    private let plain: (title: String, symbol: String)?
+
+    init(key: String = AlbumDisplay.defaultsKey, plain: (title: String, symbol: String)? = nil) {
+        _name = AppStorage(wrappedValue: AlbumDisplay.grid.rawValue, key)
+        self.plain = plain
+    }
+
+    private func title(_ display: AlbumDisplay) -> String { display == .grid ? plain?.title ?? display.title : display.title }
+    private func symbol(_ display: AlbumDisplay) -> String { display == .grid ? plain?.symbol ?? display.symbol : display.symbol }
 
     var body: some View {
+        let chosen = AlbumDisplay(rawValue: name) ?? .grid
         Menu {
             Picker("View", selection: $name) {
                 ForEach(AlbumDisplay.allCases) { display in
-                    Label(display.title, systemImage: display.symbol).tag(display.rawValue)
+                    Label(title(display), systemImage: symbol(display)).tag(display.rawValue)
                 }
             }
             .pickerStyle(.inline)
             .labelsHidden()
         } label: {
-            Image(systemName: (AlbumDisplay(rawValue: name) ?? .grid).symbol)
+            Image(systemName: symbol(chosen))
                 .font(.system(size: 13))
                 .foregroundStyle(Palette.text2)
                 .frame(width: 26, height: 22)
@@ -70,7 +81,7 @@ struct AlbumDisplayPicker: View {
         .fixedSize()
         .help("View")
         .accessibilityLabel("View")
-        .accessibilityValue((AlbumDisplay(rawValue: name) ?? .grid).title)
+        .accessibilityValue(title(chosen))
     }
 }
 
@@ -96,10 +107,34 @@ enum AlbumStageShared {
 
 // MARK: - The page
 
-/// The albums of a page on the stage, with the chosen album's name and what can be done with it.
+/// One thing standing on the stage (an album; on Favorites, a song in its album's cover), and the words under it.
+struct AlbumStageEntry: Identifiable, Equatable {
+    let id: String
+    var title: String
+    /// The name on its spine, and what typing a name finds it by.
+    var artist: String
+    /// The line under its title, where that says more than the artist ("Artist · Album" under a song).
+    var byline: String?
+    var artworkKey: String?
+    var format: String
+    var isHiRes = false
+
+    var item: AlbumStageItem { AlbumStageItem(id: id, title: title, artist: artist, artworkKey: artworkKey) }
+}
+
+extension AlbumStageEntry {
+    /// An album as the albums pages show it.
+    init(_ family: AlbumFamily) {
+        let album = family.representative
+        self.init(id: family.id, title: family.title.libraryDisplayName, artist: family.artist.libraryDisplayName,
+                  artworkKey: album.artworkKey,
+                  format: album.year.map { "\(album.formatSummary) · \(String($0))" } ?? album.formatSummary, isHiRes: album.isHiRes)
+    }
+}
+
+/// The albums of a page on the stage.
 struct AlbumStagePage: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let style: AlbumStageStyle
     let families: [AlbumFamily]
     /// Which page this is (its albums' place is remembered under it).
@@ -107,38 +142,69 @@ struct AlbumStagePage: View {
     /// The albums are in order of their titles (typing a letter goes to a title), not of their artists.
     var sortedByTitle = false
 
+    var body: some View {
+        let playingKey = model.player.state != .stopped ? model.player.currentLibraryTrack?.albumKey : nil
+        StagePage(style: style, entries: families.map(AlbumStageEntry.init), pageKey: pageKey, sortedByTitle: sortedByTitle,
+                  playing: playingKey.flatMap { key in families.first { $0.contains(key) }?.id },
+                  open: { index in
+                      guard families.indices.contains(index) else { return }
+                      let family = families[index]
+                      if family.editions.count > 1 { model.openAlbumFamily(family.representative.key) } else { model.openAlbum(family.representative.key) }
+                  },
+                  play: { index in
+                      guard families.indices.contains(index) else { return }
+                      model.player.play(model.playableTracks(albumKey: families[index].representative.key), shuffled: false)
+                  },
+                  menu: { index in if families.indices.contains(index) { AlbumMenu(album: families[index].representative) } })
+    }
+}
+
+/// A page's albums or songs on the stage, with the chosen one's name and what can be done with it.
+struct StagePage<Menu: View>: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let style: AlbumStageStyle
+    let entries: [AlbumStageEntry]
+    /// Which page this is (the place it was left at is remembered under it).
+    let pageKey: String
+    /// Typing a letter goes to a title, not to an artist.
+    var sortedByTitle = false
+    /// What VoiceOver calls the stage.
+    var name = String(localized: "Albums")
+    /// The entry that is playing, if one is.
+    let playing: String?
+    let open: (Int) -> Void
+    let play: (Int) -> Void
+    @ViewBuilder let menu: (Int) -> Menu
+
     @State private var focus = 0
     @State private var proxy = AlbumStageProxy()
 
-    private var chosen: AlbumFamily? { families.indices.contains(focus) ? families[focus] : families.last }
+    private var chosen: AlbumStageEntry? { entries.indices.contains(focus) ? entries[focus] : entries.last }
+    private var chosenIndex: Int { entries.indices.contains(focus) ? focus : entries.count - 1 }
 
-    /// Developer aid: `-VespertineStageAlbum <title>` opens the stage on that album (screenshots).
+    /// Developer aid: `-VespertineStageAlbum <title>` opens the stage on that album or song (screenshots).
     private var qaStart: String? {
-        LaunchArguments().string(forKey: "VespertineStageAlbum").flatMap { title in families.first { $0.title == title }?.id }
+        LaunchArguments().string(forKey: "VespertineStageAlbum").flatMap { title in entries.first { $0.title == title }?.id }
     }
 
     var body: some View {
-        let playingKey = model.player.state != .stopped ? model.player.currentLibraryTrack?.albumKey : nil
-        let playing = playingKey.flatMap { key in families.first { $0.contains(key) }?.id }
         ZStack(alignment: captionAlignment) {
             if let renderer = AlbumStageShared.renderer {
                 AlbumStageMetalView(
                     renderer: renderer, proxy: proxy, style: style,
-                    items: families.map {
-                        AlbumStageItem(id: $0.id, title: $0.title.libraryDisplayName, artist: $0.artist.libraryDisplayName,
-                                       artworkKey: $0.representative.artworkKey)
-                    },
+                    items: entries.map(\.item),
                     playing: playing, isPlaying: model.player.isPlaying, calm: reduceMotion, sortedByTitle: sortedByTitle,
                     start: AlbumStageShared.lastAlbum[pageKey] ?? qaStart,
                     onFocus: { index in
                         focus = index
-                        if families.indices.contains(index) { AlbumStageShared.lastAlbum[pageKey] = families[index].id }
+                        if entries.indices.contains(index) { AlbumStageShared.lastAlbum[pageKey] = entries[index].id }
                     },
-                    onOpen: { open($0) }, onPlay: { play($0, shuffled: false) })
-                    .contextMenu { if let chosen { AlbumMenu(album: chosen.representative) } }
+                    onOpen: open, onPlay: play)
+                    .contextMenu { if chosen != nil { menu(chosenIndex) } }
                     .accessibilityElement()
-                    .accessibilityLabel("Albums")
-                    .accessibilityValue(chosen.map { "\($0.title.libraryDisplayName), \($0.artist.libraryDisplayName)" } ?? "")
+                    .accessibilityLabel(name)
+                    .accessibilityValue(chosen.map { "\($0.title), \($0.byline ?? $0.artist)" } ?? "")
                     .accessibilityAdjustableAction { direction in
                         switch direction {
                         case .increment: proxy.step(1)
@@ -148,7 +214,7 @@ struct AlbumStagePage: View {
                     }
                     .accessibilityAddTraits(.isButton)
                     .accessibilityAction { open(focus) }
-                    .accessibilityAction(named: "Play") { play(focus, shuffled: false) }
+                    .accessibilityAction(named: "Play") { play(focus) }
             }
             if let chosen { caption(chosen) }
         }
@@ -164,40 +230,28 @@ struct AlbumStagePage: View {
         }
     }
 
-    private func open(_ index: Int) {
-        guard families.indices.contains(index) else { return }
-        let family = families[index]
-        if family.editions.count > 1 { model.openAlbumFamily(family.representative.key) } else { model.openAlbum(family.representative.key) }
-    }
-
-    private func play(_ index: Int, shuffled: Bool) {
-        guard families.indices.contains(index) else { return }
-        model.player.play(model.playableTracks(albumKey: families[index].representative.key), shuffled: shuffled)
-    }
-
-    /// The chosen album's name, its format, Play and Go to Album, and where it is among the page's albums.
-    private func caption(_ family: AlbumFamily) -> some View {
-        let album = family.representative
-        return VStack(spacing: 3) {
-            Text(family.title.libraryDisplayName)
+    /// The chosen one's name, its format, Play and Go to Album, and where it is among the page's.
+    private func caption(_ entry: AlbumStageEntry) -> some View {
+        VStack(spacing: 3) {
+            Text(entry.title)
                 .font(Typeface.serif(19, weight: .medium))
                 .foregroundStyle(Palette.text)
                 .lineLimit(1)
-            Text(family.artist.libraryDisplayName)
+            Text(entry.byline ?? entry.artist)
                 .font(Typeface.ui(12.5))
                 .foregroundStyle(Palette.text2)
                 .lineLimit(1)
-            FormatLabel(summary: album.year.map { "\(album.formatSummary) · \(String($0))" } ?? album.formatSummary, highlight: album.isHiRes)
+            FormatLabel(summary: entry.format, highlight: entry.isHiRes)
                 .padding(.top, 1)
             HStack(spacing: 10) {
-                Button { play(focus, shuffled: false) } label: { Label("Play", systemImage: "play.fill") }
+                Button { play(focus) } label: { Label("Play", systemImage: "play.fill") }
                     .buttonStyle(BrassButtonStyle())
                 Button("Go to Album") { open(focus) }
                     .buttonStyle(QuietButtonStyle())
             }
             .padding(.top, 8)
-            if families.count > 1 {
-                AlbumStageScrubber(index: focus, count: families.count) { proxy.go(to: $0) }
+            if entries.count > 1 {
+                AlbumStageScrubber(index: focus, count: entries.count) { proxy.go(to: $0) }
                     .frame(maxWidth: 380)
                     .padding(.top, 8)
             }

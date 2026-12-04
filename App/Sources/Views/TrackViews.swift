@@ -765,6 +765,8 @@ struct SongsPage<Extra: View, Empty: View>: View {
     var countsSongs = false
     var kicker = ""
     var playlist: Playlist? = nil
+    /// Set where the page shows its songs in 3D instead of in the table (Favorites, when the listener chooses to).
+    var stage: FavoritesStage? = nil
     @ViewBuilder var extra: Extra
     @ViewBuilder var empty: Empty
 
@@ -789,6 +791,9 @@ struct SongsPage<Extra: View, Empty: View>: View {
                 if shown.isEmpty {
                     NoMatchesView(title: "No songs match these filters") { model.setFilter(LibraryFilter(), for: scope) }
                     Spacer(minLength: 0)
+                } else if let stage, AlbumStageShared.renderer != nil {
+                    SongStagePage(stage: stage, songs: shown, pageKey: String(describing: scope),
+                                  allowing: model.allowing(filter, perAlbum: false))
                 } else {
                     // A filtered playlist keeps its own numbers, and edits through it keep the songs out of view.
                     let partial = !filter.isEmpty && playlist?.isSmart == false

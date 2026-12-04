@@ -4,6 +4,7 @@
 //
 
 import VespertineLibrary
+import VespertineVisualizer
 import SwiftUI
 
 /// A quiet heart: an outline in the faintest ink until the song is a favorite, then filled brass.
@@ -68,14 +69,33 @@ struct FavoriteCell: View {
 }
 
 /// Every favorite song, the most recently favorited first: once each, in the version that suits the output, with
-/// its other versions named beside it as on album pages.
+/// its other versions named beside it as on album pages. A list unless the listener chooses one of the 3D ways the
+/// albums pages have (AlbumStageViews): then each song stands there in its album's cover, or each album once.
 struct FavoritesView: View {
     @Environment(AppModel.self) private var model
     @State private var list = SongList()
+    @AppStorage(FavoritesStage.displayKey) private var displayName = AlbumDisplay.grid.rawValue
+    @AppStorage(FavoritesStage.byAlbumKey) private var byAlbum = false
 
     var body: some View {
-        SongsPage(scope: .sidebar(.favorites), title: String(localized: "Favorites"), list: list, countsSongs: true) {
-            EmptyView()
+        let style = AlbumStageShared.renderer == nil ? nil : AlbumDisplay(rawValue: displayName)?.stage
+        SongsPage(scope: .sidebar(.favorites), title: String(localized: "Favorites"), list: list, countsSongs: true,
+                  stage: style.map { FavoritesStage(style: $0, byAlbum: byAlbum) }) {
+            if !list.tracks.isEmpty {
+                if style != nil {
+                    Picker("Show", selection: $byAlbum) {
+                        Text("Songs").tag(false)
+                        Text("Albums").tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                    .fixedSize()
+                }
+                if AlbumStageShared.renderer != nil {
+                    AlbumDisplayPicker(key: FavoritesStage.displayKey,
+                                       plain: (String(localized: "List", comment: "Favorites page, a way of showing the favorite songs: the ordinary list (a table of songs), as opposed to the 3D ways (Carousel, CD Cases…)."), "list.bullet"))
+                }
+            }
         } empty: {
             VStack(spacing: 10) {
                 Image(systemName: "heart")
@@ -91,6 +111,87 @@ struct FavoritesView: View {
         }
         .task(id: "\(model.library.favoriteIDs.hashValue)#\(model.library.revision)") {
             list = SongList(songs: model.library.favoriteTracks(), model: model)
+        }
+    }
+}
+
+// MARK: - Favorites in 3D
+
+/// A page of songs in 3D: which of the ways, and whether its songs stand there or the albums they are on.
+struct FavoritesStage: Equatable {
+    var style: AlbumStageStyle
+    var byAlbum: Bool
+
+    /// Favorites' own choices: the albums pages changing theirs leaves the list of favorites a list.
+    static let displayKey = "favoritesDisplay"
+    static let byAlbumKey = "favoritesStageByAlbum"
+
+    /// A song as it stands on the stage: in its album's cover, under its own name.
+    static func entry(_ track: Track, album: Album?) -> AlbumStageEntry {
+        let artist = track.displayArtist.libraryDisplayName
+        return AlbumStageEntry(id: "song-\(track.id ?? -1)-\(track.location)", title: track.title.libraryDisplayName, artist: artist,
+                               byline: "\(artist) · \(track.displayAlbum.libraryDisplayName)",
+                               artworkKey: track.artworkKey ?? album?.artworkKey, format: track.formatSummary, isHiRes: track.isHiRes)
+    }
+
+    /// The songs' albums, each once, where its first song is in the list, with its songs in the list's order.
+    static func albums(of songs: [Track], library: [String: Album]) -> [(entry: AlbumStageEntry, songs: [Track])] {
+        var order: [String] = []
+        var groups: [String: [Track]] = [:]
+        for song in songs {
+            let key = song.albumKey
+            if groups[key] == nil { order.append(key) }
+            groups[key, default: []].append(song)
+        }
+        return order.map { key in
+            let songs = groups[key] ?? []
+            let first = songs[0]
+            let entry: AlbumStageEntry
+            if let album = library[key] {
+                entry = AlbumStageEntry(id: key, title: album.title.libraryDisplayName, artist: album.artist.libraryDisplayName,
+                                        artworkKey: album.artworkKey ?? first.artworkKey,
+                                        format: album.year.map { "\(album.formatSummary) · \(String($0))" } ?? album.formatSummary,
+                                        isHiRes: album.isHiRes)
+            } else {
+                entry = AlbumStageEntry(id: key, title: first.displayAlbum.libraryDisplayName,
+                                        artist: first.displayAlbumArtist.libraryDisplayName, artworkKey: first.artworkKey,
+                                        format: first.formatSummary, isHiRes: first.isHiRes)
+            }
+            return (entry, songs)
+        }
+    }
+}
+
+/// A page's songs on the stage. Play starts the page at the chosen song (or plays the chosen album's songs that are on
+/// the page); Go to Album opens the album.
+struct SongStagePage: View {
+    @Environment(AppModel.self) private var model
+    let stage: FavoritesStage
+    let songs: [Track]
+    let pageKey: String
+    /// The songs the page's filter lets play.
+    var allowing: ((Track) -> Bool)? = nil
+
+    var body: some View {
+        let current = model.player.state != .stopped ? model.player.currentLibraryTrack : nil
+        if stage.byAlbum {
+            let albums = FavoritesStage.albums(of: songs, library: model.library.albumsByKey)
+            StagePage(style: stage.style, entries: albums.map(\.entry), pageKey: pageKey + ".albums", sortedByTitle: true,
+                      name: String(localized: "Favorites"), playing: current?.albumKey,
+                      open: { index in if albums.indices.contains(index) { model.openAlbum(albums[index].entry.id) } },
+                      play: { index in
+                          if albums.indices.contains(index) { model.player.play(albums[index].songs, shuffled: false, allowing: allowing) }
+                      },
+                      menu: { index in if albums.indices.contains(index) { TrackMenu(tracks: albums[index].songs) } })
+        } else {
+            let albums = model.library.albumsByKey
+            let entries = songs.map { FavoritesStage.entry($0, album: albums[$0.albumKey]) }
+            StagePage(style: stage.style, entries: entries, pageKey: pageKey + ".songs", sortedByTitle: true,
+                      name: String(localized: "Favorites"),
+                      playing: current.flatMap { now in songs.firstIndex { $0.id == now.id } }.map { entries[$0].id },
+                      open: { index in if songs.indices.contains(index) { model.openAlbum(songs[index].albumKey) } },
+                      play: { index in if songs.indices.contains(index) { model.player.play(songs, startAt: index, allowing: allowing) } },
+                      menu: { index in if songs.indices.contains(index) { TrackMenu(tracks: [songs[index]]) } })
         }
     }
 }
