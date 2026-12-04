@@ -26,53 +26,108 @@ public struct AlbumStageCover: @unchecked Sendable {
     /// album with no picture.
     public static func prepare(image: CGImage?, title: String, artist: String, seed: Float, side: Int, spine wantsSpine: Bool,
                                device: MTLDevice) -> AlbumStageCover {
+        prepared(image: image, title: title, artist: artist, seed: seed, side: side, spine: wantsSpine, device: device).cover
+    }
+
+    /// `prepare`, with the ways the picture's texture came other than the plain one. `loader`: stands in for the system's
+    /// texture loader (tests).
+    static func prepared(image: CGImage?, title: String, artist: String, seed: Float, side: Int, spine wantsSpine: Bool,
+                         device: MTLDevice, loader: TextureLoading? = nil) -> (cover: AlbumStageCover, fallbacks: [AlbumStageCoverFallback]) {
+        var fallbacks: [AlbumStageCoverFallback] = []
         let square = image.flatMap { Self.square($0, side: max(side, 16)) }
         let colours = square.flatMap(Self.colours(of:)) ?? Self.colours(seed: seed)
-        let art = square.flatMap { texture(from: $0, device: device) }
+        var art: MTLTexture?
+        if let square {
+            let made = texture(from: square, device: device, loader: loader)
+            art = made.texture
+            fallbacks += made.fallback.map { [$0] } ?? []
+            if art == nil { fallbacks.append(.noTexture) }
+        }
         let spine = wantsSpine
             ? Self.spine(title: title, artist: artist, colour: colours.colour, accent: colours.accent)
-                .flatMap { texture(from: $0, device: device) }
+                .flatMap { texture(from: $0, device: device, loader: loader).texture }
             : nil
-        return AlbumStageCover(art: art, spine: spine, colour: colours.colour, accent: colours.accent, side: side)
+        return (AlbumStageCover(art: art, spine: spine, colour: colours.colour, accent: colours.accent, side: side), fallbacks)
     }
 
     // MARK: Textures
 
+    /// Makes a texture of a picture with the given options (the system's texture loader, or a stand-in for it in tests).
+    public typealias TextureLoading = (CGImage, [MTKTextureLoader.Option: Any]) throws -> MTLTexture
+
+    /// The texture loader didn't answer in time (`SystemTextureLoader`); stand-ins in tests throw it too.
+    typealias LoaderStalled = SystemTextureLoader.Stalled
+
     /// `image` (8-bit sRGB, as `square` and `spine` make it) as a mipmapped texture of its raw values. The system's texture
-    /// loader is used first; if it refuses, or fails on a Mac or system it doesn't suit, the picture is uploaded by hand,
-    /// so a cover that was decoded is never left without its texture.
-    static func texture(from image: CGImage, device: MTLDevice) -> MTLTexture? {
-        let options: [MTKTextureLoader.Option: Any] = [
-            .SRGB: false, .generateMipmaps: true, .textureUsage: MTLTextureUsage.shaderRead.rawValue,
-            .textureStorageMode: MTLStorageMode.private.rawValue,
+    /// loader is asked first with every option, then with fewer (some GPUs and systems refuse private storage or the
+    /// loader's mipmaps), then with none; if it refuses every way, or doesn't answer, the picture is uploaded by hand. So a
+    /// cover that was decoded is never left without its texture. `loader`: the system's (`SystemTextureLoader.shared`)
+    /// unless given.
+    static func texture(from image: CGImage, device: MTLDevice, loader: TextureLoading? = nil)
+        -> (texture: MTLTexture?, fallback: AlbumStageCoverFallback?) {
+        let load = loader ?? SystemTextureLoader.shared.loading(device: device)
+        let attempts: [[MTKTextureLoader.Option: Any]] = [
+            [.SRGB: false, .generateMipmaps: true, .textureUsage: MTLTextureUsage.shaderRead.rawValue,
+             .textureStorageMode: MTLStorageMode.private.rawValue],
+            // Only what keeps the picture's values.
+            [.SRGB: false, .textureUsage: MTLTextureUsage.shaderRead.rawValue],
+            // Nothing at all: a texture that would then read as sRGB is looked at as plain values, as the shaders expect.
+            [:],
         ]
-        if let made = try? MTKTextureLoader(device: device).newTexture(cgImage: image, options: options) { return made }
-        return uploaded(image, device: device)
+        var stalled = false
+        for (index, options) in attempts.enumerated() {
+            do {
+                let made = try load(image, options)
+                if let plain = rawValues(made) { return (plain, index == 0 ? nil : .plainLoader) }
+            } catch is LoaderStalled {
+                stalled = true
+                break   // asking again would only wait again
+            } catch {
+                continue
+            }
+        }
+        // By hand: with mipmaps, and failing that without.
+        if let made = uploaded(image, device: device) ?? uploaded(image, device: device, mipmapped: false) {
+            return (made, stalled ? .loaderStalled : .uploadedByHand)
+        }
+        return (nil, nil)
     }
 
-    /// The picture's bytes copied into a texture with its mipmaps made on the GPU (call it off the main thread).
-    static func uploaded(_ image: CGImage, device: MTLDevice) -> MTLTexture? {
+    /// `texture` looked at as its stored values: an sRGB format's plain twin (the same bytes, not converted to linear).
+    static func rawValues(_ texture: MTLTexture) -> MTLTexture? {
+        let plain: MTLPixelFormat? = switch texture.pixelFormat {
+        case .rgba8Unorm_srgb: .rgba8Unorm
+        case .bgra8Unorm_srgb: .bgra8Unorm
+        default: nil
+        }
+        guard let plain else { return texture }
+        return texture.makeTextureView(pixelFormat: plain)
+    }
+
+    /// The picture's bytes copied into a texture, with its mipmaps drawn here, each half the one before (call it off the
+    /// main thread). Nothing waits on the GPU, so this works whatever else is busy.
+    static func uploaded(_ image: CGImage, device: MTLDevice, mipmapped: Bool = true) -> MTLTexture? {
         let w = image.width, h = image.height
         guard w > 0, h > 0, let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
-        var bytes = [UInt8](repeating: 0, count: w * h * 4)
-        let drawn = bytes.withUnsafeMutableBytes { raw -> Bool in
-            guard let ctx = CGContext(data: raw.baseAddress, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: space,
-                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
-            ctx.draw(image, in: CGRect(x: 0, y: 0, width: w, height: h))
-            return true
-        }
-        guard drawn else { return nil }
-        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: w, height: h, mipmapped: true)
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: w, height: h, mipmapped: mipmapped)
         d.usage = .shaderRead
         d.storageMode = device.hasUnifiedMemory ? .shared : .managed
         guard let texture = device.makeTexture(descriptor: d) else { return nil }
-        texture.replace(region: MTLRegionMake2D(0, 0, w, h), mipmapLevel: 0, withBytes: bytes, bytesPerRow: w * 4)
-        if texture.mipmapLevelCount > 1, let queue = device.makeCommandQueue(), let buffer = queue.makeCommandBuffer(),
-           let blit = buffer.makeBlitCommandEncoder() {
-            blit.generateMipmaps(for: texture)
-            blit.endEncoding()
-            buffer.commit()
-            buffer.waitUntilCompleted()
+        var level: CGImage? = image
+        for mip in 0..<texture.mipmapLevelCount {
+            let lw = max(1, w >> mip), lh = max(1, h >> mip)
+            var bytes = [UInt8](repeating: 0, count: lw * lh * 4)
+            let drawn = bytes.withUnsafeMutableBytes { raw -> CGImage? in
+                guard let source = level,
+                      let ctx = CGContext(data: raw.baseAddress, width: lw, height: lh, bitsPerComponent: 8, bytesPerRow: lw * 4,
+                                          space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+                ctx.interpolationQuality = .medium
+                ctx.draw(source, in: CGRect(x: 0, y: 0, width: lw, height: lh))
+                return ctx.makeImage()
+            }
+            guard let drawn else { return mip == 0 ? nil : texture }
+            texture.replace(region: MTLRegionMake2D(0, 0, lw, lh), mipmapLevel: mip, withBytes: bytes, bytesPerRow: lw * 4)
+            level = drawn
         }
         return texture
     }

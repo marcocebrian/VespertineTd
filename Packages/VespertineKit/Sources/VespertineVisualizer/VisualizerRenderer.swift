@@ -346,12 +346,22 @@ public final class VisualizerRenderer: NSObject, MTKViewDelegate {
         return artwork != nil
     }
 
+    /// The texture loader the cover goes through (tests: one of their own).
+    var textureLoader = SystemTextureLoader.shared
+
+    /// The cover as a texture: by the system's texture loader, or, when it doesn't answer in time (every one of the
+    /// threads it needs is busy), its bytes uploaded by hand, so the main thread never waits on it for more than its time.
     private func texture(from image: CGImage) -> MTLTexture? {
-        let loader = MTKTextureLoader(device: device)
-        return try? loader.newTexture(cgImage: image, options: [
-            .SRGB: false, .generateMipmaps: true, .textureUsage: MTLTextureUsage.shaderRead.rawValue,
-            .textureStorageMode: MTLStorageMode.private.rawValue,
-        ])
+        do {
+            return try textureLoader.texture(image, options: [
+                .SRGB: false, .generateMipmaps: true, .textureUsage: MTLTextureUsage.shaderRead.rawValue,
+                .textureStorageMode: MTLStorageMode.private.rawValue,
+            ], device: device)
+        } catch is SystemTextureLoader.Stalled {
+            return AlbumStageCover.uploaded(image, device: device)
+        } catch {
+            return nil
+        }
     }
 
     /// Sets the colours of the cover for the Album Art theme (nil: the default colours), fading from the last ones

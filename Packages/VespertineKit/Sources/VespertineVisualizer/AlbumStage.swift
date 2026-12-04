@@ -69,11 +69,18 @@ public struct AlbumStageItem: Sendable, Equatable, Identifiable {
     public var artist: String
     /// The key of the album's picture in the artwork store; nil when it has none (yet).
     public var artworkKey: String?
-    public init(id: String, title: String, artist: String, artworkKey: String? = nil) {
+    /// The pictures of the album's other editions, best first: tried in turn when no file of `artworkKey` decodes.
+    public var otherArtworkKeys: [String]
+    /// `artworkKey` is another edition's picture: the album shown (the family's first edition) has none of its own.
+    public var artworkKeyFromOtherEdition: Bool
+    public init(id: String, title: String, artist: String, artworkKey: String? = nil, otherArtworkKeys: [String] = [],
+                artworkKeyFromOtherEdition: Bool = false) {
         self.id = id
         self.title = title
         self.artist = artist
         self.artworkKey = artworkKey
+        self.otherArtworkKeys = otherArtworkKeys
+        self.artworkKeyFromOtherEdition = artworkKeyFromOtherEdition
     }
 
     /// A number of the album's own (0…1), the same every time: its place in a crate is never quite square, its

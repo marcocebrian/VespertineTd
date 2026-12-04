@@ -118,17 +118,28 @@ struct AlbumStageEntry: Identifiable, Equatable {
     var artworkKey: String?
     var format: String
     var isHiRes = false
+    /// Other pictures to try when `artworkKey`'s can't be read (an album's other editions').
+    var otherArtworkKeys: [String] = []
+    /// `artworkKey` is another edition's: the album's own has no picture.
+    var artworkKeyFromOtherEdition = false
 
-    var item: AlbumStageItem { AlbumStageItem(id: id, title: title, artist: artist, artworkKey: artworkKey) }
+    var item: AlbumStageItem {
+        AlbumStageItem(id: id, title: title, artist: artist, artworkKey: artworkKey, otherArtworkKeys: otherArtworkKeys,
+                       artworkKeyFromOtherEdition: artworkKeyFromOtherEdition)
+    }
 }
 
 extension AlbumStageEntry {
     /// An album as the albums pages show it.
     init(_ family: AlbumFamily) {
         let album = family.representative
+        // The album's own picture, or failing it any other edition's (any song in the family with one).
+        let keys = family.artworkKeys
         self.init(id: family.id, title: family.title.libraryDisplayName, artist: family.artist.libraryDisplayName,
-                  artworkKey: album.artworkKey,
-                  format: album.year.map { "\(album.formatSummary) · \(String($0))" } ?? album.formatSummary, isHiRes: album.isHiRes)
+                  artworkKey: keys.first,
+                  format: album.year.map { "\(album.formatSummary) · \(String($0))" } ?? album.formatSummary, isHiRes: album.isHiRes,
+                  otherArtworkKeys: Array(keys.dropFirst()),
+                  artworkKeyFromOtherEdition: album.artworkKey == nil && !keys.isEmpty)
     }
 }
 
@@ -454,20 +465,21 @@ final class AlbumStageMTKView: MTKView {
     // MARK: Covers
 
     /// Makes an album's cover ready off the main thread (the renderer asks for a few at a time, nearest the chosen
-    /// album first).
+    /// album first). Every file of the album's picture is tried, then its other editions' pictures, each decoded as the
+    /// 2D grid would if ImageIO can't, and made a texture however this Mac's GPU takes it (`AlbumStageCoverLoader`); why
+    /// a cover came another way, or without its picture, goes to the system log once per album.
     func load(_ item: AlbumStageItem, side: Int, spine: Bool) {
         guard let renderer else { return }
-        let url = item.artworkKey.flatMap { key in ArtworkCache.shared.store.map { $0.url(for: key, minimumSize: side) } }
+        let keys = (item.artworkKey.map { [$0] } ?? []) + item.otherArtworkKeys
+        let files = ArtworkCache.shared.store.map { store in keys.map { store.candidateURLs(for: $0, minimumSize: side) } } ?? []
         let device = UncheckedDevice(device: renderer.device)
         // The answer always goes to the renderer, even if this view has gone by then (the page was left): the renderer
-        // is shared between pages, and a request it never hears back about would count against it for good.
+        // is shared between pages, and a request it never hears back about would count against it for good. Covers are
+        // made on a thread of their own, one at a time, never on the threads Swift's tasks share.
         Task { @MainActor [weak self] in
-            let cover = await Task.detached(priority: .utility) {
-                let image = url.flatMap { VisualizerArtworkImage.load(contentsOf: $0) }
-                return AlbumStageCover.prepare(image: image, title: item.title, artist: item.artist, seed: item.seed, side: side,
-                                               spine: spine, device: device.device)
-            }.value
-            renderer.setCover(cover, for: item.id)
+            let result = await AlbumStageCoverLoader.load(for: item, files: files, side: side, spine: spine, device: device.device)
+            AlbumStageCoverLog.shared.note(result.fallbacks, album: item.id, title: item.title)
+            renderer.setCover(result.cover, for: item.id)
             self?.wake()
         }
     }
