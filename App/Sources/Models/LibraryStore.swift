@@ -50,6 +50,11 @@ final class LibraryStore {
     /// The accounts on music servers whose provider is switched on (none while it is off). They are not among `sources`:
     /// an account is not a folder, and nothing scans it.
     private(set) var streamedAccounts: [LibrarySource] = []
+    /// Each source's folders that hold music, nested, for the sidebar's folder tree. Built in the background from the
+    /// library (not the disk) whenever its songs or sources change, so an offline share still shows its folders.
+    private(set) var folderTrees: [Int64: FolderTree] = [:]
+    @ObservationIgnored private var folderEntries: [Int64: [FolderTree.Entry]] = [:]
+    @ObservationIgnored private var folderTask: Task<Void, Never>?
 
     // MARK: Copies
 
@@ -319,12 +324,19 @@ final class LibraryStore {
         albumTask?.cancel()
         favoriteVersionsTask?.cancel()
         copyCountTask?.cancel()
+        folderTask?.cancel()
         for task in tasks { task.cancel() }
     }
 
     func albums(genre key: String) -> [Album] { albums.filter { $0.facts.genres.contains(key) } }
     /// The albums with songs in a source, as its page lists them.
     func albums(inSource id: Int64) -> [Album] { albums.filter { $0.facts.sources.contains(id) } }
+    /// The albums with songs in a folder of a source or in any folder below it, in the library's order. An album whose
+    /// discs are in folders of their own is listed whole on the page of any of them.
+    func albums(inFolder path: String, source id: Int64) -> [Album] {
+        guard let keys = folderTrees[id]?.albumKeys(under: path), !keys.isEmpty else { return [] }
+        return albums.filter { keys.contains($0.key) && $0.facts.sources.contains(id) }
+    }
     /// The newest albums, newest first (the Recently Added page).
     func recentlyAddedAlbums(limit: Int) -> [Album] { Array(albums.sorted { $0.addedAt > $1.addedAt }.prefix(max(0, limit))) }
 
@@ -450,6 +462,7 @@ final class LibraryStore {
                     if let self, self.sources != value {
                         if !self.sources.isEmpty { self.revision += 1 }
                         self.sources = value
+                        self.buildFolderTrees()
                     }
                     self?.updateWatcher()
                     self?.rescanLocalAtLaunch()
@@ -470,6 +483,40 @@ final class LibraryStore {
             let obs = ValueObservation.tracking { db in try database.streamedSources(db) }
             do { for try await value in obs.values(in: writer) { if Task.isCancelled { break }; if self?.streamedAccounts != value { self?.streamedAccounts = value } } } catch {}
         })
+        tasks.append(Task { [weak self] in
+            // The whole table, not only the columns read: a tag edit changes `albumKey`, a generated column, through
+            // `album` and `albumArtist`. One row per folder and album, so a big library's answer stays small.
+            let obs = ValueObservation.tracking(region: Table("track"), Table("source"), fetch: { db in try database.folderEntries(db) })
+                .removeDuplicates()
+            do {
+                for try await value in obs.values(in: writer) {
+                    if Task.isCancelled { break }
+                    self?.folderEntries = value
+                    self?.buildFolderTrees()
+                }
+            } catch {}
+        })
+    }
+
+    /// Builds `folderTrees` from the folders the library last listed, off the main thread (a big library has tens of
+    /// thousands of folders). The songs' paths are canonical (`resolvingSymlinksInPath`, as the scanner stores them), so
+    /// each source's folder is too; a share's mount point is taken as it is, never touched (an unreachable server would hold it).
+    private func buildFolderTrees() {
+        folderTask?.cancel()
+        let entries = folderEntries
+        let sources = sources   // folders, drives and shares only: a music server's account is no folder
+        folderTask = Task { [weak self] in
+            let trees = await Task.detached(priority: .utility) { () -> [Int64: FolderTree] in
+                var roots: [Int64: String] = [:]
+                for source in sources {
+                    guard let id = source.id else { continue }
+                    roots[id] = source.isNetwork || !source.isOnline ? source.path : source.url.resolvingSymlinksInPath().path
+                }
+                return FolderTree.trees(roots: roots, entries: entries)
+            }.value
+            guard !Task.isCancelled, let self, self.folderTrees != trees else { return }
+            self.folderTrees = trees
+        }
     }
 
     private func observeAlbums() {

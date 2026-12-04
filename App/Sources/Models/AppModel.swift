@@ -17,6 +17,16 @@ enum SidebarItem: Hashable {
     case albums, artists, songs, genres, recentlyAdded, favorites
     case playlist(Int64)
     case source(Int64)
+    /// A folder inside a source, by its full path (the sidebar's folder tree).
+    case folder(Int64, String)
+
+    /// The source the page is of, or is a folder of.
+    var sourceID: Int64? {
+        switch self {
+        case .source(let id), .folder(let id, _): id
+        default: nil
+        }
+    }
 }
 
 enum DetailRoute: Hashable {
@@ -212,6 +222,13 @@ final class AppModel {
     let remote: RemoteServer
 
     var sidebar: SidebarItem = .albums { didSet { if oldValue != sidebar { path = []; searchText = "" } } }
+    /// The folders open in the sidebar's folder tree, by path (sources' own folders included). Kept while the app is open.
+    var expandedFolders: Set<String> = []
+    /// Whether a folder is open in the sidebar's folder tree.
+    func folderExpansion(_ path: String) -> Binding<Bool> {
+        Binding(get: { self.expandedFolders.contains(path) },
+                set: { open in if open { self.expandedFolders.insert(path) } else { self.expandedFolders.remove(path) } })
+    }
     var path: [DetailRoute] = [] { didSet { carryFilter(from: oldValue) } }
     /// Typing a search shows its results (on top of any album or artist page you were on). Cleared here rather than by the
     /// window watching the text, which ran after the change and so also threw away a page opened in the same step.
@@ -971,7 +988,7 @@ final class AppModel {
         if !on {
             // A page of a folder or of one of its albums has nothing left to show.
             path = []
-            if case .source(let id) = sidebar, library.sources.contains(where: { $0.id == id }) { sidebar = .albums }
+            if let id = sidebar.sourceID, library.sources.contains(where: { $0.id == id }) { sidebar = .albums }
         }
         LocalLibrarySwitch.apply(on, to: settings, library: library, player: player, analysis: analysis, shares: shares)
     }

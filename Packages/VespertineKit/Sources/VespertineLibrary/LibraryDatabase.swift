@@ -92,13 +92,17 @@ public final class LibraryDatabase: Sendable {
         return folded
     }
 
-    /// Registers `vesperSort` on a connection. Every connection that runs a query ordering by it needs it.
+    /// Registers `vesperSort` on a connection, and `vesperFolder` (`folderOf`, for the sidebar's folder tree). Every
+    /// connection that runs a query ordering by it needs it.
     static func addSortFunction(to db: Database) {
         // A song's artist and album repeat along a whole album or artist, so remembered folds (per connection, which
         // runs one statement at a time) save most of the work on a big library.
         let cache = SortFoldCache()
         db.add(function: DatabaseFunction("vesperSort", argumentCount: 1, pure: true) { values in
             String.fromDatabaseValue(values[0]).map(cache.fold)
+        })
+        db.add(function: DatabaseFunction("vesperFolder", argumentCount: 1, pure: true) { values in
+            String.fromDatabaseValue(values[0]).map(folderOf)
         })
     }
 

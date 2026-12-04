@@ -82,7 +82,7 @@ Search covers artists, albums and songs, including genre and year. Every typed w
 
 Smart playlists use the same units as the rest of the app, such as 24-bit and 48 kHz. M3U and M3U8 import and M3U8 export work with other players. Importing Apple Music's exported library XML brings playlists, favorites and play counts.
 
-Folders are watched in place, or Import & Organize copies files into `~/Music/Vespertine`. Copies on the same APFS volume use clones. Offline drives remain in the library; deleting a file removes it on the next scan. Recognized moves and renames preserve playlists, play counts and analysis. Covers come from embedded tags or album folders, including a folder above individual discs.
+Folders are watched in place, or Import & Organize copies files into `~/Music/Vespertine`. Copies on the same APFS volume use clones. Offline drives remain in the library; deleting a file removes it on the next scan. Recognized moves and renames preserve playlists, play counts and analysis. Covers come from embedded tags or album folders, including a folder above individual discs. Each source opens in the sidebar to show its folders as they are on disk, nested; picking a folder lists the albums in it and in the folders below it, also while its drive or share is offline.
 
 Find Music on This Mac searches Spotlight-indexed drives. It checks file formats and can select hi-res, lossless or all music by folder or file, while excluding recordings, prompts and duplicate copies.
 

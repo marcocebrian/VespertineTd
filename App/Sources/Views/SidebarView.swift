@@ -89,49 +89,15 @@ struct SidebarView: View {
             Section {
                 ForEach(model.library.sources) { source in
                     if let id = source.id {
-                        Label {
-                            HStack {
-                                Text(source.displayName).lineLimit(1).truncationMode(.middle)
-                                Spacer(minLength: 4)
-                                if source.isNetwork, model.shares.status(of: source) == .connecting {
-                                    ProgressView().controlSize(.mini)
-                                } else if !source.isOnline {
-                                    Text("OFFLINE")
-                                        .font(Typeface.mono(8.5, weight: .semibold))
-                                        .foregroundStyle(Palette.text3)
-                                        .padding(.horizontal, 4).padding(.vertical, 2)
-                                        .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Palette.hairlineStrong))
-                                } else if model.library.scanProgress?.sourcePath == source.path {
-                                    ProgressView().controlSize(.mini)
-                                } else if let failure = model.library.scanFailures[id] {
-                                    // The last scan didn't finish: the reason is in the help text and spoken.
-                                    Image(systemName: "exclamationmark.triangle.fill")
-                                        .font(.system(size: 9))
-                                        .foregroundStyle(Palette.copper)
-                                        .accessibilityLabel(Text(failure))
-                                }
+                        // A source with folders opens to show them (#526); its row still opens the source's own page.
+                        if let tree = model.library.folderTrees[id], !tree.root.children.isEmpty {
+                            DisclosureGroup(isExpanded: model.folderExpansion(tree.root.path)) {
+                                FolderRows(source: source, sourceID: id, path: tree.root.path)
+                            } label: {
+                                sourceRow(source, id)
                             }
-                        } icon: {
-                            Image(systemName: source.isNetwork ? "server.rack"
-                                  : source.path.hasPrefix("/Volumes/") ? "externaldrive" : (source.mode == .managed ? "tray.full" : "folder"))
-                        }
-                        .opacity(source.isOnline ? 1 : 0.55)
-                        .help(sourceHelp(source))
-                        .tag(SidebarItem.source(id))
-                        .contextMenu {
-                            if source.isNetwork {
-                                Button("Reconnect") { Task { await model.shares.connect(source) } }
-                                Button("Enter Password…") {
-                                    model.connectPrefill = source.remoteURL
-                                    model.showConnectServer = true
-                                }
-                            }
-                            Button("Rename…") { newName = source.displayName; renamingSource = source }
-                            Button("Rescan") { Task { await model.library.scan(source, restart: true) } }
-                            Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([source.url]) }
-                                .disabled(!source.isOnline)
-                            Divider()
-                            Button("Remove from Library", role: .destructive) { removingSource = source }
+                        } else {
+                            sourceRow(source, id)
                         }
                     }
                 }
@@ -163,6 +129,8 @@ struct SidebarView: View {
         }
         .listStyle(.sidebar)
         .tint(Palette.brass)
+        // A folder picked elsewhere (a QA launch, a folder's page) shows in the tree: the folders above it open.
+        .onChange(of: selectedFolderAncestors, initial: true) { _, ancestors in model.expandedFolders.formUnion(ancestors) }
         .safeAreaInset(edge: .bottom) { ScanStatusView() }
         .alert("Rename Source", isPresented: Binding(get: { renamingSource != nil }, set: { if !$0 { renamingSource = nil } })) {
             TextField("Name", text: $newName)
@@ -188,6 +156,11 @@ struct SidebarView: View {
         .modifier(RemoveSourceAlert(source: $removingSource))
     }
 
+    private var selectedFolderAncestors: [String] {
+        guard case .folder(let id, let path) = model.sidebar else { return [] }
+        return model.library.folderTrees[id]?.ancestors(of: path) ?? []
+    }
+
     private var deleteTitle: String { deletingPlaylist.map { String(localized: "Delete the playlist “\($0.name.libraryDisplayName)”?") } ?? "" }
 
     private func delete(_ playlist: Playlist) {
@@ -197,15 +170,7 @@ struct SidebarView: View {
         model.library.deletePlaylist(playlist)
     }
 
-    /// Plays what the page lists, through its filter (a filtered page plays what it shows).
-    @ViewBuilder private func playMenu(_ item: SidebarItem, play: Bool = true) -> some View {
-        let scope = FilterScope.sidebar(item)
-        if play { Button("Play") { model.play(scope, shuffled: false) } }
-        Button("Shuffle") { model.play(scope, shuffled: true) }
-        if !model.filter(scope).isEmpty {
-            Button("Clear Filters") { model.setFilter(LibraryFilter(), for: scope) }
-        }
-    }
+    private func playMenu(_ item: SidebarItem, play: Bool = true) -> some View { PlayMenu(item: item, play: play) }
 
     private func row(_ item: SidebarItem, _ title: LocalizedStringKey, _ symbol: String, count: Int?) -> some View {
         Label {
@@ -233,6 +198,54 @@ struct SidebarView: View {
         .tag(item)
     }
 
+    /// A folder, drive or share in Sources.
+    private func sourceRow(_ source: LibrarySource, _ id: Int64) -> some View {
+        Label {
+            HStack {
+                Text(source.displayName).lineLimit(1).truncationMode(.middle)
+                Spacer(minLength: 4)
+                if source.isNetwork, model.shares.status(of: source) == .connecting {
+                    ProgressView().controlSize(.mini)
+                } else if !source.isOnline {
+                    Text("OFFLINE")
+                        .font(Typeface.mono(8.5, weight: .semibold))
+                        .foregroundStyle(Palette.text3)
+                        .padding(.horizontal, 4).padding(.vertical, 2)
+                        .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Palette.hairlineStrong))
+                } else if model.library.scanProgress?.sourcePath == source.path {
+                    ProgressView().controlSize(.mini)
+                } else if let failure = model.library.scanFailures[id] {
+                    // The last scan didn't finish: the reason is in the help text and spoken.
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .font(.system(size: 9))
+                        .foregroundStyle(Palette.copper)
+                        .accessibilityLabel(Text(failure))
+                }
+            }
+        } icon: {
+            Image(systemName: source.isNetwork ? "server.rack"
+                  : source.path.hasPrefix("/Volumes/") ? "externaldrive" : (source.mode == .managed ? "tray.full" : "folder"))
+        }
+        .opacity(source.isOnline ? 1 : 0.55)
+        .help(sourceHelp(source))
+        .tag(SidebarItem.source(id))
+        .contextMenu {
+            if source.isNetwork {
+                Button("Reconnect") { Task { await model.shares.connect(source) } }
+                Button("Enter Password…") {
+                    model.connectPrefill = source.remoteURL
+                    model.showConnectServer = true
+                }
+            }
+            Button("Rename…") { newName = source.displayName; renamingSource = source }
+            Button("Rescan") { Task { await model.library.scan(source, restart: true) } }
+            Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([source.url]) }
+                .disabled(!source.isOnline)
+            Divider()
+            Button("Remove from Library", role: .destructive) { removingSource = source }
+        }
+    }
+
     private func sourceHelp(_ source: LibrarySource) -> String {
         let failure = source.id.flatMap { model.library.scanFailures[$0] }
         guard let share = source.networkShare else { return [source.path, failure].compactMap { $0 }.joined(separator: "\n") }
@@ -247,6 +260,67 @@ struct SidebarView: View {
         if let p = model.library.createPlaylist(name: smart ? String(localized: "New Smart Playlist") : String(localized: "New Playlist (name)", defaultValue: "New Playlist", comment: "Name given to a newly created playlist (a noun, not the command)"), rules: rules), let id = p.id {
             model.sidebar = .playlist(id)
             if smart { model.smartEditorPlaylist = p } else { newName = p.name; renaming = p }
+        }
+    }
+}
+
+/// Plays what a sidebar page lists, through its filter (a filtered page plays what it shows).
+private struct PlayMenu: View {
+    @Environment(AppModel.self) private var model
+    let item: SidebarItem
+    var play = true
+
+    var body: some View {
+        let scope = FilterScope.sidebar(item)
+        if play { Button("Play") { model.play(scope, shuffled: false) } }
+        Button("Shuffle") { model.play(scope, shuffled: true) }
+        if !model.filter(scope).isEmpty {
+            Button("Clear Filters") { model.setFilter(LibraryFilter(), for: scope) }
+        }
+    }
+}
+
+/// The folders directly inside one folder of a source, each opening to show its own (#526). A folder's rows are made
+/// only while it is open, so a library with tens of thousands of folders lists no more than the ones in view.
+private struct FolderRows: View {
+    @Environment(AppModel.self) private var model
+    let source: LibrarySource
+    let sourceID: Int64
+    let path: String
+
+    var body: some View {
+        if let tree = model.library.folderTrees[sourceID] {
+            ForEach(tree.children(of: path)) { folder in
+                if folder.children.isEmpty {
+                    row(folder)
+                } else {
+                    DisclosureGroup(isExpanded: model.folderExpansion(folder.path)) {
+                        if model.expandedFolders.contains(folder.path) {
+                            FolderRows(source: source, sourceID: sourceID, path: folder.path)
+                        }
+                    } label: {
+                        row(folder)
+                    }
+                }
+            }
+        }
+    }
+
+    private func row(_ folder: FolderTree.Node) -> some View {
+        Label {
+            // Verbatim: a folder named "100%" or "%@ Live" is a name, not a format.
+            Text(verbatim: folder.name).lineLimit(1).truncationMode(.middle)
+        } icon: {
+            Image(systemName: "folder")
+        }
+        .opacity(source.isOnline ? 1 : 0.55)
+        .help(model.library.displayPath(folder.path))
+        .tag(SidebarItem.folder(sourceID, folder.path))
+        .contextMenu {
+            PlayMenu(item: .folder(sourceID, folder.path))
+            Divider()
+            Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: folder.path, isDirectory: true)]) }
+                .disabled(!source.isOnline)
         }
     }
 }
@@ -273,7 +347,7 @@ struct RemoveSourceAlert: ViewModifier {
 
     private func remove(_ source: LibrarySource) {
         guard let id = source.id else { return }
-        if model.sidebar == .source(id) { model.sidebar = .albums }
+        if model.sidebar.sourceID == id { model.sidebar = .albums }
         model.setFilter(LibraryFilter(), for: .sidebar(.source(id)))
         if source.isNetwork { Task { await model.shares.remove(source) } } else { model.library.removeSource(source) }
     }

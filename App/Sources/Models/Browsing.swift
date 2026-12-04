@@ -19,7 +19,7 @@ enum FilterScope: Hashable {
         switch self {
         case .sidebar(.artists), .route(.artist): [.artist]
         case .sidebar(.genres), .route(.genre): [.genre]
-        case .sidebar(.source): [.source]
+        case .sidebar(.source), .sidebar(.folder): [.source]
         default: []
         }
     }
@@ -37,7 +37,9 @@ enum FilterScope: Hashable {
 
 extension FilterScope {
     /// The name a page's filter is saved under. Only the sidebar's pages keep theirs across launches: a search
-    /// starts afresh, and artist and genre pages take the filter of the page they're opened from.
+    /// starts afresh, and artist and genre pages take the filter of the page they're opened from. A folder's page keeps
+    /// its filter while the app is open: there are thousands of folders, and one renamed or moved on disk would leave
+    /// its filter saved for good.
     var storageKey: String? {
         guard case .sidebar(let item) = self else { return nil }
         return switch item {
@@ -49,6 +51,7 @@ extension FilterScope {
         case .favorites: "favorites"
         case .playlist(let id): "playlist:\(id)"
         case .source(let id): "source:\(id)"
+        case .folder: nil
         }
     }
 
@@ -250,6 +253,8 @@ extension AppModel {
             }
         case .sidebar(.source(let id)):
             return library.albums(inSource: id)
+        case .sidebar(.folder(let id, let path)):
+            return library.albums(inFolder: path, source: id)
         case .route(.artist(let name)):
             let key = name.lowercased()
             return albums.filter { $0.facts.artist == key }.sorted { a, b in

@@ -212,6 +212,7 @@ struct ContentRouter: View {
         case .favorites: FavoritesView()
         case .playlist(let id): PlaylistView(playlistID: id)
         case .source(let id): SourceView(sourceID: id)
+        case .folder(let id, let path): FolderView(sourceID: id, path: path)
         }
     }
 

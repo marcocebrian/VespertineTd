@@ -270,7 +270,12 @@ enum DeveloperHooks {
             case "favorites": model.sidebar = .favorites
             default:
                 // A playlist, a folder or a music server by name. A server's page and its playlists are listed a moment after the sign-in.
+                // A full path is a folder in the sidebar's folder tree (listed a moment after the albums).
                 for _ in 0..<40 {
+                    if sidebar.hasPrefix("/"), let id = model.library.folderTrees.first(where: { $0.value.node(at: sidebar) != nil })?.key {
+                        model.sidebar = .folder(id, sidebar)
+                        break
+                    }
                     if let id = model.library.playlists.first(where: { $0.name == sidebar })?.id { model.sidebar = .playlist(id); break }
                     if let id = (model.library.sources + model.library.streamedAccounts).first(where: { $0.displayName == sidebar })?.id {
                         model.sidebar = .source(id)

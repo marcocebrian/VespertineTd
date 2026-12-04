@@ -720,6 +720,47 @@ struct SourceView: View {
     }
 }
 
+/// A folder inside a source, picked in the sidebar's folder tree: the albums in it and in the folders below it.
+struct FolderView: View {
+    @Environment(AppModel.self) private var model
+    let sourceID: Int64
+    let path: String
+
+    var body: some View {
+        if let source = model.library.sources.first(where: { $0.id == sourceID }) {
+            VStack(spacing: 0) {
+                HStack(alignment: .firstTextBaseline) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(verbatim: (path as NSString).lastPathComponent)
+                            .font(Typeface.serif(26, weight: .medium)).foregroundStyle(Palette.text)
+                            .lineLimit(1).truncationMode(.middle)
+                        Text(verbatim: trail(source).joined(separator: " › "))
+                            .font(Typeface.mono(10.5)).foregroundStyle(Palette.text3)
+                            .lineLimit(1).truncationMode(.head)
+                        Text(verbatim: model.library.displayPath(path)).font(Typeface.ui(12)).foregroundStyle(Palette.text2)
+                            .lineLimit(1).truncationMode(.middle)
+                            .textSelection(.enabled)
+                    }
+                    Spacer()
+                    Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: path, isDirectory: true)]) }
+                        .buttonStyle(QuietButtonStyle())
+                        .disabled(!source.isOnline)
+                }
+                .padding(24)
+                Hairline()
+                AlbumsGridView(scope: .sidebar(.folder(sourceID, path)), title: String(localized: "Albums in this folder"))
+            }
+            .background(Palette.window)
+        }
+    }
+
+    /// The source's name and the folders down to this one's parent, as the sidebar nests them.
+    private func trail(_ source: LibrarySource) -> [String] {
+        let above = (model.library.folderTrees[sourceID]?.ancestors(of: path) ?? []).dropFirst().map { ($0 as NSString).lastPathComponent }
+        return [source.displayName] + above
+    }
+}
+
 extension LibrarySource {
     /// "MANAGED · COPIED & ORGANIZED · ONLINE · SCANNED 2 HOURS AGO": the line under a source's name on its page (and
     /// on a remote's list of sources).
