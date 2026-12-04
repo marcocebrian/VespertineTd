@@ -251,7 +251,7 @@ struct VisualizerWindow: View {
             }
             // Lyrics: the renderer draws the cover's colours; the words go over them.
             if model.settings.visualizer.style == .lyrics {
-                LyricsStage(settings: model.settings.visualizer)
+                LyricsStage(showsTrackInfo: model.settings.visualizer.showsTrackInfo, lyricsSize: model.settings.visualizer.lyricsSize)
                     .transition(.opacity)
             }
             if controlsShown {

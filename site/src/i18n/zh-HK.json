@@ -719,6 +719,7 @@
       "<strong>MusicBrainz 及 Cover Art Archive。</strong>只有在你使用「在 MusicBrainz 上查詢」或「補充元數據」時（「在這部 Mac 上尋找音樂」會為其加入的音樂提供「補充」選項，以可取消剔選的剔選框形式呈現），Vespertine 才會將正在查詢的專輯、藝人及曲目名稱傳送至 musicbrainz.org。如在「設定」中開啟「擷取專輯封面」，Vespertine 會從 coverartarchive.org 下載封面，而該網站經 Internet Archive（archive.org）提供這些封面。MusicBrainz 及 Cover Art Archive 由 MetaBrainz Foundation 營運。",
       "<strong>ListenBrainz。</strong>只有在你開啟收聽記錄提交並輸入權杖後，Vespertine 才會將你播放的歌曲傳送至 listenbrainz.org：標題、藝人、專輯、長度，以及（如檔案中有）其 MusicBrainz ID。歌曲開始時會傳送「正在播放」，而在你聽了一半或四分鐘後，會傳送一次附有時間的收聽記錄。",
       "<strong>Discord。</strong>只有在你於「設定」中開啟 Discord 狀態後，Vespertine 才會透過只在你 Mac 上進行的連線，告訴你 Mac 上的 Discord App 正在播放甚麼：標題、藝人、專輯、格式及進度。Discord 會將其顯示為你的狀態，讓可以看到你活動的人看到。由於 Discord 只能顯示網上的圖片，為了顯示專輯封面，Vespertine 會按名稱查詢封面：如檔案帶有 MusicBrainz 發行版本 ID，便在 coverartarchive.org 查詢；否則便在 Apple 的 iTunes Search（itunes.apple.com）查詢，該服務會收到藝人及專輯名稱。Discord 其後會從該處下載封面。你可以關閉封面顯示，而你的檔案及其封面永遠不會被上載。",
+      "<strong>LRCLIB。</strong>只有在你於「設定」中開啟「從 LRCLIB 在線取得歌詞」後（你未開啟前一直是關閉的），Vespertine 才會把沒有自帶歌詞的歌曲的藝人、標題、專輯及長度傳送到 lrclib.net，除此之外甚麼也不傳送。",
       "<strong>網絡共享。</strong>Vespertine 只會連接你加入的伺服器以讀取你的音樂，不會連接其他地方。共享連接期間，它大約每分鐘檢查一次伺服器是否仍有回應，並每半小時尋找新音樂（從該共享播放期間一律不會）。"
     ],
     "websiteTitle": "本網站",

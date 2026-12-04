@@ -1,5 +1,5 @@
 //
-// Vespertine: a song's lyrics: the file's own (plain, or LRC text in the tag), or a .lrc file beside it.
+// Vespertine: a song's lyrics: the file's own (plain, or LRC text in the tag), or a .lrc or .txt file beside it.
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
 
@@ -8,7 +8,8 @@ import VespertineAudio
 
 /// The words of a song, line by line. Synced lyrics (LRC) carry the time each line is sung; plain ones don't.
 public struct Lyrics: Sendable, Hashable {
-    public enum Source: String, Sendable { case embedded, sidecar }
+    /// The tag, a .lrc or .txt beside the file, or LRCLIB.
+    public enum Source: String, Sendable { case embedded, sidecar, online }
 
     public struct Line: Sendable, Hashable {
         /// When the line starts, in seconds into the song (offset applied). nil in plain lyrics.
@@ -148,17 +149,12 @@ public extension Lyrics {
     }
 
     /// "Song.lrc" next to "Song.flac" (or "Song.LRC"), if there is one. Blocking: can wait on a share.
-    static func sidecar(near file: URL) -> URL? {
-        let base = file.deletingPathExtension()
-        for ext in ["lrc", "LRC", "Lrc"] {
-            let url = base.appendingPathExtension(ext)
-            var isDirectory: ObjCBool = false
-            if FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory), !isDirectory.boolValue { return url }
-        }
-        return nil
-    }
+    static func sidecar(near file: URL) -> URL? { file.besideIt(withExtensions: ["lrc", "LRC", "Lrc"]) }
 
-    /// Reads a .lrc file: UTF-8 or UTF-16 (with its byte order mark), else GB 18030 (most Chinese .lrc files), else
+    /// "Song.txt" next to "Song.flac" (or "Song.TXT"): plain lyrics, or LRC under another name. Blocking.
+    static func textSidecar(near file: URL) -> URL? { file.besideIt(withExtensions: ["txt", "TXT", "Txt"]) }
+
+    /// Reads a .lrc or .txt file: UTF-8 or UTF-16 (with its byte order mark), else GB 18030 (most Chinese .lrc files), else
     /// Windows Latin 1. Blocking.
     static func read(_ url: URL) -> Lyrics? {
         guard let size = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize, size <= sidecarSizeLimit,
@@ -173,23 +169,45 @@ public extension Lyrics {
         return String(data: data, encoding: gb18030) ?? String(data: data, encoding: .windowsCP1252)
     }
 
-    /// The lyrics to show: synced ones first (a .lrc beside the file, then LRC text in the tag), then the tag's plain
-    /// lyrics, then a .lrc without time stamps. Blocking: reads the folder of `file`.
+    /// The lyrics to show. A file beside the song wins over the tag (it was put there on purpose), and synced beats
+    /// plain within each: a synced .lrc, a synced .txt, a plain .lrc, a plain .txt, then the tag's lyrics (synced or
+    /// plain, it holds one or the other). Blocking: reads the folder of `file`.
     static func find(embedded: String?, file: URL?) -> Lyrics? {
-        let tag = embedded.flatMap { parse($0, source: .embedded) }
-        let beside = file.flatMap(sidecar(near:)).flatMap(read)
-        if let beside, beside.isSynced { return beside }
-        if let tag { return tag }
-        return beside
+        let lrc = file.flatMap(sidecar(near:)).flatMap(read)
+        if let lrc, lrc.isSynced { return lrc }
+        let txt = file.flatMap(textSidecar(near:)).flatMap(read)
+        if let txt, txt.isSynced { return txt }
+        return lrc ?? txt ?? embedded.flatMap { parse($0, source: .embedded) }
     }
 
-    /// The lyrics of `track`, from its tag and the .lrc beside its file. The folder is read off the calling thread, and a
-    /// share that doesn't answer within `timeout` leaves only the tag's lyrics.
+    /// The lyrics of `track`, from its tag and the .lrc or .txt beside its file. The folder is read off the calling
+    /// thread, and a share that doesn't answer within `timeout` leaves only the tag's lyrics.
     static func find(for track: Track, timeout: TimeInterval = 5) async -> Lyrics? {
         let embedded = track.lyrics
         guard let file = sidecarOwner(for: track) else { return find(embedded: embedded, file: nil) }
         return await NetworkVolume.blocking(timeout: timeout, otherwise: find(embedded: embedded, file: nil)) {
             find(embedded: embedded, file: file)
         }
+    }
+
+    /// The song's own lyrics (see `find(for:timeout:)`), else, only when `fetchOnline` (Settings › Playback › Lyrics),
+    /// LRCLIB's. With the switch off LRCLIB isn't asked and what it answered before isn't shown.
+    static func find(for track: Track, online: LRCLIBClient, fetchOnline: Bool, timeout: TimeInterval = 5) async -> Lyrics? {
+        if let own = await find(for: track, timeout: timeout) { return own }
+        guard fetchOnline, !Task.isCancelled else { return nil }
+        return await online.lyrics(for: track, enabled: fetchOnline)
+    }
+}
+
+private extension URL {
+    /// The file of the same name with one of `extensions` beside this one, if there is one. Blocking.
+    func besideIt(withExtensions extensions: [String]) -> URL? {
+        let base = deletingPathExtension()
+        for ext in extensions {
+            let url = base.appendingPathExtension(ext)
+            var isDirectory: ObjCBool = false
+            if FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory), !isDirectory.boolValue { return url }
+        }
+        return nil
     }
 }

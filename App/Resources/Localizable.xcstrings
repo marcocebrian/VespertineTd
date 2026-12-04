@@ -80799,271 +80799,271 @@
         }
       }
     },
-    "A song without lyrics takes no room. The visualizer’s Lyrics style shows them full size, and shows the cover for a song without them.": {
-      "comment": "Settings > Playback > Lyrics, under the switch: a song without lyrics leaves no empty space in Now Playing; the visualizer window's Lyrics style shows lyrics big, and the album cover for a song that has none.",
+    "A song without lyrics takes no room. The Lyrics Window (⇧⌘L) shows them full size over a blur of the album’s cover.": {
+      "comment": "Settings caption. ⇧⌘L is the keyboard shortcut; keep it.",
       "localizations": {
         "am": {
           "stringUnit": {
             "state": "translated",
-            "value": "ግጥም የሌለው ዘፈን ቦታ አይወስድም። የምስላዊ ማሳያው የግጥም ዘይቤ ግጥሞቹን በሙሉ መጠን ያሳያል፣ ግጥም ለሌለው ዘፈን ደግሞ ሽፋኑን ያሳያል።"
+            "value": "ግጥም የሌለው ዘፈን ቦታ አይወስድም። የግጥም መስኮቱ (⇧⌘L) ግጥሞቹን በደበዘዘ የአልበሙ ሽፋን ላይ በሙሉ መጠን ያሳያል።"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا تشغل الأغنية التي ليس لها كلمات أي مساحة. يعرض نمط «كلمات الأغنية» في المؤثرات المرئية الكلمات بالحجم الكامل، ويعرض الغلاف للأغنية التي ليس لها كلمات."
+            "value": "لا تشغل الأغنية التي ليس لها كلمات أي مساحة. تعرض نافذة كلمات الأغنية (⇧⌘L) الكلمات بالحجم الكامل فوق صورة غلاف الألبوم مموّهة."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "গানের কথা নেই এমন গান কোনো জায়গা নেয় না। ভিজ্যুয়ালাইজারের গানের কথা স্টাইল কথাগুলো পূর্ণ আকারে দেখায়, আর কথা নেই এমন গানের জন্য কভার দেখায়।"
+            "value": "গানের কথা নেই এমন গান কোনো জায়গা নেয় না। গানের কথার উইন্ডো (⇧⌘L) অ্যালবামের ঝাপসা কভারের ওপর কথাগুলো পূর্ণ আকারে দেখায়।"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skladba bez textu nezabírá žádné místo. Styl Text ve vizualizéru zobrazí text v plné velikosti a u skladby bez textu zobrazí obal."
+            "value": "Skladba bez textu nezabírá žádné místo. Okno s textem (⇧⌘L) zobrazí text v plné velikosti přes rozmazaný obal alba."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "En sang uden sangtekst fylder ingenting. Visualiseringens Sangtekst-stil viser teksten i fuld størrelse og viser omslaget for en sang uden tekst."
+            "value": "En sang uden sangtekst fylder ingenting. Sangtekstvinduet (⇧⌘L) viser teksten i fuld størrelse over et sløret albumomslag."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ein Song ohne Liedtext nimmt keinen Platz ein. Der Visualizer-Stil „Liedtext“ zeigt ihn in voller Größe und bei einem Song ohne Liedtext das Cover."
+            "value": "Ein Song ohne Liedtext nimmt keinen Platz ein. Das Liedtext-Fenster (⇧⌘L) zeigt ihn in voller Größe über dem weichgezeichneten Albumcover."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ένα τραγούδι χωρίς στίχους δεν πιάνει χώρο. Το στυλ Στίχοι του οπτικοποιητή δείχνει τους στίχους σε πλήρες μέγεθος και, για τραγούδι χωρίς στίχους, το εξώφυλλο."
+            "value": "Ένα τραγούδι χωρίς στίχους δεν πιάνει χώρο. Το Παράθυρο στίχων (⇧⌘L) δείχνει τους στίχους σε πλήρες μέγεθος πάνω σε θολό εξώφυλλο του άλμπουμ."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Una canción sin letra no ocupa espacio. El estilo Letra del visualizador la muestra a tamaño completo y, para una canción sin letra, muestra la portada."
+            "value": "Una canción sin letra no ocupa espacio. La ventana de letra (⇧⌘L) la muestra a tamaño completo sobre la portada del álbum difuminada."
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "آهنگی که متن ندارد جایی نمی‌گیرد. سبک «متن ترانه» در نمایشگر تصویری متن را در اندازهٔ کامل نشان می‌دهد و برای آهنگ بدون متن، جلد را نشان می‌دهد."
+            "value": "آهنگی که متن ندارد جایی نمی‌گیرد. پنجرهٔ متن ترانه (⇧⌘L) متن را در اندازهٔ کامل روی جلد محوشدهٔ آلبوم نشان می‌دهد."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kappale ilman sanoituksia ei vie tilaa. Visualisoijan Sanoitukset-tyyli näyttää sanat täysikokoisina ja kappaleelle ilman sanoja kansikuvan."
+            "value": "Kappale ilman sanoituksia ei vie tilaa. Sanoitusikkuna (⇧⌘L) näyttää sanat täysikokoisina sumennetun albumin kansikuvan päällä."
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Walang espasyong kinukuha ang kantang walang lyrics. Ipinapakita ng Lyrics na estilo ng visualizer ang lyrics sa buong laki, at ang cover para sa kantang walang lyrics."
+            "value": "Walang espasyong kinukuha ang kantang walang lyrics. Ipinapakita ng Window ng Lyrics (⇧⌘L) ang lyrics sa buong laki sa ibabaw ng malabong cover ng album."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un morceau sans paroles ne prend aucune place. Le style Paroles du visualiseur les affiche en grand, et affiche la pochette pour un morceau qui n’en a pas."
+            "value": "Un morceau sans paroles ne prend aucune place. La fenêtre des paroles (⇧⌘L) les affiche en grand sur la pochette floutée de l’album."
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "ગીતના શબ્દો વગરનું ગીત કોઈ જગ્યા લેતું નથી. વિઝ્યુઅલાઇઝરની ગીતના શબ્દો શૈલી શબ્દોને પૂર્ણ કદમાં બતાવે છે, અને શબ્દો વગરના ગીત માટે કવર બતાવે છે."
+            "value": "ગીતના શબ્દો વગરનું ગીત કોઈ જગ્યા લેતું નથી. ગીતના શબ્દોની વિન્ડો (⇧⌘L) આલ્બમના ઝાંખા કવર પર શબ્દોને પૂર્ણ કદમાં બતાવે છે."
           }
         },
         "ha": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waƙar da ba ta da kalmomi ba ta ɗaukar wuri. Salon Kalmomin waƙa na mai nuna sauti yana nuna kalmomin cikin cikakken girma, kuma yana nuna bangon kundi ga waƙar da ba ta da su."
+            "value": "Waƙar da ba ta da kalmomi ba ta ɗaukar wuri. Tagar Kalmomin Waƙa (⇧⌘L) tana nuna su cikin cikakken girma a kan bangon kundi da aka dusashe."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "שיר בלי מילים לא תופס מקום. סגנון המילים של הוויזואלייזר מציג אותן בגודל מלא, ומציג את העטיפה לשיר שאין לו מילים."
+            "value": "שיר בלי מילים לא תופס מקום. חלון המילים (⇧⌘L) מציג אותן בגודל מלא מעל עטיפת האלבום המטושטשת."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "बिना बोल वाला गीत कोई जगह नहीं लेता। विज़ुअलाइज़र की बोल शैली बोल पूरे आकार में दिखाती है, और बिना बोल वाले गीत के लिए कवर दिखाती है।"
+            "value": "बिना बोल वाला गीत कोई जगह नहीं लेता। बोल विंडो (⇧⌘L) बोल को एल्बम के धुंधले कवर पर पूरे आकार में दिखाती है।"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A dalszöveg nélküli dal nem foglal helyet. A vizualizáló Dalszöveg stílusa teljes méretben mutatja a szöveget, dalszöveg nélküli dalnál pedig a borítót."
+            "value": "A dalszöveg nélküli dal nem foglal helyet. A Dalszövegablak (⇧⌘L) teljes méretben mutatja a szöveget az album elmosott borítója fölött."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lagu tanpa lirik tidak memakan tempat. Gaya Lirik pada visualizer menampilkan lirik dalam ukuran penuh, dan menampilkan sampul untuk lagu tanpa lirik."
+            "value": "Lagu tanpa lirik tidak memakan tempat. Jendela Lirik (⇧⌘L) menampilkan lirik dalam ukuran penuh di atas sampul album yang diburamkan."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un brano senza testo non occupa spazio. Lo stile Testo del visualizzatore lo mostra a grandezza piena e, per un brano senza testo, mostra la copertina."
+            "value": "Un brano senza testo non occupa spazio. La finestra del testo (⇧⌘L) lo mostra a grandezza piena sopra la copertina sfocata dell’album."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "歌詞のない曲ではスペースを取りません。ビジュアライザの「歌詞」スタイルは歌詞を大きく表示し、歌詞のない曲ではジャケットを表示します。"
+            "value": "歌詞のない曲ではスペースを取りません。歌詞ウインドウ（⇧⌘L）は、ぼかしたアルバムジャケットの上に歌詞を大きく表示します。"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ಸಾಹಿತ್ಯವಿಲ್ಲದ ಹಾಡು ಯಾವುದೇ ಜಾಗ ತೆಗೆದುಕೊಳ್ಳುವುದಿಲ್ಲ. ದೃಶ್ಯೀಕರಣದ ಸಾಹಿತ್ಯ ಶೈಲಿ ಸಾಹಿತ್ಯವನ್ನು ಪೂರ್ಣ ಗಾತ್ರದಲ್ಲಿ ತೋರಿಸುತ್ತದೆ, ಮತ್ತು ಸಾಹಿತ್ಯವಿಲ್ಲದ ಹಾಡಿಗೆ ಕವರ್ ತೋರಿಸುತ್ತದೆ."
+            "value": "ಸಾಹಿತ್ಯವಿಲ್ಲದ ಹಾಡು ಯಾವುದೇ ಜಾಗ ತೆಗೆದುಕೊಳ್ಳುವುದಿಲ್ಲ. ಸಾಹಿತ್ಯ ವಿಂಡೋ (⇧⌘L) ಆಲ್ಬಮ್‌ನ ಮಸುಕಾದ ಕವರ್ ಮೇಲೆ ಸಾಹಿತ್ಯವನ್ನು ಪೂರ್ಣ ಗಾತ್ರದಲ್ಲಿ ತೋರಿಸುತ್ತದೆ."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "가사가 없는 노래는 공간을 차지하지 않습니다. 비주얼라이저의 가사 스타일은 가사를 크게 보여 주고, 가사가 없는 노래는 앨범 커버를 보여 줍니다."
+            "value": "가사가 없는 노래는 공간을 차지하지 않습니다. 가사 윈도우(⇧⌘L)는 흐리게 처리한 앨범 커버 위에 가사를 크게 보여 줍니다."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "വരികളില്ലാത്ത പാട്ട് സ്ഥലം എടുക്കില്ല. വിഷ്വലൈസറിന്റെ വരികൾ ശൈലി വരികൾ പൂർണ്ണ വലുപ്പത്തിൽ കാണിക്കുന്നു, വരികളില്ലാത്ത പാട്ടിന് കവർ കാണിക്കുന്നു."
+            "value": "വരികളില്ലാത്ത പാട്ട് സ്ഥലം എടുക്കില്ല. വരികളുടെ വിൻഡോ (⇧⌘L) ആൽബത്തിന്റെ മങ്ങിയ കവറിന് മുകളിൽ വരികൾ പൂർണ്ണ വലുപ്പത്തിൽ കാണിക്കുന്നു."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "गीत नसलेले गाणे कोणतीही जागा घेत नाही. व्हिज्युअलायझरची गीत शैली गीत पूर्ण आकारात दाखवते, आणि गीत नसलेल्या गाण्यासाठी कव्हर दाखवते."
+            "value": "गीत नसलेले गाणे कोणतीही जागा घेत नाही. गीत विंडो (⇧⌘L) अल्बमच्या धूसर कव्हरवर गीत पूर्ण आकारात दाखवते."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lagu tanpa lirik tidak mengambil ruang. Gaya Lirik pemvisual menunjukkan lirik dalam saiz penuh, dan menunjukkan kulit album untuk lagu tanpa lirik."
+            "value": "Lagu tanpa lirik tidak mengambil ruang. Tetingkap Lirik (⇧⌘L) menunjukkan lirik dalam saiz penuh di atas kulit album yang dikaburkan."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "En sang uten sangtekst tar ingen plass. Visualiseringens Sangtekst-stil viser teksten i full størrelse, og viser omslaget for en sang uten tekst."
+            "value": "En sang uten sangtekst tar ingen plass. Sangtekstvinduet (⇧⌘L) viser teksten i full størrelse over et uskarpt albumomslag."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Een nummer zonder songtekst neemt geen ruimte in. De stijl Songtekst van de visualizer toont de tekst op volle grootte, en de hoes voor een nummer zonder tekst."
+            "value": "Een nummer zonder songtekst neemt geen ruimte in. Het songtekstvenster (⇧⌘L) toont de tekst op volle grootte over een vervaagde albumhoes."
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਬੋਲਾਂ ਤੋਂ ਬਿਨਾਂ ਗੀਤ ਕੋਈ ਥਾਂ ਨਹੀਂ ਲੈਂਦਾ। ਵਿਜ਼ੂਅਲਾਈਜ਼ਰ ਦੀ ਬੋਲ ਸ਼ੈਲੀ ਬੋਲਾਂ ਨੂੰ ਪੂਰੇ ਆਕਾਰ ਵਿੱਚ ਦਿਖਾਉਂਦੀ ਹੈ, ਅਤੇ ਬੋਲਾਂ ਤੋਂ ਬਿਨਾਂ ਗੀਤ ਲਈ ਕਵਰ ਦਿਖਾਉਂਦੀ ਹੈ।"
+            "value": "ਬੋਲਾਂ ਤੋਂ ਬਿਨਾਂ ਗੀਤ ਕੋਈ ਥਾਂ ਨਹੀਂ ਲੈਂਦਾ। ਬੋਲ ਵਿੰਡੋ (⇧⌘L) ਐਲਬਮ ਦੇ ਧੁੰਦਲੇ ਕਵਰ ਉੱਤੇ ਬੋਲਾਂ ਨੂੰ ਪੂਰੇ ਆਕਾਰ ਵਿੱਚ ਦਿਖਾਉਂਦੀ ਹੈ।"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utwór bez tekstu nie zajmuje miejsca. Styl Tekst w wizualizatorze pokazuje tekst w pełnym rozmiarze, a dla utworu bez tekstu pokazuje okładkę."
+            "value": "Utwór bez tekstu nie zajmuje miejsca. Okno tekstu (⇧⌘L) pokazuje tekst w pełnym rozmiarze na rozmytej okładce albumu."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uma música sem letra não ocupa espaço. O estilo Letra do visualizador mostra a letra em tamanho grande e, para uma música sem letra, mostra a capa."
+            "value": "Uma música sem letra não ocupa espaço. A Janela de Letra (⇧⌘L) mostra a letra em tamanho grande sobre a capa desfocada do álbum."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uma música sem letra não ocupa espaço. O estilo Letra do visualizador mostra a letra em tamanho grande e, para uma música sem letra, mostra a capa."
+            "value": "Uma música sem letra não ocupa espaço. A janela da letra (⇧⌘L) mostra a letra em tamanho grande sobre a capa desfocada do álbum."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "O melodie fără versuri nu ocupă spațiu. Stilul Versuri al vizualizatorului le arată la dimensiune completă, iar pentru o melodie fără versuri arată coperta."
+            "value": "O melodie fără versuri nu ocupă spațiu. Fereastra versurilor (⇧⌘L) le arată la dimensiune completă peste coperta estompată a albumului."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "En låt utan sångtext tar ingen plats. Visualiserarens Sångtext-stil visar texten i full storlek och visar omslaget för en låt utan text."
+            "value": "En låt utan sångtext tar ingen plats. Sångtextfönstret (⇧⌘L) visar texten i full storlek över ett suddigt albumomslag."
           }
         },
         "sw": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wimbo usio na maneno hauchukui nafasi. Mtindo wa Maneno ya wimbo wa kionyeshi huonyesha maneno kwa ukubwa kamili, na huonyesha jalada kwa wimbo usio na maneno."
+            "value": "Wimbo usio na maneno hauchukui nafasi. Dirisha la Maneno ya Wimbo (⇧⌘L) huonyesha maneno kwa ukubwa kamili juu ya jalada la albamu lililofifishwa."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "பாடல் வரிகள் இல்லாத பாடல் இடம் எடுக்காது. காட்சிப்படுத்தியின் பாடல் வரிகள் பாணி வரிகளை முழு அளவில் காட்டுகிறது, வரிகள் இல்லாத பாடலுக்கு அட்டையைக் காட்டுகிறது."
+            "value": "பாடல் வரிகள் இல்லாத பாடல் இடம் எடுக்காது. பாடல் வரிகள் சாளரம் (⇧⌘L) மங்கலாக்கப்பட்ட ஆல்பம் அட்டையின் மேல் வரிகளை முழு அளவில் காட்டுகிறது."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "సాహిత్యం లేని పాట ఏ స్థలాన్నీ తీసుకోదు. విజువలైజర్ యొక్క పాట సాహిత్యం శైలి సాహిత్యాన్ని పూర్తి పరిమాణంలో చూపుతుంది, సాహిత్యం లేని పాటకు కవర్‌ను చూపుతుంది."
+            "value": "సాహిత్యం లేని పాట ఏ స్థలాన్నీ తీసుకోదు. సాహిత్యం విండో (⇧⌘L) ఆల్బమ్ యొక్క మసకబారిన కవర్‌పై సాహిత్యాన్ని పూర్తి పరిమాణంలో చూపుతుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เพลงที่ไม่มีเนื้อเพลงจะไม่กินพื้นที่ รูปแบบเนื้อเพลงของภาพเคลื่อนไหวตามเสียงแสดงเนื้อเพลงขนาดเต็ม และแสดงปกอัลบั้มสำหรับเพลงที่ไม่มีเนื้อเพลง"
+            "value": "เพลงที่ไม่มีเนื้อเพลงจะไม่กินพื้นที่ หน้าต่างเนื้อเพลง (⇧⌘L) แสดงเนื้อเพลงขนาดเต็มบนปกอัลบั้มที่ทำให้เบลอ"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sözü olmayan bir şarkı yer kaplamaz. Görselleştiricinin Şarkı Sözleri stili sözleri tam boyutta gösterir, sözü olmayan bir şarkı için de kapağı gösterir."
+            "value": "Sözü olmayan bir şarkı yer kaplamaz. Şarkı Sözleri Penceresi (⇧⌘L) sözleri albümün bulanıklaştırılmış kapağı üzerinde tam boyutta gösterir."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Пісня без тексту не займає місця. Стиль «Текст пісні» у візуалізаторі показує текст на повний розмір, а для пісні без тексту показує обкладинку."
+            "value": "Пісня без тексту не займає місця. Вікно тексту пісні (⇧⌘L) показує текст на повний розмір поверх розмитої обкладинки альбому."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "بغیر بول والا گانا کوئی جگہ نہیں لیتا۔ بصری نمائش کا بول انداز بولوں کو پورے سائز میں دکھاتا ہے، اور بغیر بول والے گانے کے لیے کور دکھاتا ہے۔"
+            "value": "بغیر بول والا گانا کوئی جگہ نہیں لیتا۔ بول ونڈو (⇧⌘L) البم کے دھندلے کور پر بولوں کو پورے سائز میں دکھاتی ہے۔"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bài hát không có lời sẽ không chiếm chỗ. Kiểu Lời bài hát của trình hiển thị hiện lời ở cỡ lớn, và hiện ảnh bìa cho bài hát không có lời."
+            "value": "Bài hát không có lời sẽ không chiếm chỗ. Cửa sổ lời bài hát (⇧⌘L) hiện lời ở cỡ lớn trên ảnh bìa album được làm mờ."
           }
         },
         "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "沒有歌詞的歌曲不會佔用空間。視覺效果的「歌詞」樣式會以全尺寸顯示歌詞，沒有歌詞的歌曲則顯示封面。"
+            "value": "沒有歌詞的歌曲不會佔用空間。歌詞視窗（⇧⌘L）會在模糊的專輯封面上以全尺寸顯示歌詞。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "没有歌词的歌曲不会占用空间。可视化的“歌词”样式会以完整大小显示歌词，没有歌词的歌曲则显示封面。"
+            "value": "没有歌词的歌曲不会占用空间。歌词窗口（⇧⌘L）会在模糊的专辑封面上以完整大小显示歌词。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "沒有歌詞的歌曲不會佔用空間。視覺效果的「歌詞」樣式會以完整大小顯示歌詞，沒有歌詞的歌曲則顯示封面。"
+            "value": "沒有歌詞的歌曲不會佔用空間。歌詞視窗（⇧⌘L）會在模糊的專輯封面上以完整大小顯示歌詞。"
           }
         }
       }
@@ -138071,6 +138071,275 @@
         }
       }
     },
+    "Fetch lyrics online from LRCLIB": {
+      "comment": "Settings toggle. LRCLIB is the name of an online lyrics database; keep it.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ግጥሞችን ከLRCLIB በመስመር ላይ አምጣ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جلب كلمات الأغاني عبر الإنترنت من LRCLIB"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LRCLIB থেকে অনলাইনে গানের কথা আনুন"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stahovat texty online z LRCLIB"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hent sangtekster online fra LRCLIB"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liedtexte online von LRCLIB laden"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Λήψη στίχων από το LRCLIB στο διαδίκτυο"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obtener letras en línea de LRCLIB"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دریافت آنلاین متن ترانه از LRCLIB"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hae sanoitukset verkosta LRCLIBistä"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kumuha ng lyrics online mula sa LRCLIB"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obtenir les paroles en ligne sur LRCLIB"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LRCLIBમાંથી ઑનલાઇન ગીતના શબ્દો મેળવો"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ɗauko kalmomin waƙa ta intanet daga LRCLIB"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הבאת מילים מהרשת מ-LRCLIB"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LRCLIB से ऑनलाइन बोल लाएँ"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalszövegek letöltése online az LRCLIB-ről"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ambil lirik online dari LRCLIB"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica i testi online da LRCLIB"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LRCLIB から歌詞をオンラインで取得"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LRCLIB ನಿಂದ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಸಾಹಿತ್ಯ ಪಡೆಯಿರಿ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LRCLIB에서 온라인으로 가사 가져오기"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LRCLIB-ൽ നിന്ന് ഓൺലൈനായി വരികൾ എടുക്കുക"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LRCLIB वरून ऑनलाइन गीत आणा"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dapatkan lirik dalam talian daripada LRCLIB"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hent sangtekster på nettet fra LRCLIB"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Songteksten online ophalen bij LRCLIB"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LRCLIB ਤੋਂ ਆਨਲਾਈਨ ਬੋਲ ਲਿਆਓ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pobieraj teksty online z LRCLIB"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar letras online no LRCLIB"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obter letras online do LRCLIB"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obține versuri online de la LRCLIB"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hämta sångtexter online från LRCLIB"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leta maneno ya nyimbo mtandaoni kutoka LRCLIB"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LRCLIB இலிருந்து ஆன்லைனில் பாடல் வரிகளைப் பெறு"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LRCLIB నుండి ఆన్‌లైన్‌లో సాహిత్యం తెచ్చుకో"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดึงเนื้อเพลงออนไลน์จาก LRCLIB"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şarkı sözlerini LRCLIB’den çevrimiçi al"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантажувати тексти пісень онлайн з LRCLIB"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LRCLIB سے آن لائن بول لائیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lấy lời bài hát trực tuyến từ LRCLIB"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從 LRCLIB 在線取得歌詞"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 LRCLIB 在线获取歌词"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從 LRCLIB 線上取得歌詞"
+          }
+        }
+      }
+    },
     "Grid": {
       "comment": "Albums page, a way of showing the albums: the ordinary grid of covers.",
       "localizations": {
@@ -138336,6 +138605,813 @@
           "stringUnit": {
             "state": "translated",
             "value": "格狀"
+          }
+        }
+      }
+    },
+    "Lyrics from LRCLIB": {
+      "comment": "Credit under lyrics that came from LRCLIB (lrclib.net), an online lyrics database. Keep the name LRCLIB.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ግጥም ከLRCLIB"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كلمات الأغنية من LRCLIB"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গানের কথা LRCLIB থেকে"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text z LRCLIB"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sangtekst fra LRCLIB"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liedtext von LRCLIB"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Στίχοι από το LRCLIB"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letra de LRCLIB"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متن ترانه از LRCLIB"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sanoitukset: LRCLIB"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyrics mula sa LRCLIB"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paroles de LRCLIB"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ગીતના શબ્દો LRCLIBમાંથી"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalmomin waƙa daga LRCLIB"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מילים מ-LRCLIB"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बोल LRCLIB से"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalszöveg: LRCLIB"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lirik dari LRCLIB"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testo da LRCLIB"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌詞の提供元：LRCLIB"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಸಾಹಿತ್ಯ LRCLIB ನಿಂದ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가사 출처: LRCLIB"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "വരികൾ LRCLIB-ൽ നിന്ന്"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गीत LRCLIB कडून"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lirik daripada LRCLIB"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sangtekst fra LRCLIB"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Songtekst van LRCLIB"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬੋਲ LRCLIB ਤੋਂ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekst z LRCLIB"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letra do LRCLIB"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letra do LRCLIB"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versuri de la LRCLIB"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sångtext från LRCLIB"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maneno ya wimbo kutoka LRCLIB"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பாடல் வரிகள் LRCLIB இலிருந்து"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సాహిత్యం LRCLIB నుండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เนื้อเพลงจาก LRCLIB"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sözler LRCLIB’den"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Текст із LRCLIB"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بول LRCLIB سے"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời bài hát từ LRCLIB"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌詞來自 LRCLIB"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌词来自 LRCLIB"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌詞來自 LRCLIB"
+          }
+        }
+      }
+    },
+    "Lyrics Window": {
+      "comment": "A window showing the lyrics of the playing song in large type (menu item, button help, Settings).",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "የግጥም መስኮት"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نافذة كلمات الأغنية"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গানের কথার উইন্ডো"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okno s textem"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sangtekstvindue"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liedtext-Fenster"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Παράθυρο στίχων"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ventana de letra"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پنجرهٔ متن ترانه"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sanoitusikkuna"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Window ng Lyrics"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fenêtre des paroles"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ગીતના શબ્દોની વિન્ડો"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tagar Kalmomin Waƙa"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלון מילים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बोल विंडो"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalszövegablak"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jendela Lirik"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finestra del testo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌詞ウインドウ"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಸಾಹಿತ್ಯ ವಿಂಡೋ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가사 윈도우"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "വരികളുടെ വിൻഡോ"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गीत विंडो"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tetingkap Lirik"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sangtekstvindu"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Songtekstvenster"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬੋਲ ਵਿੰਡੋ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okno tekstu"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Janela de Letra"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Janela da letra"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fereastra versurilor"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sångtextfönster"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dirisha la Maneno ya Wimbo"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பாடல் வரிகள் சாளரம்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సాహిత్యం విండో"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หน้าต่างเนื้อเพลง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şarkı Sözleri Penceresi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вікно тексту пісні"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بول ونڈو"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cửa sổ lời bài hát"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌詞視窗"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌词窗口"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌詞視窗"
+          }
+        }
+      }
+    },
+    "Off by default. For a song with no lyrics of its own, asks lrclib.net for them with the song’s title, artist, album and length, and keeps the answer on this Mac. Nothing else is sent, and nothing at all while this is off.": {
+      "comment": "Settings caption under the LRCLIB toggle. lrclib.net is a web address; keep it.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "በነባሪ ጠፍቷል። የራሱ ግጥም ለሌለው ዘፈን፣ የዘፈኑን ርዕስ፣ አርቲስት፣ አልበም እና ርዝመት በመላክ ከlrclib.net ግጥሙን ይጠይቃል፣ መልሱንም በዚህ Mac ላይ ያስቀምጣል። ሌላ ምንም አይላክም፤ ይህ ሲጠፋ ደግሞ ምንም አይላክም።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوقف افتراضيًا. للأغنية التي ليس لها كلمات خاصة بها، يطلبها من lrclib.net باستخدام عنوان الأغنية والفنان والألبوم والمدة، ويحتفظ بالإجابة على هذا الـMac. لا يُرسَل أي شيء آخر، ولا يُرسَل أي شيء على الإطلاق ما دام متوقفًا."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ডিফল্টভাবে বন্ধ। যে গানের নিজের কোনো কথা নেই, তার জন্য গানের শিরোনাম, শিল্পী, অ্যালবাম ও দৈর্ঘ্য দিয়ে lrclib.net-এর কাছে কথা চায় এবং উত্তরটি এই Mac-এ রেখে দেয়। আর কিছু পাঠানো হয় না, আর এটি বন্ধ থাকলে কিছুই পাঠানো হয় না।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ve výchozím stavu vypnuto. U skladby bez vlastního textu požádá lrclib.net o text podle názvu skladby, interpreta, alba a délky a odpověď uloží v tomto Macu. Nic jiného se neodesílá a dokud je volba vypnutá, neodesílá se nic."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slået fra som standard. For en sang uden egen sangtekst spørges lrclib.net efter den med sangens titel, kunstner, album og længde, og svaret gemmes på denne Mac. Intet andet sendes, og slet intet, mens dette er slået fra."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardmäßig aus. Für einen Titel ohne eigenen Liedtext wird lrclib.net mit Titel, Künstler, Album und Länge des Titels danach gefragt, und die Antwort wird auf diesem Mac gespeichert. Sonst wird nichts gesendet, und solange dies aus ist, gar nichts."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Απενεργοποιημένο από προεπιλογή. Για ένα τραγούδι χωρίς δικούς του στίχους, ζητά τους στίχους από το lrclib.net με τον τίτλο, τον καλλιτέχνη, το άλμπουμ και τη διάρκεια του τραγουδιού, και κρατά την απάντηση σε αυτό το Mac. Δεν στέλνεται τίποτα άλλο, και τίποτα απολύτως όσο είναι απενεργοποιημένο."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivado por omisión. Para una canción sin letra propia, se la pide a lrclib.net con el título, el artista, el álbum y la duración de la canción, y guarda la respuesta en este Mac. No se envía nada más, y nada en absoluto mientras esté desactivado."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "به‌طور پیش‌فرض خاموش است. برای آهنگی که متن خودش را ندارد، با عنوان، هنرمند، آلبوم و مدت آهنگ متن را از lrclib.net می‌خواهد و پاسخ را روی این Mac نگه می‌دارد. چیز دیگری فرستاده نمی‌شود، و تا وقتی خاموش است هیچ چیز."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oletuksena pois päältä. Kappaleelle, jolla ei ole omia sanoituksia, pyytää ne lrclib.netistä kappaleen nimen, esittäjän, albumin ja keston perusteella ja tallentaa vastauksen tähän Maciin. Muuta ei lähetetä, eikä mitään, kun tämä on pois päältä."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naka-off bilang default. Para sa kantang walang sariling lyrics, hinihingi ito sa lrclib.net gamit ang pamagat, artist, album at haba ng kanta, at itinatabi ang sagot sa Mac na ito. Walang ibang ipinapadala, at wala talaga habang naka-off ito."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivé par défaut. Pour un morceau sans paroles à lui, les demande à lrclib.net avec le titre, l’artiste, l’album et la durée du morceau, et garde la réponse sur ce Mac. Rien d’autre n’est envoyé, et rien du tout tant que c’est désactivé."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ડિફૉલ્ટ રૂપે બંધ. જે ગીતના પોતાના શબ્દો નથી, તેના માટે ગીતનું શીર્ષક, કલાકાર, આલ્બમ અને લંબાઈ સાથે lrclib.net પાસે શબ્દો માગે છે, અને જવાબ આ Mac પર રાખે છે. બીજું કંઈ મોકલાતું નથી, અને આ બંધ હોય ત્યારે કશું જ નહીં."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A kashe yake a asali. Ga waƙar da ba ta da kalmominta, yana tambayar lrclib.net da sunan waƙar, mawaƙi, kundi da tsawonta, kuma yana ajiye amsar a wannan Mac. Ba a aika komai ba, kuma babu komai sam yayin da wannan a kashe yake."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כבוי כברירת מחדל. לשיר שאין לו מילים משלו, מבקש אותן מ-lrclib.net לפי שם השיר, האמן, האלבום והאורך, ושומר את התשובה ב-Mac הזה. שום דבר אחר לא נשלח, ושום דבר בכלל כשהאפשרות כבויה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डिफ़ॉल्ट रूप से बंद। जिस गाने के अपने बोल नहीं हैं, उसके लिए गाने के शीर्षक, कलाकार, एल्बम और लंबाई के साथ lrclib.net से बोल माँगता है, और जवाब इसी Mac पर रखता है। और कुछ नहीं भेजा जाता, और इसके बंद रहने पर कुछ भी नहीं।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alapértelmezés szerint ki van kapcsolva. Saját dalszöveg nélküli dalnál a dal címével, előadójával, albumával és hosszával lekéri a szöveget az lrclib.net-ről, és a választ ezen a Macen tárolja. Mást nem küld, és amíg ki van kapcsolva, semmit."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mati secara default. Untuk lagu tanpa liriknya sendiri, meminta lirik ke lrclib.net dengan judul, artis, album, dan durasi lagu, lalu menyimpan jawabannya di Mac ini. Tidak ada lagi yang dikirim, dan sama sekali tidak ada selama ini mati."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disattivato per impostazione predefinita. Per un brano senza un testo proprio, lo chiede a lrclib.net con titolo, artista, album e durata del brano, e conserva la risposta su questo Mac. Non viene inviato nient’altro, e niente del tutto finché è disattivato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デフォルトではオフです。歌詞を持たない曲について、曲名・アーティスト・アルバム・長さを使って lrclib.net に歌詞を問い合わせ、その結果をこの Mac に保存します。それ以外は何も送信されず、オフの間は一切送信されません。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಡೀಫಾಲ್ಟ್ ಆಗಿ ಆಫ್. ತನ್ನದೇ ಸಾಹಿತ್ಯವಿಲ್ಲದ ಹಾಡಿಗೆ, ಹಾಡಿನ ಶೀರ್ಷಿಕೆ, ಕಲಾವಿದ, ಆಲ್ಬಮ್ ಮತ್ತು ಅವಧಿಯೊಂದಿಗೆ lrclib.net ನಿಂದ ಸಾಹಿತ್ಯವನ್ನು ಕೇಳುತ್ತದೆ ಮತ್ತು ಉತ್ತರವನ್ನು ಈ Mac ನಲ್ಲಿ ಇಡುತ್ತದೆ. ಬೇರೆ ಏನನ್ನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ, ಮತ್ತು ಇದು ಆಫ್ ಇರುವಾಗ ಏನನ್ನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본적으로 꺼져 있습니다. 자체 가사가 없는 노래는 노래 제목, 아티스트, 앨범, 길이로 lrclib.net에 가사를 요청하고 응답을 이 Mac에 보관합니다. 그 밖에는 아무것도 보내지 않으며, 꺼져 있는 동안에는 전혀 보내지 않습니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "സ്ഥിരമായി ഓഫാണ്. സ്വന്തം വരികളില്ലാത്ത പാട്ടിന്, പാട്ടിന്റെ പേര്, ആർട്ടിസ്റ്റ്, ആൽബം, ദൈർഘ്യം എന്നിവ ഉപയോഗിച്ച് lrclib.net-നോട് വരികൾ ചോദിക്കുകയും മറുപടി ഈ Mac-ൽ സൂക്ഷിക്കുകയും ചെയ്യുന്നു. മറ്റൊന്നും അയയ്ക്കുന്നില്ല, ഇത് ഓഫായിരിക്കുമ്പോൾ ഒന്നും തന്നെ അയയ്ക്കുന്നില്ല."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डीफॉल्टनुसार बंद. ज्या गाण्याचे स्वतःचे गीत नाही, त्यासाठी गाण्याचे शीर्षक, कलाकार, अल्बम आणि लांबी देऊन lrclib.net कडे गीत मागते आणि उत्तर याच Mac वर ठेवते. दुसरे काहीही पाठवले जात नाही, आणि हे बंद असताना काहीच नाही."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimatikan secara lalai. Untuk lagu yang tiada lirik sendiri, meminta lirik daripada lrclib.net dengan tajuk, artis, album dan tempoh lagu, dan menyimpan jawapannya pada Mac ini. Tiada apa-apa lagi dihantar, dan langsung tiada apa-apa selagi ini dimatikan."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Av som standard. For en sang uten egen sangtekst spør den lrclib.net etter teksten med sangens tittel, artist, album og lengde, og tar vare på svaret på denne Macen. Ingenting annet sendes, og ingenting i det hele tatt mens dette er av."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standaard uit. Voor een nummer zonder eigen songtekst wordt lrclib.net erom gevraagd met de titel, artiest, het album en de lengte van het nummer, en het antwoord wordt op deze Mac bewaard. Verder wordt er niets verstuurd, en helemaal niets zolang dit uit staat."
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮੂਲ ਰੂਪ ਵਿੱਚ ਬੰਦ। ਜਿਸ ਗੀਤ ਦੇ ਆਪਣੇ ਬੋਲ ਨਹੀਂ ਹਨ, ਉਸ ਲਈ ਗੀਤ ਦੇ ਸਿਰਲੇਖ, ਕਲਾਕਾਰ, ਐਲਬਮ ਅਤੇ ਲੰਬਾਈ ਨਾਲ lrclib.net ਤੋਂ ਬੋਲ ਮੰਗਦਾ ਹੈ, ਅਤੇ ਜਵਾਬ ਇਸ Mac ’ਤੇ ਰੱਖਦਾ ਹੈ। ਹੋਰ ਕੁਝ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ, ਅਤੇ ਇਹ ਬੰਦ ਹੋਣ ’ਤੇ ਕੁਝ ਵੀ ਨਹੀਂ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domyślnie wyłączone. Dla utworu bez własnego tekstu prosi lrclib.net o tekst, podając tytuł, wykonawcę, album i długość utworu, i zachowuje odpowiedź na tym Macu. Nic innego nie jest wysyłane, a gdy ta opcja jest wyłączona, nie jest wysyłane nic."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desativado por padrão. Para uma música sem letra própria, pede a letra ao lrclib.net com o título, o artista, o álbum e a duração da música, e guarda a resposta neste Mac. Nada mais é enviado, e nada mesmo enquanto isto estiver desativado."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desativado por omissão. Para uma música sem letra própria, pede a letra ao lrclib.net com o título, o artista, o álbum e a duração da música, e guarda a resposta neste Mac. Nada mais é enviado, e nada de todo enquanto isto estiver desativado."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dezactivat implicit. Pentru o melodie fără versuri proprii, le cere de la lrclib.net cu titlul, artistul, albumul și durata melodiei și păstrează răspunsul pe acest Mac. Nu se trimite nimic altceva și nimic deloc cât timp opțiunea este dezactivată."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Av som standard. För en låt utan egen sångtext frågar den lrclib.net efter texten med låtens titel, artist, album och längd, och sparar svaret på den här Macen. Inget annat skickas, och ingenting alls medan detta är av."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imezimwa kwa chaguo-msingi. Kwa wimbo usio na maneno yake, huomba maneno kutoka lrclib.net kwa kichwa, msanii, albamu na urefu wa wimbo, na huhifadhi jibu kwenye Mac hii. Hakuna kingine kinachotumwa, na hakuna chochote kabisa wakati hii imezimwa."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இயல்பாக முடக்கப்பட்டுள்ளது. சொந்த வரிகள் இல்லாத பாடலுக்கு, பாடலின் தலைப்பு, கலைஞர், ஆல்பம், நீளம் ஆகியவற்றுடன் lrclib.net இடம் வரிகளைக் கேட்டு, பதிலை இந்த Mac இல் வைத்துக்கொள்ளும். வேறு எதுவும் அனுப்பப்படாது, இது முடக்கப்பட்டிருக்கும்போது எதுவுமே அனுப்பப்படாது."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "డిఫాల్ట్‌గా ఆఫ్. సొంత సాహిత్యం లేని పాటకు, పాట శీర్షిక, కళాకారుడు, ఆల్బమ్, నిడివితో lrclib.net నుండి సాహిత్యం అడుగుతుంది, సమాధానాన్ని ఈ Macలో ఉంచుతుంది. ఇంకేమీ పంపబడదు, ఇది ఆఫ్‌లో ఉన్నప్పుడు ఏమీ పంపబడదు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ปิดอยู่ตามค่าเริ่มต้น สำหรับเพลงที่ไม่มีเนื้อเพลงของตัวเอง จะขอเนื้อเพลงจาก lrclib.net โดยใช้ชื่อเพลง ศิลปิน อัลบั้ม และความยาวของเพลง แล้วเก็บคำตอบไว้ใน Mac เครื่องนี้ ไม่มีการส่งสิ่งอื่น และไม่ส่งอะไรเลยขณะที่ปิดอยู่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varsayılan olarak kapalı. Kendi sözü olmayan bir şarkı için şarkının adı, sanatçısı, albümü ve süresiyle lrclib.net’ten sözleri ister ve yanıtı bu Mac’te saklar. Başka hiçbir şey gönderilmez, bu kapalıyken de hiçbir şey gönderilmez."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Типово вимкнено. Для пісні без власного тексту запитує його в lrclib.net за назвою пісні, виконавцем, альбомом і тривалістю та зберігає відповідь на цьому Mac. Більше нічого не надсилається, а поки це вимкнено, не надсилається нічого."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بطورِ طے شدہ بند۔ جس گانے کے اپنے بول نہ ہوں، اس کے لیے گانے کے عنوان، فنکار، البم اور دورانیے کے ساتھ lrclib.net سے بول مانگتا ہے، اور جواب اسی Mac پر رکھتا ہے۔ اور کچھ نہیں بھیجا جاتا، اور یہ بند ہو تو کچھ بھی نہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tắt theo mặc định. Với bài hát không có lời riêng, hỏi lrclib.net bằng tên bài, nghệ sĩ, album và độ dài của bài, rồi giữ câu trả lời trên máy Mac này. Không gửi gì khác, và không gửi gì cả khi tùy chọn này tắt."
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "預設為關閉。對於本身沒有歌詞的歌曲，會以歌曲的標題、演出者、專輯和長度向 lrclib.net 查詢歌詞，並把結果保存在這部 Mac 上。不會傳送其他任何資料；關閉時則完全不會傳送。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认关闭。对于本身没有歌词的歌曲，会用歌曲的标题、艺人、专辑和时长向 lrclib.net 查询歌词，并将结果保存在这台 Mac 上。不会发送其他任何内容；关闭时则完全不会发送。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "預設為關閉。對於本身沒有歌詞的歌曲，會以歌曲的標題、演出者、專輯和長度向 lrclib.net 查詢歌詞，並將結果儲存在這台 Mac 上。不會傳送其他任何內容；關閉時則完全不會傳送。"
           }
         }
       }
@@ -139412,6 +140488,275 @@
           "stringUnit": {
             "state": "translated",
             "value": "黑膠唱片"
+          }
+        }
+      }
+    },
+    "Shows the lyrics saved in the song’s file, or in a .lrc or .txt file with the same name next to it, under the song in Now Playing. Synced lyrics follow the song: click a line to play from there.": {
+      "comment": "Settings caption. .lrc and .txt are file extensions; keep them.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "በዘፈኑ ፋይል ውስጥ የተቀመጠውን ግጥም፣ ወይም ከጎኑ ባለ ተመሳሳይ ስም ያለው .lrc ወይም .txt ፋይል ውስጥ ያለውን ግጥም፣ በ«አሁን በመጫወት ላይ» ከዘፈኑ በታች ያሳያል። የተመሳሰለ ግጥም ዘፈኑን ይከተላል፤ ከዚያ ለማጫወት መስመር ጠቅ ያድርጉ።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعرض كلمات الأغنية المحفوظة في ملف الأغنية، أو في ملف .lrc أو .txt يحمل الاسم نفسه بجانبه، أسفل الأغنية في «قيد التشغيل». الكلمات المتزامنة تتبع الأغنية: انقر على سطر للتشغيل من عنده."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গানের ফাইলে সংরক্ষিত কথা, অথবা পাশে থাকা একই নামের .lrc বা .txt ফাইলের কথা, “এখন চলছে”-তে গানের নিচে দেখায়। সিঙ্ক করা কথা গানের সঙ্গে এগোয়: সেখান থেকে বাজাতে একটি লাইনে ক্লিক করুন।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazí text písně uložený v souboru skladby nebo v souboru .lrc nebo .txt se stejným názvem vedle něj pod skladbou v panelu Právě hraje. Synchronizovaný text sleduje skladbu: kliknutím na řádek přehrajete skladbu od tohoto místa."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viser sangteksten, der er gemt i sangens fil eller i en .lrc- eller .txt-fil med samme navn ved siden af den, under sangen i Spiller nu. Synkroniserede sangtekster følger sangen: Klik på en linje for at afspille derfra."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt den Liedtext aus der Datei des Titels oder aus einer gleichnamigen .lrc- oder .txt-Datei daneben unter dem Titel in „Jetzt läuft“. Synchronisierte Liedtexte laufen mit dem Titel mit: Klicke auf eine Zeile, um ab dort zu spielen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εμφανίζει τους στίχους που είναι αποθηκευμένοι στο αρχείο του τραγουδιού, ή σε ένα αρχείο .lrc ή .txt με το ίδιο όνομα δίπλα του, κάτω από το τραγούδι στο «Παίζει τώρα». Οι συγχρονισμένοι στίχοι ακολουθούν το τραγούδι: κάντε κλικ σε μια γραμμή για αναπαραγωγή από εκεί."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra la letra guardada en el archivo de la canción, o en un archivo .lrc o .txt con el mismo nombre junto a él, debajo de la canción en Ahora suena. La letra sincronizada sigue la canción: haz clic en una línea para reproducir desde ahí."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متن ترانه‌ای را که در فایل آهنگ ذخیره شده، یا در یک فایل .lrc یا .txt هم‌نام در کنار آن، زیر آهنگ در «در حال پخش» نشان می‌دهد. متن همگام‌شده همراه آهنگ پیش می‌رود: برای پخش از همان‌جا روی یک خط کلیک کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näyttää kappaleen tiedostoon tallennetut sanoitukset tai sen vieressä olevan samannimisen .lrc- tai .txt-tiedoston sanoitukset kappaleen alla Toistetaan nyt -näkymässä. Synkronoidut sanoitukset seuraavat kappaletta: klikkaa riviä, niin toisto alkaa siitä."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ipinapakita ang lyrics na naka-save sa file ng kanta, o sa isang .lrc o .txt file na may parehong pangalan sa tabi nito, sa ilalim ng kanta sa Nagpe-play Ngayon. Sumusunod sa kanta ang naka-sync na lyrics: mag-click sa isang linya para mag-play mula roon."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche les paroles enregistrées dans le fichier du morceau, ou dans un fichier .lrc ou .txt du même nom placé à côté, sous le morceau dans À l’écoute. Les paroles synchronisées suivent le morceau : cliquez sur une ligne pour lire à partir de là."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ગીતની ફાઇલમાં સાચવેલા શબ્દો, અથવા તેની બાજુમાં એ જ નામની .lrc કે .txt ફાઇલના શબ્દો, “હમણાં વાગી રહ્યું છે”માં ગીતની નીચે બતાવે છે. સિંક કરેલા શબ્દો ગીતની સાથે આગળ વધે છે: ત્યાંથી વગાડવા માટે કોઈ લાઇન પર ક્લિક કરો."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yana nuna kalmomin waƙar da aka adana a fayil ɗin waƙar, ko a cikin fayil ɗin .lrc ko .txt mai suna iri ɗaya a gefensa, a ƙarƙashin waƙar a Ana Kunnawa Yanzu. Kalmomin da aka daidaita suna bin waƙar: danna layi don kunnawa daga can."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מציג את המילים השמורות בקובץ השיר, או בקובץ .lrc או .txt באותו שם שלצידו, מתחת לשיר ב״מתנגן כעת״. מילים מסונכרנות עוקבות אחרי השיר: לחץ על שורה כדי לנגן ממנה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गाने की फ़ाइल में सहेजे गए बोल, या उसके पास उसी नाम की .lrc या .txt फ़ाइल के बोल, “अभी चल रहा है” में गाने के नीचे दिखाता है। सिंक किए गए बोल गाने के साथ चलते हैं: वहाँ से चलाने के लिए किसी पंक्ति पर क्लिक करें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A dal fájljában vagy a mellette lévő, azonos nevű .lrc vagy .txt fájlban tárolt dalszöveget mutatja a dal alatt a Most játszott panelen. A szinkronizált dalszöveg követi a dalt: kattintson egy sorra, hogy onnan játssza le."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menampilkan lirik yang tersimpan di file lagu, atau di file .lrc atau .txt bernama sama di sebelahnya, di bawah lagu di Sedang Diputar. Lirik tersinkron mengikuti lagu: klik sebuah baris untuk memutar dari sana."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra il testo salvato nel file del brano, o in un file .lrc o .txt con lo stesso nome accanto a esso, sotto il brano in In riproduzione. Il testo sincronizzato segue il brano: fai clic su una riga per riprodurre da lì."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "曲のファイルに保存された歌詞、または隣にある同じ名前の .lrc または .txt ファイルの歌詞を、「再生中」の曲の下に表示します。同期歌詞は曲に合わせて進みます。行をクリックするとそこから再生します。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಹಾಡಿನ ಫೈಲ್‌ನಲ್ಲಿ ಉಳಿಸಿದ ಸಾಹಿತ್ಯವನ್ನು, ಅಥವಾ ಅದರ ಪಕ್ಕದಲ್ಲಿರುವ ಅದೇ ಹೆಸರಿನ .lrc ಅಥವಾ .txt ಫೈಲ್‌ನ ಸಾಹಿತ್ಯವನ್ನು, “ಈಗ ಪ್ಲೇ ಆಗುತ್ತಿದೆ”ಯಲ್ಲಿ ಹಾಡಿನ ಕೆಳಗೆ ತೋರಿಸುತ್ತದೆ. ಸಿಂಕ್ ಮಾಡಿದ ಸಾಹಿತ್ಯ ಹಾಡನ್ನು ಅನುಸರಿಸುತ್ತದೆ: ಅಲ್ಲಿಂದ ಪ್ಲೇ ಮಾಡಲು ಒಂದು ಸಾಲನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "노래 파일에 저장된 가사나 옆에 있는 같은 이름의 .lrc 또는 .txt 파일의 가사를 지금 재생 중의 노래 아래에 보여 줍니다. 동기화된 가사는 노래를 따라갑니다. 줄을 클릭하면 그 부분부터 재생합니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "പാട്ടിന്റെ ഫയലിൽ സേവ് ചെയ്ത വരികൾ, അല്ലെങ്കിൽ അതിനടുത്തുള്ള അതേ പേരിലുള്ള .lrc അല്ലെങ്കിൽ .txt ഫയലിലെ വരികൾ, “ഇപ്പോൾ പ്ലേ ചെയ്യുന്നത്” എന്നതിൽ പാട്ടിന് താഴെ കാണിക്കുന്നു. സമന്വയിപ്പിച്ച വരികൾ പാട്ടിനൊപ്പം നീങ്ങുന്നു: അവിടെ നിന്ന് പ്ലേ ചെയ്യാൻ ഒരു വരിയിൽ ക്ലിക്ക് ചെയ്യുക."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गाण्याच्या फाइलमध्ये सेव्ह केलेले गीत, किंवा तिच्या शेजारी त्याच नावाच्या .lrc किंवा .txt फाइलमधील गीत, “आता वाजत आहे” मध्ये गाण्याखाली दाखवते. सिंक केलेले गीत गाण्यासोबत पुढे जाते: तिथून वाजवण्यासाठी एखाद्या ओळीवर क्लिक करा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menunjukkan lirik yang disimpan dalam fail lagu, atau dalam fail .lrc atau .txt yang sama nama di sebelahnya, di bawah lagu dalam Sedang Dimainkan. Lirik yang disegerakkan mengikut lagu: klik satu baris untuk memainkan dari situ."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viser sangteksten som er lagret i sangens fil, eller i en .lrc- eller .txt-fil med samme navn ved siden av den, under sangen i Spilles nå. Synkroniserte sangtekster følger sangen: Klikk på en linje for å spille derfra."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toont de songtekst die in het bestand van het nummer staat, of in een .lrc- of .txt-bestand met dezelfde naam ernaast, onder het nummer in Speelt nu. Gesynchroniseerde songteksten volgen het nummer: klik op een regel om vanaf daar af te spelen."
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਗੀਤ ਦੀ ਫ਼ਾਈਲ ਵਿੱਚ ਸੰਭਾਲੇ ਬੋਲ, ਜਾਂ ਉਸਦੇ ਨਾਲ ਉਸੇ ਨਾਮ ਵਾਲੀ .lrc ਜਾਂ .txt ਫ਼ਾਈਲ ਦੇ ਬੋਲ, “ਹੁਣ ਚੱਲ ਰਿਹਾ ਹੈ” ਵਿੱਚ ਗੀਤ ਦੇ ਹੇਠਾਂ ਦਿਖਾਉਂਦਾ ਹੈ। ਸਿੰਕ ਕੀਤੇ ਬੋਲ ਗੀਤ ਦੇ ਨਾਲ ਚੱਲਦੇ ਹਨ: ਉੱਥੋਂ ਚਲਾਉਣ ਲਈ ਕਿਸੇ ਲਾਈਨ ’ਤੇ ਕਲਿੱਕ ਕਰੋ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokazuje tekst zapisany w pliku utworu lub w pliku .lrc albo .txt o tej samej nazwie obok niego, pod utworem w panelu Teraz odtwarzane. Tekst zsynchronizowany podąża za utworem: kliknij wiersz, aby odtwarzać od tego miejsca."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra a letra salva no arquivo da música, ou em um arquivo .lrc ou .txt com o mesmo nome ao lado dele, abaixo da música em Tocando Agora. A letra sincronizada acompanha a música: clique em uma linha para tocar a partir dali."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra a letra guardada no ficheiro da música, ou num ficheiro .lrc ou .txt com o mesmo nome ao lado dele, por baixo da música em A reproduzir. A letra sincronizada acompanha a música: clique numa linha para reproduzir a partir daí."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afișează versurile salvate în fișierul melodiei sau într-un fișier .lrc sau .txt cu același nume aflat lângă el, sub melodie în În redare. Versurile sincronizate urmăresc melodia: faceți clic pe un rând pentru a reda de acolo."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visar sångtexten som finns sparad i låtens fil, eller i en .lrc- eller .txt-fil med samma namn bredvid den, under låten i Spelas nu. Synkroniserade sångtexter följer låten: klicka på en rad för att spela därifrån."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huonyesha maneno ya wimbo yaliyohifadhiwa katika faili la wimbo, au katika faili la .lrc au .txt lenye jina lilelile kando yake, chini ya wimbo katika Inacheza Sasa. Maneno yaliyosawazishwa hufuata wimbo: bofya mstari ili kucheza kuanzia hapo."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பாடலின் கோப்பில் சேமிக்கப்பட்ட வரிகளை, அல்லது அதன் அருகில் உள்ள அதே பெயருடைய .lrc அல்லது .txt கோப்பின் வரிகளை, “இப்போது இயங்குவது” பகுதியில் பாடலின் கீழே காட்டும். ஒத்திசைக்கப்பட்ட வரிகள் பாடலைப் பின்தொடரும்: அங்கிருந்து இயக்க ஒரு வரியைக் கிளிக் செய்யவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పాట ఫైల్‌లో సేవ్ చేసిన సాహిత్యాన్ని, లేదా దాని పక్కన అదే పేరుతో ఉన్న .lrc లేదా .txt ఫైల్‌లోని సాహిత్యాన్ని, “ఇప్పుడు ప్లే అవుతోంది”లో పాట కింద చూపిస్తుంది. సింక్ చేసిన సాహిత్యం పాటను అనుసరిస్తుంది: అక్కడి నుండి ప్లే చేయడానికి ఒక లైన్‌పై క్లిక్ చేయండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงเนื้อเพลงที่บันทึกไว้ในไฟล์เพลง หรือในไฟล์ .lrc หรือ .txt ชื่อเดียวกันที่อยู่ข้างๆ ไว้ใต้เพลงใน “กำลังเล่น” เนื้อเพลงแบบซิงค์จะเลื่อนตามเพลง: คลิกที่บรรทัดเพื่อเล่นจากตรงนั้น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şarkının dosyasına kaydedilmiş sözleri ya da yanındaki aynı adlı .lrc veya .txt dosyasındaki sözleri, Şu An Çalan’da şarkının altında gösterir. Eşzamanlı sözler şarkıyı takip eder: oradan çalmak için bir satıra tıklayın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показує текст, збережений у файлі пісні або у файлі .lrc чи .txt з такою самою назвою поруч із ним, під піснею в «Зараз грає». Синхронізований текст іде за піснею: натисніть рядок, щоб відтворити з нього."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گانے کی فائل میں محفوظ بول، یا اس کے ساتھ اسی نام کی .lrc یا .txt فائل کے بول، “ابھی چل رہا ہے” میں گانے کے نیچے دکھاتا ہے۔ ہم آہنگ بول گانے کے ساتھ چلتے ہیں: وہاں سے چلانے کے لیے کسی سطر پر کلک کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiển thị lời bài hát lưu trong tệp của bài, hoặc trong tệp .lrc hoặc .txt cùng tên đặt cạnh nó, bên dưới bài hát trong Đang phát. Lời đồng bộ chạy theo bài hát: bấm vào một dòng để phát từ đó."
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在「正在播放」中歌曲下方顯示儲存在歌曲檔案中的歌詞，或旁邊同名 .lrc 或 .txt 檔案中的歌詞。同步歌詞會跟隨歌曲捲動：按一下某一行即可從該處開始播放。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“正在播放”中歌曲下方显示保存在歌曲文件中的歌词，或旁边同名 .lrc 或 .txt 文件中的歌词。同步歌词会跟随歌曲滚动：点按某一行即可从那里开始播放。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在「正在播放」中歌曲下方顯示儲存在歌曲檔案中的歌詞，或旁邊同名 .lrc 或 .txt 檔案中的歌詞。同步歌詞會跟著歌曲捲動：按一下某一行即可從那裡開始播放。"
           }
         }
       }
@@ -143982,275 +145327,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "收音電唱機"
-          }
-        }
-      }
-    },
-    "Show in Visualizer": {
-      "comment": "Tooltip of the button beside the lyrics in Now Playing: shows the same lyrics full size in the visualizer window.",
-      "localizations": {
-        "am": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "በምስላዊ ማሳያ አሳይ"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إظهار في المؤثرات المرئية"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ভিজ্যুয়ালাইজারে দেখান"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zobrazit ve vizualizéru"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vis i visualisering"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Im Visualizer zeigen"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Εμφάνιση στον οπτικοποιητή"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostrar en el visualizador"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نمایش در نمایشگر تصویری"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Näytä visualisoijassa"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ipakita sa Visualizer"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher dans le visualiseur"
-          }
-        },
-        "gu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "વિઝ્યુઅલાઇઝરમાં બતાવો"
-          }
-        },
-        "ha": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nuna a mai nuna sauti"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הצגה בוויזואלייזר"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "विज़ुअलाइज़र में दिखाएँ"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Megjelenítés a vizualizálóban"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tampilkan di Visualizer"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostra nel visualizzatore"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ビジュアライザで表示"
-          }
-        },
-        "kn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ದೃಶ್ಯೀಕರಣದಲ್ಲಿ ತೋರಿಸಿ"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "비주얼라이저에서 보기"
-          }
-        },
-        "ml": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "വിഷ്വലൈസറിൽ കാണിക്കുക"
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "व्हिज्युअलायझरमध्ये दाखवा"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tunjukkan dalam Pemvisual"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vis i visualisering"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toon in visualizer"
-          }
-        },
-        "pa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ਵਿਜ਼ੂਅਲਾਈਜ਼ਰ ਵਿੱਚ ਦਿਖਾਓ"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pokaż w wizualizatorze"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostrar no visualizador"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostrar no visualizador"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afișează în vizualizator"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Visa i visualiseraren"
-          }
-        },
-        "sw": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Onyesha kwenye kionyeshi"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "காட்சிப்படுத்தியில் காட்டு"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "విజువలైజర్‌లో చూపు"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "แสดงในภาพเคลื่อนไหวตามเสียง"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Görselleştiricide göster"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Показати у візуалізаторі"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بصری نمائش میں دکھائیں"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hiện trong trình hiển thị"
-          }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在視覺效果中顯示"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在可视化中显示"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在視覺效果中顯示"
           }
         }
       }
@@ -685570,275 +686646,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "在「正在播放」中顯示歌詞"
-          }
-        }
-      }
-    },
-    "Shows the lyrics saved in the song’s file, or in a .lrc file with the same name next to it, under the song in Now Playing. Synced lyrics follow the song: click a line to play from there.": {
-      "comment": "Settings › Playback › Lyrics: explains the switch above. A .lrc file is a lyrics file with time stamps; keep \".lrc\" as it is.",
-      "localizations": {
-        "am": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "በዘፈኑ ፋይል ውስጥ የተቀመጠውን ግጥም፣ ወይም ከጎኑ ባለ ተመሳሳይ ስም ያለው .lrc ፋይል ውስጥ ያለውን ግጥም፣ በ«አሁን በመጫወት ላይ» ከዘፈኑ በታች ያሳያል። የተመሳሰለ ግጥም ዘፈኑን ይከተላል፤ ከዚያ ለማጫወት መስመር ጠቅ ያድርጉ።"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يعرض كلمات الأغنية المحفوظة في ملف الأغنية، أو في ملف .lrc يحمل الاسم نفسه بجانبه، أسفل الأغنية في «قيد التشغيل». الكلمات المتزامنة تتبع الأغنية: انقر على سطر للتشغيل من عنده."
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "গানের ফাইলে সংরক্ষিত কথা, অথবা পাশে থাকা একই নামের .lrc ফাইলের কথা, “এখন চলছে”-তে গানের নিচে দেখায়। সিঙ্ক করা কথা গানের সঙ্গে এগোয়: সেখান থেকে বাজাতে একটি লাইনে ক্লিক করুন।"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zobrazí text písně uložený v souboru skladby nebo v souboru .lrc se stejným názvem vedle něj pod skladbou v panelu Právě hraje. Synchronizovaný text sleduje skladbu: kliknutím na řádek přehrajete skladbu od tohoto místa."
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Viser sangteksten, der er gemt i sangens fil eller i en .lrc-fil med samme navn ved siden af den, under sangen i Spiller nu. Synkroniserede sangtekster følger sangen: Klik på en linje for at afspille derfra."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zeigt den Liedtext aus der Datei des Titels oder aus einer gleichnamigen .lrc-Datei daneben unter dem Titel in „Jetzt läuft“. Synchronisierte Liedtexte laufen mit dem Titel mit: Klicke auf eine Zeile, um ab dort zu spielen."
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Εμφανίζει τους στίχους που είναι αποθηκευμένοι στο αρχείο του τραγουδιού, ή σε ένα αρχείο .lrc με το ίδιο όνομα δίπλα του, κάτω από το τραγούδι στο «Παίζει τώρα». Οι συγχρονισμένοι στίχοι ακολουθούν το τραγούδι: κάντε κλικ σε μια γραμμή για αναπαραγωγή από εκεί."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Muestra la letra guardada en el archivo de la canción, o en un archivo .lrc con el mismo nombre junto a él, debajo de la canción en Ahora suena. La letra sincronizada sigue la canción: haz clic en una línea para reproducir desde ahí."
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "متن ترانه‌ای را که در فایل آهنگ ذخیره شده، یا در یک فایل .lrc هم‌نام در کنار آن، زیر آهنگ در «در حال پخش» نشان می‌دهد. متن همگام‌شده همراه آهنگ پیش می‌رود: برای پخش از همان‌جا روی یک خط کلیک کنید."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Näyttää kappaleen tiedostoon tallennetut sanoitukset tai sen vieressä olevan samannimisen .lrc-tiedoston sanoitukset kappaleen alla Toistetaan nyt -näkymässä. Synkronoidut sanoitukset seuraavat kappaletta: klikkaa riviä, niin toisto alkaa siitä."
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ipinapakita ang lyrics na naka-save sa file ng kanta, o sa isang .lrc file na may parehong pangalan sa tabi nito, sa ilalim ng kanta sa Nagpe-play Ngayon. Sumusunod sa kanta ang naka-sync na lyrics: mag-click sa isang linya para mag-play mula roon."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Affiche les paroles enregistrées dans le fichier du morceau, ou dans un fichier .lrc du même nom placé à côté, sous le morceau dans À l’écoute. Les paroles synchronisées suivent le morceau : cliquez sur une ligne pour lire à partir de là."
-          }
-        },
-        "gu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ગીતની ફાઇલમાં સાચવેલા શબ્દો, અથવા તેની બાજુમાં એ જ નામની .lrc ફાઇલના શબ્દો, “હમણાં વાગી રહ્યું છે”માં ગીતની નીચે બતાવે છે. સિંક કરેલા શબ્દો ગીતની સાથે આગળ વધે છે: ત્યાંથી વગાડવા માટે કોઈ લાઇન પર ક્લિક કરો."
-          }
-        },
-        "ha": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yana nuna kalmomin waƙar da aka adana a fayil ɗin waƙar, ko a cikin fayil ɗin .lrc mai suna iri ɗaya a gefensa, a ƙarƙashin waƙar a Ana Kunnawa Yanzu. Kalmomin da aka daidaita suna bin waƙar: danna layi don kunnawa daga can."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מציג את המילים השמורות בקובץ השיר, או בקובץ .lrc באותו שם שלצידו, מתחת לשיר ב״מתנגן כעת״. מילים מסונכרנות עוקבות אחרי השיר: לחץ על שורה כדי לנגן ממנה."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "गाने की फ़ाइल में सहेजे गए बोल, या उसके पास उसी नाम की .lrc फ़ाइल के बोल, “अभी चल रहा है” में गाने के नीचे दिखाता है। सिंक किए गए बोल गाने के साथ चलते हैं: वहाँ से चलाने के लिए किसी पंक्ति पर क्लिक करें।"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A dal fájljában vagy a mellette lévő, azonos nevű .lrc fájlban tárolt dalszöveget mutatja a dal alatt a Most játszott panelen. A szinkronizált dalszöveg követi a dalt: kattintson egy sorra, hogy onnan játssza le."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Menampilkan lirik yang tersimpan di file lagu, atau di file .lrc bernama sama di sebelahnya, di bawah lagu di Sedang Diputar. Lirik tersinkron mengikuti lagu: klik sebuah baris untuk memutar dari sana."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostra il testo salvato nel file del brano, o in un file .lrc con lo stesso nome accanto a esso, sotto il brano in In riproduzione. Il testo sincronizzato segue il brano: fai clic su una riga per riprodurre da lì."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "曲のファイルに保存された歌詞、または隣にある同じ名前の .lrc ファイルの歌詞を、「再生中」の曲の下に表示します。同期歌詞は曲に合わせて進みます。行をクリックするとそこから再生します。"
-          }
-        },
-        "kn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ಹಾಡಿನ ಫೈಲ್‌ನಲ್ಲಿ ಉಳಿಸಿದ ಸಾಹಿತ್ಯವನ್ನು, ಅಥವಾ ಅದರ ಪಕ್ಕದಲ್ಲಿರುವ ಅದೇ ಹೆಸರಿನ .lrc ಫೈಲ್‌ನ ಸಾಹಿತ್ಯವನ್ನು, “ಈಗ ಪ್ಲೇ ಆಗುತ್ತಿದೆ”ಯಲ್ಲಿ ಹಾಡಿನ ಕೆಳಗೆ ತೋರಿಸುತ್ತದೆ. ಸಿಂಕ್ ಮಾಡಿದ ಸಾಹಿತ್ಯ ಹಾಡನ್ನು ಅನುಸರಿಸುತ್ತದೆ: ಅಲ್ಲಿಂದ ಪ್ಲೇ ಮಾಡಲು ಒಂದು ಸಾಲನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "노래 파일에 저장된 가사나 옆에 있는 같은 이름의 .lrc 파일의 가사를 지금 재생 중의 노래 아래에 보여 줍니다. 동기화된 가사는 노래를 따라갑니다. 줄을 클릭하면 그 부분부터 재생합니다."
-          }
-        },
-        "ml": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "പാട്ടിന്റെ ഫയലിൽ സേവ് ചെയ്ത വരികൾ, അല്ലെങ്കിൽ അതിനടുത്തുള്ള അതേ പേരിലുള്ള .lrc ഫയലിലെ വരികൾ, “ഇപ്പോൾ പ്ലേ ചെയ്യുന്നത്” എന്നതിൽ പാട്ടിന് താഴെ കാണിക്കുന്നു. സമന്വയിപ്പിച്ച വരികൾ പാട്ടിനൊപ്പം നീങ്ങുന്നു: അവിടെ നിന്ന് പ്ലേ ചെയ്യാൻ ഒരു വരിയിൽ ക്ലിക്ക് ചെയ്യുക."
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "गाण्याच्या फाइलमध्ये सेव्ह केलेले गीत, किंवा तिच्या शेजारी त्याच नावाच्या .lrc फाइलमधील गीत, “आता वाजत आहे” मध्ये गाण्याखाली दाखवते. सिंक केलेले गीत गाण्यासोबत पुढे जाते: तिथून वाजवण्यासाठी एखाद्या ओळीवर क्लिक करा."
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Menunjukkan lirik yang disimpan dalam fail lagu, atau dalam fail .lrc yang sama nama di sebelahnya, di bawah lagu dalam Sedang Dimainkan. Lirik yang disegerakkan mengikut lagu: klik satu baris untuk memainkan dari situ."
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Viser sangteksten som er lagret i sangens fil, eller i en .lrc-fil med samme navn ved siden av den, under sangen i Spilles nå. Synkroniserte sangtekster følger sangen: Klikk på en linje for å spille derfra."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toont de songtekst die in het bestand van het nummer staat, of in een .lrc-bestand met dezelfde naam ernaast, onder het nummer in Speelt nu. Gesynchroniseerde songteksten volgen het nummer: klik op een regel om vanaf daar af te spelen."
-          }
-        },
-        "pa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ਗੀਤ ਦੀ ਫ਼ਾਈਲ ਵਿੱਚ ਸੰਭਾਲੇ ਬੋਲ, ਜਾਂ ਉਸਦੇ ਨਾਲ ਉਸੇ ਨਾਮ ਵਾਲੀ .lrc ਫ਼ਾਈਲ ਦੇ ਬੋਲ, “ਹੁਣ ਚੱਲ ਰਿਹਾ ਹੈ” ਵਿੱਚ ਗੀਤ ਦੇ ਹੇਠਾਂ ਦਿਖਾਉਂਦਾ ਹੈ। ਸਿੰਕ ਕੀਤੇ ਬੋਲ ਗੀਤ ਦੇ ਨਾਲ ਚੱਲਦੇ ਹਨ: ਉੱਥੋਂ ਚਲਾਉਣ ਲਈ ਕਿਸੇ ਲਾਈਨ ’ਤੇ ਕਲਿੱਕ ਕਰੋ।"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pokazuje tekst zapisany w pliku utworu lub w pliku .lrc o tej samej nazwie obok niego, pod utworem w panelu Teraz odtwarzane. Tekst zsynchronizowany podąża za utworem: kliknij wiersz, aby odtwarzać od tego miejsca."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostra a letra salva no arquivo da música, ou em um arquivo .lrc com o mesmo nome ao lado dele, abaixo da música em Tocando Agora. A letra sincronizada acompanha a música: clique em uma linha para tocar a partir dali."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostra a letra guardada no ficheiro da música, ou num ficheiro .lrc com o mesmo nome ao lado dele, por baixo da música em A reproduzir. A letra sincronizada acompanha a música: clique numa linha para reproduzir a partir daí."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afișează versurile salvate în fișierul melodiei sau într-un fișier .lrc cu același nume aflat lângă el, sub melodie în În redare. Versurile sincronizate urmăresc melodia: faceți clic pe un rând pentru a reda de acolo."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Visar sångtexten som finns sparad i låtens fil, eller i en .lrc-fil med samma namn bredvid den, under låten i Spelas nu. Synkroniserade sångtexter följer låten: klicka på en rad för att spela därifrån."
-          }
-        },
-        "sw": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Huonyesha maneno ya wimbo yaliyohifadhiwa katika faili la wimbo, au katika faili la .lrc lenye jina lilelile kando yake, chini ya wimbo katika Inacheza Sasa. Maneno yaliyosawazishwa hufuata wimbo: bofya mstari ili kucheza kuanzia hapo."
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "பாடலின் கோப்பில் சேமிக்கப்பட்ட வரிகளை, அல்லது அதன் அருகில் உள்ள அதே பெயருடைய .lrc கோப்பின் வரிகளை, “இப்போது இயங்குவது” பகுதியில் பாடலின் கீழே காட்டும். ஒத்திசைக்கப்பட்ட வரிகள் பாடலைப் பின்தொடரும்: அங்கிருந்து இயக்க ஒரு வரியைக் கிளிக் செய்யவும்."
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "పాట ఫైల్‌లో సేవ్ చేసిన సాహిత్యాన్ని, లేదా దాని పక్కన అదే పేరుతో ఉన్న .lrc ఫైల్‌లోని సాహిత్యాన్ని, “ఇప్పుడు ప్లే అవుతోంది”లో పాట కింద చూపిస్తుంది. సింక్ చేసిన సాహిత్యం పాటను అనుసరిస్తుంది: అక్కడి నుండి ప్లే చేయడానికి ఒక లైన్‌పై క్లిక్ చేయండి."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "แสดงเนื้อเพลงที่บันทึกไว้ในไฟล์เพลง หรือในไฟล์ .lrc ชื่อเดียวกันที่อยู่ข้างๆ ไว้ใต้เพลงใน “กำลังเล่น” เนื้อเพลงแบบซิงค์จะเลื่อนตามเพลง: คลิกที่บรรทัดเพื่อเล่นจากตรงนั้น"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Şarkının dosyasına kaydedilmiş sözleri ya da yanındaki aynı adlı .lrc dosyasındaki sözleri, Şu An Çalan’da şarkının altında gösterir. Eşzamanlı sözler şarkıyı takip eder: oradan çalmak için bir satıra tıklayın."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Показує текст, збережений у файлі пісні або у файлі .lrc з такою самою назвою поруч із ним, під піснею в «Зараз грає». Синхронізований текст іде за піснею: натисніть рядок, щоб відтворити з нього."
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "گانے کی فائل میں محفوظ بول، یا اس کے ساتھ اسی نام کی .lrc فائل کے بول، “ابھی چل رہا ہے” میں گانے کے نیچے دکھاتا ہے۔ ہم آہنگ بول گانے کے ساتھ چلتے ہیں: وہاں سے چلانے کے لیے کسی سطر پر کلک کریں۔"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hiển thị lời bài hát lưu trong tệp của bài, hoặc trong tệp .lrc cùng tên đặt cạnh nó, bên dưới bài hát trong Đang phát. Lời đồng bộ chạy theo bài hát: bấm vào một dòng để phát từ đó."
-          }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在「正在播放」中歌曲下方顯示儲存在歌曲檔案中的歌詞，或旁邊同名 .lrc 檔案中的歌詞。同步歌詞會跟隨歌曲捲動：按一下某一行即可從該處開始播放。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在“正在播放”中歌曲下方显示保存在歌曲文件中的歌词，或旁边同名 .lrc 文件中的歌词。同步歌词会跟随歌曲滚动：点按某一行即可从那里开始播放。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在「正在播放」中歌曲下方顯示儲存在歌曲檔案中的歌詞，或旁邊同名 .lrc 檔案中的歌詞。同步歌詞會跟著歌曲捲動：按一下某一行即可從那裡開始播放。"
           }
         }
       }

@@ -72,6 +72,17 @@ struct VespertineApp: App {
         }
         .defaultSize(width: 780, height: 820)
 
+        // The lyrics of the song playing, big, over a blur of its cover: View > Lyrics Window, or the button beside
+        // Lyrics in Now Playing. Its menu item is VespertineCommands'.
+        Window("Lyrics", id: "lyrics") {
+            LibraryContent(startup: startup) { model in
+                LyricsWindow().environment(model).preferredColorScheme(.dark)
+            }
+        }
+        .defaultSize(width: 1120, height: 720)
+        .windowStyle(.hiddenTitleBar)
+        .commandsRemoved()
+
         // Optional (Settings > Playback): its menu item and shortcut are VespertineCommands', shown only while it's on.
         Window("Visualizer", id: "visualizer") {
             LibraryContent(startup: startup) { model in
@@ -227,6 +238,8 @@ struct VespertineCommands: Commands {
                 .keyboardShortcut("i", modifiers: [.command, .option])
             Button(model.lyricsVisible ? String(localized: "Hide Lyrics") : String(localized: "Show Lyrics")) { model.toggleLyrics() }
                 .keyboardShortcut("l", modifiers: [.command, .option])
+            Button("Lyrics Window") { openWindow(id: "lyrics") }
+                .keyboardShortcut("l", modifiers: [.command, .shift])
             Button(model.showQueue && model.queueTab == .upNext ? String(localized: "Hide Up Next") : String(localized: "Show Up Next")) { model.toggleQueue(.upNext) }
                 .keyboardShortcut("u", modifiers: [.command, .option])
             Button(model.showQueue && model.queueTab == .history ? String(localized: "Hide History") : String(localized: "Show History")) { model.toggleQueue(.history) }

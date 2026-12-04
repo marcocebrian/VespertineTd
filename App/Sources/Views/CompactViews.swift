@@ -302,9 +302,12 @@ struct PlaybackSettings: View {
             }
             Section("Lyrics") {
                 Toggle("Show lyrics in Now Playing", isOn: $s.showLyrics)
-                Text("Shows the lyrics saved in the song’s file, or in a .lrc file with the same name next to it, under the song in Now Playing. Synced lyrics follow the song: click a line to play from there.")
+                Text("Shows the lyrics saved in the song’s file, or in a .lrc or .txt file with the same name next to it, under the song in Now Playing. Synced lyrics follow the song: click a line to play from there.")
                     .font(.caption).foregroundStyle(.secondary)
-                Text("A song without lyrics takes no room. The visualizer’s Lyrics style shows them full size, and shows the cover for a song without them.")
+                Text("A song without lyrics takes no room. The Lyrics Window (⇧⌘L) shows them full size over a blur of the album’s cover.")
+                    .font(.caption).foregroundStyle(.secondary)
+                Toggle("Fetch lyrics online from LRCLIB", isOn: $s.fetchLyricsOnline)
+                Text("Off by default. For a song with no lyrics of its own, asks lrclib.net for them with the song’s title, artist, album and length, and keeps the answer on this Mac. Nothing else is sent, and nothing at all while this is off.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section("ReplayGain") {

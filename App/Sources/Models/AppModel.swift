@@ -214,8 +214,11 @@ final class AppModel {
     let analysis: AnalysisQueue
     let loopback: LoopbackTest
     let visualizer: VisualizerModel
-    /// The lyrics of the song playing, for Now Playing and the Lyrics visualizer.
+    /// The lyrics of the song playing, for Now Playing, the Lyrics window and the Lyrics visualizer.
     let nowPlayingLyrics = NowPlayingLyrics()
+    /// Lyrics from LRCLIB for songs without their own (Settings › Playback › Lyrics; off by default), kept in the
+    /// library's folder.
+    let lrclib: LRCLIBClient
     /// DoP auto-setup: the hint, the one-tap test and the DAC list's refresh.
     let dopSetup: DoPSetupModel
     /// The phone remote's server (off until Settings › Remote turns it on).
@@ -323,6 +326,7 @@ final class AppModel {
         showSetup = Self.needsSetup(settings: settings, library: library, arguments: arguments)
         devices = DeviceStore()
         loopback = LoopbackTest(dataDirectory: settings.dataDirectory)
+        lrclib = LRCLIBClient(cacheDirectory: settings.dataDirectory.appendingPathComponent("Online Lyrics", isDirectory: true))
         shares = NetworkShareManager(library: library, settings: settings)
         // If Vespertine last ended while relaying the volume keys, put the sound output and alert volume back before
         // the relay can take them as they are.
