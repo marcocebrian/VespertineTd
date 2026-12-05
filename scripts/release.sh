@@ -1,8 +1,10 @@
 #!/bin/zsh
 # Builds a Release Vespertine.app and signs it (and every embedded framework) with a Developer ID.
 #
-#   scripts/release.sh [--notarize] [--install]
+#   scripts/release.sh [--dmg] [--notarize] [--install]
 #
+#   This unofficial fork (TIDAL) signs ad hoc by default and is never notarized: no Developer ID is used.
+#   --dmg       builds build/Release/Vespertine-<version>.dmg from the ad-hoc signed app, unnotarized, for publish.sh.
 #   --notarize  submits the app to Apple's notary service, staples the ticket, then builds,
 #               signs, notarizes and staples build/Release/Vespertine-<version>.dmg for distribution.
 #   --install   copies the (stapled) app to /Applications.
@@ -23,13 +25,14 @@
 set -euo pipefail
 cd "$(dirname $0)/.."
 team=${VESPERTINE_TEAM_ID:-7WMQ9ZV6V8}
-identity=${VESPERTINE_SIGN_IDENTITY:-"Developer ID Application: Alexander Szeremeta ($team)"}
+identity=${VESPERTINE_SIGN_IDENTITY:--}
 profile=${VESPERTINE_NOTARY_PROFILE:-vespertine-notary-$team}
-notarize=false; install=false; resume=false
+notarize=false; install=false; resume=false; dmg_only=false
 for arg in "$@"; do
   case $arg in
     --notarize) notarize=true ;;
     --install) install=true ;;
+    --dmg) dmg_only=true ;;
     --resume) resume=true; notarize=true ;;
     *) print -u2 "unknown option $arg"; exit 2 ;;
   esac
@@ -133,7 +136,7 @@ sign_sparkle() {
 # VESPERTINE_ALLOW_DIRTY=1 allows a test build from a tree with changes. The packages' own Package.resolved files don't
 # count: SwiftPM rewrites them after builds and tests. The app's lockfile, App/Package.resolved, does: it decides what
 # ships.
-if ! $resume && $notarize && [[ -n "$(git status --porcelain --untracked-files=all -- . ':(exclude)Packages/*/Package.resolved')" && -z ${VESPERTINE_ALLOW_DIRTY:-} ]]; then
+if ! $resume && ($notarize || $dmg_only) && [[ -n "$(git status --porcelain --untracked-files=all -- . ':(exclude)Packages/*/Package.resolved')" && -z ${VESPERTINE_ALLOW_DIRTY:-} ]]; then
   print -u2 "The working tree has uncommitted or untracked files: commit or remove them first (or set VESPERTINE_ALLOW_DIRTY=1 for a test build)."
   git status --short --untracked-files=all -- . ':(exclude)Packages/*/Package.resolved' >&2
   exit 2
@@ -233,6 +236,15 @@ if $notarize; then
   # last build, which a later test build moves on.
   print "$(<"$out/built-from") $(shasum -a 256 "$dmg" | cut -d' ' -f1)" > "$dmg.built-from"
   print "Distributable: $dmg"
+fi
+
+if $dmg_only && ! $notarize; then
+  version=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$app/Contents/Info.plist")
+  dmg=$out/Vespertine-$version.dmg
+  make_dmg "$version" "$dmg"
+  # What publish.sh tags and uploads: this DMG and the commit its app was built from.
+  print "$(<"$out/built-from") $(shasum -a 256 "$dmg" | cut -d' ' -f1)" > "$dmg.built-from"
+  print "Distributable (ad hoc, not notarized): $dmg"
 fi
 
 if $install; then
