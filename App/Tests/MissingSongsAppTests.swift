@@ -86,11 +86,13 @@ struct MissingSongsAppTests {
         try addSong("newer", in: root)
 
         #expect(library.rescanForMissingFile(track) == true)
-        for _ in 0..<200 where try songsInLibrary(library) < 2 { try await Task.sleep(for: .milliseconds(50)) }
-        #expect(try songsInLibrary(library) == 2)
+        for _ in 0..<200 where try library.database.allTracks().map(\.filePath).filter({ $0.hasSuffix("/newer.wav") }).isEmpty { try await Task.sleep(for: .milliseconds(50)) }
         // The scan saves what it read before it marks what's gone: wait for its last step too, not just the new song.
         for _ in 0..<200 where try library.database.allTracks().count != 1 { try await Task.sleep(for: .milliseconds(50)) }
-        #expect(try library.database.allTracks().count == 1, "the old one is marked missing by that scan")
+        #expect(try library.database.allTracks().map { ($0.filePath as NSString).lastPathComponent } == ["newer.wav"], "the old one is hidden")
+        // Marked missing by this scan, or already taken out by a second one (the folder watcher may have scanned first):
+        // a song still gone and nowhere else is dropped on the scan after it was marked.
+        #expect(try songsInLibrary(library) <= 2 && library.database.missingSongsSummary().songs <= 1)
     }
 
     @Test("Remove Missing Songs takes the hidden rows out, reports what it removed, and leaves every file on disk")

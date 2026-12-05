@@ -37,8 +37,12 @@ public struct ScanSummary: Sendable {
     /// Missing files found again under a new name or folder (folded into the new entry): old ID → new ID.
     public var movedTracks: [Int64: Int64] = [:]
     public var moved: Int { movedTracks.count }
+    /// Songs whose files were still gone, and not found anywhere else, on a second complete scan: taken out of the library.
+    public var dropped = 0
     public var skipped = 0
     public var failed: [String] = []
+    /// Files and folders that were listed and were gone when read (moved or deleted meanwhile). Not failures.
+    public var gone: [String] = []
     /// The source went away mid-scan (a network share dropped); nothing was marked missing.
     public var interrupted = false
 }
@@ -328,6 +332,14 @@ public actor LibraryScanner {
                         let kept = skipping ? tracks.filter(MusicFinder.keepsInLibrary) : tracks
                         summary.skipped += tracks.count - kept.count
                         batch.append(contentsOf: kept)
+                    } else if result.answered, await Self.onIOQueue(network: remote, timeout: timeout, { Self.isGone(path: url.path) }) == true {
+                        // Moved or deleted since it was listed: not unreadable. It counts as missing instead, for a
+                        // later scan to find at its new place (or drop).
+                        seen.remove(url.path)
+                        for entry in cueByAudio[url.path]?.tracks ?? [] { seen.remove("\(url.path)#\(entry.number)") }
+                        for location in imageTracks[url.path] ?? [] { seen.remove(location) }
+                        summary.gone.append(url.path)
+                        scanLog.info("Gone before it could be read, treated as moved or deleted: \(url.path, privacy: .public)")
                     } else { summary.failed.append(url.path) }
                     if batch.count >= 200 || Date().timeIntervalSince(lastFlush) >= Self.flushInterval { try await Self.save(&batch, into: &summary, since: &lastFlush, sourceID: sourceID, database: database) }
                     if processed % 25 == 0 || processed == total {
@@ -365,8 +377,15 @@ public actor LibraryScanner {
         }.map(\.value.id)
         summary.missing = missing.count
         summary.failed.append(contentsOf: listing.unreadable.sorted())
+        summary.gone.append(contentsOf: listing.gone.sorted())
+        // Songs already missing at the start of this scan and still not found anywhere: dropped once the matching below
+        // has had its chance. Only when this scan listed the source's music (a share that answers empty is not a library
+        // with every song deleted), and the first scan that notices a file gone only hides it.
+        let stale: [(id: Int64, location: String)] = listing.audio.isEmpty ? [] : known.filter { k in
+            k.value.isMissing && !seen.contains(k.key) && !unlisted.contains { k.key.hasPrefix($0) }
+        }.map { ($0.value.id, $0.key) }
         let failedPaths = Set(summary.failed)
-        let moved = try await database.writer.write { db -> [Int64: Int64] in
+        let moved = try await database.writer.write { db -> (moved: [Int64: Int64], dropped: [String]) in
             for (path, cue) in cueByAudio where !failedPaths.contains(path) {
                 try db.execute(sql: "INSERT OR REPLACE INTO cueScanState (sourceId, filePath, signature) VALUES (?, ?, ?)",
                                arguments: [sourceID, path, cue.signature])
@@ -374,11 +393,19 @@ public actor LibraryScanner {
             for id in missing { try db.execute(sql: "UPDATE track SET isMissing = 1 WHERE id = ?", arguments: [id]) }
             // Moved or renamed files: the new copy takes over the old entry's playlists, plays and analysis.
             let moved = try LibraryDatabase.reconcileMovedTracks(db, sourceID: sourceID)
+            // The rows go; their statistics stay in `keptStats` for the same file's return (KeptStats.swift).
+            var dropped: [String] = []
+            for (id, location) in stale where moved[id] == nil {
+                try db.execute(sql: "DELETE FROM track WHERE id = ? AND isMissing = 1", arguments: [id])
+                if db.changesCount > 0 { dropped.append(location) }
+            }
             try db.execute(sql: "UPDATE source SET lastScannedAt = ? WHERE id = ?", arguments: [Date(), sourceID])
-            return moved
+            return (moved, dropped)
         }
-        summary.movedTracks = moved
-        summary.missing -= min(summary.missing, moved.count)
+        summary.movedTracks = moved.moved
+        summary.dropped = moved.dropped.count
+        for location in moved.dropped { scanLog.info("Dropped from the library, gone from disk and not found elsewhere: \(location, privacy: .public)") }
+        summary.missing -= min(summary.missing, moved.moved.count)
         progress?(ScanProgress(sourcePath: source.path, processed: total, total: total, added: summary.added, updated: summary.updated))
         return summary
     }
@@ -435,6 +462,23 @@ public actor LibraryScanner {
         return result
     }
 
+    /// Whether an error says the file or folder is not there ("no such file", "not a directory"), as opposed to being
+    /// there and unreadable (permission, I/O). A moved or renamed item is gone from its old path; that is no failure.
+    static func isGone(_ error: Error) -> Bool {
+        let ns = error as NSError
+        if ns.domain == NSCocoaErrorDomain, ns.code == NSFileNoSuchFileError || ns.code == NSFileReadNoSuchFileError { return true }
+        if ns.domain == NSPOSIXErrorDomain, ns.code == Int(ENOENT) || ns.code == Int(ENOTDIR) { return true }
+        if let underlying = ns.userInfo[NSUnderlyingErrorKey] as? Error { return isGone(underlying) }
+        return false
+    }
+
+    /// Whether nothing is at `path` any more (ENOENT, ENOTDIR). Any other answer, an error included, is "still there".
+    static func isGone(path: String) -> Bool {
+        var info = stat()
+        guard lstat(path, &info) != 0 else { return false }
+        return errno == ENOENT || errno == ENOTDIR
+    }
+
     /// True when the folder (or single-file source) exists and can be read. A dead network mount
     /// fails here rather than looking like an empty folder.
     static func isReachable(_ root: URL) -> Bool {
@@ -453,7 +497,7 @@ public actor LibraryScanner {
     /// A request the source doesn't answer within `timeout` stops the listing with `ScanError.notResponding`.
     static func list(_ root: URL, network forced: Bool? = nil, gate: ShareIOGate = .shared, timeout: TimeInterval = 90,
                      found: (@Sendable (Int) -> Void)? = nil, readFolder: @escaping FolderReader = contentsOfFolder) async throws
-        -> (audio: [ListedFile], cue: [URL], imageDirs: Set<String>, unreadable: Set<String>) {
+        -> (audio: [ListedFile], cue: [URL], imageDirs: Set<String>, unreadable: Set<String>, gone: Set<String>) {
         let exts = audioExtensions
         let keys: [URLResourceKey] = [.isDirectoryKey, .isRegularFileKey, .isPackageKey, .isSymbolicLinkKey, .fileSizeKey, .contentModificationDateKey]
         // A single-file source: the file plus any CUE sheets beside it.
@@ -470,11 +514,11 @@ public actor LibraryScanner {
         }) else { throw ScanError.notResponding(path: root.path) }
         let single = try first.get()
         let start = single.start
-        if let file = single.file { return ([file], single.cues, [], []) }
+        if let file = single.file { return ([file], single.cues, [], [], []) }
         typealias Listed = (dir: URL, result: Result<(files: [ListedFile], cues: [URL], dirs: [URL], hasImage: URL?), Error>)
         let network = forced ?? NetworkVolume.isNetwork(start)
         let width = network ? 12 : 4
-        var audio: [ListedFile] = [], cue: [URL] = [], imageDirs: [URL] = [], unreadable: [URL] = []
+        var audio: [ListedFile] = [], cue: [URL] = [], imageDirs: [URL] = [], unreadable: [URL] = [], gone: [URL] = []
         var pending: [URL] = [start]
         // Folders already listed, by path (symlinked ones resolved): a link back up the tree would loop forever.
         var visited: Set<String> = [start.path]
@@ -529,8 +573,9 @@ public actor LibraryScanner {
                 case .failure(let error) where dir == start:
                     failure = error
                     pending.removeAll()
-                case .failure:
-                    unreadable.append(dir)
+                case .failure(let error):
+                    // Renamed or removed since its parent was listed (a server reorganizing folders): not unreadable.
+                    if isGone(error) { gone.append(dir) } else { unreadable.append(dir) }
                 }
                 while failure == nil, !Task.isCancelled, running < width, let dir = pending.popLast() { begin(dir) }
             }
@@ -554,7 +599,8 @@ public actor LibraryScanner {
         // URL.path decodes the whole path on every call; compute each once before sorting 10k+ files.
         let files = audio.map { ListedFile(url: canon($0.url), size: $0.size, modified: $0.modified) }
             .map { ($0.url.path, $0) }.sorted { $0.0 < $1.0 }.map(\.1)
-        return (files, cue.map(canon), Set(imageDirs.map { canon($0).path }), Set(unreadable.map { canon($0).path }))
+        return (files, cue.map(canon), Set(imageDirs.map { canon($0).path }), Set(unreadable.map { canon($0).path }),
+                Set(gone.map { canon($0).path }))
     }
 
     public static func enumerate(_ root: URL) -> (audio: [URL], cue: [URL]) {
