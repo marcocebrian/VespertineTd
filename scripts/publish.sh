@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Publishes a notarized build (from scripts/release.sh --notarize) as a GitHub release
+# Publishes an ad-hoc signed, unnotarized build (from scripts/release.sh --dmg) as a GitHub release
 # with a Sparkle appcast, so installed copies update themselves.
 #
 #   scripts/publish.sh <release-notes.md>
@@ -24,15 +24,15 @@ tag=${VESPERTINE_TAG:-v$version-tidal}
 dmg="$out/Vespertine-$version.dmg"
 # The Sparkle tools from the release's own build, not whichever derived-data folder find lists first.
 tools=${VESPERTINE_DERIVED:-build/DDR}/SourcePackages/artifacts/sparkle/Sparkle/bin
-[[ -x $tools/generate_appcast ]] || { print -u2 "No Sparkle tools in $tools; run scripts/release.sh --notarize first."; exit 1; }
+[[ -x $tools/generate_appcast ]] || { print -u2 "No Sparkle tools in $tools; run scripts/release.sh --dmg first."; exit 1; }
 
-[[ -f $dmg ]] || { print -u2 "Missing $dmg; run scripts/release.sh --notarize first."; exit 1; }
-xcrun stapler validate "$dmg" >/dev/null || { print -u2 "$dmg is not notarized and stapled."; exit 1; }
+[[ -f $dmg ]] || { print -u2 "Missing $dmg; run scripts/release.sh --dmg first."; exit 1; }
+# This unofficial fork is never signed with a Developer ID nor notarized.
 # The tag goes on the commit this DMG's app was built from, which release.sh records with the DMG's hash when it
 # finishes the DMG: not whatever HEAD is now, nor whatever a later test build recorded.
 provenance=( $(cat "$dmg.built-from" 2>/dev/null || true) )
 built=${provenance[1]:-} dmg_sha=${provenance[2]:-}
-[[ -n $built && -n $dmg_sha ]] || { print -u2 "$dmg.built-from is missing: build the release with scripts/release.sh --notarize first."; exit 1; }
+[[ -n $built && -n $dmg_sha ]] || { print -u2 "$dmg.built-from is missing: build the release with scripts/release.sh --dmg first."; exit 1; }
 [[ "$(shasum -a 256 "$dmg" | cut -d' ' -f1)" == "$dmg_sha" ]] \
   || { print -u2 "$dmg isn't the DMG release.sh made from $built; build the release again."; exit 1; }
 
