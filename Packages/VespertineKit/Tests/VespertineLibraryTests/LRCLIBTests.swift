@@ -31,8 +31,11 @@ private final class FakeLRCLIB: @unchecked Sendable {
             case .fail(let error):
                 throw error
             case .hang:
-                try await Task.sleep(for: .seconds(30))
-                throw URLError(.timedOut)
+                // A server that doesn't answer for an hour, then does: only the client's own deadline (cancelling
+                // this) ends it sooner, and an answer it waited for would be shown and kept.
+                try await Task.sleep(for: .seconds(3600))
+                let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: [:])!
+                return (Data(LRCLIBTests.synced.utf8), response)
             }
         }
     }
@@ -47,7 +50,7 @@ private final class Clock: @unchecked Sendable {
 }
 
 @Suite struct LRCLIBTests {
-    private static let synced = #"""
+    fileprivate static let synced = #"""
         {"id":3396226,"trackName":"I Want to Live","artistName":"Borislav Slavov","albumName":"Baldur's Gate 3 (Original Game Soundtrack)",
          "duration":233,"instrumental":false,"plainLyrics":"I feel your breath upon my neck\nA soft caress",
          "syncedLyrics":"[00:17.12] I feel your breath upon my neck\n[00:21.84] A soft caress"}
@@ -124,19 +127,24 @@ private final class Clock: @unchecked Sendable {
         defer { try? FileManager.default.removeItem(at: dir) }
         let fake = FakeLRCLIB([.status(200, Self.synced)])
         let lrclib = client(fake, cache: dir.appendingPathComponent("cache", isDirectory: true))
+        // What's asked here is which lyrics win, not how long a share may take (NetworkTests covers that deadline). The
+        // folder is read on a GCD thread, which the rest of the package's tests can keep waiting for seconds on a loaded
+        // CI machine (`deadlineWithAFullPool` fills the pool on purpose): with the app's 5 s the .txt beside the song was
+        // given up there and LRCLIB asked. So a deadline only a read that never ran at all could reach.
+        let deadline: TimeInterval = 300
 
         var tagged = song()
         tagged.lyrics = "plain words from the tag"
-        #expect(await Lyrics.find(for: tagged, online: lrclib, fetchOnline: true)?.source == .embedded)
+        #expect(await Lyrics.find(for: tagged, online: lrclib, fetchOnline: true, timeout: deadline)?.source == .embedded)
 
         let file = dir.appendingPathComponent("Song.flac")
         try Data().write(to: file)
         try "words beside it".write(to: dir.appendingPathComponent("Song.txt"), atomically: true, encoding: .utf8)
-        #expect(await Lyrics.find(for: song(file.path), online: lrclib, fetchOnline: true)?.source == .sidecar)
+        #expect(await Lyrics.find(for: song(file.path), online: lrclib, fetchOnline: true, timeout: deadline)?.source == .sidecar)
         #expect(fake.requests.isEmpty)
 
         // With nothing of its own, the song's lyrics come from LRCLIB.
-        let found = await Lyrics.find(for: song(), online: lrclib, fetchOnline: true)
+        let found = await Lyrics.find(for: song(), online: lrclib, fetchOnline: true, timeout: deadline)
         #expect(found?.source == .online)
         #expect(found?.isSynced == true)
         #expect(fake.requests.count == 1)
@@ -270,8 +278,13 @@ private final class Clock: @unchecked Sendable {
         defer { try? FileManager.default.removeItem(at: cache) }
         let fake = FakeLRCLIB([.hang])
         let start = Date()
+        // The server answers after an hour, with lyrics: nil, and nothing kept, can only come from the client's own
+        // 0.3 s deadline. The clock is a hang detector only: on a 3-core CI Mac the rest of the package's tests can hold
+        // Swift's shared threads for over a minute before this test gets a turn back after the deadline has fired
+        // (12.9 s and 62.8 s were seen), so the bound sits far below the server's hour.
         #expect(await client(fake, cache: cache, timeout: 0.3).lyrics(for: song(), enabled: true) == nil)
-        #expect(Date().timeIntervalSince(start) < 5)
+        #expect(Date().timeIntervalSince(start) < 900, "a hang detector, not a latency bound")
+        #expect(fake.requests.count == 1)
         #expect(try FileManager.default.contentsOfDirectory(atPath: cache.path).isEmpty)
     }
 
