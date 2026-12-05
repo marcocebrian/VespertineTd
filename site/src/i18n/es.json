@@ -15,7 +15,7 @@
     "copyFailed": "Selecciónalo",
     "trademarks": "Dolby, Dolby Atmos, Dolby Digital, Dolby Digital Plus y Dolby TrueHD son marcas comerciales de Dolby Laboratories. DTS, DTS-HD Master Audio y DTS:X son marcas comerciales de DTS, Inc. Apple, AirPods, AirPods Max, Mac, macOS y Audio espacial son marcas comerciales de Apple Inc. Vespertine las menciona únicamente para describir qué reproduce y dónde; no está certificado, licenciado ni respaldado por Dolby, DTS ni Apple.",
     "trailerLabel": "Tráiler de Vespertine, 55 segundos",
-    "untested": "La salida canal por canal y el bitstream al receptor son experimentales y no se han probado en receptores reales ni en DAC USB multicanal (se ha probado un televisor Sony por HDMI: consulta docs/DEVICES.md); se agradecen informes."
+    "untested": "La salida surround y el bitstream se han probado en un receptor AV, un Onkyo TX-NR717 por HDMI, y en un televisor Sony, y todavía no en DAC USB multicanal (consulta docs/DEVICES.md); se agradecen informes."
   },
   "nav": {
     "label": "Principal",
@@ -198,11 +198,11 @@
         "title": "Tus discos 5.1, en la misma biblioteca.",
         "lede": "La música multicanal se reproduce a través del renderizador de Audio espacial de Apple en AirPods (con seguimiento de la cabeza donde macOS lo ofrece), o se mezcla a estéreo según la disposición de canales en un DAC estéreo.",
         "body": [
-          "Los CD DTS se decodifican a 5.1. Las imágenes SACD, las pistas SACD extraídas, el FLAC multicanal, TrueHD y DTS-HD MA se reproducen a través del renderizador de Audio espacial de Apple en AirPods (con seguimiento de la cabeza donde macOS lo ofrece) o se mezclan a estéreo en un DAC estéreo. Dolby Digital Plus con Atmos usa el renderizador de objetos de macOS; TrueHD Atmos y DTS:X reproducen su base de canales. La salida canal por canal es experimental y no se ha probado en receptores reales ni en DAC USB multicanal (se ha probado un televisor Sony por HDMI: consulta docs/DEVICES.md); se agradecen informes."
+          "Los CD DTS se decodifican a 5.1. Las imágenes SACD, las pistas SACD extraídas, el FLAC multicanal, TrueHD y DTS-HD MA se reproducen a través del renderizador de Audio espacial de Apple en AirPods (con seguimiento de la cabeza donde macOS lo ofrece) o se mezclan a estéreo en un DAC estéreo. Dolby Digital Plus con Atmos usa el renderizador de objetos de macOS; TrueHD Atmos y DTS:X reproducen su base de canales. La salida surround y el bitstream se han probado en un receptor AV, un Onkyo TX-NR717 por HDMI, y en un televisor Sony, y todavía no en DAC USB multicanal (consulta docs/DEVICES.md); se agradecen informes."
         ],
         "list": [
           "Las versiones estéreo y envolvente de un álbum aparecen una sola vez; Vespertine reproduce la que mejor se adapte a la salida, o la que fijes.",
-          "El bitstream al receptor de Dolby Digital, DD+ y DTS-CD es experimental y no se ha probado en receptores reales ni en DAC USB multicanal (se ha probado un televisor Sony por HDMI: consulta docs/DEVICES.md); se agradecen informes. Las pruebas de la portadora usan el lector S/PDIF de FFmpeg. El passthrough de TrueHD y DTS-HD MA no se admite en macOS.",
+          "La salida surround y el bitstream se han probado en un receptor AV, un Onkyo TX-NR717 por HDMI, y en un televisor Sony, y todavía no en DAC USB multicanal (consulta docs/DEVICES.md); se agradecen informes. Las pruebas de la portadora usan el lector S/PDIF de FFmpeg. El passthrough de TrueHD y DTS-HD MA no se admite en macOS.",
           "Exportar para audio espacial, en estéreo binaural para auriculares o en ALAC multicanal para dispositivos Apple, con etiquetas y portada."
         ],
         "alt": "Goodbye Yellow Brick Road de Elton John, un álbum 5.1 de 24 bits / 88,2 kHz, reproduciéndose como Audio espacial con seguimiento de la cabeza en unos AirPods Max, con la ruta de señal y un medidor por canal.",
@@ -282,6 +282,18 @@
         ],
         "alt": "La página Géneros: una tarjeta por género con un mosaico de sus portadas."
       },
+      "stage": {
+        "jack": "Vinilo y 3D",
+        "kicker": "Tocadiscos y álbumes en 3D",
+        "title": "Una colección que da gusto mirar.",
+        "lede": "El visualizador Vinilo es un disco y un brazo fotorrealistas: la aguja baja cuando empieza la canción y llega al surco final cuando termina.",
+        "body": [
+          "Elige entre cinco tocadiscos y cuatro vistas de cámara, con la portada de pie junto al plato. Cualquier página de álbumes puede cambiar su cuadrícula por un carrusel de portadas, cajas de CD, discos en sus fundas, una estantería de lomos o un cajón para rebuscar. Las letras sincronizadas siguen la canción, en su propia ventana o como estilo del visualizador. Todo es opcional."
+        ],
+        "alt": "La página Álbumes como una fila de discos en sus fundas.",
+        "floatAlt": "El visualizador Vinilo: un tocadiscos de estudio negro reproduce Touch de Daft Punk, con la portada de Random Access Memories en un soporte al lado.",
+        "floatCaption": "El visualizador Vinilo"
+      },
       "languages": {
         "jack": "Idiomas",
         "kicker": "{languages} idiomas",
@@ -331,7 +343,7 @@
         },
         {
           "name": "Dolby Digital (Plus)",
-          "text": "Decodificado por macOS. El bitstream al receptor es experimental y no se ha probado en receptores reales ni en DAC USB multicanal (se ha probado un televisor Sony por HDMI: consulta docs/DEVICES.md); se agradecen informes."
+          "text": "Decodificado por macOS. La salida surround y el bitstream se han probado en un receptor AV, un Onkyo TX-NR717 por HDMI, y en un televisor Sony, y todavía no en DAC USB multicanal (consulta docs/DEVICES.md); se agradecen informes."
         },
         {
           "name": "CD DTS y DTS-WAV",
@@ -492,7 +504,7 @@
       ],
       "notes": [
         "¹ Apple Music en macOS 27 resultó idéntico bit a bit a 16/24 bits en <a href=\"https://www.audiosciencereview.com/forum/index.php?threads/music-app-on-macos-27-and-ios-27-finally-plays-bit-perfect.73373/\">pruebas de loopback de terceros publicadas en ASR</a>, con el volumen al 100 %. No es una medición de Vespertine; el informe original no se ha podido volver a comprobar de forma independiente para esta actualización. En Mac sigue sin haber cambio automático de frecuencia, modo hog, FLAC ni DSD.",
-        "² La salida a DAC multicanal y el bitstream al receptor son experimentales y no se han probado en receptores reales ni en DAC USB multicanal (se ha probado un televisor Sony por HDMI: consulta docs/DEVICES.md); se agradecen informes.",
+        "² La salida surround y el bitstream se han probado en un receptor AV, un Onkyo TX-NR717 por HDMI, y en un televisor Sony, y todavía no en DAC USB multicanal (consulta docs/DEVICES.md); se agradecen informes.",
         "³ Apple documenta el Audio espacial con seguimiento de la cabeza para pistas Dolby Atmos del catálogo de Apple Music, no el renderizado espacial de tus propios archivos multicanal.",
         "⁴ Probado en foobar2000 2.26 (macOS 27.0.1), sin componentes: los archivos DSF, DFF y SACD ISO fallan con «Unsupported file format». DSF y DFF solo se reproducen como PCM a 352,8 kHz tras instalar FFmpeg por separado y añadirlos a su FFmpeg Decoder Wrapper; SACD ISO sigue fallando."
       ],
@@ -542,7 +554,7 @@
         },
         {
           "q": "¿Reproduce Dolby Atmos?",
-          "a": "Dolby Digital Plus con Atmos se reproduce a través del renderizador de objetos de macOS, como Audio espacial en los AirPods (con seguimiento de la cabeza donde macOS lo ofrece). TrueHD Atmos y DTS:X reproducen su lecho de canales sin pérdida; sus objetos no se renderizan. El bitstream a un receptor AV es experimental y no se ha probado en receptores reales; se agradecen informes."
+          "a": "Dolby Digital Plus con Atmos se reproduce a través del renderizador de objetos de macOS, como Audio espacial en los AirPods (con seguimiento de la cabeza donde macOS lo ofrece). TrueHD Atmos y DTS:X reproducen su lecho de canales sin pérdida; sus objetos no se renderizan. El bitstream a un receptor AV se ha probado en un receptor, un Onkyo TX-NR717 por HDMI."
         },
         {
           "q": "¿Modificará mis archivos?",
@@ -550,7 +562,7 @@
         },
         {
           "q": "¿En qué hardware se ha probado?",
-          "a": "La reproducción PCM se ha probado hasta 768 kHz y DSD256 en un Fosi Audio ZD3, y hasta 384 kHz y DSD128 en un FiiO K11 (informes del desarrollador; consulta docs/DEVICES.md), en el que también se probó el modo entero. También se ha probado en unos AirPods Max por USB-C y Bluetooth, en los altavoces de un MacBook Pro y en un televisor Sony por HDMI en 5.1. El hardware Intel no se ha probado. El bitstream al receptor y la salida a DAC multicanal son experimentales y no se han probado en receptores reales ni en DAC USB multicanal (se ha probado un televisor Sony por HDMI: consulta docs/DEVICES.md); <a href=\"{href.dacReport}\">se agradecen informes</a>."
+          "a": "La reproducción PCM se ha probado hasta 768 kHz y DSD256 en un Fosi Audio ZD3, y hasta 384 kHz y DSD128 en un FiiO K11 (informes del desarrollador; consulta docs/DEVICES.md), en el que también se probó el modo entero. También se ha probado en unos AirPods Max por USB-C y Bluetooth, en los altavoces de un MacBook Pro y en un televisor Sony por HDMI en 5.1. El hardware Intel no se ha probado. La salida surround y el bitstream se han probado en un receptor AV, un Onkyo TX-NR717 por HDMI, y en un televisor Sony, y todavía no en DAC USB multicanal (consulta docs/DEVICES.md); <a href=\"{href.dacReport}\">se agradecen informes</a>."
         },
         {
           "q": "¿Está en mi idioma?",
@@ -603,7 +615,7 @@
     "eyebrow": "Kit de prensa",
     "heading": "Todo lo que necesitas para escribir sobre {name}.",
     "lede": "Vespertine es el reproductor gratuito y de código abierto para Mac pensado para colecciones de música envolvente y en alta resolución. Imágenes de disco SACD y DVD-Video, pistas SACD 5.1 extraídas, CD DTS y archivos DTS-HD MA, TrueHD y Atmos comparten una sola biblioteca, con Audio espacial en los AirPods (con seguimiento de la cabeza donde macOS lo ofrece). La ruta de señal muestra cada paso del archivo a la salida, con condiciones y pruebas en un código fuente GPL que cualquiera puede auditar.",
-    "fine": "La salida canal por canal y el bitstream al receptor son experimentales y no se han probado en receptores reales ni en DAC USB multicanal (se ha probado un televisor Sony por HDMI: consulta docs/DEVICES.md); se agradecen informes. Los objetos Atmos de Dolby Digital Plus los renderiza macOS; TrueHD Atmos y DTS:X reproducen su lecho de canales.",
+    "fine": "La salida surround y el bitstream se han probado en un receptor AV, un Onkyo TX-NR717 por HDMI, y en un televisor Sony, y todavía no en DAC USB multicanal (consulta docs/DEVICES.md); se agradecen informes. Los objetos Atmos de Dolby Digital Plus los renderiza macOS; TrueHD Atmos y DTS:X reproducen su lecho de canales.",
     "facts": {
       "eyebrow": "Ficha de datos",
       "title": "Los datos.",
@@ -625,7 +637,7 @@
       "install": "Instalación",
       "installValue": "<a href=\"{href.dmg}\">Descarga el DMG</a> o {brew}",
       "tested": "Probado con",
-      "testedValue": "Fosi Audio ZD3 (PCM hasta 768 kHz, DSD256 por DoP), FiiO K11 (PCM hasta 384 kHz, DSD128 por DoP, modo entero), FiiO KA15 (DSD256 por DoP), AirPods Max por USB-C y Bluetooth, altavoces del MacBook Pro",
+      "testedValue": "Fosi Audio ZD3 (PCM hasta 768 kHz, DSD256 por DoP), FiiO K11 (PCM hasta 384 kHz, DSD128 por DoP, modo entero), FiiO KA15 (DSD256 por DoP), AirPods Max por USB-C y Bluetooth, altavoces del MacBook Pro, Onkyo TX-NR717 (HDMI)",
       "links": "Enlaces",
       "website": "Sitio web",
       "source": "Código fuente",

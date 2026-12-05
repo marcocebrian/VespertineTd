@@ -15,7 +15,7 @@
     "copyFailed": "Pilihnya",
     "trademarks": "Dolby, Dolby Atmos, Dolby Digital, Dolby Digital Plus dan Dolby TrueHD ialah tanda dagangan Dolby Laboratories. DTS, DTS-HD Master Audio dan DTS:X ialah tanda dagangan DTS, Inc. Apple, AirPods, AirPods Max, Mac, macOS dan Audio Ruang ialah tanda dagangan Apple Inc. Vespertine menamakannya hanya untuk menerangkan apa yang dimainkannya dan di mana; ia tidak diperakui, dilesenkan atau disokong oleh Dolby, DTS atau Apple.",
     "trailerLabel": "Treler Vespertine, 55 saat",
-    "untested": "Output saluran demi saluran dan bitstream ke penerima adalah eksperimental, belum diuji pada penerima sebenar dan DAC USB berbilang saluran (satu TV Sony melalui HDMI telah diuji: lihat docs/DEVICES.md); laporan diperlukan."
+    "untested": "Output surround dan bitstream telah diuji pada satu penerima AV, Onkyo TX-NR717 melalui HDMI, dan satu TV Sony, tetapi belum pada DAC USB berbilang saluran (lihat docs/DEVICES.md); laporan diperlukan."
   },
   "nav": {
     "label": "Utama",
@@ -198,11 +198,11 @@
         "title": "Cakera 5.1 anda, dalam pustaka yang sama.",
         "lede": "Muzik berbilang saluran dimainkan melalui perender Audio Ruang Apple pada AirPods (dengan penjejakan kepala jika macOS menyediakannya), atau dimiks turun mengikut susun atur saluran pada DAC stereo.",
         "body": [
-          "CD DTS dinyahkod kepada 5.1. Imej SACD, trek SACD yang diekstrak, FLAC berbilang saluran, TrueHD dan DTS-HD MA dirender melalui perender Audio Ruang Apple pada AirPods (dengan penjejakan kepala jika macOS menyediakannya) atau dimiks turun pada DAC stereo. Dolby Digital Plus dengan Atmos menggunakan perender objek macOS; TrueHD Atmos dan DTS:X memainkan lapisan saluran asasnya. Output saluran demi saluran adalah eksperimental, belum diuji pada penerima sebenar dan DAC USB berbilang saluran (satu TV Sony melalui HDMI telah diuji: lihat docs/DEVICES.md); laporan diperlukan."
+          "CD DTS dinyahkod kepada 5.1. Imej SACD, trek SACD yang diekstrak, FLAC berbilang saluran, TrueHD dan DTS-HD MA dirender melalui perender Audio Ruang Apple pada AirPods (dengan penjejakan kepala jika macOS menyediakannya) atau dimiks turun pada DAC stereo. Dolby Digital Plus dengan Atmos menggunakan perender objek macOS; TrueHD Atmos dan DTS:X memainkan lapisan saluran asasnya. Output surround dan bitstream telah diuji pada satu penerima AV, Onkyo TX-NR717 melalui HDMI, dan satu TV Sony, tetapi belum pada DAC USB berbilang saluran (lihat docs/DEVICES.md); laporan diperlukan."
         ],
         "list": [
           "Versi stereo dan bunyi keliling sesebuah album disenaraikan sekali; Vespertine memainkan versi yang sesuai dengan output, atau versi yang anda sematkan.",
-          "Bitstream Dolby Digital, DD+ dan DTS-CD ke penerima adalah eksperimental, belum diuji pada penerima sebenar dan DAC USB berbilang saluran (satu TV Sony melalui HDMI telah diuji: lihat docs/DEVICES.md); laporan diperlukan. Ujian pembawa menggunakan pembaca S/PDIF FFmpeg. Passthrough TrueHD dan DTS-HD MA tidak disokong pada macOS.",
+          "Output surround dan bitstream telah diuji pada satu penerima AV, Onkyo TX-NR717 melalui HDMI, dan satu TV Sony, tetapi belum pada DAC USB berbilang saluran (lihat docs/DEVICES.md); laporan diperlukan. Ujian pembawa menggunakan pembaca S/PDIF FFmpeg. Passthrough TrueHD dan DTS-HD MA tidak disokong pada macOS.",
           "Eksport untuk Audio Ruang sebagai stereo binaural untuk fon kepala atau ALAC berbilang saluran untuk peranti Apple, lengkap dengan tag dan karya seni."
         ],
         "alt": "Goodbye Yellow Brick Road oleh Elton John, album 5.1 24-bit / 88.2 kHz, dimainkan sebagai Audio Ruang penjejakan kepala pada AirPods Max, dengan laluan isyarat dan meter bagi setiap saluran.",
@@ -282,6 +282,18 @@
         ],
         "alt": "Halaman Genre: satu jubin bagi setiap genre dengan mozek kulit albumnya."
       },
+      "stage": {
+        "jack": "Vinil & 3D",
+        "kicker": "Pemain piring hitam & album 3D",
+        "title": "Koleksi yang sedap dipandang.",
+        "lede": "Visualizer Vinil ialah piring hitam dan lengan nada fotorealistik: jarum turun apabila lagu bermula dan sampai ke alur akhir apabila lagu tamat.",
+        "body": [
+          "Pilih daripada lima pemain piring hitam dan empat sudut kamera, dengan kulit album berdiri di sebelahnya. Mana-mana halaman album boleh menukar gridnya kepada karusel kulit album, bekas CD, piring hitam dalam sarungnya, rak tulang album atau peti untuk dibelek. Lirik yang disegerakkan mengikuti lagu, dalam tetingkap sendiri atau sebagai gaya visualizer. Semuanya pilihan."
+        ],
+        "alt": "Halaman Album sebagai sebaris piring hitam dalam sarungnya.",
+        "floatAlt": "Visualizer Vinil: pemain piring hitam studio berwarna hitam memainkan Touch oleh Daft Punk, dengan kulit album Random Access Memories pada penyangga di sebelahnya.",
+        "floatCaption": "Visualizer Vinil"
+      },
       "languages": {
         "jack": "Bahasa",
         "kicker": "{languages} bahasa",
@@ -331,7 +343,7 @@
         },
         {
           "name": "Dolby Digital (Plus)",
-          "text": "Dinyahkod oleh macOS. Bitstream ke penerima adalah eksperimental, belum diuji pada penerima sebenar dan DAC USB berbilang saluran (satu TV Sony melalui HDMI telah diuji: lihat docs/DEVICES.md); laporan diperlukan."
+          "text": "Dinyahkod oleh macOS. Output surround dan bitstream telah diuji pada satu penerima AV, Onkyo TX-NR717 melalui HDMI, dan satu TV Sony, tetapi belum pada DAC USB berbilang saluran (lihat docs/DEVICES.md); laporan diperlukan."
         },
         {
           "name": "CD DTS dan DTS-WAV",
@@ -492,7 +504,7 @@
       ],
       "notes": [
         "¹ Apple Music pada macOS 27 adalah sama bit demi bit pada 16/24-bit dalam <a href=\"https://www.audiosciencereview.com/forum/index.php?threads/music-app-on-macos-27-and-ios-27-finally-plays-bit-perfect.73373/\">ujian gelung balik pihak ketiga yang dilaporkan di ASR</a>, pada kelantangan 100%. Ini bukan pengukuran Vespertine; laporan asal tidak dapat disemak semula secara bebas untuk kemas kini ini. Masih tiada penukaran kadar automatik, mod hog, FLAC atau DSD pada Mac.",
-        "² Output DAC berbilang saluran dan bitstream ke penerima adalah eksperimental, belum diuji pada penerima sebenar dan DAC USB berbilang saluran (satu TV Sony melalui HDMI telah diuji: lihat docs/DEVICES.md); laporan diperlukan.",
+        "² Output surround dan bitstream telah diuji pada satu penerima AV, Onkyo TX-NR717 melalui HDMI, dan satu TV Sony, tetapi belum pada DAC USB berbilang saluran (lihat docs/DEVICES.md); laporan diperlukan.",
         "³ Apple mendokumenkan Audio Ruang dengan penjejakan kepala untuk trek Dolby Atmos dalam katalog Apple Music, bukan pemaparan ruang bagi fail berbilang saluran anda sendiri.",
         "⁴ Diuji pada foobar2000 2.26 (macOS 27.0.1), tanpa sebarang komponen: fail DSF, DFF dan SACD ISO gagal dengan “Unsupported file format”. DSF dan DFF hanya dimainkan sebagai PCM 352.8 kHz selepas FFmpeg dipasang secara berasingan dan kedua-duanya ditambah pada FFmpeg Decoder Wrapper foobar2000; SACD ISO masih gagal."
       ],
@@ -542,7 +554,7 @@
         },
         {
           "q": "Adakah ia memainkan Dolby Atmos?",
-          "a": "Dolby Digital Plus dengan Atmos dimainkan melalui perender objek macOS, sebagai Audio Ruang pada AirPods (dengan penjejakan kepala jika macOS menyediakannya). TrueHD Atmos dan DTS:X memainkan lapisan saluran asas tanpa kehilangannya; objeknya tidak dirender. Bitstream ke penerima AV adalah eksperimental, belum diuji pada penerima sebenar; laporan diperlukan."
+          "a": "Dolby Digital Plus dengan Atmos dimainkan melalui perender objek macOS, sebagai Audio Ruang pada AirPods (dengan penjejakan kepala jika macOS menyediakannya). TrueHD Atmos dan DTS:X memainkan lapisan saluran asas tanpa kehilangannya; objeknya tidak dirender. Bitstream ke penerima AV telah diuji pada satu penerima, Onkyo TX-NR717 melalui HDMI."
         },
         {
           "q": "Adakah ia akan mengubah fail saya?",
@@ -550,7 +562,7 @@
         },
         {
           "q": "Perkakasan apa yang telah digunakan untuk mengujinya?",
-          "a": "Main balik PCM telah diuji sehingga 768 kHz dan DSD256 pada Fosi Audio ZD3, dan sehingga 384 kHz dan DSD128 pada FiiO K11 (laporan pembangun; lihat docs/DEVICES.md), yang juga digunakan untuk menguji mod integer. Ia juga telah diuji pada AirPods Max melalui USB-C dan Bluetooth, pembesar suara MacBook Pro, dan TV Sony melalui HDMI dalam 5.1. Perkakasan Intel belum diuji. Bitstream ke penerima dan output DAC berbilang saluran adalah eksperimental, belum diuji pada penerima sebenar dan DAC USB berbilang saluran (satu TV Sony melalui HDMI telah diuji: lihat docs/DEVICES.md); <a href=\"{href.dacReport}\">laporan diperlukan</a>."
+          "a": "Main balik PCM telah diuji sehingga 768 kHz dan DSD256 pada Fosi Audio ZD3, dan sehingga 384 kHz dan DSD128 pada FiiO K11 (laporan pembangun; lihat docs/DEVICES.md), yang juga digunakan untuk menguji mod integer. Ia juga telah diuji pada AirPods Max melalui USB-C dan Bluetooth, pembesar suara MacBook Pro, dan TV Sony melalui HDMI dalam 5.1. Perkakasan Intel belum diuji. Output surround dan bitstream telah diuji pada satu penerima AV, Onkyo TX-NR717 melalui HDMI, dan satu TV Sony, tetapi belum pada DAC USB berbilang saluran (lihat docs/DEVICES.md); <a href=\"{href.dacReport}\">laporan diperlukan</a>."
         },
         {
           "q": "Adakah ia dalam bahasa saya?",
@@ -603,7 +615,7 @@
     "eyebrow": "Kit media",
     "heading": "Semua yang anda perlukan untuk menulis tentang {name}.",
     "lede": "Vespertine ialah pemain Mac percuma dan sumber terbuka untuk koleksi muzik bunyi keliling dan hi-res. Imej cakera SACD dan DVD-Video, trek SACD 5.1 yang diekstrak, CD DTS serta fail DTS-HD MA, TrueHD dan Atmos berkongsi satu pustaka, dengan Audio Ruang pada AirPods (dengan penjejakan kepala jika macOS menyediakannya). Laluan Isyarat menunjukkan setiap langkah daripada fail hingga ke output, dengan syarat dan ujian dalam kod sumber GPL yang boleh diaudit oleh sesiapa sahaja.",
-    "fine": "Output saluran demi saluran dan bitstream ke penerima masih eksperimental, belum diuji pada penerima sebenar dan DAC USB berbilang saluran (satu TV Sony melalui HDMI telah diuji: lihat docs/DEVICES.md); laporan diperlukan. Objek Dolby Digital Plus Atmos dirender oleh macOS; TrueHD Atmos dan DTS:X memainkan lapisan saluran asasnya.",
+    "fine": "Output surround dan bitstream telah diuji pada satu penerima AV, Onkyo TX-NR717 melalui HDMI, dan satu TV Sony, tetapi belum pada DAC USB berbilang saluran (lihat docs/DEVICES.md); laporan diperlukan. Objek Dolby Digital Plus Atmos dirender oleh macOS; TrueHD Atmos dan DTS:X memainkan lapisan saluran asasnya.",
     "facts": {
       "eyebrow": "Lembaran fakta",
       "title": "Fakta.",
@@ -625,7 +637,7 @@
       "install": "Pasang",
       "installValue": "<a href=\"{href.dmg}\">Muat turun DMG</a> atau {brew}",
       "tested": "Diuji dengan",
-      "testedValue": "Fosi Audio ZD3 (PCM hingga 768 kHz, DSD256 melalui DoP), FiiO K11 (PCM hingga 384 kHz, DSD128 melalui DoP, mod integer), FiiO KA15 (DSD256 melalui DoP), AirPods Max melalui USB-C dan Bluetooth, pembesar suara MacBook Pro",
+      "testedValue": "Fosi Audio ZD3 (PCM hingga 768 kHz, DSD256 melalui DoP), FiiO K11 (PCM hingga 384 kHz, DSD128 melalui DoP, mod integer), FiiO KA15 (DSD256 melalui DoP), AirPods Max melalui USB-C dan Bluetooth, pembesar suara MacBook Pro, Onkyo TX-NR717 (HDMI)",
       "links": "Pautan",
       "website": "Laman web",
       "source": "Kod sumber",

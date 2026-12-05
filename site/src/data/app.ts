@@ -27,7 +27,7 @@ export const app = {
   languages: 44,
   /** Every interface language, as BCP 47 codes. */
   languageCodes: ['en', 'am', 'ar', 'bn', 'cs', 'da', 'de', 'el', 'es', 'fa', 'fi', 'fil', 'fr', 'gu', 'ha', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'kn', 'ko', 'ml', 'mr', 'ms', 'nb', 'nl', 'pa', 'pl', 'pt-BR', 'pt-PT', 'ro', 'sv', 'sw', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-HK', 'zh-Hans', 'zh-Hant'],
-  tested: ['Fosi Audio ZD3 (PCM to 768 kHz, DSD256 over DoP)', 'FiiO K11 (PCM to 384 kHz, DSD128 over DoP, integer mode)', 'FiiO KA15 (DSD256 over DoP)', 'AirPods Max over USB-C and Bluetooth', 'MacBook Pro speakers'],
+  tested: ['Fosi Audio ZD3 (PCM to 768 kHz, DSD256 over DoP)', 'FiiO K11 (PCM to 384 kHz, DSD128 over DoP, integer mode)', 'FiiO KA15 (DSD256 over DoP)', 'AirPods Max over USB-C and Bluetooth', 'MacBook Pro speakers', 'Onkyo TX-NR717 AV receiver over HDMI (5.1 PCM to 192 kHz, Dolby Digital and DTS bitstream)'],
   author: {
     name: 'Alexander Szeremeta',
     short: 'Alex Szeremeta',

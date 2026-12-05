@@ -47,7 +47,7 @@ let features = [
     Feature(id: "visualizer", shot: "visualizer-vinyl",
             headline: "Watch the music turn.",
             sub: "An optional window that draws what plays: a record on a turntable, spectrum, scope, VU and PPM meters and more. It reads a copy and never changes the sound.",
-            chips: [("● VINYL", .brass), ("8 STYLES", .plain), ("OFF BY DEFAULT", .plain)], focus: nil),
+            chips: [("● VINYL", .brass), ("9 STYLES", .plain), ("OFF BY DEFAULT", .plain)], focus: nil),
     // The languages art is the language wall, drawn by site/scripts/make-languages-art.mjs.
 ]
 

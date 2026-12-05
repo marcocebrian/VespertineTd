@@ -15,7 +15,7 @@
     "copyFailed": "סמן אותה",
     "trademarks": "Dolby, Dolby Atmos, Dolby Digital, Dolby Digital Plus ו־Dolby TrueHD הם סימנים מסחריים של Dolby Laboratories. DTS, DTS-HD Master Audio ו־DTS:X הם סימנים מסחריים של DTS, Inc. Apple, AirPods, AirPods Max, Mac, macOS ושמע מרחבי הם סימנים מסחריים של Apple Inc. Vespertine מזכיר אותם רק כדי לתאר מה הוא מנגן והיכן; הוא אינו מוסמך, מורשה או מאושר על ידי Dolby, DTS או Apple.",
     "trailerLabel": "טריילר של Vespertine, 55 שניות",
-    "untested": "פלט ערוץ־לערוץ והעברת bitstream למקלט הם ניסיוניים, ולא נבדקו על מקלטים אמיתיים ולא על ממירי DAC רב־ערוציים ב־USB (נבדקה טלוויזיה אחת של Sony דרך HDMI: ראה docs/DEVICES.md); נשמח לדיווחים."
+    "untested": "פלט הסראונד וה־bitstream נבדקו על רסיבר AV אחד, Onkyo TX-NR717 דרך HDMI, ועל טלוויזיית Sony אחת, ועדיין לא על ממירי USB DAC רב־ערוציים (ראו docs/DEVICES.md); נשמח לדיווחים."
   },
   "nav": {
     "label": "ראשי",
@@ -198,11 +198,11 @@
         "title": "דיסקי ה־5.1 שלך, באותה ספריה.",
         "lede": "מוזיקה רב־ערוצית מתנגנת דרך מנוע הרינדור של Apple לשמע מרחבי ב־AirPods (עם מעקב אחר תנועות הראש היכן ש־macOS מספקת אותו), או עוברת מיקס מטה (Downmix) לסטריאו לפי פריסת הערוצים ב־DAC סטריאו.",
         "body": [
-          "תקליטורי DTS מפוענחים ל־5.1. תמונות SACD, רצועות SACD שחולצו, FLAC רב־ערוצי, TrueHD ו־DTS-HD MA מתנגנים דרך מנוע הרינדור של Apple לשמע מרחבי ב־AirPods (עם מעקב אחר תנועות הראש היכן ש־macOS מספקת אותו), או עוברים מיקס מטה ב־DAC סטריאו. Dolby Digital Plus עם Atmos משתמש במנוע רינדור האובייקטים של macOS; ב־TrueHD Atmos וב־DTS:X מתנגנת שכבת הערוצים הבסיסית. פלט ערוץ־לערוץ הוא ניסיוני, ולא נבדק על מקלטים אמיתיים ולא על ממירי DAC רב־ערוציים ב־USB (נבדקה טלוויזיה אחת של Sony דרך HDMI: ראה docs/DEVICES.md); נשמח לדיווחים."
+          "תקליטורי DTS מפוענחים ל־5.1. תמונות SACD, רצועות SACD שחולצו, FLAC רב־ערוצי, TrueHD ו־DTS-HD MA מתנגנים דרך מנוע הרינדור של Apple לשמע מרחבי ב־AirPods (עם מעקב אחר תנועות הראש היכן ש־macOS מספקת אותו), או עוברים מיקס מטה ב־DAC סטריאו. Dolby Digital Plus עם Atmos משתמש במנוע רינדור האובייקטים של macOS; ב־TrueHD Atmos וב־DTS:X מתנגנת שכבת הערוצים הבסיסית. פלט הסראונד וה־bitstream נבדקו על רסיבר AV אחד, Onkyo TX-NR717 דרך HDMI, ועל טלוויזיית Sony אחת, ועדיין לא על ממירי USB DAC רב־ערוציים (ראו docs/DEVICES.md); נשמח לדיווחים."
         ],
         "list": [
           "גרסאות סטריאו וסראונד של אלבום מופיעות פעם אחת; Vespertine מנגן את זו שמתאימה לפלט, או את זו שהצמדת.",
-          "העברת bitstream של Dolby Digital, DD+ ו־DTS-CD למקלט היא ניסיונית, ולא נבדקה על מקלטים אמיתיים ולא על ממירי DAC רב־ערוציים ב־USB (נבדקה טלוויזיה אחת של Sony דרך HDMI: ראה docs/DEVICES.md); נשמח לדיווחים. בדיקות האות הנושא משתמשות בקורא ה־S/PDIF של FFmpeg. העברה ישירה של TrueHD ו־DTS-HD MA אינה נתמכת ב־macOS.",
+          "פלט הסראונד וה־bitstream נבדקו על רסיבר AV אחד, Onkyo TX-NR717 דרך HDMI, ועל טלוויזיית Sony אחת, ועדיין לא על ממירי USB DAC רב־ערוציים (ראו docs/DEVICES.md); נשמח לדיווחים. בדיקות האות הנושא משתמשות בקורא ה־S/PDIF של FFmpeg. העברה ישירה של TrueHD ו־DTS-HD MA אינה נתמכת ב־macOS.",
           "ייצוא להשמעה בשמע מרחבי כסטריאו בינאורלי לאוזניות או כ־ALAC רב־ערוצי למכשירי Apple, עם תגיות ועטיפות."
         ],
         "alt": "Goodbye Yellow Brick Road של Elton John, אלבום 5.1 של 24 סיביות / 88.2 kHz, מתנגן כשמע מרחבי עם מעקב אחר תנועות הראש ב־AirPods Max, עם נתיב האות ומד לכל ערוץ.",
@@ -282,6 +282,18 @@
         ],
         "alt": "עמוד הז׳אנרים: אריח לכל ז׳אנר עם פסיפס של העטיפות שלו."
       },
+      "stage": {
+        "jack": "ויניל ו־3D",
+        "kicker": "פטיפון ואלבומים בתלת־ממד",
+        "title": "אוסף ששווה להתבונן בו.",
+        "lede": "הוויזואליזר ויניל הוא תקליט וזרוע פוטו־ריאליסטיים: המחט יורדת כשהשיר מתחיל ומגיעה לחריץ הסיום כשהוא נגמר.",
+        "body": [
+          "אפשר לבחור מבין חמישה פטיפונים וארבע זוויות מצלמה, והעטיפה עומדת לצד הפטיפון. כל עמוד אלבומים יכול להחליף את הרשת בקרוסלת עטיפות, קופסאות CD, תקליטים בעטיפותיהם, מדף של שדרות או ארגז לדפדוף. מילים מסונכרנות עוקבות אחרי השיר, בחלון משלהן או כסגנון של הוויזואליזר. הכול אופציונלי."
+        ],
+        "alt": "עמוד האלבומים כשורה של תקליטים בעטיפותיהם.",
+        "floatAlt": "הוויזואליזר ויניל: פטיפון אולפן שחור מנגן את Touch של Daft Punk, ועטיפת Random Access Memories עומדת על מעמד לצידו.",
+        "floatCaption": "הוויזואליזר ויניל"
+      },
       "languages": {
         "jack": "שפות",
         "kicker": "{languages} שפות",
@@ -331,7 +343,7 @@
         },
         {
           "name": "Dolby Digital (Plus)",
-          "text": "מפוענח על ידי macOS. Bitstream למקלט הוא ניסיוני, ולא נבדק על מקלטים אמיתיים ולא על ממירי USB DAC רב־ערוציים (נבדקה טלוויזיה אחת של Sony דרך HDMI: ראה docs/DEVICES.md); דרושים דיווחים."
+          "text": "מפוענח על ידי macOS. פלט הסראונד וה־bitstream נבדקו על רסיבר AV אחד, Onkyo TX-NR717 דרך HDMI, ועל טלוויזיית Sony אחת, ועדיין לא על ממירי USB DAC רב־ערוציים (ראו docs/DEVICES.md); דרושים דיווחים."
         },
         {
           "name": "תקליטורי DTS ו־DTS-WAV",
@@ -492,7 +504,7 @@
       ],
       "notes": [
         "¹ Apple Music ב־macOS 27 היה מדויק לסיבית ב־16/24 סיביות ב<a href=\"https://www.audiosciencereview.com/forum/index.php?threads/music-app-on-macos-27-and-ios-27-finally-plays-bit-perfect.73373/\">בדיקות לולאה חוזרת של צד שלישי שדווחו ב־ASR</a>, בעוצמת קול של 100%. זו אינה מדידה של Vespertine; לא ניתן היה לאמת מחדש באופן עצמאי את הדיווח המקורי לקראת העדכון הזה. ב־Mac עדיין אין לו החלפה אוטומטית של קצב הדגימה, מצב hog, FLAC או DSD.",
-        "² פלט DAC רב־ערוצי ו־Bitstream למקלט הם ניסיוניים, ולא נבדקו על מקלטים אמיתיים ולא על ממירי USB DAC רב־ערוציים (נבדקה טלוויזיה אחת של Sony דרך HDMI: ראה docs/DEVICES.md); דרושים דיווחים.",
+        "² פלט הסראונד וה־bitstream נבדקו על רסיבר AV אחד, Onkyo TX-NR717 דרך HDMI, ועל טלוויזיית Sony אחת, ועדיין לא על ממירי USB DAC רב־ערוציים (ראו docs/DEVICES.md); דרושים דיווחים.",
         "³ Apple מתעדת שמע מרחבי עם מעקב ראש לרצועות Dolby Atmos שבקטלוג של Apple Music, ולא רינדור מרחבי של קבצים רב־ערוציים משלך.",
         "⁴ נבדק ב־foobar2000 2.26 ‏(macOS 27.0.1), ללא רכיבים: קבצי DSF, DFF ו־SACD ISO נכשלים עם ההודעה ״Unsupported file format״. DSF ו־DFF מושמעים רק כ־PCM ב־352.8 kHz, לאחר התקנה נפרדת של FFmpeg והוספתם ל־FFmpeg Decoder Wrapper שלו; SACD ISO עדיין נכשל."
       ],
@@ -542,7 +554,7 @@
         },
         {
           "q": "האם הוא משמיע Dolby Atmos?",
-          "a": "Dolby Digital Plus עם Atmos מושמע דרך מרנדר האובייקטים של macOS, כשמע מרחבי ב־AirPods (עם מעקב אחר תנועות הראש היכן ש־macOS מספקת אותו). TrueHD Atmos ו־DTS:X משמיעים את שכבת הערוצים שלהם ללא איבוד נתונים; האובייקטים שלהם אינם מרונדרים. Bitstream למקלט AV הוא ניסיוני, ולא נבדק על מקלטים אמיתיים; דרושים דיווחים."
+          "a": "Dolby Digital Plus עם Atmos מושמע דרך מרנדר האובייקטים של macOS, כשמע מרחבי ב־AirPods (עם מעקב אחר תנועות הראש היכן ש־macOS מספקת אותו). TrueHD Atmos ו־DTS:X משמיעים את שכבת הערוצים שלהם ללא איבוד נתונים; האובייקטים שלהם אינם מרונדרים. ה־bitstream לרסיבר AV נבדק על רסיבר אחד, Onkyo TX-NR717 דרך HDMI."
         },
         {
           "q": "האם הוא ישנה את הקבצים שלי?",
@@ -550,7 +562,7 @@
         },
         {
           "q": "על איזו חומרה הוא נבדק?",
-          "a": "השמעת PCM נבדקה עד 768 kHz ו־DSD256 על Fosi Audio ZD3, ועד 384 kHz ו־DSD128 על FiiO K11 (דיווחי המפתח; ראה docs/DEVICES.md), שעליו נבדק גם מצב מספרים שלמים. ההשמעה נבדקה גם על AirPods Max דרך USB-C ו־Bluetooth, על הרמקולים של MacBook Pro ועל טלוויזיה של Sony דרך HDMI ב־5.1. חומרת Intel לא נבדקה. Bitstream למקלט ופלט DAC רב־ערוצי הם ניסיוניים, ולא נבדקו על מקלטים אמיתיים ולא על ממירי USB DAC רב־ערוציים (נבדקה טלוויזיה אחת של Sony דרך HDMI: ראה docs/DEVICES.md); <a href=\"{href.dacReport}\">דרושים דיווחים</a>."
+          "a": "השמעת PCM נבדקה עד 768 kHz ו־DSD256 על Fosi Audio ZD3, ועד 384 kHz ו־DSD128 על FiiO K11 (דיווחי המפתח; ראה docs/DEVICES.md), שעליו נבדק גם מצב מספרים שלמים. ההשמעה נבדקה גם על AirPods Max דרך USB-C ו־Bluetooth, על הרמקולים של MacBook Pro ועל טלוויזיה של Sony דרך HDMI ב־5.1. חומרת Intel לא נבדקה. פלט הסראונד וה־bitstream נבדקו על רסיבר AV אחד, Onkyo TX-NR717 דרך HDMI, ועל טלוויזיית Sony אחת, ועדיין לא על ממירי USB DAC רב־ערוציים (ראו docs/DEVICES.md); <a href=\"{href.dacReport}\">דרושים דיווחים</a>."
         },
         {
           "q": "האם הוא זמין בשפה שלי?",
@@ -603,7 +615,7 @@
     "eyebrow": "ערכת עיתונות",
     "heading": "כל מה שצריך כדי לכתוב על {name}.",
     "lede": "Vespertine הוא הנגן החינמי בקוד פתוח ל־Mac לאוספי מוזיקה בסראונד וב־Hi-Res. תמונות דיסק של SACD ושל DVD-Video, רצועות SACD 5.1 שחולצו, תקליטורי DTS וקובצי DTS-HD MA, TrueHD ו־Atmos חולקים ספריה אחת, ומתנגנים ב־AirPods כשמע מרחבי (עם מעקב אחר תנועות הראש היכן ש־macOS מספקת אותו). נתיב האות מציג כל שלב מהקובץ ועד הפלט, והתנאים והבדיקות נמצאים בקוד מקור GPL שכל אחד יכול לבחון.",
-    "fine": "פלט ערוץ־לערוץ ושידור Bitstream למקלט הם ניסיוניים, ולא נבדקו על מקלטים אמיתיים ועל ממירי USB DAC רב־ערוציים (נבדקה טלוויזיה אחת של Sony דרך HDMI: ראה docs/DEVICES.md); דיווחים מבוקשים. את אובייקטי ה־Atmos של Dolby Digital Plus מרנדר macOS; TrueHD Atmos ו־DTS:X מושמעים בשכבת הערוצים הבסיסית שלהם.",
+    "fine": "פלט הסראונד וה־bitstream נבדקו על רסיבר AV אחד, Onkyo TX-NR717 דרך HDMI, ועל טלוויזיית Sony אחת, ועדיין לא על ממירי USB DAC רב־ערוציים (ראו docs/DEVICES.md); דיווחים מבוקשים. את אובייקטי ה־Atmos של Dolby Digital Plus מרנדר macOS; TrueHD Atmos ו־DTS:X מושמעים בשכבת הערוצים הבסיסית שלהם.",
     "facts": {
       "eyebrow": "דף עובדות",
       "title": "העובדות.",
@@ -625,7 +637,7 @@
       "install": "התקנה",
       "installValue": "<a href=\"{href.dmg}\">הורד את ה־DMG</a> או {brew}",
       "tested": "נבדק עם",
-      "testedValue": "Fosi Audio ZD3 (PCM עד 768 kHz, DSD256 דרך DoP), FiiO K11 (PCM עד 384 kHz, DSD128 דרך DoP, מצב מספרים שלמים), FiiO KA15 (DSD256 דרך DoP), AirPods Max דרך USB-C ו־Bluetooth, רמקולי MacBook Pro",
+      "testedValue": "Fosi Audio ZD3 (PCM עד 768 kHz, DSD256 דרך DoP), FiiO K11 (PCM עד 384 kHz, DSD128 דרך DoP, מצב מספרים שלמים), FiiO KA15 (DSD256 דרך DoP), AirPods Max דרך USB-C ו־Bluetooth, רמקולי MacBook Pro, Onkyo TX-NR717 (HDMI)",
       "links": "קישורים",
       "website": "אתר",
       "source": "קוד מקור",

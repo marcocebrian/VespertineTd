@@ -40,9 +40,17 @@ async function openMenu(page) {
   await page.locator('.lang__btn').click();
   await page.evaluate(() => window.__langMenuSettled);
 }
-/** Picks a language in the open menu and waits for the page it leads to. */
+/** Picks a language in the open menu and waits for the page it leads to. While the old page unloads, Chrome can drop
+ *  the emulated prefers-reduced-motion for a moment; the page reloads when that setting changes (src/scripts/main.ts),
+ *  which aborts the navigation. That is the emulation, not a visitor: open the menu again and pick once more. */
 async function pick(page, lang, url) {
-  await Promise.all([page.waitForURL(url), page.locator(`.lang__list a[lang="${lang}"]`).click()]);
+  const go = () => Promise.all([page.waitForURL(url), page.locator(`.lang__list a[lang="${lang}"]`).click()]);
+  try { await go(); } catch (e) {
+    if (!/ERR_ABORTED/.test(String(e))) throw e;
+    await page.waitForLoadState('load');
+    await openMenu(page);
+    await go();
+  }
 }
 
 // ---- Detection on the first visit to / ----

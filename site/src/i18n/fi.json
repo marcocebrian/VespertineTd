@@ -15,7 +15,7 @@
     "copyFailed": "Valitse teksti",
     "trademarks": "Dolby, Dolby Atmos, Dolby Digital, Dolby Digital Plus ja Dolby TrueHD ovat Dolby Laboratoriesin tavaramerkkejä. DTS, DTS-HD Master Audio ja DTS:X ovat DTS, Inc:n tavaramerkkejä. Apple, AirPods, AirPods Max, Mac, macOS ja Tilaääni (Spatial Audio) ovat Apple Inc:n tavaramerkkejä. Vespertine mainitsee ne vain kertoakseen, mitä se toistaa ja missä; Dolby, DTS tai Apple ei ole sertifioinut, lisensoinut eikä hyväksynyt sitä.",
     "trailerLabel": "Vespertine-traileri, 55 sekuntia",
-    "untested": "Kanava kanavaan -ulostulo ja bittivirta vastaanottimelle ovat kokeellisia, eikä niitä ole testattu oikeilla vastaanottimilla eikä monikanavaisilla USB-DAC-laitteilla (yksi Sony-televisio on testattu HDMI:n kautta: katso docs/DEVICES.md); raportteja kaivataan."
+    "untested": "Surround-ulostulo ja bittivirta on testattu yhdellä AV-vahvistimella, Onkyo TX-NR717:llä HDMI:n kautta, ja yhdellä Sonyn televisiolla, mutta ei vielä monikanavaisilla USB-DAC-muuntimilla (katso docs/DEVICES.md); raportteja kaivataan."
   },
   "nav": {
     "label": "Päävalikko",
@@ -198,11 +198,11 @@
         "title": "5.1-levysi samassa kirjastossa.",
         "lede": "Monikanavainen musiikki soi AirPods-kuulokkeilla Applen tilaäänirenderöijän kautta (pään seurannalla, jos macOS tarjoaa sen) tai miksataan stereo-DAC:lle stereoksi kanavakokoonpanon mukaan.",
         "body": [
-          "DTS CD -levyt dekoodataan 5.1-ääneksi. SACD-levykuvat, puretut SACD-raidat, monikanavainen FLAC, TrueHD ja DTS-HD MA renderöidään AirPods-kuulokkeilla Applen tilaäänirenderöijän kautta (pään seurannalla, jos macOS tarjoaa sen) tai miksataan stereoksi stereo-DAC:lle. Atmosia sisältävä Dolby Digital Plus käyttää macOS:n objektirenderöijää; TrueHD Atmos ja DTS:X toistavat kanavapohjaisen pohjakerroksensa. Kanava kanavaan -ulostulo on kokeellinen, eikä sitä ole testattu oikeilla vastaanottimilla eikä monikanavaisilla USB-DAC-laitteilla (yksi Sony-televisio on testattu HDMI:n kautta: katso docs/DEVICES.md); raportteja kaivataan."
+          "DTS CD -levyt dekoodataan 5.1-ääneksi. SACD-levykuvat, puretut SACD-raidat, monikanavainen FLAC, TrueHD ja DTS-HD MA renderöidään AirPods-kuulokkeilla Applen tilaäänirenderöijän kautta (pään seurannalla, jos macOS tarjoaa sen) tai miksataan stereoksi stereo-DAC:lle. Atmosia sisältävä Dolby Digital Plus käyttää macOS:n objektirenderöijää; TrueHD Atmos ja DTS:X toistavat kanavapohjaisen pohjakerroksensa. Surround-ulostulo ja bittivirta on testattu yhdellä AV-vahvistimella, Onkyo TX-NR717:llä HDMI:n kautta, ja yhdellä Sonyn televisiolla, mutta ei vielä monikanavaisilla USB-DAC-muuntimilla (katso docs/DEVICES.md); raportteja kaivataan."
         ],
         "list": [
           "Albumin stereo- ja surround-versiot näkyvät listassa kerran; Vespertine toistaa sen, joka sopii ulostuloon, tai sen, jonka kiinnität.",
-          "Dolby Digitalin, DD+:n ja DTS-CD:n bittivirta vastaanottimelle on kokeellinen, eikä sitä ole testattu oikeilla vastaanottimilla eikä monikanavaisilla USB-DAC-laitteilla (yksi Sony-televisio on testattu HDMI:n kautta: katso docs/DEVICES.md); raportteja kaivataan. Kantoaaltotestit käyttävät FFmpegin S/PDIF-lukijaa. TrueHD:n ja DTS-HD MA:n muuttamatonta läpivientiä vastaanottimelle ei tueta macOS:ssä.",
+          "Surround-ulostulo ja bittivirta on testattu yhdellä AV-vahvistimella, Onkyo TX-NR717:llä HDMI:n kautta, ja yhdellä Sonyn televisiolla, mutta ei vielä monikanavaisilla USB-DAC-muuntimilla (katso docs/DEVICES.md); raportteja kaivataan. Kantoaaltotestit käyttävät FFmpegin S/PDIF-lukijaa. TrueHD:n ja DTS-HD MA:n muuttamatonta läpivientiä vastaanottimelle ei tueta macOS:ssä.",
           "Vie tilaääntä varten binauraalisena stereona kuulokkeille tai monikanavaisena ALAC-tiedostona Apple-laitteille, tagien ja kansikuvien kanssa."
         ],
         "alt": "Elton Johnin Goodbye Yellow Brick Road, 24-bit / 88,2 kHz 5.1-albumi, soi tilaäänenä pään seurannalla AirPods Max -kuulokkeilla; näkyvissä signaalipolku ja mittari jokaiselle kanavalle.",
@@ -282,6 +282,18 @@
         ],
         "alt": "Tyylilajit-sivu: oma ruutu jokaiselle tyylilajille ja sen kansikuvista koottu mosaiikki."
       },
+      "stage": {
+        "jack": "Vinyyli ja 3D",
+        "kicker": "Levysoitin ja 3D-albumit",
+        "title": "Kokoelma, jota kelpaa katsella.",
+        "lede": "Vinyylivisualisointi on fotorealistinen levy ja äänivarsi: neula laskeutuu, kun kappale alkaa, ja saavuttaa loppu-uran, kun se päättyy.",
+        "body": [
+          "Valittavana on viisi levysoitinta ja neljä kamerakulmaa, ja kansi seisoo soittimen vieressä. Minkä tahansa albumisivun ruudukon voi vaihtaa kansien karuselliin, CD-koteloihin, levyihin kansissaan, selkämysten hyllyyn tai selattavaan levylaatikkoon. Synkronoidut sanoitukset seuraavat kappaletta omassa ikkunassaan tai visualisointityylinä. Kaikki tämä on valinnaista."
+        ],
+        "alt": "Albumisivu rivinä levyjä kansissaan.",
+        "floatAlt": "Vinyylivisualisointi: musta studiolevysoitin soittaa Daft Punkin kappaletta Touch, ja Random Access Memories -levyn kansi on telineessä vieressä.",
+        "floatCaption": "Vinyylivisualisointi"
+      },
       "languages": {
         "jack": "Kielet",
         "kicker": "{languages} kieltä",
@@ -331,7 +343,7 @@
         },
         {
           "name": "Dolby Digital (Plus)",
-          "text": "macOS dekoodaa. Bittivirta vastaanottimelle on kokeellinen eikä sitä ole testattu oikeilla vastaanottimilla tai monikanavaisilla USB-DAC:eilla (yksi Sony-televisio HDMI:n kautta on testattu: ks. docs/DEVICES.md). Raportteja kaivataan."
+          "text": "macOS dekoodaa. Surround-ulostulo ja bittivirta on testattu yhdellä AV-vahvistimella, Onkyo TX-NR717:llä HDMI:n kautta, ja yhdellä Sonyn televisiolla, mutta ei vielä monikanavaisilla USB-DAC-muuntimilla (katso docs/DEVICES.md). Raportteja kaivataan."
         },
         {
           "name": "DTS-CD:t ja DTS-WAV",
@@ -492,7 +504,7 @@
       ],
       "notes": [
         "¹ Apple Music oli macOS 27:ssä bittitarkka 16/24-bit-sananpituuksilla <a href=\"https://www.audiosciencereview.com/forum/index.php?threads/music-app-on-macos-27-and-ios-27-finally-plays-bit-perfect.73373/\">ASR:ssä raportoiduissa kolmannen osapuolen loopback-testeissä</a> 100 %:n äänenvoimakkuudella. Kyseessä ei ole Vespertinen mittaus, eikä alkuperäistä raporttia voitu tarkistaa uudelleen riippumattomasti tätä päivitystä varten. Macissa siitä puuttuvat edelleen automaattinen taajuudenvaihto, hog-tila, FLAC ja DSD.",
-        "² Monikanavainen DAC-ulostulo ja bittivirta vastaanottimelle ovat kokeellisia eikä niitä ole testattu oikeilla vastaanottimilla tai monikanavaisilla USB-DAC:eilla (yksi Sony-televisio HDMI:n kautta on testattu: ks. docs/DEVICES.md). Raportteja kaivataan.",
+        "² Surround-ulostulo ja bittivirta on testattu yhdellä AV-vahvistimella, Onkyo TX-NR717:llä HDMI:n kautta, ja yhdellä Sonyn televisiolla, mutta ei vielä monikanavaisilla USB-DAC-muuntimilla (katso docs/DEVICES.md). Raportteja kaivataan.",
         "³ Apple dokumentoi pään liikkeitä seuraavan Tilaäänen Apple Music -katalogin Dolby Atmos -kappaleille. Omien monikanavaisten tiedostojesi tilallista renderöintiä se ei dokumentoi.",
         "⁴ Testattu foobar2000:n versiolla 2.26 (macOS 27.0.1) ilman komponentteja: DSF-, DFF- ja SACD ISO -tiedostot eivät avaudu, vaan antavat virheen ”Unsupported file format”. DSF ja DFF toistuvat vain 352,8 kHz:n PCM:nä, kun FFmpeg on asennettu erikseen ja ne on lisätty foobar2000:n FFmpeg Decoder Wrapper -komponenttiin. SACD ISO ei edelleenkään toimi."
       ],
@@ -542,7 +554,7 @@
         },
         {
           "q": "Toistaako se Dolby Atmosia?",
-          "a": "Dolby Digital Plus Atmosilla toistuu macOS:n objektirenderöijän kautta, AirPodseilla Tilaäänenä (pään liikkeitä seuraavana, jos macOS tarjoaa sen). TrueHD Atmos- ja DTS:X-raidoista toistetaan häviötön kanavapohja, mutta niiden objekteja ei renderöidä. Bittivirta AV-vastaanottimelle on kokeellinen eikä sitä ole testattu oikeilla vastaanottimilla. Raportteja kaivataan."
+          "a": "Dolby Digital Plus Atmosilla toistuu macOS:n objektirenderöijän kautta, AirPodseilla Tilaäänenä (pään liikkeitä seuraavana, jos macOS tarjoaa sen). TrueHD Atmos- ja DTS:X-raidoista toistetaan häviötön kanavapohja, mutta niiden objekteja ei renderöidä. Bittivirta AV-vahvistimelle on testattu yhdellä vahvistimella, Onkyo TX-NR717:llä HDMI:n kautta."
         },
         {
           "q": "Muuttaako se tiedostojani?",
@@ -550,7 +562,7 @@
         },
         {
           "q": "Millä laitteilla sitä on testattu?",
-          "a": "Toistoa on testattu Fosi Audio ZD3:lla PCM:nä 768 kHz:iin ja DSD:nä DSD256:een asti. FiiO K11:llä sitä on testattu PCM:nä 384 kHz:iin ja DSD:nä DSD128:aan asti (kehittäjän raportit; katso docs/DEVICES.md), ja K11:llä testattiin myös kokonaislukutila. Toistoa on testattu myös AirPods Maxilla USB-C:n ja Bluetoothin kautta, MacBook Pron kaiuttimilla sekä Sony-televisiolla HDMI:n kautta 5.1-muodossa. Intel-laitteistoa ei ole testattu. Bittivirta vastaanottimelle ja monikanavainen DAC-ulostulo ovat kokeellisia eikä niitä ole testattu oikeilla vastaanottimilla tai monikanavaisilla USB-DAC:eilla (yksi Sony-televisio HDMI:n kautta on testattu: ks. docs/DEVICES.md). <a href=\"{href.dacReport}\">Raportteja kaivataan</a>."
+          "a": "Toistoa on testattu Fosi Audio ZD3:lla PCM:nä 768 kHz:iin ja DSD:nä DSD256:een asti. FiiO K11:llä sitä on testattu PCM:nä 384 kHz:iin ja DSD:nä DSD128:aan asti (kehittäjän raportit; katso docs/DEVICES.md), ja K11:llä testattiin myös kokonaislukutila. Toistoa on testattu myös AirPods Maxilla USB-C:n ja Bluetoothin kautta, MacBook Pron kaiuttimilla sekä Sony-televisiolla HDMI:n kautta 5.1-muodossa. Intel-laitteistoa ei ole testattu. Surround-ulostulo ja bittivirta on testattu yhdellä AV-vahvistimella, Onkyo TX-NR717:llä HDMI:n kautta, ja yhdellä Sonyn televisiolla, mutta ei vielä monikanavaisilla USB-DAC-muuntimilla (katso docs/DEVICES.md). <a href=\"{href.dacReport}\">Raportteja kaivataan</a>."
         },
         {
           "q": "Onko se minun kielelläni?",
@@ -603,7 +615,7 @@
     "eyebrow": "Lehdistöpaketti",
     "heading": "Kaikki, mitä tarvitset kirjoittaaksesi {name}-sovelluksesta.",
     "lede": "Vespertine on ilmainen, avoimen lähdekoodin Mac-soitin surround- ja hi-res-musiikkikokoelmille. SACD- ja DVD-Video-levykuvat, puretut SACD-levyjen 5.1-raidat, DTS CD:t sekä DTS-HD MA -, TrueHD- ja Atmos-tiedostot ovat samassa kirjastossa, ja AirPodeilla ne soivat Tilaäänenä (pään liikkeitä seuraavana, jos macOS tarjoaa sen). Signaalipolku näyttää jokaisen vaiheen tiedostosta ulostuloon, ja ehdot ja testit ovat GPL-lähdekoodissa, jonka kuka tahansa voi tarkastaa.",
-    "fine": "Kanava kanavaan -ulostulo ja bittivirta vastaanottimelle ovat kokeellisia, eikä niitä ole testattu oikeilla vastaanottimilla eikä monikanavaisilla USB-DAC-laitteilla (yksi Sony-televisio on testattu HDMI:n kautta: katso docs/DEVICES.md); raportteja kaivataan. Dolby Digital Plus Atmosin objektit renderöi macOS; TrueHD Atmosista ja DTS:X:stä toistetaan niiden kanavapohja.",
+    "fine": "Surround-ulostulo ja bittivirta on testattu yhdellä AV-vahvistimella, Onkyo TX-NR717:llä HDMI:n kautta, ja yhdellä Sonyn televisiolla, mutta ei vielä monikanavaisilla USB-DAC-muuntimilla (katso docs/DEVICES.md); raportteja kaivataan. Dolby Digital Plus Atmosin objektit renderöi macOS; TrueHD Atmosista ja DTS:X:stä toistetaan niiden kanavapohja.",
     "facts": {
       "eyebrow": "Tietolehti",
       "title": "Faktat.",
@@ -625,7 +637,7 @@
       "install": "Asennus",
       "installValue": "<a href=\"{href.dmg}\">Lataa DMG</a> tai {brew}",
       "tested": "Testattu laitteilla",
-      "testedValue": "Fosi Audio ZD3 (PCM 768 kHz:iin asti, DSD256 DoP:n kautta), FiiO K11 (PCM 384 kHz:iin asti, DSD128 DoP:n kautta, kokonaislukutila), FiiO KA15 (DSD256 DoP:n kautta), AirPods Max USB-C:n ja Bluetoothin kautta, MacBook Pron kaiuttimet",
+      "testedValue": "Fosi Audio ZD3 (PCM 768 kHz:iin asti, DSD256 DoP:n kautta), FiiO K11 (PCM 384 kHz:iin asti, DSD128 DoP:n kautta, kokonaislukutila), FiiO KA15 (DSD256 DoP:n kautta), AirPods Max USB-C:n ja Bluetoothin kautta, MacBook Pron kaiuttimet, Onkyo TX-NR717 (HDMI)",
       "links": "Linkit",
       "website": "Verkkosivusto",
       "source": "Lähdekoodi",

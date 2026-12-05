@@ -15,7 +15,7 @@
     "copyFailed": "Hãy tự chọn lệnh",
     "trademarks": "Dolby, Dolby Atmos, Dolby Digital, Dolby Digital Plus và Dolby TrueHD là nhãn hiệu của Dolby Laboratories. DTS, DTS-HD Master Audio và DTS:X là nhãn hiệu của DTS, Inc. Apple, AirPods, AirPods Max, Mac, macOS và Âm thanh không gian là nhãn hiệu của Apple Inc. Vespertine nêu tên các nhãn hiệu này chỉ để mô tả những gì ứng dụng phát và phát trên thiết bị nào; Vespertine không được Dolby, DTS hay Apple chứng nhận, cấp phép hoặc bảo trợ.",
     "trailerLabel": "Đoạn giới thiệu Vespertine, 55 giây",
-    "untested": "Xuất tín hiệu đúng từng kênh và bitstream tới receiver là tính năng thử nghiệm, chưa được kiểm tra trên receiver thật và DAC USB đa kênh (mới thử với một TV Sony qua HDMI: xem docs/DEVICES.md); rất mong nhận được báo cáo."
+    "untested": "Đầu ra surround và bitstream đã được thử trên một receiver AV, chiếc Onkyo TX-NR717 qua HDMI, và một TV Sony, nhưng chưa thử trên DAC USB đa kênh (xem docs/DEVICES.md); rất mong nhận được báo cáo."
   },
   "nav": {
     "label": "Điều hướng chính",
@@ -198,11 +198,11 @@
         "title": "Đĩa 5.1 của bạn, trong cùng thư viện.",
         "lede": "Nhạc đa kênh phát qua bộ kết xuất Âm thanh không gian của Apple trên AirPods (có theo dõi chuyển động đầu khi macOS hỗ trợ), hoặc được downmix theo bố cục kênh trên DAC stereo.",
         "body": [
-          "Đĩa DTS CD được giải mã thành 5.1. Ảnh đĩa SACD, các bản nhạc SACD đã trích xuất, FLAC đa kênh, TrueHD và DTS-HD MA được kết xuất qua bộ kết xuất Âm thanh không gian của Apple trên AirPods (có theo dõi chuyển động đầu khi macOS hỗ trợ) hoặc được downmix trên DAC stereo. Dolby Digital Plus kèm Atmos dùng bộ kết xuất đối tượng của macOS; TrueHD Atmos và DTS:X phát lớp kênh nền của chúng. Xuất tín hiệu đúng từng kênh là tính năng thử nghiệm, chưa được kiểm tra trên receiver thật và DAC USB đa kênh (mới thử với một TV Sony qua HDMI: xem docs/DEVICES.md); rất mong nhận được báo cáo."
+          "Đĩa DTS CD được giải mã thành 5.1. Ảnh đĩa SACD, các bản nhạc SACD đã trích xuất, FLAC đa kênh, TrueHD và DTS-HD MA được kết xuất qua bộ kết xuất Âm thanh không gian của Apple trên AirPods (có theo dõi chuyển động đầu khi macOS hỗ trợ) hoặc được downmix trên DAC stereo. Dolby Digital Plus kèm Atmos dùng bộ kết xuất đối tượng của macOS; TrueHD Atmos và DTS:X phát lớp kênh nền của chúng. Đầu ra surround và bitstream đã được thử trên một receiver AV, chiếc Onkyo TX-NR717 qua HDMI, và một TV Sony, nhưng chưa thử trên DAC USB đa kênh (xem docs/DEVICES.md); rất mong nhận được báo cáo."
         ],
         "list": [
           "Phiên bản stereo và âm thanh vòm của một album chỉ được liệt kê một lần; Vespertine phát bản phù hợp với đầu ra, hoặc bản bạn đã ghim.",
-          "Bitstream Dolby Digital, DD+ và DTS-CD tới receiver là tính năng thử nghiệm, chưa được kiểm tra trên receiver thật và DAC USB đa kênh (mới thử với một TV Sony qua HDMI: xem docs/DEVICES.md); rất mong nhận được báo cáo. Các bài kiểm tra sóng mang dùng bộ đọc S/PDIF của FFmpeg. Passthrough TrueHD và DTS-HD MA không được hỗ trợ trên macOS.",
+          "Đầu ra surround và bitstream đã được thử trên một receiver AV, chiếc Onkyo TX-NR717 qua HDMI, và một TV Sony, nhưng chưa thử trên DAC USB đa kênh (xem docs/DEVICES.md); rất mong nhận được báo cáo. Các bài kiểm tra sóng mang dùng bộ đọc S/PDIF của FFmpeg. Passthrough TrueHD và DTS-HD MA không được hỗ trợ trên macOS.",
           "Xuất cho Âm thanh không gian dưới dạng stereo binaural cho tai nghe hoặc ALAC đa kênh cho thiết bị Apple, kèm thẻ và ảnh bìa."
         ],
         "alt": "Goodbye Yellow Brick Road của Elton John, một album 5.1 24 bit / 88,2 kHz, đang phát dưới dạng Âm thanh không gian theo dõi chuyển động đầu trên AirPods Max, kèm đường tín hiệu và đồng hồ đo cho từng kênh.",
@@ -282,6 +282,18 @@
         ],
         "alt": "Trang Thể loại: mỗi thể loại một ô với ảnh ghép từ các bìa album của thể loại đó."
       },
+      "stage": {
+        "jack": "Đĩa than & 3D",
+        "kicker": "Mâm đĩa than & album 3D",
+        "title": "Một bộ sưu tập đáng để ngắm.",
+        "lede": "Trình hiển thị Đĩa than là một đĩa nhạc và cần đọc chân thực như ảnh chụp: kim hạ xuống khi bài hát bắt đầu và tới rãnh cuối khi bài hát kết thúc.",
+        "body": [
+          "Chọn trong năm mâm đĩa và bốn góc máy, với bìa album dựng bên cạnh. Mọi trang album đều có thể đổi lưới thành băng chuyền bìa, hộp CD, đĩa than trong vỏ, một kệ gáy đĩa hoặc một thùng đĩa để lật xem. Lời bài hát đồng bộ chạy theo bài hát, trong cửa sổ riêng hoặc như một kiểu hiển thị. Tất cả đều là tùy chọn."
+        ],
+        "alt": "Trang Album dưới dạng một hàng đĩa than trong vỏ.",
+        "floatAlt": "Trình hiển thị Đĩa than: một mâm đĩa phòng thu màu đen đang phát Touch của Daft Punk, bìa Random Access Memories đặt trên giá bên cạnh.",
+        "floatCaption": "Trình hiển thị Đĩa than"
+      },
       "languages": {
         "jack": "Ngôn ngữ",
         "kicker": "{languages} ngôn ngữ",
@@ -331,7 +343,7 @@
         },
         {
           "name": "Dolby Digital (Plus)",
-          "text": "Do macOS giải mã. Xuất bitstream tới receiver đang ở giai đoạn thử nghiệm, chưa được kiểm thử trên receiver thực và DAC USB đa kênh (đã kiểm thử một TV Sony qua HDMI: xem docs/DEVICES.md); rất mong nhận được báo cáo."
+          "text": "Do macOS giải mã. Đầu ra surround và bitstream đã được thử trên một receiver AV, chiếc Onkyo TX-NR717 qua HDMI, và một TV Sony, nhưng chưa thử trên DAC USB đa kênh (xem docs/DEVICES.md); rất mong nhận được báo cáo."
         },
         {
           "name": "CD DTS và DTS-WAV",
@@ -492,7 +504,7 @@
       ],
       "notes": [
         "¹ Apple Music trên macOS 27 cho kết quả khớp từng bit ở 16/24 bit trong <a href=\"https://www.audiosciencereview.com/forum/index.php?threads/music-app-on-macos-27-and-ios-27-finally-plays-bit-perfect.73373/\">các bài kiểm tra loopback của bên thứ ba được báo cáo trên ASR</a>, ở âm lượng 100%. Đây không phải là phép đo của Vespertine; báo cáo gốc chưa thể được kiểm tra lại một cách độc lập cho lần cập nhật này. Trên Mac, ứng dụng này vẫn không có tự chuyển tần số lấy mẫu, chế độ hog, FLAC hay DSD.",
-        "² Đầu ra DAC đa kênh và bitstream tới receiver đang ở giai đoạn thử nghiệm, chưa được kiểm thử trên receiver thực và DAC USB đa kênh (đã kiểm thử một TV Sony qua HDMI: xem docs/DEVICES.md); rất mong nhận được báo cáo.",
+        "² Đầu ra surround và bitstream đã được thử trên một receiver AV, chiếc Onkyo TX-NR717 qua HDMI, và một TV Sony, nhưng chưa thử trên DAC USB đa kênh (xem docs/DEVICES.md); rất mong nhận được báo cáo.",
         "³ Tài liệu của Apple mô tả Âm thanh không gian có theo dõi chuyển động đầu cho các bài Dolby Atmos trong kho nhạc Apple Music, chứ không phải kết xuất không gian cho tệp đa kênh của riêng bạn.",
         "⁴ Đã kiểm thử trên foobar2000 2.26 (macOS 27.0.1), không cài thành phần nào: các tệp DSF, DFF và SACD ISO đều lỗi với thông báo “Unsupported file format”. DSF và DFF chỉ phát được dưới dạng PCM 352,8 kHz sau khi cài FFmpeg riêng và thêm chúng vào FFmpeg Decoder Wrapper của foobar2000; SACD ISO vẫn lỗi."
       ],
@@ -542,7 +554,7 @@
         },
         {
           "q": "Có phát Dolby Atmos không?",
-          "a": "Dolby Digital Plus có Atmos được phát qua bộ kết xuất đối tượng của macOS, thành Âm thanh không gian trên AirPods (có theo dõi chuyển động đầu khi macOS hỗ trợ). TrueHD Atmos và DTS:X phát lớp kênh nền không tổn hao; các đối tượng của chúng không được kết xuất. Xuất bitstream tới AV receiver đang ở giai đoạn thử nghiệm, chưa được kiểm thử trên receiver thực; rất mong nhận được báo cáo."
+          "a": "Dolby Digital Plus có Atmos được phát qua bộ kết xuất đối tượng của macOS, thành Âm thanh không gian trên AirPods (có theo dõi chuyển động đầu khi macOS hỗ trợ). TrueHD Atmos và DTS:X phát lớp kênh nền không tổn hao; các đối tượng của chúng không được kết xuất. Bitstream tới receiver AV đã được thử trên một receiver, chiếc Onkyo TX-NR717 qua HDMI."
         },
         {
           "q": "Ứng dụng có thay đổi tệp của tôi không?",
@@ -550,7 +562,7 @@
         },
         {
           "q": "Đã được kiểm thử trên phần cứng nào?",
-          "a": "Phát lại đã được kiểm thử với PCM tới 768 kHz và DSD256 trên Fosi Audio ZD3, và với PCM tới 384 kHz và DSD128 trên FiiO K11 (báo cáo của nhà phát triển; xem docs/DEVICES.md); trên thiết bị này, chế độ số nguyên cũng đã được kiểm thử. Ứng dụng cũng đã được kiểm thử trên AirPods Max qua USB-C và Bluetooth, loa MacBook Pro, và một TV Sony qua HDMI ở cấu hình 5.1. Phần cứng Intel chưa được kiểm thử. Xuất bitstream tới receiver và đầu ra DAC đa kênh đang ở giai đoạn thử nghiệm, chưa được kiểm thử trên receiver thực và DAC USB đa kênh (đã kiểm thử một TV Sony qua HDMI: xem docs/DEVICES.md); <a href=\"{href.dacReport}\">rất mong nhận được báo cáo</a>."
+          "a": "Phát lại đã được kiểm thử với PCM tới 768 kHz và DSD256 trên Fosi Audio ZD3, và với PCM tới 384 kHz và DSD128 trên FiiO K11 (báo cáo của nhà phát triển; xem docs/DEVICES.md); trên thiết bị này, chế độ số nguyên cũng đã được kiểm thử. Ứng dụng cũng đã được kiểm thử trên AirPods Max qua USB-C và Bluetooth, loa MacBook Pro, và một TV Sony qua HDMI ở cấu hình 5.1. Phần cứng Intel chưa được kiểm thử. Đầu ra surround và bitstream đã được thử trên một receiver AV, chiếc Onkyo TX-NR717 qua HDMI, và một TV Sony, nhưng chưa thử trên DAC USB đa kênh (xem docs/DEVICES.md); <a href=\"{href.dacReport}\">rất mong nhận được báo cáo</a>."
         },
         {
           "q": "Có ngôn ngữ của tôi không?",
@@ -603,7 +615,7 @@
     "eyebrow": "Tài liệu báo chí",
     "heading": "Mọi thứ bạn cần để viết bài về {name}.",
     "lede": "Vespertine là trình phát miễn phí, mã nguồn mở trên Mac dành cho các bộ sưu tập nhạc âm thanh vòm và hi-res. Ảnh đĩa SACD và DVD-Video, các bản nhạc SACD 5.1 đã trích xuất, CD DTS, tệp DTS-HD MA, TrueHD và Atmos cùng nằm trong một thư viện, kèm Âm thanh không gian trên AirPods (có theo dõi chuyển động đầu khi macOS hỗ trợ). Đường tín hiệu cho thấy từng bước từ tệp đến đầu ra, với các điều kiện và bài kiểm thử nằm trong mã nguồn GPL mà ai cũng có thể kiểm tra.",
-    "fine": "Xuất tín hiệu đúng từng kênh và bitstream tới receiver là tính năng thử nghiệm, chưa được kiểm thử trên receiver thật và DAC USB đa kênh (mới thử một TV Sony qua HDMI: xem docs/DEVICES.md); rất mong nhận được báo cáo. Đối tượng Atmos trong Dolby Digital Plus do macOS kết xuất; TrueHD Atmos và DTS:X phát lớp kênh nền của chúng.",
+    "fine": "Đầu ra surround và bitstream đã được thử trên một receiver AV, chiếc Onkyo TX-NR717 qua HDMI, và một TV Sony, nhưng chưa thử trên DAC USB đa kênh (xem docs/DEVICES.md); rất mong nhận được báo cáo. Đối tượng Atmos trong Dolby Digital Plus do macOS kết xuất; TrueHD Atmos và DTS:X phát lớp kênh nền của chúng.",
     "facts": {
       "eyebrow": "Bảng thông tin",
       "title": "Thông tin chính.",
@@ -625,7 +637,7 @@
       "install": "Cài đặt",
       "installValue": "<a href=\"{href.dmg}\">Tải tệp DMG</a> hoặc {brew}",
       "tested": "Đã thử với",
-      "testedValue": "Fosi Audio ZD3 (PCM đến 768 kHz, DSD256 qua DoP), FiiO K11 (PCM đến 384 kHz, DSD128 qua DoP, chế độ số nguyên), FiiO KA15 (DSD256 qua DoP), AirPods Max qua USB-C và Bluetooth, loa MacBook Pro",
+      "testedValue": "Fosi Audio ZD3 (PCM đến 768 kHz, DSD256 qua DoP), FiiO K11 (PCM đến 384 kHz, DSD128 qua DoP, chế độ số nguyên), FiiO KA15 (DSD256 qua DoP), AirPods Max qua USB-C và Bluetooth, loa MacBook Pro, Onkyo TX-NR717 (HDMI)",
       "links": "Liên kết",
       "website": "Trang web",
       "source": "Mã nguồn",

@@ -10,7 +10,7 @@ Every cell was checked again on November 17, 2026, against the pages named below
 
 The [feature details](FEATURES.md), [signal-path conditions](../Packages/VespertineKit/Sources/VespertineAudio/SignalPath.swift) and [verification guide](VERIFICATION.md) describe what the app implements and how it is checked. The table says “conditions + tests” rather than claiming an independent loopback result.
 
-Receiver bitstream and multichannel DAC output are experimental, untested on real receivers and multichannel USB DACs (one Sony TV over HDMI has been tested: see docs/DEVICES.md); reports wanted. Decoding, routing and carrier tests do not establish hardware compatibility. SACD ISO playback is new (two real discs tested against sacd_extract). Its only convolution is in room correction (from 0.14); there is no audio effect plugin hosting or streaming-service integration.
+Receiver bitstream and multichannel DAC output are tested on one AV receiver, an Onkyo TX-NR717 over HDMI, and one Sony TV (see docs/DEVICES.md), and untested on multichannel USB DACs; reports wanted. Decoding, routing and carrier tests do not establish hardware compatibility. SACD ISO playback is new (two real discs tested against sacd_extract). Its only convolution is in room correction (from 0.14); there is no audio effect plugin hosting or streaming-service integration.
 
 ## Apple Music on Mac
 

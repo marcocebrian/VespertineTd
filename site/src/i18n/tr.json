@@ -15,7 +15,7 @@
     "copyFailed": "Elle seçin",
     "trademarks": "Dolby, Dolby Atmos, Dolby Digital, Dolby Digital Plus ve Dolby TrueHD, Dolby Laboratories’in ticari markalarıdır. DTS, DTS-HD Master Audio ve DTS:X, DTS, Inc.’in ticari markalarıdır. Apple, AirPods, AirPods Max, Mac, macOS ve Uzamsal Ses, Apple Inc.’in ticari markalarıdır. Vespertine bu adları yalnızca neyi ve nerede çaldığını tanımlamak için kullanır; Dolby, DTS veya Apple tarafından sertifikalandırılmamış, lisanslanmamış ya da onaylanmamıştır.",
     "trailerLabel": "Vespertine fragmanı, 55 saniye",
-    "untested": "Kanal kanal çıkış ve alıcıya bitstream aktarımı deneyseldir; gerçek alıcılarda ve çok kanallı USB DAC’larda test edilmedi (HDMI üzerinden bir Sony TV test edildi: bkz. docs/DEVICES.md). Raporlarınızı bekliyoruz."
+    "untested": "Surround çıkışı ve bitstream bir AV alıcısında (HDMI üzerinden bir Onkyo TX-NR717) ve bir Sony TV’de test edildi, çok kanallı USB DAC’lerde henüz test edilmedi (bkz. docs/DEVICES.md). Raporlarınızı bekliyoruz."
   },
   "nav": {
     "label": "Ana menü",
@@ -198,11 +198,11 @@
         "title": "5.1 diskleriniz aynı arşivde.",
         "lede": "Çok kanallı müzik, AirPods’ta Apple’ın Uzamsal Ses işleyicisi üzerinden çalar (macOS’in sağladığı yerlerde baş takipli) ya da stereo bir DAC’ta kanal düzenine göre stereoya indirgenir.",
         "body": [
-          "DTS CD’leri 5.1 olarak çözülür. SACD görüntüleri, çıkarılmış SACD parçaları, çok kanallı FLAC, TrueHD ve DTS-HD MA, AirPods’ta Apple’ın Uzamsal Ses işleyicisi üzerinden işlenir (macOS’in sağladığı yerlerde baş takipli) ya da stereo bir DAC’ta stereoya indirgenir. Atmos içeren Dolby Digital Plus, macOS’in nesne işleyicisini kullanır; TrueHD Atmos ve DTS:X kendi temel kanal katmanını çalar. Kanal kanal çıkış deneyseldir; gerçek alıcılarda ve çok kanallı USB DAC’larda test edilmedi (HDMI üzerinden bir Sony TV test edildi: bkz. docs/DEVICES.md). Raporlarınızı bekliyoruz."
+          "DTS CD’leri 5.1 olarak çözülür. SACD görüntüleri, çıkarılmış SACD parçaları, çok kanallı FLAC, TrueHD ve DTS-HD MA, AirPods’ta Apple’ın Uzamsal Ses işleyicisi üzerinden işlenir (macOS’in sağladığı yerlerde baş takipli) ya da stereo bir DAC’ta stereoya indirgenir. Atmos içeren Dolby Digital Plus, macOS’in nesne işleyicisini kullanır; TrueHD Atmos ve DTS:X kendi temel kanal katmanını çalar. Surround çıkışı ve bitstream bir AV alıcısında (HDMI üzerinden bir Onkyo TX-NR717) ve bir Sony TV’de test edildi, çok kanallı USB DAC’lerde henüz test edilmedi (bkz. docs/DEVICES.md). Raporlarınızı bekliyoruz."
         ],
         "list": [
           "Bir albümün stereo ve surround sürümleri bir kez listelenir; Vespertine çıkışa hangisi uygunsa onu ya da sizin sabitlediğinizi çalar.",
-          "Alıcıya Dolby Digital, DD+ ve DTS-CD bitstream aktarımı deneyseldir; gerçek alıcılarda ve çok kanallı USB DAC’larda test edilmedi (HDMI üzerinden bir Sony TV test edildi: bkz. docs/DEVICES.md). Raporlarınızı bekliyoruz. Taşıyıcı testlerinde FFmpeg’in S/PDIF okuyucusu kullanılır. TrueHD ve DTS-HD MA passthrough macOS’te desteklenmez.",
+          "Surround çıkışı ve bitstream bir AV alıcısında (HDMI üzerinden bir Onkyo TX-NR717) ve bir Sony TV’de test edildi, çok kanallı USB DAC’lerde henüz test edilmedi (bkz. docs/DEVICES.md). Raporlarınızı bekliyoruz. Taşıyıcı testlerinde FFmpeg’in S/PDIF okuyucusu kullanılır. TrueHD ve DTS-HD MA passthrough macOS’te desteklenmez.",
           "Uzamsal Ses İçin Dışa Aktar: kulaklıklar için binaural stereo ya da Apple aygıtları için çok kanallı ALAC olarak, etiketler ve kapak görseliyle."
         ],
         "alt": "Elton John’un 24 bit / 88,2 kHz 5.1 albümü Goodbye Yellow Brick Road, AirPods Max’te baş takipli Uzamsal Ses olarak çalıyor; sinyal yolu ve her kanal için bir seviye göstergesiyle.",
@@ -282,6 +282,18 @@
         ],
         "alt": "Türler sayfası: her tür için, kapaklarından oluşan bir mozaikle bir karo."
       },
+      "stage": {
+        "jack": "Plak ve 3D",
+        "kicker": "Pikap ve 3D albümler",
+        "title": "Bakmaya değer bir koleksiyon.",
+        "lede": "Plak görselleştiricisi fotogerçekçi bir plak ve pikap koludur: şarkı başlayınca iğne iner, şarkı biterken çıkış oluğuna varır.",
+        "body": [
+          "Beş pikap ve dört kamera açısı arasından seçin; kapak pikabın yanında durur. Her albüm sayfası ızgarasını bir kapak karuseliyle, CD kutularıyla, kılıfındaki plaklarla, sırtlardan oluşan bir rafla veya karıştırılacak bir plak kasasıyla değiştirebilir. Eşzamanlı şarkı sözleri şarkıyı kendi penceresinde veya bir görselleştirici stili olarak izler. Hepsi isteğe bağlıdır."
+        ],
+        "alt": "Albümler sayfası, kılıfındaki plaklardan oluşan bir sıra olarak.",
+        "floatAlt": "Plak görselleştiricisi: siyah bir stüdyo pikabı Daft Punk’tan Touch’ı çalıyor, Random Access Memories kapağı yanındaki standda duruyor.",
+        "floatCaption": "Plak görselleştiricisi"
+      },
       "languages": {
         "jack": "Diller",
         "kicker": "{languages} dil",
@@ -331,7 +343,7 @@
         },
         {
           "name": "Dolby Digital (Plus)",
-          "text": "Kodu macOS tarafından çözülür. Alıcıya bitstream aktarımı deneyseldir; gerçek alıcılarda ve çok kanallı USB DAC’larda test edilmedi (HDMI üzerinden tek bir Sony TV test edildi: bkz. docs/DEVICES.md); raporlarınızı bekliyoruz."
+          "text": "Kodu macOS tarafından çözülür. Surround çıkışı ve bitstream bir AV alıcısında (HDMI üzerinden bir Onkyo TX-NR717) ve bir Sony TV’de test edildi, çok kanallı USB DAC’lerde henüz test edilmedi (bkz. docs/DEVICES.md); raporlarınızı bekliyoruz."
         },
         {
           "name": "DTS CD’leri ve DTS-WAV",
@@ -492,7 +504,7 @@
       ],
       "notes": [
         "¹ macOS 27’deki Apple Music, <a href=\"https://www.audiosciencereview.com/forum/index.php?threads/music-app-on-macos-27-and-ios-27-finally-plays-bit-perfect.73373/\">ASR’de bildirilen üçüncü taraf loopback testlerinde</a> %100 ses düzeyinde, 16/24 bit’te bit düzeyinde aynıydı. Bu bir Vespertine ölçümü değildir; özgün rapor bu güncelleme için bağımsız olarak yeniden doğrulanamadı. Mac’te hâlâ otomatik hız değiştirme, hog modu, FLAC veya DSD yok.",
-        "² Çok kanallı DAC çıkışı ve alıcıya bitstream aktarımı deneyseldir; gerçek alıcılarda ve çok kanallı USB DAC’larda test edilmedi (HDMI üzerinden tek bir Sony TV test edildi: bkz. docs/DEVICES.md); raporlarınızı bekliyoruz.",
+        "² Surround çıkışı ve bitstream bir AV alıcısında (HDMI üzerinden bir Onkyo TX-NR717) ve bir Sony TV’de test edildi, çok kanallı USB DAC’lerde henüz test edilmedi (bkz. docs/DEVICES.md); raporlarınızı bekliyoruz.",
         "³ Apple, baş takipli Uzamsal Ses’i Apple Music kataloğundaki Dolby Atmos parçaları için belgeliyor; kendi çok kanallı dosyalarınızın uzamsal olarak işlenmesini değil.",
         "⁴ foobar2000 2.26 (macOS 27.0.1) üzerinde, hiçbir bileşen olmadan test edildi: DSF, DFF ve SACD ISO dosyaları “Unsupported file format” hatası veriyor. DSF ve DFF, FFmpeg ayrıca kurulup FFmpeg Decoder Wrapper’a eklendikten sonra yalnızca 352,8 kHz PCM olarak çalıyor; SACD ISO yine açılmıyor."
       ],
@@ -542,7 +554,7 @@
         },
         {
           "q": "Dolby Atmos çalıyor mu?",
-          "a": "Atmos’lu Dolby Digital Plus, macOS’in nesne işleyicisi üzerinden, AirPods’ta Uzamsal Ses olarak çalar (macOS’in sağladığı yerlerde baş takipli). TrueHD Atmos ve DTS:X kayıpsız kanal tabanlarını çalar; nesneleri işlenmez. AV alıcısına bitstream aktarımı deneyseldir, gerçek alıcılarda test edilmedi; raporlarınızı bekliyoruz."
+          "a": "Atmos’lu Dolby Digital Plus, macOS’in nesne işleyicisi üzerinden, AirPods’ta Uzamsal Ses olarak çalar (macOS’in sağladığı yerlerde baş takipli). TrueHD Atmos ve DTS:X kayıpsız kanal tabanlarını çalar; nesneleri işlenmez. AV alıcısına bitstream bir alıcıda, HDMI üzerinden bir Onkyo TX-NR717’de test edildi."
         },
         {
           "q": "Dosyalarımı değiştirir mi?",
@@ -550,7 +562,7 @@
         },
         {
           "q": "Hangi donanımlarda test edildi?",
-          "a": "PCM oynatma, bir Fosi Audio ZD3 üzerinde 768 kHz’e ve DSD256’ya kadar, bir FiiO K11 üzerinde ise 384 kHz’e ve DSD128’e kadar test edildi (geliştirici raporları; bkz. docs/DEVICES.md); tam sayı modu da FiiO K11’de test edildi. Ayrıca USB-C ve Bluetooth üzerinden AirPods Max, MacBook Pro hoparlörleri ve HDMI üzerinden 5.1’de bir Sony TV üzerinde de test edildi. Intel donanımı test edilmedi. Alıcıya bitstream aktarımı ve çok kanallı DAC çıkışı deneyseldir; gerçek alıcılarda ve çok kanallı USB DAC’larda test edilmedi (HDMI üzerinden tek bir Sony TV test edildi: bkz. docs/DEVICES.md); <a href=\"{href.dacReport}\">raporlarınızı bekliyoruz</a>."
+          "a": "PCM oynatma, bir Fosi Audio ZD3 üzerinde 768 kHz’e ve DSD256’ya kadar, bir FiiO K11 üzerinde ise 384 kHz’e ve DSD128’e kadar test edildi (geliştirici raporları; bkz. docs/DEVICES.md); tam sayı modu da FiiO K11’de test edildi. Ayrıca USB-C ve Bluetooth üzerinden AirPods Max, MacBook Pro hoparlörleri ve HDMI üzerinden 5.1’de bir Sony TV üzerinde de test edildi. Intel donanımı test edilmedi. Surround çıkışı ve bitstream bir AV alıcısında (HDMI üzerinden bir Onkyo TX-NR717) ve bir Sony TV’de test edildi, çok kanallı USB DAC’lerde henüz test edilmedi (bkz. docs/DEVICES.md); <a href=\"{href.dacReport}\">raporlarınızı bekliyoruz</a>."
         },
         {
           "q": "Benim dilimde mi?",
@@ -603,7 +615,7 @@
     "eyebrow": "Basın kiti",
     "heading": "{name} hakkında yazmak için ihtiyacınız olan her şey.",
     "lede": "Vespertine, surround ve hi-res müzik koleksiyonları için ücretsiz, açık kaynak Mac oynatıcısıdır. SACD ve DVD-Video disk görüntüleri, çıkarılmış SACD 5.1 parçaları, DTS CD’ler, DTS-HD MA, TrueHD ve Atmos dosyaları tek bir arşivde bir araya gelir; AirPods’ta Uzamsal Ses de var (macOS’in sağladığı yerlerde baş takipli). Sinyal yolu, dosyadan çıkışa kadar her adımı gösterir; koşullar ve testler, herkesin denetleyebileceği GPL kaynak kodunda yer alır.",
-    "fine": "Kanalı kanalına çıkış ve alıcıya bitstream aktarımı deneyseldir; gerçek alıcılarda ve çok kanallı USB DAC’larda test edilmedi (HDMI üzerinden bir Sony TV test edildi: bkz. docs/DEVICES.md); raporlarınızı bekliyoruz. Dolby Digital Plus Atmos nesnelerini macOS işler; TrueHD Atmos ve DTS:X kendi temel kanal katmanlarını çalar.",
+    "fine": "Surround çıkışı ve bitstream bir AV alıcısında (HDMI üzerinden bir Onkyo TX-NR717) ve bir Sony TV’de test edildi, çok kanallı USB DAC’lerde henüz test edilmedi (bkz. docs/DEVICES.md); raporlarınızı bekliyoruz. Dolby Digital Plus Atmos nesnelerini macOS işler; TrueHD Atmos ve DTS:X kendi temel kanal katmanlarını çalar.",
     "facts": {
       "eyebrow": "Bilgi sayfası",
       "title": "Temel bilgiler.",
@@ -625,7 +637,7 @@
       "install": "Kurulum",
       "installValue": "<a href=\"{href.dmg}\">DMG’yi indirin</a> veya {brew}",
       "tested": "Test edildiği cihazlar",
-      "testedValue": "Fosi Audio ZD3 (768 kHz’e kadar PCM, DoP üzerinden DSD256), FiiO K11 (384 kHz’e kadar PCM, DoP üzerinden DSD128, tam sayı modu), FiiO KA15 (DoP üzerinden DSD256), USB-C ve Bluetooth üzerinden AirPods Max, MacBook Pro hoparlörleri",
+      "testedValue": "Fosi Audio ZD3 (768 kHz’e kadar PCM, DoP üzerinden DSD256), FiiO K11 (384 kHz’e kadar PCM, DoP üzerinden DSD128, tam sayı modu), FiiO KA15 (DoP üzerinden DSD256), USB-C ve Bluetooth üzerinden AirPods Max, MacBook Pro hoparlörleri, Onkyo TX-NR717 (HDMI)",
       "links": "Bağlantılar",
       "website": "Web sitesi",
       "source": "Kaynak kod",

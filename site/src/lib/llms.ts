@@ -134,7 +134,7 @@ The Vespertine app has no accounts, analytics, telemetry, crash reporting or adv
 
 ${app.tested.map((t) => `- ${t}`).join('\n')}
 
-Channel-for-channel output to multichannel DACs and Dolby/DTS bitstream to receivers are experimental and untested on real hardware (one Sony TV over HDMI has been tested: see docs/DEVICES.md); device reports are welcome: ${links.dacReport}
+Channel-for-channel output and Dolby/DTS bitstream have been tested on one AV receiver, an Onkyo TX-NR717 over HDMI, and one Sony TV, and not yet on multichannel USB DACs (see docs/DEVICES.md); device reports are welcome: ${links.dacReport}
 
 ## The feature guide (docs/FEATURES.md)
 

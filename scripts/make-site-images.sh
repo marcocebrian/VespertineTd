@@ -15,7 +15,7 @@ site=$root/site/src/assets
 
 jpeg() { ffmpeg -loglevel error -y -i "$1" -vf "$2" -q:v 4 "$3"; }   # q 4: the site's JPEG quality
 
-full=(genres speaker-groups-setup spatial-audio-airpods-max bit-perfect-fosi-zd3-24-96 sacd-iso fake-hi-res-detection smart-playlist loopback-test stereo-and-surround-versions)
+full=(genres speaker-groups-setup spatial-audio-airpods-max bit-perfect-fosi-zd3-24-96 sacd-iso fake-hi-res-detection smart-playlist loopback-test stereo-and-surround-versions albums-3d-records)
 typeset -A detail=(
   [smart-playlist]="crop=1300:1100:1100:110"
   [dsd-native-dop]="crop=1300:1100:1100:110"
@@ -24,6 +24,7 @@ typeset -A detail=(
   [fake-hi-res-detection]="crop=1333:1128:1067:147,scale=1300:1100:flags=lanczos"
   [bit-perfect-fosi-zd3-24-96]="crop=542:824:1830:548"
   [speaker-groups-channel-map]="crop=1240:424:0:366"
+  [visualizer-vinyl]="crop=2100:1120:210:230,scale=1500:800:flags=lanczos"
 )
 # Shots that aren't the 2400×1500 main window keep their own shape on the page (the speaker group editor's room is a
 # 1640×1150 cut of its window).

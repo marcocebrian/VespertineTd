@@ -15,7 +15,7 @@
     "copyFailed": "Zaznacz je",
     "trademarks": "Dolby, Dolby Atmos, Dolby Digital, Dolby Digital Plus i Dolby TrueHD są znakami towarowymi Dolby Laboratories. DTS, DTS-HD Master Audio i DTS:X są znakami towarowymi DTS, Inc. Apple, AirPods, AirPods Max, Mac, macOS i Spatial Audio (Dźwięk przestrzenny) są znakami towarowymi Apple Inc. Vespertine wymienia je wyłącznie po to, by opisać, co i gdzie odtwarza; nie jest certyfikowany, licencjonowany ani rekomendowany przez Dolby, DTS ani Apple.",
     "trailerLabel": "Zwiastun Vespertine, 55 sekund",
-    "untested": "Wyjście kanał w kanał i bitstream do amplitunera są eksperymentalne, nietestowane na prawdziwych amplitunerach i wielokanałowych DAC-ach USB (przetestowano jeden telewizor Sony przez HDMI: zob. docs/DEVICES.md); czekamy na zgłoszenia."
+    "untested": "Wyjście surround i bitstream przetestowano na jednym amplitunerze AV, Onkyo TX-NR717 przez HDMI, oraz na jednym telewizorze Sony, a na wielokanałowych przetwornikach USB DAC jeszcze nie (zobacz docs/DEVICES.md); czekamy na zgłoszenia."
   },
   "nav": {
     "label": "Nawigacja główna",
@@ -198,11 +198,11 @@
         "title": "Twoje płyty 5.1 w tej samej bibliotece.",
         "lede": "Muzyka wielokanałowa gra na AirPods przez renderer Dźwięku przestrzennego Apple (ze śledzeniem ruchów głowy tam, gdzie macOS je zapewnia), a na DAC-u stereo jest downmiksowana według układu kanałów.",
         "body": [
-          "Płyty DTS CD są dekodowane do 5.1. Obrazy SACD, wyodrębnione ścieżki SACD, wielokanałowy FLAC, TrueHD i DTS-HD MA są renderowane na AirPods przez renderer Dźwięku przestrzennego Apple (ze śledzeniem ruchów głowy tam, gdzie macOS je zapewnia) lub downmiksowane na DAC-u stereo. Dolby Digital Plus z Atmos korzysta z renderera obiektowego macOS; TrueHD Atmos i DTS:X odtwarzają swoją podstawową warstwę kanałową. Wyjście kanał w kanał jest eksperymentalne, nietestowane na prawdziwych amplitunerach i wielokanałowych DAC-ach USB (przetestowano jeden telewizor Sony przez HDMI: zob. docs/DEVICES.md); czekamy na zgłoszenia."
+          "Płyty DTS CD są dekodowane do 5.1. Obrazy SACD, wyodrębnione ścieżki SACD, wielokanałowy FLAC, TrueHD i DTS-HD MA są renderowane na AirPods przez renderer Dźwięku przestrzennego Apple (ze śledzeniem ruchów głowy tam, gdzie macOS je zapewnia) lub downmiksowane na DAC-u stereo. Dolby Digital Plus z Atmos korzysta z renderera obiektowego macOS; TrueHD Atmos i DTS:X odtwarzają swoją podstawową warstwę kanałową. Wyjście surround i bitstream przetestowano na jednym amplitunerze AV, Onkyo TX-NR717 przez HDMI, oraz na jednym telewizorze Sony, a na wielokanałowych przetwornikach USB DAC jeszcze nie (zobacz docs/DEVICES.md); czekamy na zgłoszenia."
         ],
         "list": [
           "Wersje stereo i surround albumu widnieją na liście raz; Vespertine odtwarza tę, która pasuje do wyjścia, albo tę, którą przypniesz.",
-          "Bitstream Dolby Digital, DD+ i DTS-CD do amplitunera jest eksperymentalny, nietestowany na prawdziwych amplitunerach i wielokanałowych DAC-ach USB (przetestowano jeden telewizor Sony przez HDMI: zob. docs/DEVICES.md); czekamy na zgłoszenia. Testy strumienia nośnego korzystają z czytnika S/PDIF z FFmpeg. Passthrough TrueHD i DTS-HD MA nie jest obsługiwany w macOS.",
+          "Wyjście surround i bitstream przetestowano na jednym amplitunerze AV, Onkyo TX-NR717 przez HDMI, oraz na jednym telewizorze Sony, a na wielokanałowych przetwornikach USB DAC jeszcze nie (zobacz docs/DEVICES.md); czekamy na zgłoszenia. Testy strumienia nośnego korzystają z czytnika S/PDIF z FFmpeg. Passthrough TrueHD i DTS-HD MA nie jest obsługiwany w macOS.",
           "Eksport dla dźwięku przestrzennego jako binauralne stereo na słuchawki lub wielokanałowy ALAC dla urządzeń Apple, z tagami i okładkami."
         ],
         "alt": "Elton John, Goodbye Yellow Brick Road, album 5.1 w 24-bit / 88,2 kHz, odtwarzany na AirPods Max jako dźwięk przestrzenny ze śledzeniem ruchów głowy, ze ścieżką sygnału i miernikiem dla każdego kanału.",
@@ -282,6 +282,18 @@
         ],
         "alt": "Strona Gatunki: kafelek dla każdego gatunku z mozaiką jego okładek."
       },
+      "stage": {
+        "jack": "Winyl i 3D",
+        "kicker": "Gramofon i albumy w 3D",
+        "title": "Kolekcja, na którą chce się patrzeć.",
+        "lede": "Wizualizacja Winyl to fotorealistyczna płyta z ramieniem: igła opada, gdy utwór się zaczyna, i dociera do rowka wybiegowego, gdy się kończy.",
+        "body": [
+          "Do wyboru jest pięć gramofonów i cztery ujęcia kamery, a okładka stoi obok. Każda strona albumów może zamienić siatkę na karuzelę okładek, pudełka CD, płyty w okładkach, półkę z grzbietami albo skrzynkę do przeglądania. Zsynchronizowany tekst podąża za utworem, we własnym oknie albo jako styl wizualizacji. Wszystko to jest opcjonalne."
+        ],
+        "alt": "Strona albumów jako rząd płyt w okładkach.",
+        "floatAlt": "Wizualizacja Winyl: czarny gramofon studyjny odtwarza Touch zespołu Daft Punk, a okładka Random Access Memories stoi obok na podstawce.",
+        "floatCaption": "Wizualizacja Winyl"
+      },
       "languages": {
         "jack": "Języki",
         "kicker": "{languages} języki",
@@ -331,7 +343,7 @@
         },
         {
           "name": "Dolby Digital (Plus)",
-          "text": "Dekodowane przez macOS. Bitstream do amplitunera jest eksperymentalny, nieprzetestowany na prawdziwych amplitunerach ani wielokanałowych DAC-ach USB (przetestowano jeden telewizor Sony przez HDMI: zob. docs/DEVICES.md); czekamy na zgłoszenia."
+          "text": "Dekodowane przez macOS. Wyjście surround i bitstream przetestowano na jednym amplitunerze AV, Onkyo TX-NR717 przez HDMI, oraz na jednym telewizorze Sony, a na wielokanałowych przetwornikach USB DAC jeszcze nie (zobacz docs/DEVICES.md); czekamy na zgłoszenia."
         },
         {
           "name": "Płyty DTS CD i DTS-WAV",
@@ -492,7 +504,7 @@
       ],
       "notes": [
         "¹ Apple Music w macOS 27 odtwarzała dźwięk 16/24-bit bit w bit w <a href=\"https://www.audiosciencereview.com/forum/index.php?threads/music-app-on-macos-27-and-ios-27-finally-plays-bit-perfect.73373/\">zewnętrznych testach loopback opisanych na ASR</a>, przy głośności 100%. To nie jest pomiar Vespertine; na potrzeby tej aktualizacji nie udało się niezależnie ponownie sprawdzić oryginalnego raportu. Na Macu nadal nie ma automatycznego przełączania częstotliwości, trybu hog, FLAC ani DSD.",
-        "² Wyjście wielokanałowe na DAC i bitstream do amplitunera są eksperymentalne, nieprzetestowane na prawdziwych amplitunerach ani wielokanałowych DAC-ach USB (przetestowano jeden telewizor Sony przez HDMI: zob. docs/DEVICES.md); czekamy na zgłoszenia.",
+        "² Wyjście surround i bitstream przetestowano na jednym amplitunerze AV, Onkyo TX-NR717 przez HDMI, oraz na jednym telewizorze Sony, a na wielokanałowych przetwornikach USB DAC jeszcze nie (zobacz docs/DEVICES.md); czekamy na zgłoszenia.",
         "³ Apple dokumentuje Dźwięk przestrzenny ze śledzeniem ruchów głowy dla utworów Dolby Atmos z katalogu Apple Music, a nie przestrzenne renderowanie twoich własnych plików wielokanałowych.",
         "⁴ Testowano na foobar2000 2.26 (macOS 27.0.1) bez komponentów: pliki DSF, DFF i SACD ISO zgłaszają błąd „Unsupported file format”. DSF i DFF odtwarzają się wyłącznie jako PCM 352,8 kHz po osobnym zainstalowaniu FFmpeg i dodaniu ich do komponentu FFmpeg Decoder Wrapper; SACD ISO nadal zgłasza błąd."
       ],
@@ -542,7 +554,7 @@
         },
         {
           "q": "Czy odtwarza Dolby Atmos?",
-          "a": "Dolby Digital Plus z Atmos jest odtwarzany przez renderer obiektów macOS, jako Dźwięk przestrzenny na AirPods (ze śledzeniem ruchów głowy tam, gdzie macOS je zapewnia). TrueHD Atmos i DTS:X odtwarzają swoją bezstratną warstwę kanałową; ich obiekty nie są renderowane. Bitstream do amplitunera AV jest eksperymentalny, nieprzetestowany na prawdziwych amplitunerach; czekamy na zgłoszenia."
+          "a": "Dolby Digital Plus z Atmos jest odtwarzany przez renderer obiektów macOS, jako Dźwięk przestrzenny na AirPods (ze śledzeniem ruchów głowy tam, gdzie macOS je zapewnia). TrueHD Atmos i DTS:X odtwarzają swoją bezstratną warstwę kanałową; ich obiekty nie są renderowane. Bitstream do amplitunera AV przetestowano na jednym amplitunerze, Onkyo TX-NR717 przez HDMI."
         },
         {
           "q": "Czy zmieni moje pliki?",
@@ -550,7 +562,7 @@
         },
         {
           "q": "Na jakim sprzęcie go testowano?",
-          "a": "Odtwarzanie PCM przetestowano do 768 kHz i DSD256 na Fosi Audio ZD3 oraz do 384 kHz i DSD128 na FiiO K11 (zgłoszenia dewelopera; zob. docs/DEVICES.md), na którym przetestowano też tryb całkowitoliczbowy. Przetestowano je również na AirPods Max przez USB-C i Bluetooth, na głośnikach MacBooka Pro oraz na telewizorze Sony przez HDMI w 5.1. Sprzęt z procesorem Intel nie był testowany. Bitstream do amplitunera i wyjście wielokanałowe na DAC są eksperymentalne, nieprzetestowane na prawdziwych amplitunerach ani wielokanałowych DAC-ach USB (przetestowano jeden telewizor Sony przez HDMI: zob. docs/DEVICES.md); <a href=\"{href.dacReport}\">czekamy na zgłoszenia</a>."
+          "a": "Odtwarzanie PCM przetestowano do 768 kHz i DSD256 na Fosi Audio ZD3 oraz do 384 kHz i DSD128 na FiiO K11 (zgłoszenia dewelopera; zob. docs/DEVICES.md), na którym przetestowano też tryb całkowitoliczbowy. Przetestowano je również na AirPods Max przez USB-C i Bluetooth, na głośnikach MacBooka Pro oraz na telewizorze Sony przez HDMI w 5.1. Sprzęt z procesorem Intel nie był testowany. Wyjście surround i bitstream przetestowano na jednym amplitunerze AV, Onkyo TX-NR717 przez HDMI, oraz na jednym telewizorze Sony, a na wielokanałowych przetwornikach USB DAC jeszcze nie (zobacz docs/DEVICES.md); <a href=\"{href.dacReport}\">czekamy na zgłoszenia</a>."
         },
         {
           "q": "Czy jest w moim języku?",
@@ -603,7 +615,7 @@
     "eyebrow": "Materiały prasowe",
     "heading": "Wszystko, czego potrzeba do artykułu o {name}.",
     "lede": "Vespertine to darmowy, otwartoźródłowy odtwarzacz na Maca dla kolekcji muzyki surround i hi-res. Obrazy płyt SACD i DVD-Video, wyodrębnione ścieżki SACD 5.1, płyty DTS CD oraz pliki DTS-HD MA, TrueHD i Atmos trafiają do jednej biblioteki, a na AirPods działa Dźwięk przestrzenny (ze śledzeniem ruchów głowy tam, gdzie macOS je zapewnia). Ścieżka sygnału pokazuje każdy etap od pliku do wyjścia, a warunki i testy są w kodzie źródłowym na licencji GPL, który każdy może zweryfikować.",
-    "fine": "Wyjście kanał w kanał i bitstream do amplitunera są eksperymentalne, nieprzetestowane na prawdziwych amplitunerach i wielokanałowych DAC-ach USB (przetestowano jeden telewizor Sony przez HDMI: zob. docs/DEVICES.md); czekamy na zgłoszenia. Obiekty Dolby Digital Plus Atmos renderuje macOS; TrueHD Atmos i DTS:X odtwarzają swoją podstawową warstwę kanałową.",
+    "fine": "Wyjście surround i bitstream przetestowano na jednym amplitunerze AV, Onkyo TX-NR717 przez HDMI, oraz na jednym telewizorze Sony, a na wielokanałowych przetwornikach USB DAC jeszcze nie (zobacz docs/DEVICES.md); czekamy na zgłoszenia. Obiekty Dolby Digital Plus Atmos renderuje macOS; TrueHD Atmos i DTS:X odtwarzają swoją podstawową warstwę kanałową.",
     "facts": {
       "eyebrow": "Karta informacyjna",
       "title": "Fakty.",
@@ -625,7 +637,7 @@
       "install": "Instalacja",
       "installValue": "<a href=\"{href.dmg}\">Pobierz DMG</a> lub {brew}",
       "tested": "Przetestowano z",
-      "testedValue": "Fosi Audio ZD3 (PCM do 768 kHz, DSD256 przez DoP), FiiO K11 (PCM do 384 kHz, DSD128 przez DoP, tryb całkowitoliczbowy), FiiO KA15 (DSD256 przez DoP), AirPods Max przez USB-C i Bluetooth, głośniki MacBooka Pro",
+      "testedValue": "Fosi Audio ZD3 (PCM do 768 kHz, DSD256 przez DoP), FiiO K11 (PCM do 384 kHz, DSD128 przez DoP, tryb całkowitoliczbowy), FiiO KA15 (DSD256 przez DoP), AirPods Max przez USB-C i Bluetooth, głośniki MacBooka Pro, Onkyo TX-NR717 (HDMI)",
       "links": "Linki",
       "website": "Strona internetowa",
       "source": "Kod źródłowy",

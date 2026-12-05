@@ -15,7 +15,7 @@
     "copyFailed": "Jelölje ki",
     "trademarks": "A Dolby, a Dolby Atmos, a Dolby Digital, a Dolby Digital Plus és a Dolby TrueHD a Dolby Laboratories védjegyei. A DTS, a DTS-HD Master Audio és a DTS:X a DTS, Inc. védjegyei. Az Apple, az AirPods, az AirPods Max, a Mac, a macOS és a Spatial Audio az Apple Inc. védjegyei. A Vespertine kizárólag annak leírására említi őket, hogy mit és milyen eszközön játszik le; a Vespertine-t a Dolby, a DTS és az Apple nem tanúsította, nem licencelte és nem hagyta jóvá.",
     "trailerLabel": "A Vespertine előzetese, 55 másodperc",
-    "untested": "A csatornánkénti kimenet és az AV-erősítőre küldött bitstream kísérleti funkció, valódi AV-erősítőkön és többcsatornás USB DAC-okon nincs tesztelve (egy HDMI-n csatlakozó Sony TV-n tesztelték: lásd docs/DEVICES.md); visszajelzéseket várunk."
+    "untested": "A térhatású kimenetet és a bitstreamet egy AV-erősítőn, egy HDMI-n csatlakozó Onkyo TX-NR717-en, valamint egy Sony tévén teszteltük, többcsatornás USB DAC-okon még nem (lásd: docs/DEVICES.md); visszajelzéseket várunk."
   },
   "nav": {
     "label": "Fő navigáció",
@@ -198,11 +198,11 @@
         "title": "Az 5.1-es lemezei ugyanabban a könyvtárban.",
         "lede": "A többcsatornás zene AirPodson az Apple Térhatású hang renderelőjén keresztül szólal meg (fejkövetéssel, ahol a macOS biztosítja azt), sztereó DAC-on pedig a csatornakiosztásnak megfelelő sztereó lekeveréssel.",
         "body": [
-          "A DTS CD-ket 5.1-re dekódolja. Az SACD-lemezképek, az SACD-ről kinyert számok, a többcsatornás FLAC, a TrueHD és a DTS-HD MA AirPodson az Apple Térhatású hang renderelőjén keresztül szólalnak meg (fejkövetéssel, ahol a macOS biztosítja azt), sztereó DAC-on pedig sztereóra keverve. Az Atmos-tartalmú Dolby Digital Plus a macOS objektumalapú renderelőjét használja; a TrueHD Atmos és a DTS:X esetében a csatornaalapú hangréteg szólal meg. A csatornánkénti kimenet kísérleti funkció, valódi AV-erősítőkön és többcsatornás USB DAC-okon nincs tesztelve (egy HDMI-n csatlakozó Sony TV-n tesztelték: lásd docs/DEVICES.md); visszajelzéseket várunk."
+          "A DTS CD-ket 5.1-re dekódolja. Az SACD-lemezképek, az SACD-ről kinyert számok, a többcsatornás FLAC, a TrueHD és a DTS-HD MA AirPodson az Apple Térhatású hang renderelőjén keresztül szólalnak meg (fejkövetéssel, ahol a macOS biztosítja azt), sztereó DAC-on pedig sztereóra keverve. Az Atmos-tartalmú Dolby Digital Plus a macOS objektumalapú renderelőjét használja; a TrueHD Atmos és a DTS:X esetében a csatornaalapú hangréteg szólal meg. A térhatású kimenetet és a bitstreamet egy AV-erősítőn, egy HDMI-n csatlakozó Onkyo TX-NR717-en, valamint egy Sony tévén teszteltük, többcsatornás USB DAC-okon még nem (lásd: docs/DEVICES.md); visszajelzéseket várunk."
         ],
         "list": [
           "Egy album sztereó és surround változatai egyszer szerepelnek a listában; a Vespertine a kimenethez illőt játssza le, vagy azt, amelyiket Ön rögzíti.",
-          "A Dolby Digital, DD+ és DTS-CD bitstream AV-erősítőre küldése kísérleti funkció, valódi AV-erősítőkön és többcsatornás USB DAC-okon nincs tesztelve (egy HDMI-n csatlakozó Sony TV-n tesztelték: lásd docs/DEVICES.md); visszajelzéseket várunk. A vivőjel tesztjei az FFmpeg S/PDIF-olvasóját használják. A TrueHD és a DTS-HD MA passthrough macOS-en nem támogatott.",
+          "A térhatású kimenetet és a bitstreamet egy AV-erősítőn, egy HDMI-n csatlakozó Onkyo TX-NR717-en, valamint egy Sony tévén teszteltük, többcsatornás USB DAC-okon még nem (lásd: docs/DEVICES.md); visszajelzéseket várunk. A vivőjel tesztjei az FFmpeg S/PDIF-olvasóját használják. A TrueHD és a DTS-HD MA passthrough macOS-en nem támogatott.",
           "Az Exportálás térhatású hanghoz funkció fejhallgatóhoz binaurális sztereó, Apple-eszközökhöz többcsatornás ALAC formátumban exportál, címkékkel és borítóval együtt."
         ],
         "alt": "Elton John Goodbye Yellow Brick Road című, 24 bit / 88,2 kHz-es, 5.1-es albuma fejkövetéses Térhatású hang formájában szól egy AirPods Maxon, a jelúttal és csatornánként egy szintmérővel.",
@@ -282,6 +282,18 @@
         ],
         "alt": "A Műfajok oldal: műfajonként egy csempe, az albumborítókból összeállított mozaikkal."
       },
+      "stage": {
+        "jack": "Bakelit és 3D",
+        "kicker": "Lemezjátszó és 3D-s albumok",
+        "title": "Gyűjtemény, amelyre jó ránézni.",
+        "lede": "A Bakelit vizualizáció fotorealisztikus lemez és hangkar: a tű leereszkedik, amikor a dal elkezdődik, és a kifutó barázdához ér, amikor véget ér.",
+        "body": [
+          "Öt lemezjátszó és négy kameranézet közül választhat, a borító a készülék mellett áll. Bármelyik albumoldal lecserélheti a rácsot borítókörhintára, CD-tokokra, tasakos lemezekre, gerincekkel teli polcra vagy lapozható lemezládára. A szinkronizált dalszöveg követi a dalt, saját ablakban vagy vizualizációs stílusként. Mindez nem kötelező."
+        ],
+        "alt": "Az albumoldal tasakos lemezek soraként.",
+        "floatAlt": "A Bakelit vizualizáció: fekete stúdió-lemezjátszó játssza a Daft Punk Touch című dalát, mellette állványon a Random Access Memories borítója.",
+        "floatCaption": "A Bakelit vizualizáció"
+      },
       "languages": {
         "jack": "Nyelvek",
         "kicker": "{languages} nyelv",
@@ -331,7 +343,7 @@
         },
         {
           "name": "Dolby Digital (Plus)",
-          "text": "A macOS dekódolja. Az AV-erősítőre küldött bitstream kísérleti, valódi AV-erősítőkön és többcsatornás USB DAC-okon nincs tesztelve (egy HDMI-n csatlakozó Sony TV-n tesztelték: lásd docs/DEVICES.md); visszajelzéseket várunk."
+          "text": "A macOS dekódolja. A térhatású kimenetet és a bitstreamet egy AV-erősítőn, egy HDMI-n csatlakozó Onkyo TX-NR717-en, valamint egy Sony tévén teszteltük, többcsatornás USB DAC-okon még nem (lásd: docs/DEVICES.md); visszajelzéseket várunk."
         },
         {
           "name": "DTS CD-k és DTS-WAV",
@@ -492,7 +504,7 @@
       ],
       "notes": [
         "¹ Az Apple Music macOS 27 alatt 16/24 biten bitre pontos volt <a href=\"https://www.audiosciencereview.com/forum/index.php?threads/music-app-on-macos-27-and-ios-27-finally-plays-bit-perfect.73373/\">az ASR-en közölt külső loopback-tesztekben</a>, 100%-os hangerőn. Ez nem a Vespertine mérése; az eredeti beszámolót ehhez a frissítéshez nem lehetett függetlenül újraellenőrizni. Macen továbbra sincs automatikus frekvenciaváltás, hog mód, FLAC és DSD.",
-        "² A többcsatornás DAC-kimenet és az AV-erősítőre küldött bitstream kísérleti, valódi AV-erősítőkön és többcsatornás USB DAC-okon nincs tesztelve (egy HDMI-n csatlakozó Sony TV-n tesztelték: lásd docs/DEVICES.md); visszajelzéseket várunk.",
+        "² A térhatású kimenetet és a bitstreamet egy AV-erősítőn, egy HDMI-n csatlakozó Onkyo TX-NR717-en, valamint egy Sony tévén teszteltük, többcsatornás USB DAC-okon még nem (lásd: docs/DEVICES.md); visszajelzéseket várunk.",
         "³ Az Apple a fejkövetéses Térhatású hangot az Apple Music katalógusában lévő Dolby Atmos-számokhoz dokumentálja, a saját többcsatornás fájlok térbeli renderelését nem.",
         "⁴ foobar2000 2.26-on tesztelve (macOS 27.0.1), komponensek nélkül: a DSF-, DFF- és SACD ISO-fájlok „Unsupported file format” hibával nem nyílnak meg. A DSF és a DFF csak 352,8 kHz-es PCM-ként szól, miután az FFmpeget külön telepítjük, és hozzáadjuk őket a foobar2000 FFmpeg Decoder Wrapperéhez; az SACD ISO továbbra is hibát ad."
       ],
@@ -542,7 +554,7 @@
         },
         {
           "q": "Lejátssza a Dolby Atmost?",
-          "a": "Az Atmosszal kiegészített Dolby Digital Plus a macOS objektumrenderelőjén keresztül szól, AirPodson Térhatású hangként (fejkövetéssel, ahol a macOS biztosítja azt). A TrueHD Atmosnak és a DTS:X-nek a veszteségmentes csatornaalapú rétege szól; objektumaikat nem rendereli. Az AV-erősítőre küldött bitstream kísérleti, valódi AV-erősítőkön nincs tesztelve; visszajelzéseket várunk."
+          "a": "Az Atmosszal kiegészített Dolby Digital Plus a macOS objektumrenderelőjén keresztül szól, AirPodson Térhatású hangként (fejkövetéssel, ahol a macOS biztosítja azt). A TrueHD Atmosnak és a DTS:X-nek a veszteségmentes csatornaalapú rétege szól; objektumaikat nem rendereli. Az AV-erősítőre küldött bitstreamet egy erősítőn teszteltük, egy HDMI-n csatlakozó Onkyo TX-NR717-en."
         },
         {
           "q": "Módosítja a fájljaimat?",
@@ -550,7 +562,7 @@
         },
         {
           "q": "Milyen hardveren tesztelték?",
-          "a": "A PCM-lejátszást 768 kHz-ig és DSD256-ig tesztelték egy Fosi Audio ZD3-on, valamint 384 kHz-ig és DSD128-ig egy FiiO K11-en (fejlesztői jelentések alapján; lásd docs/DEVICES.md), ahol az egész számos módot is tesztelték. Tesztelték továbbá AirPods Maxon USB-C-n és Bluetoothon, MacBook Pro-hangszórókon, valamint egy Sony TV-n HDMI-n keresztül, 5.1-ben. Intel-hardveren nincs tesztelve. Az AV-erősítőre küldött bitstream és a többcsatornás DAC-kimenet kísérleti, valódi AV-erősítőkön és többcsatornás USB DAC-okon nincs tesztelve (egy HDMI-n csatlakozó Sony TV-n tesztelték: lásd docs/DEVICES.md); <a href=\"{href.dacReport}\">visszajelzéseket várunk</a>."
+          "a": "A PCM-lejátszást 768 kHz-ig és DSD256-ig tesztelték egy Fosi Audio ZD3-on, valamint 384 kHz-ig és DSD128-ig egy FiiO K11-en (fejlesztői jelentések alapján; lásd docs/DEVICES.md), ahol az egész számos módot is tesztelték. Tesztelték továbbá AirPods Maxon USB-C-n és Bluetoothon, MacBook Pro-hangszórókon, valamint egy Sony TV-n HDMI-n keresztül, 5.1-ben. Intel-hardveren nincs tesztelve. A térhatású kimenetet és a bitstreamet egy AV-erősítőn, egy HDMI-n csatlakozó Onkyo TX-NR717-en, valamint egy Sony tévén teszteltük, többcsatornás USB DAC-okon még nem (lásd: docs/DEVICES.md); <a href=\"{href.dacReport}\">visszajelzéseket várunk</a>."
         },
         {
           "q": "Elérhető az én nyelvemen?",
@@ -603,7 +615,7 @@
     "eyebrow": "Sajtócsomag",
     "heading": "Minden, ami egy {name}-ről szóló cikkhez kell.",
     "lede": "A Vespertine ingyenes, nyílt forráskódú Mac-lejátszó surround és hi-res zenegyűjteményekhez. Az SACD- és DVD-Video-lemezképek, a kinyert SACD 5.1-es sávok, a DTS CD-k, valamint a DTS-HD MA-, TrueHD- és Atmos-fájlok egyetlen könyvtárban férnek meg, AirPodson Térhatású hanggal (fejkövetéssel, ahol a macOS biztosítja azt). A jelút a fájltól a kimenetig minden lépést megmutat; a feltételek és a tesztek a GPL-forráskódban vannak, amelyet bárki ellenőrizhet.",
-    "fine": "A csatornánkénti kimenet és az AV-erősítőre küldött bitstream kísérleti funkció, valódi AV-erősítőkön és többcsatornás USB DAC-okon nincs tesztelve (egy HDMI-n csatlakozó Sony TV-n tesztelték: lásd docs/DEVICES.md); visszajelzéseket várunk. A Dolby Digital Plus Atmos objektumait a macOS rendereli; a TrueHD Atmosnak és a DTS:X-nek a csatornaalapú rétege szól.",
+    "fine": "A térhatású kimenetet és a bitstreamet egy AV-erősítőn, egy HDMI-n csatlakozó Onkyo TX-NR717-en, valamint egy Sony tévén teszteltük, többcsatornás USB DAC-okon még nem (lásd: docs/DEVICES.md); visszajelzéseket várunk. A Dolby Digital Plus Atmos objektumait a macOS rendereli; a TrueHD Atmosnak és a DTS:X-nek a csatornaalapú rétege szól.",
     "facts": {
       "eyebrow": "Adatlap",
       "title": "Tények.",
@@ -625,7 +637,7 @@
       "install": "Telepítés",
       "installValue": "<a href=\"{href.dmg}\">Töltse le a DMG-t</a>, vagy: {brew}",
       "tested": "Tesztelt eszközök",
-      "testedValue": "Fosi Audio ZD3 (PCM 768 kHz-ig, DSD256 DoP-n keresztül), FiiO K11 (PCM 384 kHz-ig, DSD128 DoP-n keresztül, egész számos mód), FiiO KA15 (DSD256 DoP-n keresztül), AirPods Max USB-C-n és Bluetoothon keresztül, a MacBook Pro hangszórói",
+      "testedValue": "Fosi Audio ZD3 (PCM 768 kHz-ig, DSD256 DoP-n keresztül), FiiO K11 (PCM 384 kHz-ig, DSD128 DoP-n keresztül, egész számos mód), FiiO KA15 (DSD256 DoP-n keresztül), AirPods Max USB-C-n és Bluetoothon keresztül, a MacBook Pro hangszórói, Onkyo TX-NR717 (HDMI)",
       "links": "Linkek",
       "website": "Weboldal",
       "source": "Forráskód",

@@ -40,6 +40,7 @@ const sceneData: { id: string; shot: string; links?: string[]; float?: string; w
   { id: 'analysis', shot: 'fake-hi-res-detection', links: [links.analysis] },
   { id: 'airpods', shot: 'smart-playlist' },
   { id: 'library', shot: 'genres', links: [links.features] },
+  { id: 'stage', shot: 'albums-3d-records', float: 'visualizer-vinyl-detail' },
   { id: 'languages', shot: 'languages', wall: true },
 ];
 

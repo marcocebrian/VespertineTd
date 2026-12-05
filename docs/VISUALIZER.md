@@ -4,7 +4,7 @@ An optional window that draws the music: the album on a spinning record, a bar s
 
 It reads a copy of what plays and never changes the sound. With the window closed, it costs nothing.
 
-![The Vinyl style: the album cover as the label of a record on a turntable, the tonearm over the groove and a ring of light around the platter](screenshots/visualizer-vinyl.png)
+![The Vinyl style at eye level: a record playing on a black studio turntable, the tonearm in the groove, and the album cover on a stand beside the deck](screenshots/visualizer-vinyl.png)
 
 ![The Meters style: two backlit analogue VU meters, left and right, with needles and a peak light](screenshots/visualizer-meters-vu.png)
 

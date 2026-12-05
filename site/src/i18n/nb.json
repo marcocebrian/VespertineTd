@@ -15,7 +15,7 @@
     "copyFailed": "Marker den",
     "trademarks": "Dolby, Dolby Atmos, Dolby Digital, Dolby Digital Plus og Dolby TrueHD er varemerker for Dolby Laboratories. DTS, DTS-HD Master Audio og DTS:X er varemerker for DTS, Inc. Apple, AirPods, AirPods Max, Mac, macOS og Spatial Audio er varemerker for Apple Inc. Vespertine nevner dem bare for å beskrive hva appen spiller av og hvor; den er ikke sertifisert, lisensiert eller godkjent av Dolby, DTS eller Apple.",
     "trailerLabel": "Vespertine-trailer, 55 sekunder",
-    "untested": "Kanal-for-kanal-utgang og bitstrøm til receiver er eksperimentelle og ikke testet på ekte receivere og flerkanals USB-DAC-er (én Sony-TV over HDMI er testet: se docs/DEVICES.md); rapporter ønskes."
+    "untested": "Surroundutgang og bitstream er testet på én AV-receiver, en Onkyo TX-NR717 via HDMI, og på én Sony-TV, men ennå ikke på flerkanals USB-DAC-er (se docs/DEVICES.md); rapporter ønskes."
   },
   "nav": {
     "label": "Hovednavigasjon",
@@ -198,11 +198,11 @@
         "title": "5.1-platene dine, i samme bibliotek.",
         "lede": "Flerkanalsmusikk spilles gjennom Apples renderer for romlig lyd på AirPods (hodesporet der macOS støtter det), eller mikses ned etter kanaloppsett på en stereo-DAC.",
         "body": [
-          "DTS-CD-er dekodes til 5.1. SACD-platebilder, utpakkede SACD-spor, flerkanals FLAC, TrueHD og DTS-HD MA gjengis gjennom Apples renderer for romlig lyd på AirPods (hodesporet der macOS støtter det) eller mikses ned på en stereo-DAC. Dolby Digital Plus med Atmos bruker objektrendereren i macOS; TrueHD Atmos og DTS:X spiller av kanalbedet sitt. Kanal-for-kanal-utgang er eksperimentell og ikke testet på ekte receivere og flerkanals USB-DAC-er (én Sony-TV over HDMI er testet: se docs/DEVICES.md); rapporter ønskes."
+          "DTS-CD-er dekodes til 5.1. SACD-platebilder, utpakkede SACD-spor, flerkanals FLAC, TrueHD og DTS-HD MA gjengis gjennom Apples renderer for romlig lyd på AirPods (hodesporet der macOS støtter det) eller mikses ned på en stereo-DAC. Dolby Digital Plus med Atmos bruker objektrendereren i macOS; TrueHD Atmos og DTS:X spiller av kanalbedet sitt. Surroundutgang og bitstream er testet på én AV-receiver, en Onkyo TX-NR717 via HDMI, og på én Sony-TV, men ennå ikke på flerkanals USB-DAC-er (se docs/DEVICES.md); rapporter ønskes."
         ],
         "list": [
           "Stereo- og surroundversjoner av et album vises én gang; Vespertine spiller den som passer utgangen, eller den du har festet.",
-          "Bitstrøm av Dolby Digital, DD+ og DTS-CD til receiver er eksperimentell og ikke testet på ekte receivere og flerkanals USB-DAC-er (én Sony-TV over HDMI er testet: se docs/DEVICES.md); rapporter ønskes. Testene av bærersignalet bruker S/PDIF-leseren i FFmpeg. Passthrough av TrueHD og DTS-HD MA støttes ikke på macOS.",
+          "Surroundutgang og bitstream er testet på én AV-receiver, en Onkyo TX-NR717 via HDMI, og på én Sony-TV, men ennå ikke på flerkanals USB-DAC-er (se docs/DEVICES.md); rapporter ønskes. Testene av bærersignalet bruker S/PDIF-leseren i FFmpeg. Passthrough av TrueHD og DTS-HD MA støttes ikke på macOS.",
           "Eksporter for romlig lyd som binaural stereo for hodetelefoner eller flerkanals ALAC for Apple-enheter, med tagger og omslagsbilder."
         ],
         "alt": "Elton Johns Goodbye Yellow Brick Road, et 24-bit / 88,2 kHz 5.1-album, spilles som hodesporet romlig lyd på AirPods Max, med signalveien og en måler for hver kanal.",
@@ -282,6 +282,18 @@
         ],
         "alt": "Sjangre-siden: en flis per sjanger med en mosaikk av omslagene."
       },
+      "stage": {
+        "jack": "Vinyl og 3D",
+        "kicker": "Platespiller og album i 3D",
+        "title": "En samling det er verdt å se på.",
+        "lede": "Vinyl-visualiseringen er en fotorealistisk plate med tonearm: stiften senkes når sangen begynner, og når utløpsrillen når den slutter.",
+        "body": [
+          "Velg mellom fem platespillere og fire kameravinkler, med omslaget stående ved siden av. Enhver albumside kan bytte rutenettet med en karusell av omslag, CD-etuier, plater i omslagene sine, en hylle med rygger eller en platekasse å bla i. Synkroniserte sangtekster følger sangen, i sitt eget vindu eller som visualiseringsstil. Alt er valgfritt."
+        ],
+        "alt": "Albumsiden som en rad med plater i omslagene sine.",
+        "floatAlt": "Vinyl-visualiseringen: en svart studioplatespiller spiller Touch av Daft Punk, med omslaget til Random Access Memories på et stativ ved siden av.",
+        "floatCaption": "Vinyl-visualiseringen"
+      },
       "languages": {
         "jack": "Språk",
         "kicker": "{languages} språk",
@@ -331,7 +343,7 @@
         },
         {
           "name": "Dolby Digital (Plus)",
-          "text": "Dekodes av macOS. Bitstrøm til receiver er eksperimentell, utestet på ekte receivere og flerkanals USB-DAC-er (én Sony-TV over HDMI er testet: se docs/DEVICES.md); rapporter ønskes."
+          "text": "Dekodes av macOS. Surroundutgang og bitstream er testet på én AV-receiver, en Onkyo TX-NR717 via HDMI, og på én Sony-TV, men ennå ikke på flerkanals USB-DAC-er (se docs/DEVICES.md); rapporter ønskes."
         },
         {
           "name": "DTS-CD-er og DTS-WAV",
@@ -492,7 +504,7 @@
       ],
       "notes": [
         "¹ Apple Music på macOS 27 var bitnøyaktig ved 16/24-bit i <a href=\"https://www.audiosciencereview.com/forum/index.php?threads/music-app-on-macos-27-and-ios-27-finally-plays-bit-perfect.73373/\">loopbacktester fra tredjeparter rapportert på ASR</a>, ved 100 % volum. Dette er ikke en måling gjort av Vespertine; den opprinnelige rapporten kunne ikke etterprøves uavhengig for denne oppdateringen. Det finnes fortsatt ikke automatisk bytte av samplingsfrekvens, hog-modus, FLAC eller DSD på Mac.",
-        "² Flerkanalsutgang til DAC og bitstrøm til receiver er eksperimentelle, utestet på ekte receivere og flerkanals USB-DAC-er (én Sony-TV over HDMI er testet: se docs/DEVICES.md); rapporter ønskes.",
+        "² Surroundutgang og bitstream er testet på én AV-receiver, en Onkyo TX-NR717 via HDMI, og på én Sony-TV, men ennå ikke på flerkanals USB-DAC-er (se docs/DEVICES.md); rapporter ønskes.",
         "³ Apple dokumenterer romlig lyd med hodesporing for Dolby Atmos-spor i Apple Music-katalogen, ikke romlig gjengivelse av dine egne flerkanalsfiler.",
         "⁴ Testet på foobar2000 2.26 (macOS 27.0.1) uten komponenter: DSF-, DFF- og SACD ISO-filer feiler med «Unsupported file format». DSF og DFF spilles bare som 352,8 kHz PCM etter at FFmpeg er installert separat og filtypene er lagt til i FFmpeg Decoder Wrapper; SACD ISO feiler fortsatt."
       ],
@@ -542,7 +554,7 @@
         },
         {
           "q": "Spiller den Dolby Atmos?",
-          "a": "Dolby Digital Plus med Atmos spilles gjennom objektrendereren i macOS, som romlig lyd på AirPods (hodesporet der macOS støtter det). TrueHD Atmos og DTS:X spiller det tapsfrie kanalbedet; objektene gjengis ikke. Bitstrøm til en AV-receiver er eksperimentell, utestet på ekte receivere; rapporter ønskes."
+          "a": "Dolby Digital Plus med Atmos spilles gjennom objektrendereren i macOS, som romlig lyd på AirPods (hodesporet der macOS støtter det). TrueHD Atmos og DTS:X spiller det tapsfrie kanalbedet; objektene gjengis ikke. Bitstream til en AV-receiver er testet på én receiver, en Onkyo TX-NR717 via HDMI."
         },
         {
           "q": "Endrer den filene mine?",
@@ -550,7 +562,7 @@
         },
         {
           "q": "Hvilken maskinvare er den testet på?",
-          "a": "PCM-avspilling er testet opptil 768 kHz og DSD256 på en Fosi Audio ZD3, og opptil 384 kHz og DSD128 på en FiiO K11 (rapporter fra utvikleren; se docs/DEVICES.md), der heltallsmodus også ble testet. Avspilling er også testet på AirPods Max over USB-C og Bluetooth, høyttalerne i MacBook Pro og en Sony-TV over HDMI i 5.1. Intel-maskinvare er utestet. Bitstrøm til receiver og flerkanalsutgang til DAC er eksperimentelle, utestet på ekte receivere og flerkanals USB-DAC-er (én Sony-TV over HDMI er testet: se docs/DEVICES.md); <a href=\"{href.dacReport}\">rapporter ønskes</a>."
+          "a": "PCM-avspilling er testet opptil 768 kHz og DSD256 på en Fosi Audio ZD3, og opptil 384 kHz og DSD128 på en FiiO K11 (rapporter fra utvikleren; se docs/DEVICES.md), der heltallsmodus også ble testet. Avspilling er også testet på AirPods Max over USB-C og Bluetooth, høyttalerne i MacBook Pro og en Sony-TV over HDMI i 5.1. Intel-maskinvare er utestet. Surroundutgang og bitstream er testet på én AV-receiver, en Onkyo TX-NR717 via HDMI, og på én Sony-TV, men ennå ikke på flerkanals USB-DAC-er (se docs/DEVICES.md); <a href=\"{href.dacReport}\">rapporter ønskes</a>."
         },
         {
           "q": "Finnes den på mitt språk?",
@@ -603,7 +615,7 @@
     "eyebrow": "Pressesett",
     "heading": "Alt du trenger for å skrive om {name}.",
     "lede": "Vespertine er den gratis Mac-spilleren med åpen kildekode for samlinger med surround- og hi-res-musikk. SACD- og DVD-Video-platebilder, utpakkede SACD-spor i 5.1, DTS-CD-er og DTS-HD MA-, TrueHD- og Atmos-filer deler ett bibliotek, med romlig lyd på AirPods (hodesporet der macOS støtter det). Signalveien viser hvert steg fra fil til utgang, med betingelser og tester i GPL-kildekode som alle kan granske.",
-    "fine": "Kanal-for-kanal-utgang og bitstrøm til AV-receiver er eksperimentelle og utestet på ekte receivere og flerkanals USB-DAC-er (én Sony-TV over HDMI er testet: se docs/DEVICES.md); rapporter ønskes. Atmos-objekter i Dolby Digital Plus gjengis av macOS; TrueHD Atmos og DTS:X spiller av kanalbedet sitt.",
+    "fine": "Surroundutgang og bitstream er testet på én AV-receiver, en Onkyo TX-NR717 via HDMI, og på én Sony-TV, men ennå ikke på flerkanals USB-DAC-er (se docs/DEVICES.md); rapporter ønskes. Atmos-objekter i Dolby Digital Plus gjengis av macOS; TrueHD Atmos og DTS:X spiller av kanalbedet sitt.",
     "facts": {
       "eyebrow": "Faktaark",
       "title": "Fakta.",
@@ -625,7 +637,7 @@
       "install": "Installasjon",
       "installValue": "<a href=\"{href.dmg}\">Last ned DMG-filen</a> eller {brew}",
       "tested": "Testet med",
-      "testedValue": "Fosi Audio ZD3 (PCM opptil 768 kHz, DSD256 over DoP), FiiO K11 (PCM opptil 384 kHz, DSD128 over DoP, heltallsmodus), FiiO KA15 (DSD256 over DoP), AirPods Max over USB-C og Bluetooth, MacBook Pro-høyttalere",
+      "testedValue": "Fosi Audio ZD3 (PCM opptil 768 kHz, DSD256 over DoP), FiiO K11 (PCM opptil 384 kHz, DSD128 over DoP, heltallsmodus), FiiO KA15 (DSD256 over DoP), AirPods Max over USB-C og Bluetooth, MacBook Pro-høyttalere, Onkyo TX-NR717 (HDMI)",
       "links": "Lenker",
       "website": "Nettsted",
       "source": "Kildekode",

@@ -3,7 +3,7 @@
 # Renders the README tour (scripts/make-tour.swift) to docs/screenshots/tour.gif: 800×500 at 10 fps, one 256-colour palette
 # for the whole tour with error-diffusion dither, and only the changed rectangle stored per frame. The end card's
 # glow stays smooth and nothing from an earlier frame lingers. gifsicle (Homebrew) then merges repeated frames, losslessly:
-# --lossy (even at 8) streaks the end card's glow sideways. Six scenes, about 10 MB.
+# --lossy (even at 8) streaks the end card's glow sideways. Seven scenes, about 9 MB.
 set -euo pipefail
 root=${0:A:h:h}
 frames=$(mktemp -d)

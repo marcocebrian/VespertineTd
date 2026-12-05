@@ -15,7 +15,7 @@
     "copyFailed": "请手动选中",
     "trademarks": "Dolby、Dolby Atmos、Dolby Digital、Dolby Digital Plus 和 Dolby TrueHD 是 Dolby Laboratories 的商标。DTS、DTS-HD Master Audio 和 DTS:X 是 DTS, Inc. 的商标。Apple、AirPods、AirPods Max、Mac、macOS 和空间音频是 Apple Inc. 的商标。Vespertine 提及这些名称，仅用于说明它能播放什么、在哪里播放；Vespertine 未获得 Dolby、DTS 或 Apple 的认证、授权或背书。",
     "trailerLabel": "Vespertine 预告片，55 秒",
-    "untested": "逐声道输出和向功放输出比特流均为实验性功能，尚未在真实功放和多声道 USB DAC 上测试（已通过 HDMI 测试过一台 Sony 电视，详见 docs/DEVICES.md）；欢迎提交测试报告。"
+    "untested": "环绕声输出和比特流已在一台 AV 功放（通过 HDMI 连接的 Onkyo TX-NR717）和一台 Sony 电视上测试过，尚未在多声道 USB DAC 上测试（参见 docs/DEVICES.md）；欢迎提交测试报告。"
   },
   "nav": {
     "label": "主导航",
@@ -198,11 +198,11 @@
         "title": "你的 5.1 光盘，同在一个资料库。",
         "lede": "多声道音乐可通过 Apple 的空间音频渲染器在 AirPods 上播放（macOS 支持时带头部追踪），或在立体声 DAC 上按声道布局缩混。",
         "body": [
-          "DTS CD 会解码为 5.1。SACD 映像、提取出的 SACD 音轨、多声道 FLAC、TrueHD 和 DTS-HD MA 可通过 Apple 的空间音频渲染器在 AirPods 上渲染（macOS 支持时带头部追踪），或在立体声 DAC 上缩混。带 Atmos 的 Dolby Digital Plus 使用 macOS 的对象渲染器；TrueHD Atmos 和 DTS:X 播放其声道床。逐声道输出为实验性功能，尚未在真实功放和多声道 USB DAC 上测试（已通过 HDMI 测试过一台 Sony 电视，详见 docs/DEVICES.md）；欢迎提交测试报告。"
+          "DTS CD 会解码为 5.1。SACD 映像、提取出的 SACD 音轨、多声道 FLAC、TrueHD 和 DTS-HD MA 可通过 Apple 的空间音频渲染器在 AirPods 上渲染（macOS 支持时带头部追踪），或在立体声 DAC 上缩混。带 Atmos 的 Dolby Digital Plus 使用 macOS 的对象渲染器；TrueHD Atmos 和 DTS:X 播放其声道床。环绕声输出和比特流已在一台 AV 功放（通过 HDMI 连接的 Onkyo TX-NR717）和一台 Sony 电视上测试过，尚未在多声道 USB DAC 上测试（参见 docs/DEVICES.md）；欢迎提交测试报告。"
         ],
         "list": [
           "专辑的立体声版本和环绕声版本只列出一次；Vespertine 会播放适合当前输出的版本，或你固定的版本。",
-          "向功放输出 Dolby Digital、DD+ 和 DTS-CD 比特流为实验性功能，尚未在真实功放和多声道 USB DAC 上测试（已通过 HDMI 测试过一台 Sony 电视，详见 docs/DEVICES.md）；欢迎提交测试报告。载波测试使用 FFmpeg 的 S/PDIF 读取器。macOS 不支持 TrueHD 和 DTS-HD MA 直通。",
+          "环绕声输出和比特流已在一台 AV 功放（通过 HDMI 连接的 Onkyo TX-NR717）和一台 Sony 电视上测试过，尚未在多声道 USB DAC 上测试（参见 docs/DEVICES.md）；欢迎提交测试报告。载波测试使用 FFmpeg 的 S/PDIF 读取器。macOS 不支持 TrueHD 和 DTS-HD MA 直通。",
           "“为空间音频导出”可导出供耳机使用的双耳立体声，或供 Apple 设备使用的多声道 ALAC，并附带标签和封面。"
         ],
         "alt": "Elton John 的《Goodbye Yellow Brick Road》（24 位 / 88.2 kHz 5.1 专辑）正在 AirPods Max 上以头部追踪的空间音频播放，并显示信号路径和各声道电平表。",
@@ -282,6 +282,18 @@
         ],
         "alt": "“类型”页面：每个类型一个磁贴，上面拼贴着该类型的专辑封面。"
       },
+      "stage": {
+        "jack": "黑胶与 3D",
+        "kicker": "唱机与 3D 专辑",
+        "title": "一份值得细看的收藏。",
+        "lede": "黑胶可视化是一张照片般逼真的唱片和唱臂：歌曲开始时唱针落下，歌曲结束时走到尾槽。",
+        "body": [
+          "可选五款唱机和四个镜头视角，封面立在唱机旁。任何专辑页面都可以把网格换成封面轮播、CD 盒、带封套的唱片、一排书脊式的架子，或一个可以翻找的唱片箱。同步歌词跟随歌曲滚动，可在独立窗口中显示，也可作为一种可视化样式。这些都是可选的。"
+        ],
+        "alt": "专辑页面显示为一排带封套的唱片。",
+        "floatAlt": "黑胶可视化：一台黑色录音室唱机正在播放 Daft Punk 的《Touch》，旁边的支架上立着《Random Access Memories》的封面。",
+        "floatCaption": "黑胶可视化"
+      },
       "languages": {
         "jack": "语言",
         "kicker": "{languages} 种语言",
@@ -331,7 +343,7 @@
         },
         {
           "name": "Dolby Digital (Plus)",
-          "text": "由 macOS 解码。向功放输出比特流为实验性功能，尚未在真实功放和多声道 USB DAC 上测试（已测试过一台通过 HDMI 连接的 Sony 电视：见 docs/DEVICES.md）；征集测试报告。"
+          "text": "由 macOS 解码。环绕声输出和比特流已在一台 AV 功放（通过 HDMI 连接的 Onkyo TX-NR717）和一台 Sony 电视上测试过，尚未在多声道 USB DAC 上测试（参见 docs/DEVICES.md）；征集测试报告。"
         },
         {
           "name": "DTS CD 与 DTS-WAV",
@@ -492,7 +504,7 @@
       ],
       "notes": [
         "¹ 根据 <a href=\"https://www.audiosciencereview.com/forum/index.php?threads/music-app-on-macos-27-and-ios-27-finally-plays-bit-perfect.73373/\">ASR 上发布的第三方回环测试</a>，macOS 27 上的 Apple Music 在 100% 音量下以 16/24 位播放时逐位一致。这并非 Vespertine 的测量结果；本次更新未能独立复核原始报告。Mac 上的 Apple Music 仍然没有自动采样率切换和独占（hog）模式，也不支持 FLAC 或 DSD。",
-        "² 多声道 DAC 输出和向功放输出比特流为实验性功能，尚未在真实功放和多声道 USB DAC 上测试（已测试过一台通过 HDMI 连接的 Sony 电视：见 docs/DEVICES.md）；征集测试报告。",
+        "² 环绕声输出和比特流已在一台 AV 功放（通过 HDMI 连接的 Onkyo TX-NR717）和一台 Sony 电视上测试过，尚未在多声道 USB DAC 上测试（参见 docs/DEVICES.md）；征集测试报告。",
         "³ Apple 文档中说明的是 Apple Music 曲库中 Dolby Atmos 曲目的空间音频及头部追踪，而不是对你自己的多声道文件进行空间渲染。",
         "⁴ 在 foobar2000 2.26（macOS 27.0.1）上、未安装任何组件时测试：DSF、DFF 和 SACD ISO 文件均无法播放，提示“Unsupported file format”。另行安装 FFmpeg 并将这些格式添加到其 FFmpeg Decoder Wrapper 后，DSF 和 DFF 只能以 352.8 kHz PCM 播放；SACD ISO 仍然无法播放。"
       ],
@@ -542,7 +554,7 @@
         },
         {
           "q": "支持 Dolby Atmos 吗？",
-          "a": "含 Atmos 的 Dolby Digital Plus 通过 macOS 的对象渲染器播放，在 AirPods 上呈现为空间音频（macOS 支持时带头部追踪）。TrueHD Atmos 和 DTS:X 播放其无损声道床，不渲染其中的对象。向 AV 功放输出比特流为实验性功能，尚未在真实功放上测试；征集测试报告。"
+          "a": "含 Atmos 的 Dolby Digital Plus 通过 macOS 的对象渲染器播放，在 AirPods 上呈现为空间音频（macOS 支持时带头部追踪）。TrueHD Atmos 和 DTS:X 播放其无损声道床，不渲染其中的对象。发送到 AV 功放的比特流已在一台功放（通过 HDMI 连接的 Onkyo TX-NR717）上测试过。"
         },
         {
           "q": "会改动我的文件吗？",
@@ -550,7 +562,7 @@
         },
         {
           "q": "在哪些硬件上测试过？",
-          "a": "PCM 播放已在 Fosi Audio ZD3 上测试至最高 768 kHz 及 DSD256，并在 FiiO K11 上测试至最高 384 kHz 及 DSD128（开发者报告；见 docs/DEVICES.md），整数模式也在 FiiO K11 上测试过。此外还在以下设备上测试过：通过 USB-C 和蓝牙连接的 AirPods Max、MacBook Pro 扬声器，以及通过 HDMI 以 5.1 播放的 Sony 电视。Intel 硬件尚未测试。向功放输出比特流和多声道 DAC 输出为实验性功能，尚未在真实功放和多声道 USB DAC 上测试（已测试过一台通过 HDMI 连接的 Sony 电视：见 docs/DEVICES.md）；<a href=\"{href.dacReport}\">征集测试报告</a>。"
+          "a": "PCM 播放已在 Fosi Audio ZD3 上测试至最高 768 kHz 及 DSD256，并在 FiiO K11 上测试至最高 384 kHz 及 DSD128（开发者报告；见 docs/DEVICES.md），整数模式也在 FiiO K11 上测试过。此外还在以下设备上测试过：通过 USB-C 和蓝牙连接的 AirPods Max、MacBook Pro 扬声器，以及通过 HDMI 以 5.1 播放的 Sony 电视。Intel 硬件尚未测试。环绕声输出和比特流已在一台 AV 功放（通过 HDMI 连接的 Onkyo TX-NR717）和一台 Sony 电视上测试过，尚未在多声道 USB DAC 上测试（参见 docs/DEVICES.md）；<a href=\"{href.dacReport}\">征集测试报告</a>。"
         },
         {
           "q": "支持我的语言吗？",
@@ -603,7 +615,7 @@
     "eyebrow": "媒体资料包",
     "heading": "撰写 {name} 相关报道所需的一切。",
     "lede": "Vespertine 是一款免费开源的 Mac 播放器，专为环绕声与高解析度音乐收藏打造。SACD 和 DVD-Video 光盘映像、提取出的 SACD 5.1 音轨、DTS CD，以及 DTS-HD MA、TrueHD 和 Atmos 文件，都汇集在同一个资料库中，并可在 AirPods 上以空间音频播放（macOS 支持时带头部追踪）。信号路径会显示从文件到输出的每一步，相关条件和测试都写在任何人都能审查的 GPL 源代码中。",
-    "fine": "逐声道输出和向功放输出比特流均为实验性功能，尚未在真实功放和多声道 USB DAC 上测试（已测试过一台通过 HDMI 连接的 Sony 电视：见 docs/DEVICES.md）；欢迎反馈测试结果。Dolby Digital Plus Atmos 的对象由 macOS 渲染；TrueHD Atmos 和 DTS:X 播放其声道床。",
+    "fine": "环绕声输出和比特流已在一台 AV 功放（通过 HDMI 连接的 Onkyo TX-NR717）和一台 Sony 电视上测试过，尚未在多声道 USB DAC 上测试（参见 docs/DEVICES.md）；欢迎反馈测试结果。Dolby Digital Plus Atmos 的对象由 macOS 渲染；TrueHD Atmos 和 DTS:X 播放其声道床。",
     "facts": {
       "eyebrow": "资料表",
       "title": "基本信息。",
@@ -625,7 +637,7 @@
       "install": "安装",
       "installValue": "<a href=\"{href.dmg}\">下载 DMG</a> 或 {brew}",
       "tested": "测试设备",
-      "testedValue": "Fosi Audio ZD3（PCM 最高 768 kHz、通过 DoP 传输 DSD256）、FiiO K11（PCM 最高 384 kHz、通过 DoP 传输 DSD128、整数模式）、FiiO KA15（通过 DoP 传输 DSD256）、通过 USB-C 和蓝牙连接的 AirPods Max、MacBook Pro 扬声器",
+      "testedValue": "Fosi Audio ZD3（PCM 最高 768 kHz、通过 DoP 传输 DSD256）、FiiO K11（PCM 最高 384 kHz、通过 DoP 传输 DSD128、整数模式）、FiiO KA15（通过 DoP 传输 DSD256）、通过 USB-C 和蓝牙连接的 AirPods Max、MacBook Pro 扬声器、Onkyo TX-NR717 (HDMI)",
       "links": "链接",
       "website": "网站",
       "source": "源代码",

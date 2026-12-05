@@ -15,7 +15,7 @@
     "copyFailed": "직접 선택하십시오",
     "trademarks": "Dolby, Dolby Atmos, Dolby Digital, Dolby Digital Plus 및 Dolby TrueHD는 Dolby Laboratories의 상표입니다. DTS, DTS-HD Master Audio 및 DTS:X는 DTS, Inc.의 상표입니다. Apple, AirPods, AirPods Max, Mac, macOS 및 공간 음향은 Apple Inc.의 상표입니다. Vespertine은 무엇을 어디에서 재생하는지 설명하기 위해서만 이 이름들을 사용하며, Dolby, DTS 또는 Apple의 인증, 라이선스 또는 보증을 받지 않았습니다.",
     "trailerLabel": "Vespertine 트레일러, 55초",
-    "untested": "개별 채널 출력과 리시버 비트스트림은 실험적 기능으로, 실제 리시버와 멀티채널 USB DAC에서는 테스트되지 않았습니다(HDMI로 연결한 Sony TV 한 대에서 테스트됨: docs/DEVICES.md 참조). 보고를 기다립니다."
+    "untested": "서라운드 출력과 비트스트림은 AV 리시버 1대(HDMI로 연결한 Onkyo TX-NR717)와 Sony TV 1대에서 테스트했으며, 멀티채널 USB DAC에서는 아직 테스트하지 않았습니다(docs/DEVICES.md 참고). 보고를 기다립니다."
   },
   "nav": {
     "label": "주 메뉴",
@@ -198,11 +198,11 @@
         "title": "5.1 디스크도 같은 보관함에.",
         "lede": "멀티채널 음악은 AirPods에서 Apple의 공간 음향 렌더러를 통해 재생되며(macOS가 지원하는 경우 머리 추적 적용), 스테레오 DAC에서는 채널 레이아웃에 맞춰 다운믹스됩니다.",
         "body": [
-          "DTS CD는 5.1로 디코딩됩니다. SACD 이미지, 추출한 SACD 트랙, 멀티채널 FLAC, TrueHD, DTS-HD MA는 AirPods에서 Apple의 공간 음향 렌더러를 통해 렌더링되거나(macOS가 지원하는 경우 머리 추적 적용) 스테레오 DAC에서 다운믹스됩니다. Atmos가 포함된 Dolby Digital Plus는 macOS의 오브젝트 렌더러를 사용하며, TrueHD Atmos와 DTS:X는 채널 베드를 재생합니다. 개별 채널 출력은 실험적 기능으로, 실제 리시버와 멀티채널 USB DAC에서는 테스트되지 않았습니다(HDMI로 연결한 Sony TV 한 대에서 테스트됨: docs/DEVICES.md 참조). 보고를 기다립니다."
+          "DTS CD는 5.1로 디코딩됩니다. SACD 이미지, 추출한 SACD 트랙, 멀티채널 FLAC, TrueHD, DTS-HD MA는 AirPods에서 Apple의 공간 음향 렌더러를 통해 렌더링되거나(macOS가 지원하는 경우 머리 추적 적용) 스테레오 DAC에서 다운믹스됩니다. Atmos가 포함된 Dolby Digital Plus는 macOS의 오브젝트 렌더러를 사용하며, TrueHD Atmos와 DTS:X는 채널 베드를 재생합니다. 서라운드 출력과 비트스트림은 AV 리시버 1대(HDMI로 연결한 Onkyo TX-NR717)와 Sony TV 1대에서 테스트했으며, 멀티채널 USB DAC에서는 아직 테스트하지 않았습니다(docs/DEVICES.md 참고). 보고를 기다립니다."
         ],
         "list": [
           "앨범의 스테레오 및 서라운드 버전은 한 번만 표시되며, Vespertine이 출력에 맞는 버전이나 사용자가 고정한 버전을 재생합니다.",
-          "Dolby Digital, DD+, DTS-CD 리시버 비트스트림은 실험적 기능으로, 실제 리시버와 멀티채널 USB DAC에서는 테스트되지 않았습니다(HDMI로 연결한 Sony TV 한 대에서 테스트됨: docs/DEVICES.md 참조). 보고를 기다립니다. 캐리어 테스트에는 FFmpeg의 S/PDIF 리더를 사용합니다. TrueHD 및 DTS-HD MA 패스스루는 macOS에서 지원되지 않습니다.",
+          "서라운드 출력과 비트스트림은 AV 리시버 1대(HDMI로 연결한 Onkyo TX-NR717)와 Sony TV 1대에서 테스트했으며, 멀티채널 USB DAC에서는 아직 테스트하지 않았습니다(docs/DEVICES.md 참고). 보고를 기다립니다. 캐리어 테스트에는 FFmpeg의 S/PDIF 리더를 사용합니다. TrueHD 및 DTS-HD MA 패스스루는 macOS에서 지원되지 않습니다.",
           "공간 음향용으로 내보내기: 헤드폰용 바이노럴 스테레오 또는 Apple 기기용 멀티채널 ALAC으로, 태그와 아트워크를 포함해 내보냅니다."
         ],
         "alt": "Elton John의 Goodbye Yellow Brick Road(24비트 / 88.2 kHz 5.1 앨범)가 AirPods Max에서 머리 추적 공간 음향으로 재생되는 모습. 신호 경로와 채널별 미터가 표시되어 있습니다.",
@@ -282,6 +282,18 @@
         ],
         "alt": "장르 페이지: 장르마다 커버 모자이크로 된 타일이 하나씩 있습니다."
       },
+      "stage": {
+        "jack": "바이닐 & 3D",
+        "kicker": "턴테이블 & 3D 앨범",
+        "title": "바라볼 만한 컬렉션.",
+        "lede": "바이닐 비주얼라이저는 사진처럼 사실적인 레코드와 톤암입니다. 곡이 시작되면 바늘이 내려오고, 곡이 끝날 때 마지막 홈에 닿습니다.",
+        "body": [
+          "다섯 가지 턴테이블과 네 가지 카메라 시점 중에서 고를 수 있으며, 커버는 턴테이블 옆에 세워집니다. 모든 앨범 페이지는 격자 대신 커버 캐러셀, CD 케이스, 슬리브에 든 레코드, 책등이 늘어선 선반, 넘겨 보는 레코드 상자로 바꿀 수 있습니다. 싱크 가사는 전용 윈도우에서 또는 비주얼라이저 스타일로 곡을 따라갑니다. 모두 선택 사항입니다."
+        ],
+        "alt": "슬리브에 든 레코드가 한 줄로 늘어선 앨범 페이지.",
+        "floatAlt": "바이닐 비주얼라이저: 검은색 스튜디오 턴테이블이 Daft Punk의 Touch를 재생하고 있고, 옆 스탠드에 Random Access Memories 커버가 세워져 있습니다.",
+        "floatCaption": "바이닐 비주얼라이저"
+      },
       "languages": {
         "jack": "언어",
         "kicker": "{languages}개 언어",
@@ -331,7 +343,7 @@
         },
         {
           "name": "Dolby Digital (Plus)",
-          "text": "macOS가 디코딩합니다. 리시버 비트스트림 출력은 실험적 기능으로, 실제 리시버와 멀티채널 USB DAC에서는 테스트되지 않았습니다(HDMI로 연결한 Sony TV 한 대에서 테스트됨: docs/DEVICES.md 참조). 사용 보고를 기다립니다."
+          "text": "macOS가 디코딩합니다. 서라운드 출력과 비트스트림은 AV 리시버 1대(HDMI로 연결한 Onkyo TX-NR717)와 Sony TV 1대에서 테스트했으며, 멀티채널 USB DAC에서는 아직 테스트하지 않았습니다(docs/DEVICES.md 참고). 사용 보고를 기다립니다."
         },
         {
           "name": "DTS CD와 DTS-WAV",
@@ -492,7 +504,7 @@
       ],
       "notes": [
         "¹ macOS 27의 Apple Music은 <a href=\"https://www.audiosciencereview.com/forum/index.php?threads/music-app-on-macos-27-and-ios-27-finally-plays-bit-perfect.73373/\">ASR에 보고된 제3자 루프백 테스트</a>에서 음량 100%일 때 16/24비트에서 비트 일치를 보였습니다. 이는 Vespertine의 측정 결과가 아니며, 이번 업데이트를 위해 원래 보고를 독립적으로 재확인하지는 못했습니다. Mac에서는 여전히 자동 샘플 레이트 전환, 호그 모드, FLAC, DSD를 지원하지 않습니다.",
-        "² 멀티채널 DAC 출력과 리시버 비트스트림 출력은 실험적 기능으로, 실제 리시버와 멀티채널 USB DAC에서는 테스트되지 않았습니다(HDMI로 연결한 Sony TV 한 대에서 테스트됨: docs/DEVICES.md 참조). 사용 보고를 기다립니다.",
+        "² 서라운드 출력과 비트스트림은 AV 리시버 1대(HDMI로 연결한 Onkyo TX-NR717)와 Sony TV 1대에서 테스트했으며, 멀티채널 USB DAC에서는 아직 테스트하지 않았습니다(docs/DEVICES.md 참고). 사용 보고를 기다립니다.",
         "³ Apple이 문서화한 것은 Apple Music 카탈로그의 Dolby Atmos 트랙에 대한 머리 추적 공간 음향이며, 사용자가 가진 멀티채널 파일의 공간 렌더링은 아닙니다.",
         "⁴ 컴포넌트를 설치하지 않은 foobar2000 2.26(macOS 27.0.1)에서 테스트한 결과, DSF, DFF, SACD ISO 파일은 “Unsupported file format” 오류와 함께 실패합니다. FFmpeg를 별도로 설치하고 FFmpeg Decoder Wrapper에 추가하면 DSF와 DFF는 352.8 kHz PCM으로만 재생되며, SACD ISO는 여전히 실패합니다."
       ],
@@ -542,7 +554,7 @@
         },
         {
           "q": "Dolby Atmos를 재생할 수 있나요?",
-          "a": "Atmos가 포함된 Dolby Digital Plus는 macOS의 오브젝트 렌더러를 통해 재생되며, AirPods에서는 공간 음향으로 들리며, macOS가 지원하는 경우 머리 추적이 적용됩니다. TrueHD Atmos와 DTS:X는 무손실 채널 베드를 재생하며, 오브젝트는 렌더링되지 않습니다. AV 리시버로의 비트스트림 출력은 실험적 기능으로, 실제 리시버에서는 테스트되지 않았습니다. 사용 보고를 기다립니다."
+          "a": "Atmos가 포함된 Dolby Digital Plus는 macOS의 오브젝트 렌더러를 통해 재생되며, AirPods에서는 공간 음향으로 들리며, macOS가 지원하는 경우 머리 추적이 적용됩니다. TrueHD Atmos와 DTS:X는 무손실 채널 베드를 재생하며, 오브젝트는 렌더링되지 않습니다. AV 리시버로 보내는 비트스트림은 리시버 1대(HDMI로 연결한 Onkyo TX-NR717)에서 테스트했습니다."
         },
         {
           "q": "제 파일을 변경하나요?",
@@ -550,7 +562,7 @@
         },
         {
           "q": "어떤 하드웨어에서 테스트되었나요?",
-          "a": "PCM 재생은 Fosi Audio ZD3에서 최대 768 kHz와 DSD256까지, FiiO K11에서 최대 384 kHz와 DSD128까지 테스트되었으며(개발자 보고 기준, docs/DEVICES.md 참조), FiiO K11에서는 정수 모드도 테스트되었습니다. 또한 USB-C와 Bluetooth로 연결한 AirPods Max, MacBook Pro 스피커, 그리고 HDMI로 연결한 Sony TV에서 5.1로도 테스트되었습니다. Intel 하드웨어는 테스트되지 않았습니다. 리시버 비트스트림 출력과 멀티채널 DAC 출력은 실험적 기능으로, 실제 리시버와 멀티채널 USB DAC에서는 테스트되지 않았습니다(HDMI로 연결한 Sony TV 한 대에서 테스트됨: docs/DEVICES.md 참조). <a href=\"{href.dacReport}\">사용 보고를 기다립니다</a>."
+          "a": "PCM 재생은 Fosi Audio ZD3에서 최대 768 kHz와 DSD256까지, FiiO K11에서 최대 384 kHz와 DSD128까지 테스트되었으며(개발자 보고 기준, docs/DEVICES.md 참조), FiiO K11에서는 정수 모드도 테스트되었습니다. 또한 USB-C와 Bluetooth로 연결한 AirPods Max, MacBook Pro 스피커, 그리고 HDMI로 연결한 Sony TV에서 5.1로도 테스트되었습니다. Intel 하드웨어는 테스트되지 않았습니다. 서라운드 출력과 비트스트림은 AV 리시버 1대(HDMI로 연결한 Onkyo TX-NR717)와 Sony TV 1대에서 테스트했으며, 멀티채널 USB DAC에서는 아직 테스트하지 않았습니다(docs/DEVICES.md 참고). <a href=\"{href.dacReport}\">사용 보고를 기다립니다</a>."
         },
         {
           "q": "제 언어로도 쓸 수 있나요?",
@@ -603,7 +615,7 @@
     "eyebrow": "프레스 키트",
     "heading": "{name}에 관한 기사에 필요한 모든 것.",
     "lede": "Vespertine은 서라운드와 하이레즈 음악 컬렉션을 위한 무료 오픈 소스 Mac 플레이어입니다. SACD 및 DVD-Video 디스크 이미지, 추출한 SACD 5.1 트랙, DTS CD, DTS-HD MA, TrueHD, Atmos 파일을 하나의 보관함에서 함께 관리하며, AirPods에서는 공간 음향으로 들을 수 있으며, macOS가 지원하는 경우 머리 추적이 적용됩니다. 신호 경로에는 파일에서 출력까지의 각 단계가 표시되며, 관련 조건과 테스트는 누구나 검토할 수 있는 GPL 소스 코드에 공개되어 있습니다.",
-    "fine": "개별 채널 출력과 리시버 비트스트림 출력은 실험적 기능이며, 실제 리시버와 멀티채널 USB DAC에서는 테스트되지 않았습니다(HDMI로 연결한 Sony TV 한 대에서는 테스트함: docs/DEVICES.md 참조). 사용 보고를 기다립니다. Dolby Digital Plus Atmos 오브젝트는 macOS가 렌더링하며, TrueHD Atmos와 DTS:X는 채널 베드를 재생합니다.",
+    "fine": "서라운드 출력과 비트스트림은 AV 리시버 1대(HDMI로 연결한 Onkyo TX-NR717)와 Sony TV 1대에서 테스트했으며, 멀티채널 USB DAC에서는 아직 테스트하지 않았습니다(docs/DEVICES.md 참고). 사용 보고를 기다립니다. Dolby Digital Plus Atmos 오브젝트는 macOS가 렌더링하며, TrueHD Atmos와 DTS:X는 채널 베드를 재생합니다.",
     "facts": {
       "eyebrow": "팩트 시트",
       "title": "핵심 정보.",
@@ -625,7 +637,7 @@
       "install": "설치",
       "installValue": "<a href=\"{href.dmg}\">DMG 다운로드</a> 또는 {brew}",
       "tested": "테스트 환경",
-      "testedValue": "Fosi Audio ZD3(PCM 768 kHz까지, DoP로 DSD256), FiiO K11(PCM 384 kHz까지, DoP로 DSD128, 정수 모드), FiiO KA15(DoP로 DSD256), USB-C 및 Bluetooth로 연결한 AirPods Max, MacBook Pro 스피커",
+      "testedValue": "Fosi Audio ZD3(PCM 768 kHz까지, DoP로 DSD256), FiiO K11(PCM 384 kHz까지, DoP로 DSD128, 정수 모드), FiiO KA15(DoP로 DSD256), USB-C 및 Bluetooth로 연결한 AirPods Max, MacBook Pro 스피커, Onkyo TX-NR717 (HDMI)",
       "links": "링크",
       "website": "웹사이트",
       "source": "소스 코드",

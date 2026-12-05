@@ -15,7 +15,7 @@
     "copyFailed": "ይምረጡት",
     "trademarks": "Dolby፣ Dolby Atmos፣ Dolby Digital፣ Dolby Digital Plus እና Dolby TrueHD የDolby Laboratories የንግድ ምልክቶች ናቸው። DTS፣ DTS-HD Master Audio እና DTS:X የDTS, Inc. የንግድ ምልክቶች ናቸው። Apple፣ AirPods፣ AirPods Max፣ Mac፣ macOS እና Spatial Audio የApple Inc. የንግድ ምልክቶች ናቸው። Vespertine እነዚህን ስሞች የሚጠቅሰው ምን እንደሚያጫውትና የት እንደሚያጫውት ለመግለጽ ብቻ ነው፤ በDolby፣ በDTS ወይም በApple የተረጋገጠ፣ ፈቃድ የተሰጠው ወይም የተደገፈ አይደለም።",
     "trailerLabel": "የVespertine ማስተዋወቂያ ቪዲዮ፣ 55 ሰከንድ",
-    "untested": "ቻናል-በቻናል ውፅዓት እና ወደ ተቀባይ የሚላክ bitstream በሙከራ ደረጃ ላይ ያሉ ናቸው፤ በእውነተኛ ተቀባዮችና በባለብዙ ቻናል USB DACዎች ላይ አልተፈተኑም (በHDMI የተገናኘ አንድ Sony ቲቪ ተፈትኗል፦ docs/DEVICES.md ይመልከቱ)፤ ሪፖርቶች ይፈለጋሉ።"
+    "untested": "የሰራውንድ ውጤትና bitstream በአንድ AV ሪሲቨር ላይ፣ በHDMI በተገናኘ Onkyo TX-NR717፣ እና በአንድ Sony ቲቪ ላይ ተፈትነዋል፤ በባለብዙ ቻናል USB DACዎች ላይ ግን ገና አልተፈተኑም (docs/DEVICES.md ይመልከቱ)፤ ሪፖርቶች ይፈለጋሉ።"
   },
   "nav": {
     "label": "ዋና",
@@ -198,11 +198,11 @@
         "title": "የ5.1 ዲስኮችዎ፣ በዚያው ቤተ-መጻሕፍት ውስጥ።",
         "lede": "ባለብዙ ቻናል ሙዚቃ በAirPods ላይ በApple Spatial Audio ሬንደረር በኩል ይጫወታል (macOS በሚሰጥበት ጊዜ የራስ እንቅስቃሴ ክትትል ያለው)፤ በስቴሪዮ DAC ላይ ደግሞ በቻናል አቀማመጡ መሠረት ተቀላቅሎ ወደ ስቴሪዮ ይቀነሳል።",
         "body": [
-          "DTS ሲዲዎች ወደ 5.1 ዲኮድ ይደረጋሉ። የSACD ኢሜጆች፣ ከSACD የወጡ ትራኮች፣ ባለብዙ ቻናል FLAC፣ TrueHD እና DTS-HD MA በAirPods ላይ በApple Spatial Audio ሬንደረር በኩል ይቀርባሉ (macOS በሚሰጥበት ጊዜ የራስ እንቅስቃሴ ክትትል ያለው)፣ ወይም በስቴሪዮ DAC ላይ ወደ ስቴሪዮ ይቀነሳሉ። Atmos ያለው Dolby Digital Plus የmacOSን የኦብጀክት ሬንደረር ይጠቀማል፤ TrueHD Atmos እና DTS:X በቻናል ላይ የተመሠረተ መሠረታዊ ቅልቅላቸውን ያጫውታሉ። ቻናል-በቻናል ውፅዓት በሙከራ ደረጃ ላይ ያለ ነው፤ በእውነተኛ ተቀባዮችና በባለብዙ ቻናል USB DACዎች ላይ አልተፈተነም (በHDMI የተገናኘ አንድ Sony ቲቪ ተፈትኗል፦ docs/DEVICES.md ይመልከቱ)፤ ሪፖርቶች ይፈለጋሉ።"
+          "DTS ሲዲዎች ወደ 5.1 ዲኮድ ይደረጋሉ። የSACD ኢሜጆች፣ ከSACD የወጡ ትራኮች፣ ባለብዙ ቻናል FLAC፣ TrueHD እና DTS-HD MA በAirPods ላይ በApple Spatial Audio ሬንደረር በኩል ይቀርባሉ (macOS በሚሰጥበት ጊዜ የራስ እንቅስቃሴ ክትትል ያለው)፣ ወይም በስቴሪዮ DAC ላይ ወደ ስቴሪዮ ይቀነሳሉ። Atmos ያለው Dolby Digital Plus የmacOSን የኦብጀክት ሬንደረር ይጠቀማል፤ TrueHD Atmos እና DTS:X በቻናል ላይ የተመሠረተ መሠረታዊ ቅልቅላቸውን ያጫውታሉ። የሰራውንድ ውጤትና bitstream በአንድ AV ሪሲቨር ላይ፣ በHDMI በተገናኘ Onkyo TX-NR717፣ እና በአንድ Sony ቲቪ ላይ ተፈትነዋል፤ በባለብዙ ቻናል USB DACዎች ላይ ግን ገና አልተፈተኑም (docs/DEVICES.md ይመልከቱ)፤ ሪፖርቶች ይፈለጋሉ።"
         ],
         "list": [
           "የአንድ አልበም የስቴሪዮና የሰራውንድ ስሪቶች አንድ ጊዜ ይዘረዘራሉ፤ Vespertine ለውፅዓቱ የሚስማማውን ወይም እርስዎ ቋሚ ያደረጉትን ያጫውታል።",
-          "ወደ ተቀባይ የሚላክ የDolby Digital፣ DD+ እና DTS-CD bitstream በሙከራ ደረጃ ላይ ያለ ነው፤ በእውነተኛ ተቀባዮችና በባለብዙ ቻናል USB DACዎች ላይ አልተፈተነም (በHDMI የተገናኘ አንድ Sony ቲቪ ተፈትኗል፦ docs/DEVICES.md ይመልከቱ)፤ ሪፖርቶች ይፈለጋሉ። የተሸካሚ ሲግናሉ ሙከራዎች የFFmpegን S/PDIF አንባቢ ይጠቀማሉ። የTrueHD እና የDTS-HD MA passthrough በmacOS ላይ አይደገፍም።",
+          "የሰራውንድ ውጤትና bitstream በአንድ AV ሪሲቨር ላይ፣ በHDMI በተገናኘ Onkyo TX-NR717፣ እና በአንድ Sony ቲቪ ላይ ተፈትነዋል፤ በባለብዙ ቻናል USB DACዎች ላይ ግን ገና አልተፈተኑም (docs/DEVICES.md ይመልከቱ)፤ ሪፖርቶች ይፈለጋሉ። የተሸካሚ ሲግናሉ ሙከራዎች የFFmpegን S/PDIF አንባቢ ይጠቀማሉ። የTrueHD እና የDTS-HD MA passthrough በmacOS ላይ አይደገፍም።",
           "«ለSpatial Audio ላክ»ን በመጠቀም ለጆሮ ማዳመጫዎች ባይኖራል ስቴሪዮ ወይም ለApple መሣሪያዎች ባለብዙ ቻናል ALAC አድርገው ይላኩ፣ ከመለያዎችና ከሽፋን ሥዕሎች ጋር።"
         ],
         "alt": "የElton John Goodbye Yellow Brick Road፣ 24-bit / 88.2 kHz 5.1 አልበም፣ በAirPods Max ላይ የራስ እንቅስቃሴ ክትትል ባለው Spatial Audio ሲጫወት፣ ከሲግናል መንገዱ እና ለእያንዳንዱ ቻናል ከሚታይ መለኪያ ጋር።",
@@ -282,6 +282,18 @@
         ],
         "alt": "የዘውጎች ገጽ፦ ለእያንዳንዱ ዘውግ የሽፋኖቹ ሞዛይክ ያለው ሰሌዳ።"
       },
+      "stage": {
+        "jack": "ቪኒል እና 3D",
+        "kicker": "የሸክላ ማጫወቻ እና 3D አልበሞች",
+        "title": "ሊመለከቱት የሚገባ ስብስብ።",
+        "lede": "የቪኒል ቪዥዋላይዘር እንደ ፎቶ እውነተኛ የሚመስል ሸክላ እና የመርፌ ክንድ ነው፦ ዘፈኑ ሲጀምር መርፌው ይወርዳል፣ ዘፈኑ ሲያልቅ የመጨረሻው መስመር ላይ ይደርሳል።",
+        "body": [
+          "ከአምስት የሸክላ ማጫወቻዎች እና ከአራት የካሜራ እይታዎች ይምረጡ፤ ሽፋኑ ከማጫወቻው አጠገብ ይቆማል። ማንኛውም የአልበሞች ገጽ ፍርግርጉን በሽፋኖች ካሩሰል፣ በCD ማስቀመጫዎች፣ በሽፋናቸው ውስጥ ባሉ ሸክላዎች፣ በጀርባዎች መደርደሪያ ወይም በሚገለበጥ ሳጥን መተካት ይችላል። የተመሳሰሉ ግጥሞች ዘፈኑን ይከተላሉ፣ በራሳቸው መስኮት ወይም እንደ ቪዥዋላይዘር ስታይል። ይህ ሁሉ አማራጭ ነው።"
+        ],
+        "alt": "የአልበሞች ገጽ በሽፋናቸው ውስጥ ያሉ ሸክላዎች ረድፍ ሆኖ።",
+        "floatAlt": "የቪኒል ቪዥዋላይዘር፦ ጥቁር የስቱዲዮ ሸክላ ማጫወቻ የDaft Punkን Touch እያጫወተ ነው፤ የRandom Access Memories ሽፋን አጠገቡ ባለ መቆሚያ ላይ ነው።",
+        "floatCaption": "የቪኒል ቪዥዋላይዘር"
+      },
       "languages": {
         "jack": "ቋንቋዎች",
         "kicker": "{languages} ቋንቋዎች",
@@ -331,7 +343,7 @@
         },
         {
           "name": "Dolby Digital (Plus)",
-          "text": "በmacOS ዲኮድ ይደረጋል። ወደ ሪሲቨር የሚላክ bitstream የሙከራ ደረጃ ላይ ነው፣ በእውነተኛ ሪሲቨሮችና ባለብዙ ቻናል USB DACዎች ላይ አልተፈተነም (አንድ Sony ቲቪ በHDMI ተፈትኗል፦ docs/DEVICES.md ይመልከቱ)፤ ሪፖርቶች ይፈለጋሉ።"
+          "text": "በmacOS ዲኮድ ይደረጋል። የሰራውንድ ውጤትና bitstream በአንድ AV ሪሲቨር ላይ፣ በHDMI በተገናኘ Onkyo TX-NR717፣ እና በአንድ Sony ቲቪ ላይ ተፈትነዋል፤ በባለብዙ ቻናል USB DACዎች ላይ ግን ገና አልተፈተኑም (docs/DEVICES.md ይመልከቱ)፤ ሪፖርቶች ይፈለጋሉ።"
         },
         {
           "name": "DTS ሲዲዎች እና DTS-WAV",
@@ -492,7 +504,7 @@
       ],
       "notes": [
         "¹ Apple Music በmacOS 27 ላይ በ16/24-bit ቢት በቢት ትክክል ነበር፤ ይህም <a href=\"https://www.audiosciencereview.com/forum/index.php?threads/music-app-on-macos-27-and-ios-27-finally-plays-bit-perfect.73373/\">በASR ላይ በተዘገቡ የሶስተኛ ወገን የloopback ሙከራዎች</a> ውስጥ፣ በ100% የድምፅ መጠን ነው። ይህ የVespertine ልኬት አይደለም፤ የመጀመሪያው ሪፖርት ለዚህ ዝማኔ በገለልተኛ መንገድ እንደገና ሊረጋገጥ አልቻለም። አሁንም በMac ላይ ራስ-ሰር የናሙና ፍጥነት መቀያየር፣ hog ሁነታ፣ FLAC ወይም DSD የሉም።",
-        "² ባለብዙ ቻናል የDAC ውፅዓት እና ወደ ሪሲቨር የሚላክ bitstream የሙከራ ደረጃ ላይ ናቸው፣ በእውነተኛ ሪሲቨሮችና ባለብዙ ቻናል USB DACዎች ላይ አልተፈተኑም (አንድ Sony ቲቪ በHDMI ተፈትኗል፦ docs/DEVICES.md ይመልከቱ)፤ ሪፖርቶች ይፈለጋሉ።",
+        "² የሰራውንድ ውጤትና bitstream በአንድ AV ሪሲቨር ላይ፣ በHDMI በተገናኘ Onkyo TX-NR717፣ እና በአንድ Sony ቲቪ ላይ ተፈትነዋል፤ በባለብዙ ቻናል USB DACዎች ላይ ግን ገና አልተፈተኑም (docs/DEVICES.md ይመልከቱ)፤ ሪፖርቶች ይፈለጋሉ።",
         "³ Apple በሰነድ የሚገልጸው በApple Music ካታሎግ ውስጥ ላሉ የDolby Atmos ትራኮች የራስ እንቅስቃሴ ክትትል ያለው Spatial Audioን ነው፤ የራስዎን ባለብዙ ቻናል ፋይሎች spatial ሬንደር ማድረግን አይደለም።",
         "⁴ በfoobar2000 2.26 (macOS 27.0.1) ላይ ያለ ምንም component ተፈትኗል፦ DSF፣ DFF እና SACD ISO ፋይሎች በ«Unsupported file format» ይከሽፋሉ። FFmpegን ለብቻው ከጫኑና ወደ FFmpeg Decoder Wrapper ካከሏቸው በኋላ DSF እና DFF የሚጫወቱት እንደ 352.8 kHz PCM ብቻ ነው፤ SACD ISO አሁንም ይከሽፋል።"
       ],
@@ -542,7 +554,7 @@
         },
         {
           "q": "Dolby Atmos ያጫውታል?",
-          "a": "Atmos ያለው Dolby Digital Plus በmacOS የኦብጀክት ሬንደረር በኩል ይጫወታል፤ በAirPods ላይም Spatial Audio ሆኖ ይቀርባል (macOS በሚሰጥበት ጊዜ የራስ እንቅስቃሴ ክትትል ያለው)። TrueHD Atmos እና DTS:X ኪሳራ አልባውን፣ በቻናል ላይ የተመሠረተ መሠረታዊ ቅልቅላቸውን ያጫውታሉ፤ ኦብጀክቶቻቸው ሬንደር አይደረጉም። ወደ AV ሪሲቨር የሚላክ bitstream የሙከራ ደረጃ ላይ ነው፣ በእውነተኛ ሪሲቨሮች ላይ አልተፈተነም፤ ሪፖርቶች ይፈለጋሉ።"
+          "a": "Atmos ያለው Dolby Digital Plus በmacOS የኦብጀክት ሬንደረር በኩል ይጫወታል፤ በAirPods ላይም Spatial Audio ሆኖ ይቀርባል (macOS በሚሰጥበት ጊዜ የራስ እንቅስቃሴ ክትትል ያለው)። TrueHD Atmos እና DTS:X ኪሳራ አልባውን፣ በቻናል ላይ የተመሠረተ መሠረታዊ ቅልቅላቸውን ያጫውታሉ፤ ኦብጀክቶቻቸው ሬንደር አይደረጉም። ወደ AV ሪሲቨር የሚላክ bitstream በአንድ ሪሲቨር ላይ፣ በHDMI በተገናኘ Onkyo TX-NR717፣ ተፈትኗል።"
         },
         {
           "q": "ፋይሎቼን ይቀይራል?",
@@ -550,7 +562,7 @@
         },
         {
           "q": "በየትኛው ሃርድዌር ላይ ተፈትኗል?",
-          "a": "PCM መጫወት በFosi Audio ZD3 ላይ እስከ 768 kHz እና DSD256 ድረስ፣ በFiiO K11 ላይ ደግሞ እስከ 384 kHz እና DSD128 ድረስ ተፈትኗል (የገንቢ ሪፖርቶች፤ docs/DEVICES.md ይመልከቱ)፤ በFiiO K11 ላይ የኢንቲጀር ሁነታም ተፈትኗል። በተጨማሪም በAirPods Max በUSB-C እና Bluetooth፣ በMacBook Pro ድምፅ ማጉያዎች፣ እና በSony ቲቪ በHDMI በ5.1 ተፈትኗል። Intel ሃርድዌር አልተፈተነም። ወደ ሪሲቨር የሚላክ bitstream እና ባለብዙ ቻናል የDAC ውፅዓት የሙከራ ደረጃ ላይ ናቸው፣ በእውነተኛ ሪሲቨሮችና ባለብዙ ቻናል USB DACዎች ላይ አልተፈተኑም (አንድ Sony ቲቪ በHDMI ተፈትኗል፦ docs/DEVICES.md ይመልከቱ)፤ <a href=\"{href.dacReport}\">ሪፖርቶች ይፈለጋሉ</a>።"
+          "a": "PCM መጫወት በFosi Audio ZD3 ላይ እስከ 768 kHz እና DSD256 ድረስ፣ በFiiO K11 ላይ ደግሞ እስከ 384 kHz እና DSD128 ድረስ ተፈትኗል (የገንቢ ሪፖርቶች፤ docs/DEVICES.md ይመልከቱ)፤ በFiiO K11 ላይ የኢንቲጀር ሁነታም ተፈትኗል። በተጨማሪም በAirPods Max በUSB-C እና Bluetooth፣ በMacBook Pro ድምፅ ማጉያዎች፣ እና በSony ቲቪ በHDMI በ5.1 ተፈትኗል። Intel ሃርድዌር አልተፈተነም። የሰራውንድ ውጤትና bitstream በአንድ AV ሪሲቨር ላይ፣ በHDMI በተገናኘ Onkyo TX-NR717፣ እና በአንድ Sony ቲቪ ላይ ተፈትነዋል፤ በባለብዙ ቻናል USB DACዎች ላይ ግን ገና አልተፈተኑም (docs/DEVICES.md ይመልከቱ)፤ <a href=\"{href.dacReport}\">ሪፖርቶች ይፈለጋሉ</a>።"
         },
         {
           "q": "በእኔ ቋንቋ ይገኛል?",
@@ -603,7 +615,7 @@
     "eyebrow": "የፕሬስ ኪት",
     "heading": "ስለ {name} ለመጻፍ የሚያስፈልግዎ ሁሉ።",
     "lede": "Vespertine ለሰራውንድና ለHi-Res ሙዚቃ ስብስቦች የሚሆን ነፃና ክፍት ምንጭ የMac ማጫወቻ ነው። የSACD እና የDVD-Video ዲስክ ኢሜጆች፣ ተነጥለው የወጡ የSACD 5.1 ትራኮች፣ DTS ሲዲዎች፣ DTS-HD MA፣ TrueHD እና Atmos ፋይሎች በአንድ ቤተ-መጻሕፍት ውስጥ ይገኛሉ፤ በAirPods ላይም Spatial Audio አለ (macOS በሚሰጥበት ጊዜ የራስ እንቅስቃሴ ክትትል ያለው)። የሲግናል መንገዱ ከፋይል እስከ ውፅዓት እያንዳንዱን ደረጃ ያሳያል፤ ሁኔታዎቹና ሙከራዎቹ ማንም ሰው ሊመረምረው በሚችል የGPL ምንጭ ኮድ ውስጥ ይገኛሉ።",
-    "fine": "ቻናል-በቻናል ውፅዓት እና ወደ ሪሲቨር የሚላክ Bitstream የሙከራ ደረጃ ላይ ያሉ ናቸው፤ በእውነተኛ ሪሲቨሮችና ባለብዙ ቻናል USB DACዎች ላይ አልተፈተኑም (በHDMI የተገናኘ አንድ Sony ቲቪ ተፈትኗል፦ docs/DEVICES.md ይመልከቱ)፤ ሪፖርቶች ይፈለጋሉ። የDolby Digital Plus Atmos ኦብጀክቶችን ሬንደር የሚያደርገው macOS ነው፤ TrueHD Atmos እና DTS:X በቻናል ላይ የተመሠረተ መሠረታዊ ቅልቅላቸውን ያጫውታሉ።",
+    "fine": "የሰራውንድ ውጤትና bitstream በአንድ AV ሪሲቨር ላይ፣ በHDMI በተገናኘ Onkyo TX-NR717፣ እና በአንድ Sony ቲቪ ላይ ተፈትነዋል፤ በባለብዙ ቻናል USB DACዎች ላይ ግን ገና አልተፈተኑም (docs/DEVICES.md ይመልከቱ)፤ ሪፖርቶች ይፈለጋሉ። የDolby Digital Plus Atmos ኦብጀክቶችን ሬንደር የሚያደርገው macOS ነው፤ TrueHD Atmos እና DTS:X በቻናል ላይ የተመሠረተ መሠረታዊ ቅልቅላቸውን ያጫውታሉ።",
     "facts": {
       "eyebrow": "የእውነታ ሰነድ",
       "title": "እውነታዎቹ።",
@@ -625,7 +637,7 @@
       "install": "መጫን",
       "installValue": "<a href=\"{href.dmg}\">DMG ፋይሉን ያውርዱ</a> ወይም {brew}",
       "tested": "የተሞከረባቸው",
-      "testedValue": "Fosi Audio ZD3 (PCM እስከ 768 kHz፣ DSD256 በDoP)፣ FiiO K11 (PCM እስከ 384 kHz፣ DSD128 በDoP፣ የኢንቲጀር ሁነታ)፣ FiiO KA15 (DSD256 በDoP)፣ AirPods Max በUSB-C እና በBluetooth፣ የMacBook Pro ድምፅ ማጉያዎች",
+      "testedValue": "Fosi Audio ZD3 (PCM እስከ 768 kHz፣ DSD256 በDoP)፣ FiiO K11 (PCM እስከ 384 kHz፣ DSD128 በDoP፣ የኢንቲጀር ሁነታ)፣ FiiO KA15 (DSD256 በDoP)፣ AirPods Max በUSB-C እና በBluetooth፣ የMacBook Pro ድምፅ ማጉያዎች፣ Onkyo TX-NR717 (HDMI)",
       "links": "አገናኞች",
       "website": "ድረ-ገጽ",
       "source": "ምንጭ ኮድ",

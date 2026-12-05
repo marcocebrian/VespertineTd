@@ -15,7 +15,7 @@
     "copyFailed": "Ichague",
     "trademarks": "Dolby, Dolby Atmos, Dolby Digital, Dolby Digital Plus na Dolby TrueHD ni alama za biashara za Dolby Laboratories. DTS, DTS-HD Master Audio na DTS:X ni alama za biashara za DTS, Inc. Apple, AirPods, AirPods Max, Mac, macOS na Spatial Audio ni alama za biashara za Apple Inc. Vespertine inazitaja tu ili kueleza inachocheza na inapocheza; haina cheti, leseni wala uidhinishaji kutoka kwa Dolby, DTS au Apple.",
     "trailerLabel": "Trela ya Vespertine, sekunde 55",
-    "untested": "Utoaji wa sauti chaneli kwa chaneli na bitstream kwa resiva ni vya kimajaribio, havijajaribiwa kwenye resiva halisi wala DAC za USB za chaneli nyingi (TV moja ya Sony kupitia HDMI imejaribiwa: tazama docs/DEVICES.md); ripoti zinahitajika."
+    "untested": "Utoaji wa surround na bitstream vimejaribiwa kwenye kipokezi kimoja cha AV, Onkyo TX-NR717 kupitia HDMI, na kwenye TV moja ya Sony, lakini bado havijajaribiwa kwenye DAC za USB za chaneli nyingi (tazama docs/DEVICES.md); ripoti zinahitajika."
   },
   "nav": {
     "label": "Menyu kuu",
@@ -198,11 +198,11 @@
         "title": "Diski zako za 5.1, katika maktaba ileile.",
         "lede": "Muziki wa chaneli nyingi hucheza kupitia kichakataji cha Spatial Audio cha Apple kwenye AirPods (kwa ufuatiliaji wa kichwa pale macOS inapoutoa), au hupunguzwa kuwa stereo (downmix) kulingana na mpangilio wa chaneli kwenye DAC ya stereo.",
         "body": [
-          "CD za DTS husimbuliwa kuwa 5.1. Nakala za SACD, nyimbo zilizotolewa kutoka SACD, FLAC ya chaneli nyingi, TrueHD na DTS-HD MA huchezwa kupitia kichakataji cha Spatial Audio cha Apple kwenye AirPods (kwa ufuatiliaji wa kichwa pale macOS inapoutoa) au hupunguzwa kuwa stereo kwenye DAC ya stereo. Dolby Digital Plus yenye Atmos hutumia kichakataji cha macOS cha vitu vya sauti; TrueHD Atmos na DTS:X hucheza chaneli zao za msingi. Utoaji wa sauti chaneli kwa chaneli ni wa kimajaribio, haujajaribiwa kwenye resiva halisi wala DAC za USB za chaneli nyingi (TV moja ya Sony kupitia HDMI imejaribiwa: tazama docs/DEVICES.md); ripoti zinahitajika."
+          "CD za DTS husimbuliwa kuwa 5.1. Nakala za SACD, nyimbo zilizotolewa kutoka SACD, FLAC ya chaneli nyingi, TrueHD na DTS-HD MA huchezwa kupitia kichakataji cha Spatial Audio cha Apple kwenye AirPods (kwa ufuatiliaji wa kichwa pale macOS inapoutoa) au hupunguzwa kuwa stereo kwenye DAC ya stereo. Dolby Digital Plus yenye Atmos hutumia kichakataji cha macOS cha vitu vya sauti; TrueHD Atmos na DTS:X hucheza chaneli zao za msingi. Utoaji wa surround na bitstream vimejaribiwa kwenye kipokezi kimoja cha AV, Onkyo TX-NR717 kupitia HDMI, na kwenye TV moja ya Sony, lakini bado havijajaribiwa kwenye DAC za USB za chaneli nyingi (tazama docs/DEVICES.md); ripoti zinahitajika."
         ],
         "list": [
           "Matoleo ya stereo na ya kuzunguka ya albamu huorodheshwa mara moja; Vespertine hucheza lile linalofaa kifaa cha kutoa sauti, au lile ulilolibandika.",
-          "Bitstream ya Dolby Digital, DD+ na DTS-CD kwa resiva ni ya kimajaribio, haijajaribiwa kwenye resiva halisi wala DAC za USB za chaneli nyingi (TV moja ya Sony kupitia HDMI imejaribiwa: tazama docs/DEVICES.md); ripoti zinahitajika. Majaribio ya carrier hutumia kisomaji cha S/PDIF cha FFmpeg. Passthrough ya TrueHD na DTS-HD MA haitumiki kwenye macOS.",
+          "Utoaji wa surround na bitstream vimejaribiwa kwenye kipokezi kimoja cha AV, Onkyo TX-NR717 kupitia HDMI, na kwenye TV moja ya Sony, lakini bado havijajaribiwa kwenye DAC za USB za chaneli nyingi (tazama docs/DEVICES.md); ripoti zinahitajika. Majaribio ya carrier hutumia kisomaji cha S/PDIF cha FFmpeg. Passthrough ya TrueHD na DTS-HD MA haitumiki kwenye macOS.",
           "Hamisha kwa ajili ya Spatial Audio kama stereo ya binaural kwa vipokea sauti vya kichwani au ALAC ya chaneli nyingi kwa vifaa vya Apple, pamoja na tagi na picha za albamu."
         ],
         "alt": "Goodbye Yellow Brick Road ya Elton John, albamu ya 5.1 ya biti 24 / 88.2 kHz, ikicheza kama Spatial Audio yenye ufuatiliaji wa kichwa kwenye AirPods Max, pamoja na njia ya mawimbi na mita kwa kila chaneli.",
@@ -282,6 +282,18 @@
         ],
         "alt": "Ukurasa wa Aina: kigae kwa kila aina chenye mosaiki ya majalada yake."
       },
+      "stage": {
+        "jack": "Vinyl na 3D",
+        "kicker": "Kicheza santuri na albamu za 3D",
+        "title": "Mkusanyiko unaostahili kutazamwa.",
+        "lede": "Kionyeshi cha Vinyl ni santuri na mkono wa sindano vinavyoonekana kama picha halisi: sindano hushuka wimbo unapoanza na hufika kwenye mfuo wa mwisho wimbo unapoisha.",
+        "body": [
+          "Chagua kati ya vicheza santuri vitano na pembe nne za kamera, huku jalada likisimama kando yake. Ukurasa wowote wa albamu unaweza kubadilisha gridi yake kuwa mzunguko wa majalada, visanduku vya CD, santuri ndani ya majalada yake, rafu ya migongo au kreti ya kupekua. Maneno ya wimbo yaliyosawazishwa hufuata wimbo, kwenye dirisha lake au kama mtindo wa kionyeshi. Yote haya ni ya hiari."
+        ],
+        "alt": "Ukurasa wa Albamu kama safu ya santuri ndani ya majalada yake.",
+        "floatAlt": "Kionyeshi cha Vinyl: kicheza santuri cheusi cha studio kinacheza Touch ya Daft Punk, na jalada la Random Access Memories likiwa kwenye kishikio kando yake.",
+        "floatCaption": "Kionyeshi cha Vinyl"
+      },
       "languages": {
         "jack": "Lugha",
         "kicker": "Lugha {languages}",
@@ -331,7 +343,7 @@
         },
         {
           "name": "Dolby Digital (Plus)",
-          "text": "Husimbuliwa na macOS. Bitstream kwa resiva ni ya majaribio, haijajaribiwa kwenye resiva halisi wala DAC za USB za chaneli nyingi (TV moja ya Sony kupitia HDMI imejaribiwa: tazama docs/DEVICES.md); ripoti zinahitajika."
+          "text": "Husimbuliwa na macOS. Utoaji wa surround na bitstream vimejaribiwa kwenye kipokezi kimoja cha AV, Onkyo TX-NR717 kupitia HDMI, na kwenye TV moja ya Sony, lakini bado havijajaribiwa kwenye DAC za USB za chaneli nyingi (tazama docs/DEVICES.md); ripoti zinahitajika."
         },
         {
           "name": "CD za DTS na DTS-WAV",
@@ -492,7 +504,7 @@
       ],
       "notes": [
         "¹ Apple Music kwenye macOS 27 ilikuwa sawa biti kwa biti kwenye biti 16/24 katika <a href=\"https://www.audiosciencereview.com/forum/index.php?threads/music-app-on-macos-27-and-ios-27-finally-plays-bit-perfect.73373/\">majaribio ya loopback ya wahusika wengine yaliyoripotiwa kwenye ASR</a>, kwa kiwango cha sauti cha 100%. Hiki si kipimo cha Vespertine; ripoti ya awali haikuweza kukaguliwa upya kwa kujitegemea kwa sasisho hili. Bado hakuna kubadilisha kiwango kiotomatiki, hali ya hog, FLAC wala DSD kwenye Mac.",
-        "² Utoaji wa sauti wa chaneli nyingi kwa DAC na bitstream kwa resiva ni wa majaribio, haujajaribiwa kwenye resiva halisi wala DAC za USB za chaneli nyingi (TV moja ya Sony kupitia HDMI imejaribiwa: tazama docs/DEVICES.md); ripoti zinahitajika.",
+        "² Utoaji wa surround na bitstream vimejaribiwa kwenye kipokezi kimoja cha AV, Onkyo TX-NR717 kupitia HDMI, na kwenye TV moja ya Sony, lakini bado havijajaribiwa kwenye DAC za USB za chaneli nyingi (tazama docs/DEVICES.md); ripoti zinahitajika.",
         "³ Apple inaeleza katika nyaraka zake Spatial Audio yenye ufuatiliaji wa kichwa kwa nyimbo za Dolby Atmos zilizo kwenye katalogi ya Apple Music, si uchakataji wa spatial wa faili zako mwenyewe za chaneli nyingi.",
         "⁴ Imejaribiwa kwenye foobar2000 2.26 (macOS 27.0.1), bila vijenzi vya ziada: faili za DSF, DFF na SACD ISO hushindwa kwa ujumbe “Unsupported file format”. DSF na DFF hucheza tu kama PCM ya 352.8 kHz baada ya kusakinisha FFmpeg kando na kuziongeza kwenye FFmpeg Decoder Wrapper yake; SACD ISO bado hushindwa."
       ],
@@ -542,7 +554,7 @@
         },
         {
           "q": "Je, inacheza Dolby Atmos?",
-          "a": "Dolby Digital Plus yenye Atmos hucheza kupitia kichakataji cha macOS cha vitu vya sauti, kama Spatial Audio kwenye AirPods (kwa ufuatiliaji wa kichwa pale macOS inapoutoa). TrueHD Atmos na DTS:X hucheza channel bed yao isiyo na upotevu; vitu vyao havichakatwi. Bitstream kwa resiva ya AV ni ya majaribio, haijajaribiwa kwenye resiva halisi; ripoti zinahitajika."
+          "a": "Dolby Digital Plus yenye Atmos hucheza kupitia kichakataji cha macOS cha vitu vya sauti, kama Spatial Audio kwenye AirPods (kwa ufuatiliaji wa kichwa pale macOS inapoutoa). TrueHD Atmos na DTS:X hucheza channel bed yao isiyo na upotevu; vitu vyao havichakatwi. Bitstream kwenda kwa kipokezi cha AV imejaribiwa kwenye kipokezi kimoja, Onkyo TX-NR717 kupitia HDMI."
         },
         {
           "q": "Je, itabadilisha faili zangu?",
@@ -550,7 +562,7 @@
         },
         {
           "q": "Imejaribiwa kwenye maunzi gani?",
-          "a": "Uchezaji wa PCM umejaribiwa hadi 768 kHz na DSD256 kwenye Fosi Audio ZD3, na hadi 384 kHz na DSD128 kwenye FiiO K11 (ripoti za msanidi; tazama docs/DEVICES.md), ambapo hali ya integer ilijaribiwa pia. Pia umejaribiwa kwenye AirPods Max kupitia USB-C na Bluetooth, spika za MacBook Pro, na TV ya Sony kupitia HDMI kwa 5.1. Maunzi ya Intel hayajajaribiwa. Bitstream kwa resiva na utoaji wa sauti wa chaneli nyingi kwa DAC ni wa majaribio, haujajaribiwa kwenye resiva halisi wala DAC za USB za chaneli nyingi (TV moja ya Sony kupitia HDMI imejaribiwa: tazama docs/DEVICES.md); <a href=\"{href.dacReport}\">ripoti zinahitajika</a>."
+          "a": "Uchezaji wa PCM umejaribiwa hadi 768 kHz na DSD256 kwenye Fosi Audio ZD3, na hadi 384 kHz na DSD128 kwenye FiiO K11 (ripoti za msanidi; tazama docs/DEVICES.md), ambapo hali ya integer ilijaribiwa pia. Pia umejaribiwa kwenye AirPods Max kupitia USB-C na Bluetooth, spika za MacBook Pro, na TV ya Sony kupitia HDMI kwa 5.1. Maunzi ya Intel hayajajaribiwa. Utoaji wa surround na bitstream vimejaribiwa kwenye kipokezi kimoja cha AV, Onkyo TX-NR717 kupitia HDMI, na kwenye TV moja ya Sony, lakini bado havijajaribiwa kwenye DAC za USB za chaneli nyingi (tazama docs/DEVICES.md); <a href=\"{href.dacReport}\">ripoti zinahitajika</a>."
         },
         {
           "q": "Je, inapatikana kwa lugha yangu?",
@@ -603,7 +615,7 @@
     "eyebrow": "Vifaa vya wanahabari",
     "heading": "Kila kitu unachohitaji ili kuandika kuhusu {name}.",
     "lede": "Vespertine ni kicheza muziki cha Mac kisicho na malipo na huria, kwa mikusanyiko ya muziki wa sauti ya kuzunguka na hi-res. Nakala za diski za SACD na DVD-Video, nyimbo za SACD 5.1 zilizotolewa kwenye diski, CD za DTS, na faili za DTS-HD MA, TrueHD na Atmos zinakaa katika maktaba moja, pamoja na Spatial Audio kwenye AirPods (kwa ufuatiliaji wa kichwa pale macOS inapoutoa). Njia ya Mawimbi huonyesha kila hatua kutoka kwenye faili hadi kwenye kifaa cha kutoa sauti, huku masharti na majaribio yakiwa katika msimbo chanzo wa GPL ambao mtu yeyote anaweza kuukagua.",
-    "fine": "Utoaji wa chaneli kwa chaneli na bitstream kwenda kwa resiva ni vya majaribio, havijajaribiwa kwenye resiva halisi wala DAC za USB za chaneli nyingi (TV moja ya Sony kupitia HDMI imejaribiwa: tazama docs/DEVICES.md); ripoti zinahitajika. Vitu vya Dolby Digital Plus Atmos huchakatwa na macOS; TrueHD Atmos na DTS:X hucheza chaneli zao za msingi.",
+    "fine": "Utoaji wa surround na bitstream vimejaribiwa kwenye kipokezi kimoja cha AV, Onkyo TX-NR717 kupitia HDMI, na kwenye TV moja ya Sony, lakini bado havijajaribiwa kwenye DAC za USB za chaneli nyingi (tazama docs/DEVICES.md); ripoti zinahitajika. Vitu vya Dolby Digital Plus Atmos huchakatwa na macOS; TrueHD Atmos na DTS:X hucheza chaneli zao za msingi.",
     "facts": {
       "eyebrow": "Karatasi ya taarifa",
       "title": "Taarifa muhimu.",
@@ -625,7 +637,7 @@
       "install": "Usakinishaji",
       "installValue": "<a href=\"{href.dmg}\">Pakua DMG</a> au {brew}",
       "tested": "Imejaribiwa kwenye",
-      "testedValue": "Fosi Audio ZD3 (PCM hadi 768 kHz, DSD256 kupitia DoP), FiiO K11 (PCM hadi 384 kHz, DSD128 kupitia DoP, hali ya integer), FiiO KA15 (DSD256 kupitia DoP), AirPods Max kupitia USB-C na Bluetooth, spika za MacBook Pro",
+      "testedValue": "Fosi Audio ZD3 (PCM hadi 768 kHz, DSD256 kupitia DoP), FiiO K11 (PCM hadi 384 kHz, DSD128 kupitia DoP, hali ya integer), FiiO KA15 (DSD256 kupitia DoP), AirPods Max kupitia USB-C na Bluetooth, spika za MacBook Pro, Onkyo TX-NR717 (HDMI)",
       "links": "Viungo",
       "website": "Tovuti",
       "source": "Msimbo wa chanzo",

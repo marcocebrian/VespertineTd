@@ -15,7 +15,7 @@
     "copyFailed": "選択してください",
     "trademarks": "Dolby、Dolby Atmos、Dolby Digital、Dolby Digital PlusおよびDolby TrueHDは、Dolby Laboratoriesの商標です。DTS、DTS-HD Master AudioおよびDTS:Xは、DTS, Inc.の商標です。Apple、AirPods、AirPods Max、Mac、macOSおよび空間オーディオは、Apple Inc.の商標です。Vespertineがこれらの名称を用いるのは、何をどこで再生できるかを説明するためだけです。Vespertineは、Dolby、DTS、Appleのいずれからも認証、ライセンス供与、推奨を受けていません。",
     "trailerLabel": "Vespertineのトレーラー（55秒）",
-    "untested": "各チャンネルをそのまま出力する機能とレシーバーへのビットストリーム出力は実験的なもので、実際のレシーバーやマルチチャンネルUSB DACではテストされていません（HDMI接続のSony製テレビ1台でテスト済み。docs/DEVICES.mdを参照）。動作報告を募集しています。"
+    "untested": "サラウンド出力とビットストリーム出力は、AVレシーバー1台（HDMI接続のOnkyo TX-NR717）とSony製テレビ1台でテスト済みで、マルチチャンネルUSB DACではまだテストしていません（docs/DEVICES.mdを参照）。動作報告を募集しています。"
   },
   "nav": {
     "label": "メイン",
@@ -198,11 +198,11 @@
         "title": "5.1のディスクも、同じライブラリに。",
         "lede": "マルチチャンネルの音楽は、AirPodsではAppleの空間オーディオレンダラー経由で再生され（macOSが提供する環境ではヘッドトラッキング付き）、ステレオDACではチャンネルレイアウトに応じてダウンミックスされます。",
         "body": [
-          "DTS CDは5.1にデコードされます。SACDイメージ、抽出したSACDトラック、マルチチャンネルFLAC、TrueHD、DTS-HD MAは、AirPodsではAppleの空間オーディオレンダラー経由でレンダリングされ（macOSが提供する環境ではヘッドトラッキング付き）、ステレオDACではダウンミックスされます。Atmosを含むDolby Digital PlusはmacOSのオブジェクトレンダラーを使用し、TrueHD AtmosとDTS:Xはチャンネルベッドを再生します。各チャンネルをそのまま出力する機能は実験的なもので、実際のレシーバーやマルチチャンネルUSB DACではテストされていません（HDMI接続のSony製テレビ1台でテスト済み。docs/DEVICES.mdを参照）。動作報告を募集しています。"
+          "DTS CDは5.1にデコードされます。SACDイメージ、抽出したSACDトラック、マルチチャンネルFLAC、TrueHD、DTS-HD MAは、AirPodsではAppleの空間オーディオレンダラー経由でレンダリングされ（macOSが提供する環境ではヘッドトラッキング付き）、ステレオDACではダウンミックスされます。Atmosを含むDolby Digital PlusはmacOSのオブジェクトレンダラーを使用し、TrueHD AtmosとDTS:Xはチャンネルベッドを再生します。サラウンド出力とビットストリーム出力は、AVレシーバー1台（HDMI接続のOnkyo TX-NR717）とSony製テレビ1台でテスト済みで、マルチチャンネルUSB DACではまだテストしていません（docs/DEVICES.mdを参照）。動作報告を募集しています。"
         ],
         "list": [
           "アルバムのステレオ版とサラウンド版を1つの項目にまとめて表示します。Vespertineは出力に合った版、または固定した版を再生します。",
-          "Dolby Digital、DD+、DTS-CDのレシーバーへのビットストリーム出力は実験的なもので、実際のレシーバーやマルチチャンネルUSB DACではテストされていません（HDMI接続のSony製テレビ1台でテスト済み。docs/DEVICES.mdを参照）。動作報告を募集しています。キャリアのテストにはFFmpegのS/PDIFリーダーを使用しています。TrueHDとDTS-HD MAのパススルーはmacOSではサポートされていません。",
+          "サラウンド出力とビットストリーム出力は、AVレシーバー1台（HDMI接続のOnkyo TX-NR717）とSony製テレビ1台でテスト済みで、マルチチャンネルUSB DACではまだテストしていません（docs/DEVICES.mdを参照）。動作報告を募集しています。キャリアのテストにはFFmpegのS/PDIFリーダーを使用しています。TrueHDとDTS-HD MAのパススルーはmacOSではサポートされていません。",
           "「空間オーディオ用に書き出す」で、ヘッドフォン向けのバイノーラルステレオ、またはAppleデバイス向けのマルチチャンネルALACとして、タグとアートワーク付きで書き出せます。"
         ],
         "alt": "Elton JohnのGoodbye Yellow Brick Road（24ビット / 88.2 kHzの5.1アルバム）を、AirPods Maxでヘッドトラッキング対応の空間オーディオとして再生中。信号経路とチャンネルごとのメーターを表示。",
@@ -282,6 +282,18 @@
         ],
         "alt": "「ジャンル」ページ：ジャンルごとのタイルに、そのジャンルのカバーをモザイク状に表示。"
       },
+      "stage": {
+        "jack": "レコードと3D",
+        "kicker": "ターンテーブルと3Dアルバム",
+        "title": "眺めたくなるコレクション。",
+        "lede": "レコードのビジュアライザは、写真のようにリアルなレコードとトーンアームです。曲が始まると針が降り、曲が終わるころに送り溝へたどり着きます。",
+        "body": [
+          "5種類のターンテーブルと4つのカメラアングルから選べ、ジャケットはプレーヤーの横に立てて表示されます。アルバムのページはどれも、グリッドの代わりにジャケットのカルーセル、CDケース、ジャケット入りのレコード、背表紙が並ぶ棚、めくって探せるレコード箱に切り替えられます。同期歌詞は専用ウインドウやビジュアライザのスタイルとして曲に合わせて進みます。いずれもオプションです。"
+        ],
+        "alt": "ジャケット入りのレコードが一列に並んだアルバムのページ。",
+        "floatAlt": "レコードのビジュアライザ：黒いスタジオ用ターンテーブルでDaft Punkの「Touch」を再生中。横のスタンドに『Random Access Memories』のジャケットが立っている。",
+        "floatCaption": "レコードのビジュアライザ"
+      },
       "languages": {
         "jack": "言語",
         "kicker": "{languages}言語",
@@ -331,7 +343,7 @@
         },
         {
           "name": "Dolby Digital (Plus)",
-          "text": "macOSでデコードします。レシーバーへのビットストリーム出力は実験的な機能で、実際のレシーバーやマルチチャンネルUSB DACでは未テストです（HDMI経由のSony製テレビ1台ではテスト済み：docs/DEVICES.mdを参照）。報告を募集しています。"
+          "text": "macOSでデコードします。サラウンド出力とビットストリーム出力は、AVレシーバー1台（HDMI接続のOnkyo TX-NR717）とSony製テレビ1台でテスト済みで、マルチチャンネルUSB DACではまだテストしていません（docs/DEVICES.mdを参照）。報告を募集しています。"
         },
         {
           "name": "DTS CDとDTS-WAV",
@@ -492,7 +504,7 @@
       ],
       "notes": [
         "¹ macOS 27のApple Musicは、<a href=\"https://www.audiosciencereview.com/forum/index.php?threads/music-app-on-macos-27-and-ios-27-finally-plays-bit-perfect.73373/\">ASRで報告された第三者によるループバックテスト</a>において、音量100%で16/24ビットのビット一致を示しました。これはVespertineによる測定ではなく、今回の更新にあたって元の報告を独自に再確認することはできませんでした。Macでは今もなお、サンプルレートの自動切り替え、ホグモード、FLAC、DSDには対応していません。",
-        "² マルチチャンネルDAC出力とレシーバーへのビットストリーム出力は実験的な機能で、実際のレシーバーやマルチチャンネルUSB DACでは未テストです（HDMI経由のSony製テレビ1台ではテスト済み：docs/DEVICES.mdを参照）。報告を募集しています。",
+        "² サラウンド出力とビットストリーム出力は、AVレシーバー1台（HDMI接続のOnkyo TX-NR717）とSony製テレビ1台でテスト済みで、マルチチャンネルUSB DACではまだテストしていません（docs/DEVICES.mdを参照）。報告を募集しています。",
         "³ Appleがドキュメントで説明しているのは、Apple MusicカタログのDolby Atmosトラックにおけるヘッドトラッキング付きの空間オーディオであり、手持ちのマルチチャンネルファイルを空間レンダリングすることではありません。",
         "⁴ foobar2000 2.26（macOS 27.0.1）でコンポーネントなしでテストしたところ、DSF、DFF、SACD ISOファイルは「Unsupported file format」となり再生できませんでした。FFmpegを別途インストールし、foobar2000のFFmpeg Decoder Wrapperに追加すると、DSFとDFFは352.8 kHzのPCMとしてのみ再生されますが、SACD ISOは依然として再生できません。"
       ],
@@ -542,7 +554,7 @@
         },
         {
           "q": "Dolby Atmosは再生できますか？",
-          "a": "Atmosを含むDolby Digital PlusはmacOSのオブジェクトレンダラーを通して再生され、AirPodsでは空間オーディオになります（macOSが提供する環境ではヘッドトラッキング付き）。TrueHD AtmosとDTS:Xはロスレスのチャンネルベッドを再生し、オブジェクトはレンダリングされません。AVレシーバーへのビットストリーム出力は実験的な機能で、実際のレシーバーでは未テストです。報告を募集しています。"
+          "a": "Atmosを含むDolby Digital PlusはmacOSのオブジェクトレンダラーを通して再生され、AirPodsでは空間オーディオになります（macOSが提供する環境ではヘッドトラッキング付き）。TrueHD AtmosとDTS:Xはロスレスのチャンネルベッドを再生し、オブジェクトはレンダリングされません。AVレシーバーへのビットストリーム出力は、レシーバー1台（HDMI接続のOnkyo TX-NR717）でテスト済みです。"
         },
         {
           "q": "ファイルが変更されることはありますか？",
@@ -550,7 +562,7 @@
         },
         {
           "q": "どのハードウェアでテストされていますか？",
-          "a": "再生は、Fosi Audio ZD3でPCM 768 kHz・DSD256まで、FiiO K11でPCM 384 kHz・DSD128までテストしており（開発者の報告による。docs/DEVICES.mdを参照）、FiiO K11では整数モードもテストしました。このほか、USB-CおよびBluetooth接続のAirPods Max、MacBook Proのスピーカー、HDMI経由・5.1でのSony製テレビでもテストしています。Intel搭載機は未テストです。レシーバーへのビットストリーム出力とマルチチャンネルDAC出力は実験的な機能で、実際のレシーバーやマルチチャンネルUSB DACでは未テストです（HDMI経由のSony製テレビ1台ではテスト済み：docs/DEVICES.mdを参照）。<a href=\"{href.dacReport}\">報告を募集しています</a>。"
+          "a": "再生は、Fosi Audio ZD3でPCM 768 kHz・DSD256まで、FiiO K11でPCM 384 kHz・DSD128までテストしており（開発者の報告による。docs/DEVICES.mdを参照）、FiiO K11では整数モードもテストしました。このほか、USB-CおよびBluetooth接続のAirPods Max、MacBook Proのスピーカー、HDMI経由・5.1でのSony製テレビでもテストしています。Intel搭載機は未テストです。サラウンド出力とビットストリーム出力は、AVレシーバー1台（HDMI接続のOnkyo TX-NR717）とSony製テレビ1台でテスト済みで、マルチチャンネルUSB DACではまだテストしていません（docs/DEVICES.mdを参照）。<a href=\"{href.dacReport}\">報告を募集しています</a>。"
         },
         {
           "q": "使っている言語に対応していますか？",
@@ -603,7 +615,7 @@
     "eyebrow": "プレスキット",
     "heading": "{name}の記事に必要なものは、すべてここに。",
     "lede": "Vespertineは、サラウンドとハイレゾの音楽コレクションのための、無料でオープンソースのMac用プレーヤーです。SACDとDVD-Videoのディスクイメージ、抽出したSACDの5.1トラック、DTS CD、DTS-HD MA、TrueHD、Atmosのファイルを1つのライブラリにまとめ、AirPodsでは空間オーディオで聴けます（macOSが提供する環境ではヘッドトラッキング付き）。信号経路にはファイルから出力までの各ステップが表示され、その条件とテストは誰でも監査できるGPLのソースコードにあります。",
-    "fine": "チャンネルを1対1で送る出力とレシーバーへのビットストリーム出力は実験的な機能で、実際のレシーバーやマルチチャンネルUSB DACではテストされていません（HDMI経由ではSonyのテレビ1台でテスト済み。docs/DEVICES.mdを参照）。報告をお待ちしています。Dolby Digital PlusのAtmosオブジェクトはmacOSがレンダリングします。TrueHD AtmosとDTS:Xはチャンネルベッドを再生します。",
+    "fine": "サラウンド出力とビットストリーム出力は、AVレシーバー1台（HDMI接続のOnkyo TX-NR717）とSony製テレビ1台でテスト済みで、マルチチャンネルUSB DACではまだテストしていません（docs/DEVICES.mdを参照）。報告をお待ちしています。Dolby Digital PlusのAtmosオブジェクトはmacOSがレンダリングします。TrueHD AtmosとDTS:Xはチャンネルベッドを再生します。",
     "facts": {
       "eyebrow": "ファクトシート",
       "title": "基本情報",
@@ -625,7 +637,7 @@
       "install": "インストール",
       "installValue": "<a href=\"{href.dmg}\">DMGをダウンロード</a>、または{brew}",
       "tested": "テスト環境",
-      "testedValue": "Fosi Audio ZD3（PCM 768 kHzまで、DoPでDSD256）、FiiO K11（PCM 384 kHzまで、DoPでDSD128、整数モード）、FiiO KA15（DoPでDSD256）、USB-CおよびBluetooth経由のAirPods Max、MacBook Proのスピーカー",
+      "testedValue": "Fosi Audio ZD3（PCM 768 kHzまで、DoPでDSD256）、FiiO K11（PCM 384 kHzまで、DoPでDSD128、整数モード）、FiiO KA15（DoPでDSD256）、USB-CおよびBluetooth経由のAirPods Max、MacBook Proのスピーカー、Onkyo TX-NR717 (HDMI)",
       "links": "リンク",
       "website": "Webサイト",
       "source": "ソースコード",

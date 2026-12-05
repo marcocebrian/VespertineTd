@@ -76,3 +76,17 @@ With "pause", the group pauses and names the DAC that went away; with "carry on"
 - From the 11-06 session: start offsets are repeatable to about the measurement's noise (σ 21 µs) in typical runs, but 3 of 49 drift-corrected runs came in about 3.5 ms (166 frames) late, unexplained; the follower crept about 0.2 ms between 1.6 s and 15.6 s and had not flattened (the 2026-11-07 mic session: a steady +13.5 ppm for 2 minutes, not a settling); the Fosi against FiiO drift over 300 s was not measured.
 - The Room Portrait in the wizard still draws its stereo/5.1 sketch for a quad.
 - The words of Speaker Groups (the settings, the editor, the room drawing, the engine's labels, notes and refusals, and the group part of the measurement wizard) are in the 44-language catalog. They are machine translations that native speakers have not reviewed yet. Still English: the signal-path lines for a group (`GroupSignalPath`, `GroupOutputRows`) and the engine's reason texts in `GroupRouting` and `GroupFormatRules`.
+
+## Screens and demo
+
+The screens here come from a demonstration group and from virtual audio devices (Vespertine Loopback and BlackHole 2ch) standing in for two stereo DACs. They show the interface, not a measurement of real DACs.
+
+**The signal path with a group playing.** A 5.1 test file folded into the quad by speaker position: the leader's pair is bit-perfect and says it is the clock leader; the other pair is marked resampled, and the group as a whole is not labelled BIT-PERFECT.
+
+![Vespertine playing a 5.1 test signal through the Quad (virtual devices) group: the signal path lists the FLAC source, the decoder, the native 48 kHz rate, a 5.1 to Quad downmix, unity volume, the group at 32-bit float, Vespertine Loopback as bit-perfect for the front left and right and the clock leader, and BlackHole 2ch as resampled for the back left and right, followed by the channel meters](screenshots/speaker-groups-signal-path.png)
+
+**Outputs and the channel map.** The group's DACs in the order of their channels, with the clock leader, then every channel of every output against the speaker on it, with an Inverted box and an Identify button on each.
+
+![The Speaker Group editor's Outputs and Channels sections: two outputs of two channels each with buttons to reorder or remove them, an Add Output menu and the clock leader; below, channels 1 and 2 of the first output are front left and front right and channels 1 and 2 of the second are back left and back right, each with an Inverted box and an Identify button](screenshots/speaker-groups-channel-map.png)
+
+**Demo video.** [Watch the demo](screenshots/speaker-groups-demo.mp4) (37 seconds, no sound): turning the switch on, creating a group from Vespertine Loopback and Vespertine Loopback B, editing the room drawing, then playing an album to the group. Both members are virtual audio devices standing in for stereo DACs. The recording used the 1.1.2 release with a development bundle identifier (ending in `.dev`) and an ad-hoc signature, which is what lets the group editor offer virtual devices. The room has since become three-dimensional.

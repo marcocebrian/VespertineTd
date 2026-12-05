@@ -15,7 +15,7 @@
     "copyFailed": "Označte ho",
     "trademarks": "Dolby, Dolby Atmos, Dolby Digital, Dolby Digital Plus a Dolby TrueHD jsou ochranné známky společnosti Dolby Laboratories. DTS, DTS-HD Master Audio a DTS:X jsou ochranné známky společnosti DTS, Inc. Apple, AirPods, AirPods Max, Mac, macOS a Spatial Audio (prostorový zvuk) jsou ochranné známky společnosti Apple Inc. Vespertine je uvádí jen proto, aby popsal, co a kde přehrává; není certifikován, licencován ani schválen společnostmi Dolby, DTS ani Apple.",
     "trailerLabel": "Upoutávka na Vespertine, 55 sekund",
-    "untested": "Výstup kanál po kanálu a bitstream do receiveru jsou experimentální a nebyly otestovány se skutečnými receivery ani vícekanálovými USB DAC (vyzkoušena byla jedna televize Sony přes HDMI: viz docs/DEVICES.md); uvítáme vaše hlášení."
+    "untested": "Prostorový výstup a bitstream byly otestovány na jednom AV receiveru, Onkyo TX-NR717 přes HDMI, a na jedné televizi Sony, na vícekanálových USB DAC zatím ne (viz docs/DEVICES.md); uvítáme vaše hlášení."
   },
   "nav": {
     "label": "Hlavní",
@@ -198,11 +198,11 @@
         "title": "Vaše disky 5.1 ve stejné knihovně.",
         "lede": "Vícekanálová hudba hraje na AirPods přes renderer prostorového zvuku od Apple (se sledováním hlavy tam, kde ho macOS nabízí), nebo se na stereo DAC provede downmix podle rozložení kanálů.",
         "body": [
-          "DTS CD se dekódují do 5.1. Obrazy SACD, extrahované stopy SACD, vícekanálový FLAC, TrueHD a DTS-HD MA se na AirPods vykreslí přes renderer prostorového zvuku od Apple (se sledováním hlavy tam, kde ho macOS nabízí), nebo se na stereo DAC downmixují. Dolby Digital Plus s Atmosem využívá objektový renderer macOS; TrueHD Atmos a DTS:X přehrávají svou základní kanálovou vrstvu. Výstup kanál po kanálu je experimentální a nebyl otestován se skutečnými receivery ani vícekanálovými USB DAC (vyzkoušena byla jedna televize Sony přes HDMI: viz docs/DEVICES.md); uvítáme vaše hlášení."
+          "DTS CD se dekódují do 5.1. Obrazy SACD, extrahované stopy SACD, vícekanálový FLAC, TrueHD a DTS-HD MA se na AirPods vykreslí přes renderer prostorového zvuku od Apple (se sledováním hlavy tam, kde ho macOS nabízí), nebo se na stereo DAC downmixují. Dolby Digital Plus s Atmosem využívá objektový renderer macOS; TrueHD Atmos a DTS:X přehrávají svou základní kanálovou vrstvu. Prostorový výstup a bitstream byly otestovány na jednom AV receiveru, Onkyo TX-NR717 přes HDMI, a na jedné televizi Sony, na vícekanálových USB DAC zatím ne (viz docs/DEVICES.md); uvítáme vaše hlášení."
         ],
         "list": [
           "Stereo a surround verze alba jsou uvedeny jednou; Vespertine přehraje tu, která se hodí k výstupu, nebo tu, kterou si připnete.",
-          "Bitstream Dolby Digital, DD+ a DTS-CD do receiveru je experimentální a nebyl otestován se skutečnými receivery ani vícekanálovými USB DAC (vyzkoušena byla jedna televize Sony přes HDMI: viz docs/DEVICES.md); uvítáme vaše hlášení. Testy nosného signálu používají čtečku S/PDIF z FFmpeg. Passthrough TrueHD a DTS-HD MA není v macOS podporován.",
+          "Prostorový výstup a bitstream byly otestovány na jednom AV receiveru, Onkyo TX-NR717 přes HDMI, a na jedné televizi Sony, na vícekanálových USB DAC zatím ne (viz docs/DEVICES.md); uvítáme vaše hlášení. Testy nosného signálu používají čtečku S/PDIF z FFmpeg. Passthrough TrueHD a DTS-HD MA není v macOS podporován.",
           "Funkce Exportovat pro prostorový zvuk vytvoří binaurální stereo pro sluchátka nebo vícekanálový ALAC pro zařízení Apple, včetně tagů a obalů."
         ],
         "alt": "Album Goodbye Yellow Brick Road (Elton John) v 5.1, 24 bitů / 88,2 kHz, hraje jako prostorový zvuk se sledováním hlavy na AirPods Max, se signálovou cestou a měřičem pro každý kanál.",
@@ -282,6 +282,18 @@
         ],
         "alt": "Stránka Žánry: dlaždice pro každý žánr s mozaikou jeho obalů."
       },
+      "stage": {
+        "jack": "Vinyl a 3D",
+        "kicker": "Gramofon a alba ve 3D",
+        "title": "Sbírka, na kterou je radost se dívat.",
+        "lede": "Vizualizace Vinyl je fotorealistická deska s raménkem: jehla dosedne, když skladba začne, a dojde do výběhové drážky, když skončí.",
+        "body": [
+          "Na výběr je pět gramofonů a čtyři pohledy kamery, obal stojí vedle přístroje. Každá stránka alb může mřížku vyměnit za karusel obalů, krabičky CD, desky v obalech, polici hřbetů nebo bednu k listování. Synchronizovaný text sleduje skladbu, ve vlastním okně nebo jako styl vizualizace. Všechno je volitelné."
+        ],
+        "alt": "Stránka alb jako řada desek v obalech.",
+        "floatAlt": "Vizualizace Vinyl: černý studiový gramofon hraje Touch od Daft Punk, obal alba Random Access Memories stojí vedle na stojánku.",
+        "floatCaption": "Vizualizace Vinyl"
+      },
       "languages": {
         "jack": "Jazyky",
         "kicker": "{languages} jazyků",
@@ -331,7 +343,7 @@
         },
         {
           "name": "Dolby Digital (Plus)",
-          "text": "Dekóduje macOS. Bitstream do receiveru je experimentální, netestovaný na skutečných receiverech a vícekanálových USB DAC (testován byl jeden televizor Sony přes HDMI: viz docs/DEVICES.md); uvítáme hlášení."
+          "text": "Dekóduje macOS. Prostorový výstup a bitstream byly otestovány na jednom AV receiveru, Onkyo TX-NR717 přes HDMI, a na jedné televizi Sony, na vícekanálových USB DAC zatím ne (viz docs/DEVICES.md); uvítáme hlášení."
         },
         {
           "name": "DTS CD a DTS-WAV",
@@ -492,7 +504,7 @@
       ],
       "notes": [
         "¹ Apple Music v macOS 27 byla v <a href=\"https://www.audiosciencereview.com/forum/index.php?threads/music-app-on-macos-27-and-ios-27-finally-plays-bit-perfect.73373/\">loopbackových testech třetích stran zveřejněných na ASR</a> bitově přesná při 16/24 bitech a 100% hlasitosti. Nejde o měření Vespertine; původní zprávu se pro tuto aktualizaci nepodařilo nezávisle znovu ověřit. Na Macu stále nenabízí automatické přepínání frekvence, režim hog, FLAC ani DSD.",
-        "² Výstup do vícekanálového DAC a bitstream do receiveru jsou experimentální, netestované na skutečných receiverech a vícekanálových USB DAC (testován byl jeden televizor Sony přes HDMI: viz docs/DEVICES.md); uvítáme hlášení.",
+        "² Prostorový výstup a bitstream byly otestovány na jednom AV receiveru, Onkyo TX-NR717 přes HDMI, a na jedné televizi Sony, na vícekanálových USB DAC zatím ne (viz docs/DEVICES.md); uvítáme hlášení.",
         "³ Apple dokumentuje prostorový zvuk se sledováním hlavy pro skladby v Dolby Atmos z katalogu Apple Music, nikoli prostorové vykreslování vašich vlastních vícekanálových souborů.",
         "⁴ Testováno ve foobar2000 2.26 (macOS 27.0.1) bez komponent: soubory DSF, DFF a SACD ISO selžou s hlášením „Unsupported file format“. DSF a DFF se přehrají jen jako PCM 352,8 kHz po samostatné instalaci FFmpeg a jejich přidání do FFmpeg Decoder Wrapperu ve foobar2000; SACD ISO stále selhává."
       ],
@@ -542,7 +554,7 @@
         },
         {
           "q": "Přehraje Dolby Atmos?",
-          "a": "Dolby Digital Plus s Atmosem se přehrává přes objektový renderer macOS, na AirPods jako prostorový zvuk (se sledováním hlavy tam, kde ho macOS nabízí). TrueHD Atmos a DTS:X přehrávají svou bezeztrátovou kanálovou vrstvu; jejich objekty se nevykreslují. Bitstream do AV receiveru je experimentální, netestovaný na skutečných receiverech; uvítáme hlášení."
+          "a": "Dolby Digital Plus s Atmosem se přehrává přes objektový renderer macOS, na AirPods jako prostorový zvuk (se sledováním hlavy tam, kde ho macOS nabízí). TrueHD Atmos a DTS:X přehrávají svou bezeztrátovou kanálovou vrstvu; jejich objekty se nevykreslují. Bitstream do AV receiveru byl otestován na jednom receiveru, Onkyo TX-NR717 přes HDMI."
         },
         {
           "q": "Změní mé soubory?",
@@ -550,7 +562,7 @@
         },
         {
           "q": "Na jakém hardwaru byla testována?",
-          "a": "Přehrávání bylo otestováno na Fosi Audio ZD3 až do PCM 768 kHz a DSD256 a na FiiO K11 až do PCM 384 kHz a DSD128 (hlášení vývojáře; viz docs/DEVICES.md); na FiiO K11 byl otestován i celočíselný režim. Testováno bylo také na AirPods Max přes USB-C a Bluetooth, na reproduktorech MacBooku Pro a na televizoru Sony přes HDMI v 5.1. Hardware Intel není otestovaný. Bitstream do receiveru a výstup do vícekanálového DAC jsou experimentální, netestované na skutečných receiverech a vícekanálových USB DAC (testován byl jeden televizor Sony přes HDMI: viz docs/DEVICES.md); <a href=\"{href.dacReport}\">uvítáme hlášení</a>."
+          "a": "Přehrávání bylo otestováno na Fosi Audio ZD3 až do PCM 768 kHz a DSD256 a na FiiO K11 až do PCM 384 kHz a DSD128 (hlášení vývojáře; viz docs/DEVICES.md); na FiiO K11 byl otestován i celočíselný režim. Testováno bylo také na AirPods Max přes USB-C a Bluetooth, na reproduktorech MacBooku Pro a na televizoru Sony přes HDMI v 5.1. Hardware Intel není otestovaný. Prostorový výstup a bitstream byly otestovány na jednom AV receiveru, Onkyo TX-NR717 přes HDMI, a na jedné televizi Sony, na vícekanálových USB DAC zatím ne (viz docs/DEVICES.md); <a href=\"{href.dacReport}\">uvítáme hlášení</a>."
         },
         {
           "q": "Je v mém jazyce?",
@@ -603,7 +615,7 @@
     "eyebrow": "Tiskové materiály",
     "heading": "Vše, co potřebujete k psaní o {name}.",
     "lede": "Vespertine je bezplatný open-source přehrávač pro Mac určený pro sbírky surround a hi-res hudby. Obrazy disků SACD a DVD-Video, extrahované skladby SACD v 5.1, DTS CD a soubory DTS-HD MA, TrueHD a Atmos sdílejí jednu knihovnu a ve sluchátkách AirPods hrají jako Prostorový zvuk (se sledováním hlavy tam, kde ho macOS nabízí). Signálová cesta ukazuje každý krok od souboru až po výstup, s podmínkami a testy ve zdrojovém kódu pod GPL, který si může kdokoli prověřit.",
-    "fine": "Výstup kanál po kanálu a bitstream do receiveru jsou experimentální a nejsou otestované na skutečných receiverech ani vícekanálových USB DAC (otestován byl jeden televizor Sony přes HDMI: viz docs/DEVICES.md); uvítáme vaše hlášení. Objekty Dolby Digital Plus Atmos renderuje macOS; TrueHD Atmos a DTS:X přehrávají svou základní kanálovou vrstvu.",
+    "fine": "Prostorový výstup a bitstream byly otestovány na jednom AV receiveru, Onkyo TX-NR717 přes HDMI, a na jedné televizi Sony, na vícekanálových USB DAC zatím ne (viz docs/DEVICES.md); uvítáme vaše hlášení. Objekty Dolby Digital Plus Atmos renderuje macOS; TrueHD Atmos a DTS:X přehrávají svou základní kanálovou vrstvu.",
     "facts": {
       "eyebrow": "Přehled faktů",
       "title": "Fakta.",
@@ -625,7 +637,7 @@
       "install": "Instalace",
       "installValue": "<a href=\"{href.dmg}\">Stáhněte si DMG</a> nebo {brew}",
       "tested": "Otestováno s",
-      "testedValue": "Fosi Audio ZD3 (PCM do 768 kHz, DSD256 přes DoP), FiiO K11 (PCM do 384 kHz, DSD128 přes DoP, celočíselný režim), FiiO KA15 (DSD256 přes DoP), AirPods Max přes USB-C a Bluetooth, reproduktory MacBooku Pro",
+      "testedValue": "Fosi Audio ZD3 (PCM do 768 kHz, DSD256 přes DoP), FiiO K11 (PCM do 384 kHz, DSD128 přes DoP, celočíselný režim), FiiO KA15 (DSD256 přes DoP), AirPods Max přes USB-C a Bluetooth, reproduktory MacBooku Pro, Onkyo TX-NR717 (HDMI)",
       "links": "Odkazy",
       "website": "Web",
       "source": "Zdrojový kód",
