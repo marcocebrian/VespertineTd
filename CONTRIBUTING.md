@@ -25,6 +25,10 @@ scripts/generate-project.sh && open Vespertine.xcodeproj
 
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) covers command-line builds, the test suites, a synthesized demo library and the command-line tools that drive the real engine.
 
+## Contributor agreement
+
+Before your first pull request can be merged, you sign the [Contributor License Agreement](CLA.md) by replying to the CLA bot's comment on the pull request. It takes one comment, and you only do it once. You keep the copyright in your work; the agreement lets the project stay GPL-3.0-or-later and also offer commercial licences.
+
 ## Pull requests
 
 - Keep each pull request to one change, and say in the description what a listener would notice before and after.
@@ -38,6 +42,6 @@ CI runs the analysis tests on Linux for every pull request, and the macOS engine
 
 ## License
 
-Vespertine is GPL-3.0-or-later. By sending a pull request, you agree that your contribution is licensed the same way. Third-party code needs a compatible license and an entry in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Vespertine is GPL-3.0-or-later. Your contribution is licensed the same way, and also under the terms of the [CLA](CLA.md). Third-party code needs a compatible license and an entry in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Please follow the [code of conduct](CODE_OF_CONDUCT.md).
