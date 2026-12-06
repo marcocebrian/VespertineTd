@@ -362,6 +362,10 @@ public final class JoinedLibrary: RemoteChannel {
         case .artwork(let key, let size):
             guard let split = JoinedID.split(key), let member = member(split.slot) else { return .failed(reason: "") }
             return Self.joined(await member.library.send(.artwork(key: split.key, size: size)), member.slot)
+        case .lyrics(let id):
+            // A library that has gone has none to give.
+            guard let split = JoinedID.split(id), let member = member(split.slot) else { return .lyrics(nil) }
+            return await member.library.send(.lyrics(id: split.id))
         case .sourceAlbums(let id):
             guard let split = JoinedID.split(id), let member = member(split.slot) else { return .failed(reason: sayings.gone) }
             return Self.joined(await member.library.send(.sourceAlbums(id: split.id)), member.slot)

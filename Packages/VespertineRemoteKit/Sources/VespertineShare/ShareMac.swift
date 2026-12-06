@@ -613,6 +613,10 @@ public final class ShareMac: RemoteChannel {
             return .ok
         case .addToPlaylist, .createPlaylist, .playlistTracks:
             return .failed(reason: sayings.noPlaylists)
+        // Lyrics come from the Mac's library, which reads the tags and the files beside the songs; a share's songs have none
+        // here yet.
+        case .lyrics:
+            return .lyrics(nil)
         case .playlists:
             return .playlists(items: [])
 

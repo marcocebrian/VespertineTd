@@ -723,6 +723,13 @@ final class RemoteClient {
                     }))
                 }
             }
+        case .lyrics(let id):
+            // Reading the folder beside the song (and LRCLIB, when switched on) happens off the main thread.
+            let bridge = bridge, language = language
+            Task { [weak self] in
+                let answer = await ReplyWords.speakingAsync(language) { await bridge.lyrics(id: id) }
+                self?.reply(message.id, answer)
+            }
         default:
             reply(message.id, ReplyWords.speaking(language) { bridge.perform(message.command) })
             // A command usually changes what's playing: tell the phone at once rather than at the next tick.

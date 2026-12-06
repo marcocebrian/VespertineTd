@@ -414,7 +414,7 @@ struct RemoteBridge {
     /// Carries out a command (everything but the session ones and artwork, which the connection handles).
     func perform(_ command: RemoteCommand) -> RemoteReply {
         switch command {
-        case .hello, .pair, .artwork, .streamInfo, .streamOpen, .streamRead, .streamClose, .setLanguage:
+        case .hello, .pair, .artwork, .lyrics, .streamInfo, .streamOpen, .streamRead, .streamClose, .setLanguage:
             return Self.unavailable
         case .ping:
             return .ok
@@ -642,6 +642,25 @@ struct RemoteBridge {
         let start = min(max(0, offset), songs.count)
         let end = min(start + min(max(1, limit ?? PlaylistPages.pageSize), PlaylistPages.pageSize), songs.count)
         return .songs(items: songs[start..<end].map(summary), total: songs.count)
+    }
+
+    // MARK: Lyrics
+
+    /// The lyrics of a song in the library, for a phone's Lyrics view (answered off the main thread by the connection).
+    func lyrics(id: Int64) async -> RemoteReply {
+        await Self.lyrics(of: library.tracks(ids: [id]).first, online: model.lrclib, fetchOnline: settings.fetchLyricsOnline)
+    }
+
+    /// What the Mac's own Lyrics window would show for `track`: its tag's lyrics or a .lrc or .txt beside its file, else
+    /// LRCLIB's, only with `fetchOnline` (Settings › Playback › Lyrics). nil `track`: the song isn't in the library.
+    static func lyrics(of track: Track?, online: LRCLIBClient, fetchOnline: Bool) async -> RemoteReply {
+        guard let track else { return notInLibrary }
+        let found = await Lyrics.find(for: track, online: online, fetchOnline: fetchOnline)
+        return .lyrics(found.map(remoteLyrics))
+    }
+
+    nonisolated static func remoteLyrics(_ lyrics: Lyrics) -> RemoteLyrics {
+        RemoteLyrics(lines: lyrics.lines.map { RemoteLyrics.Line(time: $0.time, text: $0.text) }, online: lyrics.source == .online)
     }
 
     // MARK: Artwork

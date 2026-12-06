@@ -15,6 +15,7 @@ struct NowPlayingView: View {
     let session: RemoteSession
     @State private var feedback = CommandFeedback()
     @State private var scrub = Scrubber()
+    @State private var showingLyrics = false
 
     private var player: PlayerState? { session.shownPlayer }
 
@@ -55,7 +56,14 @@ struct NowPlayingView: View {
         .background(backdrop)
         .accessibilityIdentifier("now-playing")
         .feedback(feedback)
-        .onAppear { _ = session.phone?.readOutput?(.shown) }
+        .onAppear {
+            _ = session.phone?.readOutput?(.shown)
+            // A launch straight to the lyrics (screenshots, UI tests): they open over Now Playing.
+            if model.startScreen == "lyrics" { model.startScreen = nil; showingLyrics = true }
+        }
+        .readsNowPlayingLyrics(model, session: session)
+        // The song's lyrics, big, over a blur of its cover: the Mac's Lyrics window.
+        .fullScreenCover(isPresented: $showingLyrics) { LyricsScreen(session: session) }
         .sensoryFeedback(.impact(weight: .light), trigger: player?.playback)
         .sensoryFeedback(.selection, trigger: player?.nowPlaying?.entry)
     }
@@ -145,6 +153,19 @@ struct NowPlayingView: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(track.title).font(.serif(.title2, weight: .semibold)).foregroundStyle(Palette.text).lineLimit(2)
                     Spacer()
+                    // Shown for a song with lyrics, as the Mac's Lyrics button is.
+                    if model.lyrics.hasLyrics(track) {
+                        Button { showingLyrics = true } label: {
+                            Image(systemName: "quote.bubble")
+                                .font(.title3)
+                                .foregroundStyle(Palette.text2)
+                                .frame(width: 44, height: 44)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(Text("Lyrics"))
+                        .accessibilityIdentifier("lyrics-button")
+                    }
                     if let id = track.id {
                         Button {
                             feedback.run(session, .setFavorite(ids: [id], on: !track.favorite))

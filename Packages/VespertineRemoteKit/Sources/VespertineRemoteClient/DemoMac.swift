@@ -376,6 +376,9 @@ public final class DemoMac: RemoteChannel {
                 return .failed(reason: "")
             }
             return .artwork(key: key, size: size, mimeType: "image/png", data: data)
+        case .lyrics(let id):
+            guard tracks[id] != nil else { return notInLibrary }
+            return .lyrics(demoLyrics(id))
 
         case .selectOutput(let uid):
             guard let index = outputs.firstIndex(where: { $0.uid == uid }) else {
@@ -609,6 +612,31 @@ public final class DemoMac: RemoteChannel {
     }
 
     // MARK: The made-up library
+
+    /// Lyrics for the first album's first two songs (the one playing when the demo opens has synced lyrics with pauses, the
+    /// next plain ones), so the Lyrics view can be seen and tested without a Mac. Every word here is invented.
+    private func demoLyrics(_ id: Int64) -> RemoteLyrics? {
+        guard let album = albums.first?.tracks else { return nil }
+        if id == album.first {
+            let timed: [(Double, String)] = [
+                (8, "Lanterns on the water, one by one"), (14.5, "The harbor keeps the colour of the sun"),
+                (21, "Ropes and gulls and engines turning slow"), (27.5, "Every light a place I used to know"), (34, ""),
+                (42, "Hold the line, the tide is coming in"), (48, "Hold the line, and let the night begin"),
+                (55, "Harbor lights, harbor lights"), (61, "Carry me home through the long blue night"), (68, ""),
+                (80, "Salt on the railing, fog along the pier"), (87, "Somebody singing that I’m glad to hear"),
+                (94, "Hold the line, the tide is coming in"), (100, "Hold the line, and let the night begin"),
+                (107, "Harbor lights, harbor lights"), (113, "Carry me home through the long blue night"),
+                (120, "Carry me home"), (128, ""),
+            ]
+            return RemoteLyrics(lines: timed.map { RemoteLyrics.Line(time: $0.0, text: $0.1) }, online: false)
+        }
+        if album.count > 1, id == album[1] {
+            let words = ["Salt and cedar on the window frame", "Kettle singing, nobody to blame", "Morning comes the way it always came", "",
+                         "Keep the porch light, keep the door", "Keep the sand along the floor", "Keep me here a little more"]
+            return RemoteLyrics(lines: words.map { RemoteLyrics.Line(time: nil, text: $0) }, online: false)
+        }
+        return nil
+    }
 
     private func makeLibrary() {
         // Every name here is invented.

@@ -176,6 +176,10 @@ public enum RemoteCommand: Codable, Sendable, Equatable {
     case tracks(ids: [Int64])
     /// A cover by `artworkKey`, about `size` pixels on its long side (160 or 600 are stored; others pick the nearest).
     case artwork(key: String, size: Int)
+    /// The lyrics of a song by library ID (answered with `.lyrics`, nil when it has none): what the Mac's own Lyrics window
+    /// would show for it, from its tag or a .lrc or .txt beside its file, and from LRCLIB only when that is switched on in
+    /// the Mac's settings. A Mac from before this command answers `.failed`, which a remote takes as no lyrics.
+    case lyrics(id: Int64)
 
     // Output and sound
     /// nil: the Mac's System Default.
@@ -393,6 +397,8 @@ public enum RemoteReply: Codable, Sendable, Equatable {
     case streamOpened(StreamDescriptor)
     /// The Mac is converting this song to FLAC; ask again with `streamOpen` (`progress` 0…1 when it knows).
     case streamPreparing(progress: Double?)
+    /// A song's lyrics (`RemoteCommand.lyrics`); nil: it has none.
+    case lyrics(RemoteLyrics?)
 }
 
 public struct ServerInfo: Codable, Sendable, Equatable {

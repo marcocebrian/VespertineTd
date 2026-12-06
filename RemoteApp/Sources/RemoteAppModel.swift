@@ -50,6 +50,8 @@ final class RemoteAppModel {
     var pairingError: String?
     var isPairing = false
     let artwork = ArtworkCache()
+    /// The lyrics of the song playing, asked of the Mac (Now Playing's Lyrics button and the Lyrics view).
+    let lyrics = NowPlayingLyrics()
     let settings = AppSettings()
     let tiltSensor = TiltSensor()
     /// This device has a network at all (Wi-Fi, cellular or a VPN).

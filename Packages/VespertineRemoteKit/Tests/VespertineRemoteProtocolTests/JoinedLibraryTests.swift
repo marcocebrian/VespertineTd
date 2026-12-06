@@ -32,6 +32,7 @@ private final class FakeLibrary: LibraryMember {
     var albums: [AlbumSummary] = []
     var songs: [String: [TrackSummary]] = [:]
     var playlists: [PlaylistSummary] = []
+    var lyrics: [Int64: RemoteLyrics] = [:]
     var favorites = Set<Int64>()
     var offline = false
     var asked: [RemoteCommand] = []
@@ -89,6 +90,8 @@ private final class FakeLibrary: LibraryMember {
             return .tracks(items: Array(all.filter { $0.title.contains(text) }.prefix(limit)))
         case .artwork(let key, let size):
             return .artwork(key: key, size: size, mimeType: "image/png", data: Data(key.utf8))
+        case .lyrics(let id):
+            return .lyrics(lyrics[id])
         case .streamOpen(let id, _, _, _, _):
             nextStream += 1
             return .streamOpened(StreamDescriptor(stream: nextStream, kind: .original, byteSize: 10, format: StreamFormat(codec: "FLAC", container: "flac", sampleRate: 44_100, bitDepth: 16, channels: 2, channelLabels: nil, lossless: true),
@@ -408,6 +411,23 @@ private final class FakeLibrary: LibraryMember {
         #expect(data == Data("art-5001".utf8))
         #expect(rig.folder.asked.last == .artwork(key: "art-5001", size: 160))
         #expect(rig.share.asked.contains(.artwork(key: "art-5001", size: 160)) == false)
+    }
+
+    @Test func aSongsLyricsAreAskedOfItsOwnLibrary() async throws {
+        let rig = try await rig()
+        let fromTheMac = RemoteLyrics(lines: [.init(time: 1, text: "From the Mac")], online: false)
+        rig.mac.lyrics[2] = fromTheMac
+        let macSong = try #require(try await songs(rig.library, album: "Waltz for Debby").dropFirst().first?.id)
+        #expect(try await ask(rig.library, .lyrics(id: macSong)) == .lyrics(fromTheMac))
+        #expect(rig.mac.asked.last == .lyrics(id: 2), "the Mac is asked by its own number for the song")
+        // A share's song with the same number as a folder's: asked of the share alone.
+        let shareSong = try #require(try await songs(rig.library, album: "Journey in Satchidananda").first?.id)
+        #expect(try await ask(rig.library, .lyrics(id: shareSong)) == .lyrics(nil))
+        #expect(rig.share.asked.last == .lyrics(id: 5001))
+        #expect(rig.folder.asked.contains(.lyrics(id: 5001)) == false)
+        // A library that is gone has none to give.
+        let gone = try #require(JoinedID.join(1, slot: 9))
+        #expect(try await ask(rig.library, .lyrics(id: gone)) == .lyrics(nil))
     }
 
     @Test func searchTakesFromEachLibraryInTurn() async throws {
