@@ -346,7 +346,8 @@ public final class PhoneSystem {
         // Shuffle, repeat and edits change what Next can do and where the song is in the queue.
         let queue = playback.queue
         let card = NowPlayingCard(queue: queue, nowPlaying: playback.nowPlaying, duration: playback.duration, position: playback.livePosition,
-                                  playing: playback.player.state == .playing && !playback.player.isBuffering)
+                                  playing: playback.player.state == .playing && !playback.player.isBuffering,
+                                  rate: playback.speedRate)
         apply(SystemControls(queue: queue, card: card))
         guard let card else {
             if shown != nil {
@@ -368,7 +369,7 @@ public final class PhoneSystem {
             MPMediaItemPropertyAlbumTitle: card.album,
             MPMediaItemPropertyPlaybackDuration: card.duration,
             MPNowPlayingInfoPropertyElapsedPlaybackTime: card.position,
-            MPNowPlayingInfoPropertyPlaybackRate: card.playing ? 1.0 : 0.0,
+            MPNowPlayingInfoPropertyPlaybackRate: card.playing ? card.rate : 0.0,
             MPNowPlayingInfoPropertyDefaultPlaybackRate: 1.0,
             MPNowPlayingInfoPropertyMediaType: MPNowPlayingInfoMediaType.audio.rawValue,
             MPNowPlayingInfoPropertyPlaybackQueueIndex: card.queueIndex,

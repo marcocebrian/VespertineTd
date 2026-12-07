@@ -8,6 +8,7 @@ import Observation
 import SwiftUI
 import UIKit
 import VespertineDecoders
+import VespertinePhonePlayer
 import VespertineRemoteClient
 import VespertineRemoteProtocol
 import VespertineShare
@@ -977,6 +978,7 @@ final class RemoteAppModel {
     /// Sets the app up as the launch arguments ask (see LaunchOptions). True when it chose what to open.
     private func applyLaunchOptions() -> Bool {
         if let vinyl = LaunchOptions.vinyl { settings.vinyl = vinyl }
+        if let speed = LaunchOptions.speed { PlayTarget.shared.effects = PhoneEffects(speed: speed) }
         startScreen = LaunchOptions.screen
         if startScreen == "coverFlow" { settings.albumsLayout = .coverFlow }
         if startScreen == "albums" || startScreen == "album" { settings.albumsLayout = .grid }

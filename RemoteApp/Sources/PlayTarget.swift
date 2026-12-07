@@ -71,6 +71,16 @@ final class PlayTarget {
     }
     private static let replayGainKey = "replayGainOnThisDevice"
 
+    /// What the listener asked to be done to the sound of what plays on this device (speed). Neutral until asked, which is
+    /// also what Reset puts back. Kept between launches.
+    var effects = PhoneEffects(stored: UserDefaults.standard.data(forKey: PlayTarget.effectsKey)) {
+        didSet {
+            if effects.isNeutral, !effects.keepsPitch { UserDefaults.standard.removeObject(forKey: Self.effectsKey) } else { UserDefaults.standard.set(effects.stored, forKey: Self.effectsKey) }
+            made?.remote.playback.effects = effects
+        }
+    }
+    private static let effectsKey = "playbackEffectsOnThisDevice"
+
     /// The choice kept from an earlier launch, or Off for someone who never made one.
     static func replayGain(stored: String?) -> ReplayGainChoice { stored.flatMap(ReplayGainChoice.init(rawValue:)) ?? .off }
     /// Told when who plays was changed (the lists of several libraries as one follow it).
@@ -169,6 +179,7 @@ final class PlayTarget {
         playback.keptGain = { [weak keeper] song in keeper?.store.kept(song)?.replayGain }
         playback.onGainValues = { [weak keeper] song, values in keeper?.store.noteReplayGain(values, of: song) }
         playback.replayGain = replayGain
+        playback.effects = effects
         remote.macName = session.server?.name ?? session.pairing.name
         let system = PhoneSystem(remote: remote) { [weak session] key in
             guard let session, case .artwork(_, _, _, let data) = await session.send(.artwork(key: key, size: 600)) else { return nil }
@@ -422,6 +433,12 @@ final class PlayTarget {
             rows.append((String(localized: "ReplayGain"), String(localized: "\(decibels(gain)) dB")))
         } else if signal.replayGainHasNothing {
             rows.append((String(localized: "ReplayGain"), String(localized: "None for this song", comment: "Value on the iPhone's Output screen, for the row ReplayGain: ReplayGain is turned on, but the playing song has no ReplayGain values (or is DSD sent as DoP), so it plays unchanged.")))
+        }
+        // Only while a speed is applied: the song's samples are no longer in time with the file.
+        if let speed = signal.speed {
+            let value = PlaybackWords.speed(speed)
+            rows.append((String(localized: "Speed"), signal.keepsPitch ? String(localized: "\(value), pitch kept", comment: "Value on the iPhone's Output screen, for the row Speed: the song plays at another speed than it was recorded at, and its pitch is kept where it was recorded. %@ is the speed, e.g. 0.85×.")
+                                                                      : String(localized: "\(value), pitch follows speed", comment: "Value on the iPhone's Output screen, for the row Speed: the song plays at another speed than it was recorded at, and its pitch moves with the speed, as a record's does. %@ is the speed, e.g. 0.85×.")))
         }
         // Always said while there is an output: a volume iOS doesn't report is a fact too, and it rules out "no processing".
         if route != nil { rows.append((String(localized: "Volume"), volumeWords(signal.volume, onDAC: signal.volumeOnDAC))) }

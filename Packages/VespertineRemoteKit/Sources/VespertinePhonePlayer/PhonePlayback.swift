@@ -135,7 +135,23 @@ public final class PhonePlayback {
     public var livePosition: Double { player.state == .playing || player.state == .paused ? player.position : anchor.position }
     public private(set) var anchor = PositionAnchor()
     private var advancing: Bool { player.state == .playing && !player.isBuffering }
-    private func place(_ seconds: Double) { anchor.place(seconds, moving: advancing) }
+    /// Seconds of song per second heard: the speed, when it is being applied to what plays.
+    public var speedRate: Double { player.speedApplies ? player.effects.speed : 1 }
+    private func place(_ seconds: Double) { anchor.place(seconds, moving: advancing, rate: speedRate) }
+
+    // MARK: Effects
+
+    /// What the listener asked to be done to the sound (speed). Neutral until asked. Changing it while a song plays carries on
+    /// from the same place; DSD sent as DoP is never changed, whatever this says.
+    public var effects: PhoneEffects {
+        get { player.effects }
+        set {
+            guard newValue != player.effects else { return }
+            player.effects = newValue
+            // Where the song is stays; what counts on from it is at the new speed.
+            if nowPlaying != nil, player.state != .idle { place(player.position) }
+        }
+    }
 
     /// How long to wait for a conversion on the Mac, and how often to ask again.
     @ObservationIgnored public var preparingTimeout: Duration = .seconds(600)
@@ -377,7 +393,7 @@ public final class PhonePlayback {
 
     private func item(_ entry: PhoneQueue.Entry, _ opened: Open, _ applied: AppliedGain?) -> PhonePlayer.Item {
         PhonePlayer.Item(id: entry.id, source: opened.source, format: opened.descriptor.format,
-                         gain: opened.descriptor.dsdRate == nil ? applied?.scale ?? 1 : 1)
+                         gain: opened.descriptor.dsdRate == nil ? applied?.scale ?? 1 : 1, passthrough: opened.descriptor.dsdRate != nil)
     }
 
     /// The stream for `entry`: the one already open, or a new one (asking again while the Mac converts).
@@ -753,7 +769,7 @@ public final class PhonePlayback {
         player.tick()
         if player.state == .playing || player.state == .paused {
             var next = anchor
-            if next.read(player.position, moving: advancing) { anchor = next }
+            if next.read(player.position, moving: advancing, rate: speedRate) { anchor = next }
         }
     }
 }

@@ -33,10 +33,13 @@ public struct PlayerState: Codable, Sendable, Equatable {
     /// The sound settings of the output the Mac plays to; nil from a Mac that doesn't say (one from before them), and
     /// while there is no output to set them on.
     public var sound: SoundState?
+    /// Seconds of song per second heard while the song is playing at another speed than it was recorded at (a phone playing
+    /// it with Speed set); nil at normal speed, and from every Mac so far.
+    public var speed: Double?
 
     public init(playback: PlaybackValue, loading: Bool, nowPlaying: NowPlaying?, position: Double, positionAt: Date,
                 duration: Double, shuffle: Bool, repeatMode: RepeatModeValue, signal: SignalSummary?, output: String?,
-                volume: VolumeState, waitingFor: String?, error: String?, transitions: Bool?, sound: SoundState? = nil) {
+                volume: VolumeState, waitingFor: String?, error: String?, transitions: Bool?, sound: SoundState? = nil, speed: Double? = nil) {
         self.playback = playback
         self.loading = loading
         self.nowPlaying = nowPlaying
@@ -52,6 +55,7 @@ public struct PlayerState: Codable, Sendable, Equatable {
         self.error = error
         self.transitions = transitions
         self.sound = sound
+        self.speed = speed
     }
 
     /// Whether `other` says something new to a remote that has this: anything but the position, or a position that
@@ -67,7 +71,7 @@ public struct PlayerState: Codable, Sendable, Equatable {
     /// Where the song would be at `date` if nothing changed.
     public func expectedPosition(at date: Date) -> Double {
         guard playback == .playing, !loading else { return position }
-        let moved = position + date.timeIntervalSince(positionAt)
+        let moved = position + date.timeIntervalSince(positionAt) * (speed.flatMap { $0.isFinite && $0 > 0 ? $0 : nil } ?? 1)
         return duration > 0 ? min(moved, duration) : moved
     }
 }

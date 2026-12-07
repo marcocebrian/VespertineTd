@@ -42,12 +42,16 @@ public final class PhonePlayer {
         /// asked otherwise, the samples are not touched: no multiplication is done. Never anything but 1 for DoP frames,
         /// which are DSD bits, not samples.
         public let gain: Float
+        /// The frames are not samples but DSD bits packed as DoP: nothing of Vespertine's touches them (no gain, no speed),
+        /// and they never join a song that isn't such a stream without a gap.
+        public let passthrough: Bool
 
-        public init(id: String, source: any ByteSource, format: StreamFormat, gain: Float = 1) {
+        public init(id: String, source: any ByteSource, format: StreamFormat, gain: Float = 1, passthrough: Bool = false) {
             self.id = id
             self.source = source
             self.format = format
-            self.gain = gain.isFinite && gain > 0 ? gain : 1
+            self.passthrough = passthrough
+            self.gain = passthrough || !(gain.isFinite && gain > 0) ? 1 : gain
         }
     }
 
@@ -66,6 +70,28 @@ public final class PhonePlayer {
     public private(set) var isProcessing = false
     /// What the samples of the song being heard are multiplied by: 1 when they are left as they are.
     public private(set) var gain: Float = 1
+
+    /// What the listener asked to be done to the sound (speed). Neutral until asked: then no effect is in the path at all.
+    /// Changing it while a song plays carries on from the same place; a change between neutral and not (or between the two
+    /// kinds of speed) connects the path again, which takes a moment.
+    public var effects = PhoneEffects() {
+        didSet { if effects != oldValue { effectsChanged(from: oldValue) } }
+    }
+    /// The speed is being applied to the song being heard (it isn't 1, and the song and the way it is output can take it).
+    public private(set) var speedApplies = false
+    /// Attached to the engine the first time speed is asked for, so a player that never is has nothing of it in its engine.
+    @ObservationIgnored private lazy var varispeed: AVAudioUnitVarispeed = {
+        let made = AVAudioUnitVarispeed()
+        engine.attach(made)
+        return made
+    }()
+    @ObservationIgnored private lazy var timePitch: AVAudioUnitTimePitch = {
+        let made = AVAudioUnitTimePitch()
+        engine.attach(made)
+        return made
+    }()
+    /// The unit now connected for speed, if any.
+    @ObservationIgnored private var speedUnit: AVAudioNode?
 
     /// What happens to the song's channels on the way out.
     public enum Rendering: Equatable, Sendable {
@@ -168,6 +194,9 @@ public final class PhonePlayer {
 
     /// Seconds of audio decoded ahead of what is being heard: what plays on if the Mac went away now.
     public var decodedAhead: Double { pump.ahead() }
+
+    /// The engine this player was made with, for tests that render it.
+    var testEngine: AVAudioEngine { engine }
 
     /// Returns once any fill already running on the decoding queue has handed its buffers to the output. `decodedAhead` counts a
     /// buffer a moment before it is handed over, so a test that waits on it and then renders must settle first, or a slow machine
@@ -296,6 +325,9 @@ public final class PhonePlayer {
         if discrete || direct || toSystem, engine.isRunning { engine.stop() }
         engine.disconnectNodeOutput(node)
         if let environment { engine.disconnectNodeOutput(environment) }
+        if let speedUnit { engine.disconnectNodeOutput(speedUnit) }
+        speedUnit = nil
+        speedApplies = false
         if toSystem {
             // Surround handed to iOS whole: the engine is out of the path, and stays stopped.
             let sink = systemSink ?? {
@@ -347,14 +379,46 @@ public final class PhonePlayer {
             mixer.outputVolume = 1
             if #available(iOS 18.0, macOS 15.0, *) { mixer.isListenerHeadTrackingEnabled = tracked }
             engine.connect(node, to: mixer, format: processing)
-            engine.connect(mixer, to: engine.mainMixerNode, format: AVAudioFormat(standardFormatWithSampleRate: processing.sampleRate, channels: 2))
+            link(mixer, to: engine.mainMixerNode, format: AVAudioFormat(standardFormatWithSampleRate: processing.sampleRate, channels: 2))
             rendering = .spatial(headTracked: tracked)
         } else {
-            engine.connect(node, to: engine.mainMixerNode, format: processing)
+            link(node, to: engine.mainMixerNode, format: processing)
             rendering = processing.channelCount > 2 ? .downmix : .untouched
         }
         noteGain()
         pump.setAhead(seconds: scheduleAhead)
+    }
+
+    /// Connects `source` to `destination`, through the speed unit when speed is asked for (and the song can take it).
+    private func link(_ source: AVAudioNode, to destination: AVAudioNode, format: AVAudioFormat?) {
+        guard !effects.isNeutral, current?.passthrough != true else {
+            engine.connect(source, to: destination, format: format)
+            return
+        }
+        let unit: AVAudioNode
+        if effects.keepsPitch {
+            timePitch.rate = Float(effects.speed)
+            timePitch.pitch = 0
+            unit = timePitch
+        } else {
+            varispeed.rate = Float(effects.speed)
+            unit = varispeed
+        }
+        engine.connect(source, to: unit, format: format)
+        engine.connect(unit, to: destination, format: format)
+        speedUnit = unit
+        speedApplies = true
+    }
+
+    /// The speed or its kind changed. Between two speeds of the same kind the unit is told; otherwise the path is made again.
+    private func effectsChanged(from old: PhoneEffects) {
+        let kindChanged = old.isNeutral != effects.isNeutral || (!effects.isNeutral && old.keepsPitch != effects.keepsPitch)
+        if !kindChanged, speedApplies {
+            if effects.keepsPitch { timePitch.rate = Float(effects.speed) } else { varispeed.rate = Float(effects.speed) }
+            return
+        }
+        guard current != nil, state == .ready || state == .playing || state == .paused else { return }
+        recoverFromConfigurationChange()
     }
 
     /// Audio goes to `sink` from now on; what the other one had queued is dropped.
@@ -369,8 +433,9 @@ public final class PhonePlayer {
     private func noteGain() {
         let now = current?.gain ?? 1
         if gain != now { gain = now }
-        if isProcessing != (now != 1) { isProcessing = now != 1 }
-        let untouched = rendering == .untouched && now == 1
+        let processing = now != 1 || speedApplies
+        if isProcessing != processing { isProcessing = processing }
+        let untouched = rendering == .untouched && !processing
         if isUntouchedPath != untouched { isUntouchedPath = untouched }
     }
 
@@ -424,6 +489,7 @@ public final class PhonePlayer {
 
     /// Stops and forgets the song.
     public func halt() {
+        speedApplies = false
         output.stop()
         _ = pump.reset(keepingNext: false)
         pump.setNext(nil)
@@ -804,7 +870,7 @@ private final class Pump: @unchecked Sendable {
         let outcome: Outcome = lock.withLock {
             guard generation == mine else { return .void }
             if let following = next, let opened = following.decoder,
-               opened.processingFormat == ended.processingFormat {
+               opened.processingFormat == ended.processingFormat, following.item.passthrough == item?.passthrough {
                 decoder = opened
                 item = following.item
                 next = nil

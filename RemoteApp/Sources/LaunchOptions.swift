@@ -2,6 +2,8 @@
 // Vespertine Remote: launch arguments for taking screenshots and trying screens in the Simulator (debug builds only):
 //   -VTDemo YES                  open the demo Mac
 //   -VTScreen <name>             nowPlaying | lyrics | library | albums | coverFlow | album | artists | songs | genres | recentlyAdded | playlists | favorites | search | queue | output | settings | connection | macs
+//   -VTSpeed <0.5-2>             Playback speed for this launch (kept like a choice made on the Playback screen); with `-VTScreen playback`
+//                                Now Playing opens the Playback sheet
 //   -VTVinyl YES|NO              Now Playing's record on or off
 //   -VTTilt "x,y"                a fixed tilt for Cover Flow (-1…1 each), since the Simulator has no gyroscope
 //   -VTSamplePairing YES         a made-up paired Mac with a Tailscale address (never saved)
@@ -35,6 +37,7 @@ enum LaunchOptions {
     static var openFile: String? { defaults.string(forKey: "VTOpenFile") }
     static var bench: String? { defaults.string(forKey: "VTBench") }
     static var spatialProbe: String? { defaults.string(forKey: "VTSpatialProbe") }
+    static var speed: Double? { defaults.object(forKey: "VTSpeed") == nil ? nil : defaults.double(forKey: "VTSpeed") }
     static var vinyl: Bool? { defaults.object(forKey: "VTVinyl") == nil ? nil : defaults.bool(forKey: "VTVinyl") }
 
     static var tilt: Tilt? {

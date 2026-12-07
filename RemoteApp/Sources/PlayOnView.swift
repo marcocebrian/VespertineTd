@@ -271,6 +271,16 @@ struct DeviceSoundView: View {
                     Text("Plays songs at a matched loudness, using the ReplayGain values in their files: Track for each song by itself, Album to keep an album’s quiet and loud songs as they are. Off, no sample is changed. A song without values, and DSD sent to a DAC as DoP, play unchanged either way.")
                 }
             }
+            if playsHere {
+                Section {
+                    NavigationLink {
+                        PlaybackView()
+                    } label: {
+                        LabeledContent("Playback", value: PlaybackSummary.value(PlayTarget.shared.effects))
+                    }
+                    .accessibilityIdentifier("playback-link")
+                }
+            }
             if playsHere, let phone = session.phone, let signal = phone.signal {
                 Section {
                     ForEach(PlayTarget.report(signal, route: phone.route, dop: phone.dopDACs, dsdAsPCM: phone.playback.dsdAsPCM), id: \.label) { row in
