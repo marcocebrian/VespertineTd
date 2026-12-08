@@ -95,6 +95,20 @@ public final class PhonePlayer {
     /// The unit now connected for speed, if any.
     @ObservationIgnored private var speedUnit: AVAudioNode?
 
+    /// The preset the equalizer plays with; nil (or a flat one): off, and no equalizer is in the path. Changing a band of the
+    /// preset in use is heard at once; switching it on or off connects the path again.
+    public var equalizer: PhoneEQPreset? {
+        didSet { if equalizer != oldValue { equalizerChanged(from: oldValue) } }
+    }
+    /// The equalizer is being applied to the song being heard.
+    public private(set) var equalizerApplies = false
+    @ObservationIgnored private lazy var eqUnit: AVAudioUnitEQ = {
+        let made = AVAudioUnitEQ(numberOfBands: PhoneEQPreset.maxBands)
+        engine.attach(made)
+        return made
+    }()
+    @ObservationIgnored private var eqNode: AVAudioNode?
+
     /// What happens to the song's channels on the way out.
     public enum Rendering: Equatable, Sendable {
         /// Stereo or mono, with nothing in the path but a mixer at unity.
@@ -329,8 +343,11 @@ public final class PhonePlayer {
         if let environment { engine.disconnectNodeOutput(environment) }
         if let speedUnit { engine.disconnectNodeOutput(speedUnit) }
         speedUnit = nil
+        if let eqNode { engine.disconnectNodeOutput(eqNode) }
+        eqNode = nil
         speedApplies = false
         balanceApplies = false
+        equalizerApplies = false
         if toSystem {
             // Surround handed to iOS whole: the engine is out of the path, and stays stopped.
             let sink = systemSink ?? {
@@ -405,25 +422,74 @@ public final class PhonePlayer {
         noteGain()
     }
 
-    /// Connects `source` to `destination`, through the speed unit when speed is asked for (and the song can take it).
+    /// The preset to play with: nil when there is none, or it changes nothing.
+    private var activeEqualizer: PhoneEQPreset? { equalizer.flatMap { $0.isFlat ? nil : $0 } }
+
+    /// Connects `source` to `destination`, through the speed unit when speed is asked for and the equalizer when one is on
+    /// (and the song can take them: DoP frames never go through either).
     private func link(_ source: AVAudioNode, to destination: AVAudioNode, format: AVAudioFormat?) {
-        guard !effects.speedIsNeutral, current?.passthrough != true else {
-            engine.connect(source, to: destination, format: format)
+        var chain: [AVAudioNode] = []
+        if current?.passthrough != true {
+            if !effects.speedIsNeutral {
+                let unit: AVAudioNode
+                if effects.keepsPitch {
+                    timePitch.rate = Float(effects.speed)
+                    timePitch.pitch = 0
+                    unit = timePitch
+                } else {
+                    varispeed.rate = Float(effects.speed)
+                    unit = varispeed
+                }
+                chain.append(unit)
+                speedUnit = unit
+                speedApplies = true
+            }
+            if let preset = activeEqualizer {
+                configure(eqUnit, with: preset)
+                chain.append(eqUnit)
+                eqNode = eqUnit
+                equalizerApplies = true
+            }
+        }
+        var from = source
+        for node in chain {
+            engine.connect(from, to: node, format: format)
+            from = node
+        }
+        engine.connect(from, to: destination, format: format)
+    }
+
+    private func configure(_ unit: AVAudioUnitEQ, with preset: PhoneEQPreset) {
+        unit.globalGain = Float(preset.preamp)
+        for (index, band) in unit.bands.enumerated() {
+            guard index < preset.bands.count else {
+                band.bypass = true
+                continue
+            }
+            let wanted = preset.bands[index]
+            switch wanted.kind {
+            case .peak: band.filterType = .parametric
+            case .lowShelf: band.filterType = .lowShelf
+            case .highShelf: band.filterType = .highShelf
+            case .lowPass: band.filterType = .lowPass
+            case .highPass: band.filterType = .highPass
+            }
+            band.frequency = Float(wanted.frequency)
+            band.gain = Float(wanted.gain)
+            band.bandwidth = Float(wanted.octaves)
+            band.bypass = false
+        }
+    }
+
+    private func equalizerChanged(from old: PhoneEQPreset?) {
+        let was = old.map { !$0.isFlat } ?? false
+        let now = activeEqualizer != nil
+        if was == now {
+            if now, equalizerApplies, let preset = activeEqualizer { configure(eqUnit, with: preset) }
             return
         }
-        let unit: AVAudioNode
-        if effects.keepsPitch {
-            timePitch.rate = Float(effects.speed)
-            timePitch.pitch = 0
-            unit = timePitch
-        } else {
-            varispeed.rate = Float(effects.speed)
-            unit = varispeed
-        }
-        engine.connect(source, to: unit, format: format)
-        engine.connect(unit, to: destination, format: format)
-        speedUnit = unit
-        speedApplies = true
+        guard current != nil, state == .ready || state == .playing || state == .paused else { return }
+        recoverFromConfigurationChange()
     }
 
     /// The speed or its kind changed. Between two speeds of the same kind the unit is told; otherwise the path is made again.
@@ -451,7 +517,7 @@ public final class PhonePlayer {
     private func noteGain() {
         let now = current?.gain ?? 1
         if gain != now { gain = now }
-        let processing = now != 1 || speedApplies || balanceApplies
+        let processing = now != 1 || speedApplies || balanceApplies || equalizerApplies
         if isProcessing != processing { isProcessing = processing }
         let untouched = rendering == .untouched && !processing
         if isUntouchedPath != untouched { isUntouchedPath = untouched }
@@ -509,6 +575,7 @@ public final class PhonePlayer {
     public func halt() {
         speedApplies = false
         balanceApplies = false
+        equalizerApplies = false
         output.stop()
         _ = pump.reset(keepingNext: false)
         pump.setNext(nil)

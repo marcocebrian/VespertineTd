@@ -108,4 +108,68 @@ import VespertineRemoteProtocol
         #expect(PlayTarget.report(said, route: nil).first { $0.label == "Balance" }?.value == MacSoundSection.caption(-0.2))
         #expect(!said.untouched)
     }
+
+    // MARK: Equalizer
+
+    private func eqFile(_ text: String, name: String = "Studio Cans") throws -> URL {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(name)-\(UUID().uuidString.prefix(4)).txt")
+        try text.write(to: url, atomically: true, encoding: .utf8)
+        return url
+    }
+
+    @Test func aPresetImportedFromAFileIsChosenForTheCurrentOutputOnly() throws {
+        let target = PlayTarget.shared
+        let before = target.eqBook
+        defer { target.updateEqualizer { $0 = before } }
+        target.updateEqualizer { $0 = PhoneEQBook() }
+        let url = try eqFile("Preamp: -4 dB\nFilter 1: ON PK Fc 1000 Hz Gain 3 dB Q 1")
+        defer { try? FileManager.default.removeItem(at: url) }
+        #expect(EqualizerSection.add(url, route: dac))
+        #expect(target.eqBook.presets.count == 1 && target.eqBook.presets[0].preamp == -4)
+        #expect(target.chosenEqualizerID(dac) == target.eqBook.presets[0].id)
+        #expect(target.chosenEqualizerID(speaker) == nil, "the speaker stays flat")
+        #expect(target.eqBook.presets[0].name.hasPrefix("Studio Cans"), "named after the file")
+    }
+
+    @Test func aFileWithNoFiltersIsRefusedAndKeptNowhere() throws {
+        let target = PlayTarget.shared
+        let before = target.eqBook
+        defer { target.updateEqualizer { $0 = before } }
+        let url = try eqFile("Preamp: -4 dB\nnothing else")
+        defer { try? FileManager.default.removeItem(at: url) }
+        #expect(!EqualizerSection.add(url, route: dac))
+        #expect(target.eqBook == before)
+        #expect(!EqualizerSection.add(URL(fileURLWithPath: "/nonexistent/file.txt"), route: dac))
+    }
+
+    @Test func theEqualizerIsKeptWithItsChoices() throws {
+        let target = PlayTarget.shared
+        let before = target.eqBook
+        defer { target.updateEqualizer { $0 = before } }
+        target.updateEqualizer { $0 = PhoneEQBook() }
+        #expect(UserDefaults.standard.data(forKey: "equalizerBook") == nil, "nothing set, nothing kept")
+        target.updateEqualizer { $0.choose(PhoneEQPreset.graphicID, for: speaker) }
+        let kept = try #require(UserDefaults.standard.data(forKey: "equalizerBook"))
+        #expect(PhoneEQBook(stored: kept).chosenID(for: speaker) == PhoneEQPreset.graphicID)
+    }
+
+    @Test func theGraphicPresetHasANameOfOursAndAnImportedOneItsOwn() {
+        #expect(PlaybackWords.name(PhoneEQPreset.graphic()) == "Graphic")
+        #expect(PlaybackWords.name(PhoneEQPreset(name: "My cans", preamp: 0, bands: [])) == "My cans")
+        #expect(PlaybackWords.frequency(31.25) == "31 Hz" && PlaybackWords.frequency(1000) == "1 kHz" && PlaybackWords.frequency(16000) == "16 kHz" && PlaybackWords.frequency(1500) == "1.5 kHz")
+        #expect(PlaybackWords.gain(3.5) == "+3.5 dB" && PlaybackWords.gain(-6) == "−6 dB" && PlaybackWords.gain(0) == "0 dB")
+    }
+
+    @Test func theSummaryAndTheOutputScreenNameThePresetOnlyWhileItChangesSomething() {
+        var preset = PhoneEQPreset.graphic()
+        #expect(PlaybackSummary.value(PhoneEffects(), equalizer: preset) == "Off", "a flat one is off")
+        preset.bands[3].gain = 4
+        #expect(PlaybackSummary.value(PhoneEffects(), equalizer: preset) == "Graphic")
+        var said = signal()
+        #expect(!PlayTarget.report(said, route: nil).contains { $0.label == "Equalizer" })
+        said.equalizer = preset
+        said.processed = true
+        #expect(PlayTarget.report(said, route: nil).first { $0.label == "Equalizer" }?.value == "Graphic")
+        #expect(!said.untouched)
+    }
 }

@@ -5,6 +5,7 @@
 //
 
 import SwiftUI
+import UniformTypeIdentifiers
 import VespertinePhonePlayer
 import VespertineRemoteClient
 
@@ -15,6 +16,7 @@ struct PlaybackView: View {
         List {
             SpeedSection()
             BalanceSection(session: session)
+            EqualizerSection(session: session)
         }
         .obsidianList()
         .navigationTitle(Text("Playback")).navigationBarTitleDisplayMode(.inline)
@@ -24,8 +26,9 @@ struct PlaybackView: View {
 
 /// What the row in Output says about Playback: what is on, or Off.
 nonisolated enum PlaybackSummary {
-    static func value(_ effects: PhoneEffects) -> String {
+    static func value(_ effects: PhoneEffects, equalizer: PhoneEQPreset? = nil) -> String {
         var parts: [String] = []
+        if let equalizer, !equalizer.isFlat { parts.append(PlaybackWords.name(equalizer)) }
         if !effects.speedIsNeutral { parts.append(PlaybackWords.speed(effects.speed)) }
         if effects.balance != 0 { parts.append(MacSoundSection.caption(effects.balance)) }
         return parts.isEmpty ? String(localized: "Off") : parts.joined(separator: ", ")
@@ -159,6 +162,119 @@ struct BalanceSection: View {
             Text("Balance")
         } footer: {
             Text("Turns one side down and never the other one up; centered, nothing is changed. Each output, a speaker, headphones or a DAC, keeps its own balance. It applies to stereo songs, not to mono, surround or DoP.")
+        }
+    }
+}
+
+/// Equalizer: a preset for this output (off, the ten graphic bands, or one imported from AutoEQ or Equalizer APO).
+struct EqualizerSection: View {
+    let session: RemoteSession
+    private var target: PlayTarget { PlayTarget.shared }
+    @State private var importing = false
+    @State private var importFailed = false
+
+    var body: some View {
+        let book = target.eqBook
+        let route = session.phone?.route
+        let chosen = target.chosenEqualizerID(route)
+        Section {
+            Picker("Equalizer", selection: Binding(get: { chosen }, set: { id in target.updateEqualizer { $0.choose(id, for: route) } })) {
+                Text("Off").tag(String?.none)
+                Text(verbatim: PlaybackWords.name(book.graphic)).tag(String?.some(PhoneEQPreset.graphicID))
+                ForEach(book.presets) { Text(verbatim: $0.name).tag(String?.some($0.id)) }
+            }
+            .accessibilityIdentifier("equalizer-picker")
+            NavigationLink("Graphic Bands") { GraphicEqualizerView() }
+                .accessibilityIdentifier("equalizer-bands")
+            Button("Import an AutoEQ or Equalizer APO file") { importing = true }
+                .accessibilityIdentifier("equalizer-import")
+            if importFailed {
+                Text("The file has no filters. Choose an AutoEQ “ParametricEQ.txt” or an Equalizer APO configuration.")
+                    .font(.caption).foregroundStyle(Color.red)
+            }
+            if let chosen, chosen != PhoneEQPreset.graphicID {
+                Button("Remove", role: .destructive) { target.updateEqualizer { $0.remove(chosen) } }
+                    .accessibilityIdentifier("equalizer-remove")
+            }
+        } header: {
+            Text("Equalizer")
+        } footer: {
+            Text("Shapes the sound with up to 20 filters. Import an AutoEQ or Equalizer APO file, or use the ten graphic bands. Each output keeps its own choice. It is not applied to DoP, nor to surround handed whole to iOS.")
+        }
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.plainText, .text, .data]) { result in
+            guard case .success(let url) = result else { return }
+            importFailed = !Self.add(url, route: route)
+        }
+    }
+
+    /// Reads a preset from a text file, adds it and chooses it for `route`. False: the file has no filters.
+    @discardableResult
+    static func add(_ url: URL, route: PhoneRoute?) -> Bool {
+        let opened = url.startAccessingSecurityScopedResource()
+        defer { if opened { url.stopAccessingSecurityScopedResource() } }
+        guard let data = try? Data(contentsOf: url, options: .mappedIfSafe) else { return false }
+        let text = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .isoLatin1) ?? ""
+        guard let preset = PhoneEQPreset(parsing: text, name: url.deletingPathExtension().lastPathComponent) else { return false }
+        PlayTarget.shared.updateEqualizer { book in
+            let id = book.add(preset)
+            book.choose(id, for: route)
+        }
+        return true
+    }
+}
+
+/// The ten graphic bands and the preamp, to edit by hand.
+struct GraphicEqualizerView: View {
+    private var target: PlayTarget { PlayTarget.shared }
+
+    var body: some View {
+        let graphic = target.eqBook.graphic
+        List {
+            Section {
+                ForEach(graphic.bands.indices, id: \.self) { index in
+                    HStack(spacing: 10) {
+                        Text(verbatim: PlaybackWords.frequency(graphic.bands[index].frequency))
+                            .font(.caption).monospacedDigit().frame(width: 58, alignment: .leading)
+                        Slider(value: Binding(get: { graphic.bands[index].gain }, set: { value in change { $0.bands[index].gain = value } }), in: -12...12, step: 0.5)
+                            .tint(Palette.brass)
+                            .accessibilityLabel(Text(verbatim: PlaybackWords.frequency(graphic.bands[index].frequency)))
+                            .accessibilityValue(Text(verbatim: PlaybackWords.gain(graphic.bands[index].gain)))
+                        Text(verbatim: PlaybackWords.gain(graphic.bands[index].gain))
+                            .font(.caption).monospacedDigit().foregroundStyle(graphic.bands[index].gain == 0 ? Color.secondary : Palette.copper)
+                            .frame(width: 64, alignment: .trailing)
+                    }
+                    .environment(\.layoutDirection, .leftToRight)
+                }
+            }
+            Section {
+                HStack(spacing: 10) {
+                    Text("Preamp").font(.caption).frame(width: 58, alignment: .leading)
+                    Slider(value: Binding(get: { graphic.preamp }, set: { value in change { $0.preamp = value } }), in: -12...6, step: 0.5)
+                        .tint(Palette.brass)
+                        .accessibilityLabel(Text("Preamp"))
+                        .accessibilityValue(Text(verbatim: PlaybackWords.gain(graphic.preamp)))
+                    Text(verbatim: PlaybackWords.gain(graphic.preamp)).font(.caption).monospacedDigit().frame(width: 64, alignment: .trailing)
+                }
+                .environment(\.layoutDirection, .leftToRight)
+                if graphic.clippingRisk > 0 {
+                    Text("Peaks can clip by up to \(PlaybackWords.gain(graphic.clippingRisk)). Lower the preamp.")
+                        .font(.caption).foregroundStyle(Palette.copper)
+                }
+                if !graphic.isFlat {
+                    Button("Reset", role: .destructive) { target.updateEqualizer { $0.setGraphic(.graphic()) } }
+                        .accessibilityIdentifier("graphic-reset")
+                }
+            }
+        }
+        .obsidianList()
+        .navigationTitle(Text("Graphic Bands")).navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func change(_ edit: (inout PhoneEQPreset) -> Void) {
+        target.updateEqualizer { book in
+            var graphic = book.graphic
+            edit(&graphic)
+            book.setGraphic(graphic)
         }
     }
 }

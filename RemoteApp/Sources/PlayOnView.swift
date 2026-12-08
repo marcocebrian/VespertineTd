@@ -276,7 +276,7 @@ struct DeviceSoundView: View {
                     NavigationLink {
                         PlaybackView(session: session)
                     } label: {
-                        LabeledContent("Playback", value: PlaybackSummary.value(PlayTarget.shared.effects))
+                        LabeledContent("Playback", value: PlaybackSummary.value(PlayTarget.shared.effects, equalizer: PlayTarget.shared.eqBook.chosen(for: session.phone?.route)))
                     }
                     .accessibilityIdentifier("playback-link")
                 }

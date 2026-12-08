@@ -132962,6 +132962,1896 @@
           }
         }
       }
+    },
+    "Preamp": {
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ፕሪአምፕ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التضخيم المسبق"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "প্রি-অ্যাম্প"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Předzesílení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forforstærker"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorverstärkung"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Προενίσχυση"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preamplificación"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پیش‌تقویت"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esivahvistus"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preamp"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Préampli"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પ્રીઍમ્પ"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preamp"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגברה מקדימה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रीएम्प"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Előerősítés"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preamp"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preamplificazione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プリアンプ"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಪ್ರಿಆಂಪ್"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프리앰프"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "പ്രീആംപ്"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रीअँप"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prapenguat"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forforsterker"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voorversterking"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਪ੍ਰੀਐਂਪ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przedwzmacniacz"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pré-amplificação"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pré-amplificação"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preamplificare"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Förförstärkning"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preamp"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ப்ரீஆம்ப்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ప్రీయాంప్"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พรีแอมป์"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ön Yükselteç"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Попереднє підсилення"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پری ایمپ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiền khuếch đại"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前級增益"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前置放大"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前級放大"
+          }
+        }
+      },
+      "comment": "Shown on the iPhone or iPad. Label of the preamp slider of the graphic equalizer on the Playback screen: a gain in decibels applied before the bands."
+    },
+    "The file has no filters. Choose an AutoEQ “ParametricEQ.txt” or an Equalizer APO configuration.": {
+      "extractionState": "manual",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ፋይሉ ምንም ማጣሪያዎች የሉትም። የAutoEQ «ParametricEQ.txt» ወይም የEqualizer APO ውቅረት ይምረጡ።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يحتوي الملف على مرشحات. اختر ملف AutoEQ “ParametricEQ.txt” أو إعدادًا من Equalizer APO."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ফাইলটিতে কোনো ফিল্টার নেই। AutoEQ-এর “ParametricEQ.txt” বা একটি Equalizer APO কনফিগারেশন বেছে নিন।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soubor neobsahuje žádné filtry. Vyberte soubor AutoEQ „ParametricEQ.txt“ nebo konfiguraci Equalizer APO."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filen har ingen filtre. Vælg en AutoEQ-“ParametricEQ.txt” eller en Equalizer APO-konfiguration."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei enthält keine Filter. Wähle eine AutoEQ-Datei „ParametricEQ.txt“ oder eine Equalizer APO-Konfiguration."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το αρχείο δεν έχει φίλτρα. Επιλέξτε ένα αρχείο «ParametricEQ.txt» του AutoEQ ή μια διαμόρφωση Equalizer APO."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file has no filters. Choose an AutoEQ “ParametricEQ.txt” or an Equalizer APO configuration."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo no tiene filtros. Elige un “ParametricEQ.txt” de AutoEQ o una configuración de Equalizer APO."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "این فایل هیچ فیلتری ندارد. یک «ParametricEQ.txt» از AutoEQ یا یک پیکربندی Equalizer APO انتخاب کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiedostossa ei ole suotimia. Valitse AutoEQ:n ”ParametricEQ.txt” tai Equalizer APO -määritys."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walang filter ang file. Pumili ng AutoEQ na “ParametricEQ.txt” o ng Equalizer APO na configuration."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier ne contient aucun filtre. Choisissez un fichier AutoEQ « ParametricEQ.txt » ou une configuration Equalizer APO."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ફાઇલમાં કોઈ ફિલ્ટર નથી. AutoEQ ની “ParametricEQ.txt” અથવા Equalizer APO કૉન્ફિગરેશન પસંદ કરો."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fayil ɗin ba shi da matatu. Zaɓi “ParametricEQ.txt” na AutoEQ ko saitin Equalizer APO."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בקובץ אין מסננים. בחר קובץ AutoEQ “ParametricEQ.txt” או תצורה של Equalizer APO."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस फ़ाइल में कोई फ़िल्टर नहीं है। AutoEQ की “ParametricEQ.txt” फ़ाइल या कोई Equalizer APO कॉन्फ़िगरेशन चुनें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A fájl nem tartalmaz szűrőket. Válasszon egy AutoEQ „ParametricEQ.txt” fájlt vagy egy Equalizer APO-konfigurációt."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File tidak memiliki filter. Pilih “ParametricEQ.txt” dari AutoEQ atau konfigurasi Equalizer APO."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file non contiene filtri. Scegli un file AutoEQ “ParametricEQ.txt” o una configurazione di Equalizer APO."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このファイルにはフィルタがありません。AutoEQの「ParametricEQ.txt」またはEqualizer APOの設定を選択してください。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಫೈಲ್‌ನಲ್ಲಿ ಫಿಲ್ಟರ್‌ಗಳಿಲ್ಲ. AutoEQ “ParametricEQ.txt” ಅಥವಾ Equalizer APO ಕಾನ್ಫಿಗರೇಶನ್ ಆರಿಸಿ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 파일에는 필터가 없습니다. AutoEQ의 ‘ParametricEQ.txt’ 또는 Equalizer APO 구성을 선택하십시오."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഫയലിൽ ഫിൽട്ടറുകളൊന്നുമില്ല. ഒരു AutoEQ “ParametricEQ.txt” അല്ലെങ്കിൽ Equalizer APO കോൺഫിഗറേഷൻ തിരഞ്ഞെടുക്കുക."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फाइलमध्ये कोणतेही फिल्टर नाहीत. AutoEQ ची “ParametricEQ.txt” किंवा Equalizer APO कॉन्फिगरेशन निवडा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fail ini tiada penapis. Pilih “ParametricEQ.txt” AutoEQ atau konfigurasi Equalizer APO."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filen har ingen filtre. Velg en AutoEQ-«ParametricEQ.txt» eller en Equalizer APO-konfigurasjon."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het bestand bevat geen filters. Kies een AutoEQ-bestand ‘ParametricEQ.txt’ of een Equalizer APO-configuratie."
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਫ਼ਾਈਲ ਵਿੱਚ ਕੋਈ ਫ਼ਿਲਟਰ ਨਹੀਂ। AutoEQ ਦੀ “ParametricEQ.txt” ਜਾਂ Equalizer APO ਸੰਰਚਨਾ ਚੁਣੋ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plik nie zawiera filtrów. Wybierz plik AutoEQ „ParametricEQ.txt” lub konfigurację Equalizer APO."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O arquivo não tem filtros. Escolha um “ParametricEQ.txt” do AutoEQ ou uma configuração do Equalizer APO."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O ficheiro não tem filtros. Escolha um “ParametricEQ.txt” do AutoEQ ou uma configuração do Equalizer APO."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fișierul nu are filtre. Alegeți un „ParametricEQ.txt” AutoEQ sau o configurație Equalizer APO."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filen har inga filter. Välj en AutoEQ-fil ”ParametricEQ.txt” eller en Equalizer APO-konfiguration."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faili haina vichujio. Chagua “ParametricEQ.txt” ya AutoEQ au usanidi wa Equalizer APO."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "கோப்பில் வடிப்பான்கள் இல்லை. AutoEQ “ParametricEQ.txt” அல்லது Equalizer APO உள்ளமைவைத் தேர்வுசெய்யவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఫైల్‌లో ఫిల్టర్‌లు లేవు. AutoEQ “ParametricEQ.txt” లేదా Equalizer APO కాన్ఫిగరేషన్‌ను ఎంచుకోండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไฟล์ไม่มีฟิลเตอร์ เลือกไฟล์ “ParametricEQ.txt” ของ AutoEQ หรือการกำหนดค่าของ Equalizer APO"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyada filtre yok. Bir AutoEQ “ParametricEQ.txt” dosyası veya bir Equalizer APO yapılandırması seçin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл не містить фільтрів. Виберіть файл AutoEQ «ParametricEQ.txt» або конфігурацію Equalizer APO."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اس فائل میں کوئی فلٹر نہیں۔ AutoEQ کی “ParametricEQ.txt” یا Equalizer APO کنفیگریشن منتخب کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp không có bộ lọc nào. Hãy chọn tệp “ParametricEQ.txt” của AutoEQ hoặc cấu hình Equalizer APO."
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檔案沒有濾波器。請選擇 AutoEQ 的「ParametricEQ.txt」或 Equalizer APO 設定檔。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该文件中没有滤波器。请选择 AutoEQ 的“ParametricEQ.txt”或 Equalizer APO 配置。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此檔案中沒有濾波器。請選擇 AutoEQ 的「ParametricEQ.txt」或 Equalizer APO 設定。"
+          }
+        }
+      },
+      "comment": "Shown on the iPhone or iPad. Under the Equalizer section of the Playback screen, when the file the person chose has no equalizer filters in it."
+    },
+    "Import an AutoEQ or Equalizer APO file": {
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "የAutoEQ ወይም የEqualizer APO ፋይል አስገባ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استيراد ملف AutoEQ أو Equalizer APO"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AutoEQ বা Equalizer APO ফাইল ইমপোর্ট করুন"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importovat soubor AutoEQ nebo Equalizer APO"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer en AutoEQ- eller Equalizer APO-fil"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AutoEQ- oder Equalizer APO-Datei importieren"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εισαγωγή αρχείου AutoEQ ή Equalizer APO"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar un archivo de AutoEQ o Equalizer APO"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وارد کردن فایل AutoEQ یا Equalizer APO"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuo AutoEQ- tai Equalizer APO -tiedosto"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mag-import ng AutoEQ o Equalizer APO na file"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer un fichier AutoEQ ou Equalizer APO"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AutoEQ અથવા Equalizer APO ફાઇલ ઇમ્પોર્ટ કરો"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shigo da fayil na AutoEQ ko Equalizer APO"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייבא קובץ AutoEQ או Equalizer APO"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AutoEQ या Equalizer APO फ़ाइल इंपोर्ट करें"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AutoEQ- vagy Equalizer APO-fájl importálása"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impor file AutoEQ atau Equalizer APO"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa un file AutoEQ o Equalizer APO"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AutoEQまたはEqualizer APOのファイルを読み込む"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AutoEQ ಅಥವಾ Equalizer APO ಫೈಲ್ ಆಮದುಮಾಡಿ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AutoEQ 또는 Equalizer APO 파일 가져오기"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഒരു AutoEQ അല്ലെങ്കിൽ Equalizer APO ഫയൽ ഇംപോർട്ട് ചെയ്യുക"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AutoEQ किंवा Equalizer APO फाइल इम्पोर्ट करा"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import fail AutoEQ atau Equalizer APO"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer en AutoEQ- eller Equalizer APO-fil"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importeer een AutoEQ- of Equalizer APO-bestand"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AutoEQ ਜਾਂ Equalizer APO ਫ਼ਾਈਲ ਇੰਪੋਰਟ ਕਰੋ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importuj plik AutoEQ lub Equalizer APO"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar um arquivo do AutoEQ ou do Equalizer APO"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar um ficheiro do AutoEQ ou do Equalizer APO"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importă un fișier AutoEQ sau Equalizer APO"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importera en AutoEQ- eller Equalizer APO-fil"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingiza faili ya AutoEQ au Equalizer APO"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AutoEQ அல்லது Equalizer APO கோப்பை இறக்குமதிசெய்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AutoEQ లేదా Equalizer APO ఫైల్‌ను దిగుమతి చేయి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "นำเข้าไฟล์ AutoEQ หรือ Equalizer APO"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir AutoEQ veya Equalizer APO dosyasını içe aktar"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Імпортувати файл AutoEQ або Equalizer APO"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AutoEQ یا Equalizer APO فائل درآمد کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập tệp AutoEQ hoặc Equalizer APO"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匯入 AutoEQ 或 Equalizer APO 檔案"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入 AutoEQ 或 Equalizer APO 文件"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "輸入 AutoEQ 或 Equalizer APO 檔案"
+          }
+        }
+      },
+      "comment": "Shown on the iPhone or iPad. Button on the Playback screen that opens the Files picker to import an equalizer preset (AutoEQ's ParametricEQ.txt or an Equalizer APO configuration)."
+    },
+    "Graphic": {
+      "comment": "Name of the ten-band equalizer the listener edits by hand on the iPhone's Playback screen (a graphic equalizer).",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ግራፊክ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رسومي"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গ্রাফিক"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafický"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafisk"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafisch"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Γραφικός"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gráfico"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گرافیکی"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graafinen"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graphic"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graphique"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ગ્રાફિક"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graphic"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גרפי"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ग्राफ़िक"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafikus"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafico"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グラフィック"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಗ್ರಾಫಿಕ್"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그래픽"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഗ്രാഫിക്"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ग्राफिक"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafik"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafisk"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafisch"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਗ੍ਰਾਫ਼ਿਕ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graficzny"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gráfico"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gráfico"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafic"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafisk"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graphic"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வரைகலை"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "గ్రాఫిక్"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กราฟิก"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafik"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Графічний"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گرافک"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đồ thị"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图形"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "圖形"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "圖形"
+          }
+        }
+      }
+    },
+    "Graphic Bands": {
+      "comment": "Shown on the iPhone or iPad. Row on the Playback screen (and title of the screen it opens) for editing the ten bands of the graphic equalizer.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ግራፊክ ባንዶች"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نطاقات الموازن الرسومي"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গ্রাফিক ব্যান্ড"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafická pásma"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafiske bånd"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafische Bänder"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Γραφικές ζώνες"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bandas gráficas"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "باندهای گرافیکی"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graafiset kaistat"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mga Graphic Band"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bandes graphiques"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ગ્રાફિક બેન્ડ"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maƙallan Graphic"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פסים גרפיים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ग्राफ़िक बैंड"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafikus sávok"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pita grafis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bande grafiche"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グラフィックバンド"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಗ್ರಾಫಿಕ್ ಬ್ಯಾಂಡ್‌ಗಳು"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그래픽 밴드"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഗ്രാഫിക് ബാൻഡുകൾ"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ग्राफिक बँड"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jalur grafik"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafiske bånd"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafische banden"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਗ੍ਰਾਫ਼ਿਕ ਬੈਂਡ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasma graficzne"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bandas gráficas"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bandas gráficas"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benzi grafice"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafiska band"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bendi za Graphic"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வரைகலை பட்டைகள்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "గ్రాఫిక్ బ్యాండ్లు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แบนด์กราฟิก"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafik bantlar"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Графічні смуги"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گرافک بینڈ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dải đồ thị"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图形频段"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "圖形頻段"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "圖形頻段"
+          }
+        }
+      }
+    },
+    "Peaks can clip by up to %@. Lower the preamp.": {
+      "comment": "Shown on the iPhone or iPad. Warning under the graphic equalizer's preamp when the boosts could push the loudest peaks past full scale. %@ is a gain such as +5 dB.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ጫፎች እስከ %@ ሊቆረጡ ይችላሉ። ፕሪአምፑን ዝቅ ያድርጉ።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قد تتشوه القمم حتى %@. اخفض مستوى المضخّم المسبق."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "পিক %@ পর্যন্ত ক্লিপ হতে পারে। প্রিঅ্যাম্প কমান।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Špičky mohou klipovat až o %@. Snižte předzesílení."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toppe kan clippe med op til %@. Sænk forforstærkningen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spitzen können um bis zu %@ übersteuern. Senke den Preamp."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι κορυφές μπορεί να ψαλιδιστούν έως και %@. Χαμηλώστε το preamp."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los picos pueden saturar hasta %@. Baja el preamplificador."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قله‌ها تا %@ ممکن است برش بخورند. پیش‌تقویت را کم کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huiput voivat leikkaantua jopa %@. Laske esivahvistusta."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maaaring mag-clip ang mga peak nang hanggang %@. Ibaba ang preamp."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les crêtes peuvent saturer jusqu’à %@. Baissez le préampli."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પીક %@ સુધી ક્લિપ થઈ શકે છે. પ્રીએમ્પ ઘટાડો."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kololuwa na iya yankewa har %@. Rage preamp."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיאים עלולים לעבור את הסף עד %@. הנמיכו את ההגברה המוקדמת."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पीक %@ तक क्लिप हो सकते हैं। प्रीएम्प घटाएँ।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A csúcsok akár %@-lel is torzulhatnak. Csökkentse az előerősítést."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puncak dapat terpotong hingga %@. Turunkan preamp."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I picchi possono saturare fino a %@. Abbassa il preamplificatore."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ピークが最大%@クリップする可能性があります。プリアンプを下げてください。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಪೀಕ್‌ಗಳು %@ ವರೆಗೆ ಕ್ಲಿಪ್ ಆಗಬಹುದು. ಪ್ರಿಆಂಪ್ ಕಡಿಮೆ ಮಾಡಿ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "피크가 최대 %@만큼 클리핑될 수 있습니다. 프리앰프를 낮추세요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "പീക്കുകൾ %@ വരെ ക്ലിപ്പ് ആകാം. പ്രീആംപ് കുറയ്ക്കുക."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पीक %@ पर्यंत क्लिप होऊ शकतात. प्रीअँप कमी करा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puncak boleh terpotong sehingga %@. Turunkan preamp."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Topper kan klippe med opptil %@. Senk forforsterkningen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pieken kunnen tot %@ clippen. Verlaag de preamp."
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਪੀਕ %@ ਤੱਕ ਕਲਿੱਪ ਹੋ ਸਕਦੇ ਹਨ। ਪ੍ਰੀਐਂਪ ਘਟਾਓ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szczyty mogą się przesterować nawet o %@. Zmniejsz przedwzmocnienie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os picos podem distorcer em até %@. Diminua o pré-amplificador."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os picos podem distorcer até %@. Diminua o pré-amplificador."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vârfurile pot distorsiona cu până la %@. Reduceți preamplificarea."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toppar kan klippa med upp till %@. Sänk förstärkningen."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilele vinaweza kukatika hadi %@. Punguza preamp."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உச்சங்கள் %@ வரை கிளிப் ஆகலாம். ப்ரீஆம்ப்பைக் குறைக்கவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పీక్‌లు %@ వరకు క్లిప్ కావచ్చు. ప్రీయాంప్ తగ్గించండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จุดสูงสุดอาจคลิปได้ถึง %@ ลดพรีแอมป์ลง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tepeler %@ kadar kırpılabilir. Ön yükseltmeyi düşürün."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Піки можуть спотворюватися до %@. Зменште попереднє підсилення."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "چوٹیاں %@ تک کلپ ہو سکتی ہیں۔ پری ایمپ کم کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đỉnh có thể bị xén tới %@. Hãy giảm preamp."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "峰值最多可能削波 %@。请降低前置放大。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "峰值最多可能削波 %@。請降低前置放大。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "峰值最多可能削波 %@。請降低前置放大。"
+          }
+        }
+      }
+    },
+    "Shapes the sound with up to 20 filters. Import an AutoEQ or Equalizer APO file, or use the ten graphic bands. Each output keeps its own choice. It is not applied to DoP, nor to surround handed whole to iOS.": {
+      "comment": "Shown on the iPhone or iPad. Footnote under the Equalizer section of the Playback screen. AutoEQ and Equalizer APO are product names; DoP is DSD over PCM (a technical term, keep it); iOS stays as it is.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ድምፁን እስከ 20 ማጣሪያዎች ይቀርጻል። የAutoEQ ወይም Equalizer APO ፋይል ያስገቡ፣ ወይም አሥሩን ግራፊክ ባንዶች ይጠቀሙ። እያንዳንዱ ውጤት የራሱን ምርጫ ይይዛል። ለDoP እና ሙሉ ለiOS ለተሰጠ ዙሪያ ድምፅ አይተገበርም።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يشكّل الصوت بما يصل إلى 20 مرشّحاً. استورد ملف AutoEQ أو Equalizer APO، أو استخدم النطاقات الرسومية العشرة. لكل مخرج اختياره الخاص. لا يُطبَّق على DoP ولا على الصوت المحيطي المسلَّم كاملاً إلى iOS."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সর্বোচ্চ 20টি ফিল্টার দিয়ে শব্দকে রূপ দেয়। AutoEQ বা Equalizer APO ফাইল ইমপোর্ট করুন, অথবা দশটি গ্রাফিক ব্যান্ড ব্যবহার করুন। প্রতিটি আউটপুট নিজস্ব পছন্দ মনে রাখে। DoP-তে এবং পুরোটা iOS-কে দেওয়া সারাউন্ডে প্রযোজ্য নয়।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvaruje zvuk až 20 filtry. Importujte soubor AutoEQ nebo Equalizer APO, nebo použijte deset grafických pásem. Každý výstup si pamatuje vlastní volbu. Nepoužije se pro DoP ani pro prostorový zvuk předaný celý iOS."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Former lyden med op til 20 filtre. Importér en AutoEQ- eller Equalizer APO-fil, eller brug de ti grafiske bånd. Hvert output husker sit eget valg. Bruges ikke til DoP eller til surround, der gives hel til iOS."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formt den Klang mit bis zu 20 Filtern. Importiere eine AutoEQ- oder Equalizer-APO-Datei oder nutze die zehn grafischen Bänder. Jeder Ausgang merkt sich seine eigene Wahl. Wird nicht auf DoP angewendet und auch nicht auf Surround, das komplett an iOS übergeben wird."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Διαμορφώνει τον ήχο με έως 20 φίλτρα. Εισαγάγετε αρχείο AutoEQ ή Equalizer APO ή χρησιμοποιήστε τις δέκα γραφικές ζώνες. Κάθε έξοδος θυμάται τη δική της επιλογή. Δεν εφαρμόζεται σε DoP ούτε σε περιβάλλοντα ήχο που δίνεται ολόκληρος στο iOS."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da forma al sonido con hasta 20 filtros. Importa un archivo de AutoEQ o Equalizer APO, o usa las diez bandas gráficas. Cada salida conserva su propia elección. No se aplica a DoP ni al sonido envolvente entregado entero a iOS."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صدا را با حداکثر 20 فیلتر شکل می‌دهد. یک فایل AutoEQ یا Equalizer APO وارد کنید یا از ده باند گرافیکی استفاده کنید. هر خروجی انتخاب خودش را نگه می‌دارد. روی DoP و صدای فراگیری که کامل به iOS داده می‌شود اعمال نمی‌شود."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muokkaa ääntä jopa 20 suodattimella. Tuo AutoEQ- tai Equalizer APO -tiedosto tai käytä kymmentä graafista kaistaa. Jokainen ulostulo muistaa oman valintansa. Ei käytössä DoP:lle eikä kokonaisena iOS:lle annetulle tilaäänelle."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinuhubog ang tunog gamit ang hanggang 20 filter. Mag-import ng AutoEQ o Equalizer APO na file, o gamitin ang sampung graphic band. May sariling pagpili ang bawat output. Hindi ito ipinapatupad sa DoP, ni sa surround na buong ibinibigay sa iOS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Façonne le son avec jusqu’à 20 filtres. Importez un fichier AutoEQ ou Equalizer APO, ou utilisez les dix bandes graphiques. Chaque sortie garde son propre choix. Non appliqué au DoP ni au surround transmis en entier à iOS."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 સુધી ફિલ્ટરથી અવાજને ઘાટ આપે છે. AutoEQ અથવા Equalizer APO ફાઇલ ઇમ્પોર્ટ કરો, અથવા દસ ગ્રાફિક બેન્ડ વાપરો. દરેક આઉટપુટ પોતાની પસંદગી યાદ રાખે છે. DoP પર અને આખું iOS ને અપાતા સરાઉન્ડ પર લાગુ પડતું નથી."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yana tsara sauti da matattara har 20. Shigo da fayil na AutoEQ ko Equalizer APO, ko yi amfani da maƙallan graphic goma. Kowace tashar fitarwa tana tuna zaɓinta. Ba a yi amfani da shi a DoP, ko a surround da aka ba iOS gaba ɗaya."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מעצב את הצליל בעזרת עד 20 מסננים. ייבאו קובץ AutoEQ או Equalizer APO, או השתמשו בעשרת הפסים הגרפיים. כל יציאה זוכרת את הבחירה שלה. אינו חל על DoP וגם לא על צליל היקפי שנמסר במלואו ל-iOS."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 तक फ़िल्टर से आवाज़ को आकार देता है। AutoEQ या Equalizer APO फ़ाइल इंपोर्ट करें, या दस ग्राफ़िक बैंड इस्तेमाल करें। हर आउटपुट अपनी पसंद याद रखता है। यह DoP पर और पूरा iOS को दिए गए सराउंड पर लागू नहीं होता।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akár 20 szűrővel formálja a hangzást. Importáljon AutoEQ- vagy Equalizer APO-fájlt, vagy használja a tíz grafikus sávot. Minden kimenet megjegyzi a saját választását. DoP-ra, valamint az egészében iOS-nek átadott térhatású hangra nem érvényes."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membentuk suara dengan hingga 20 filter. Impor berkas AutoEQ atau Equalizer APO, atau gunakan sepuluh pita grafis. Setiap output menyimpan pilihannya sendiri. Tidak diterapkan pada DoP, maupun pada surround yang diserahkan utuh ke iOS."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dà forma al suono con fino a 20 filtri. Importa un file AutoEQ o Equalizer APO, oppure usa le dieci bande grafiche. Ogni uscita mantiene la propria scelta. Non si applica al DoP né al surround consegnato intero a iOS."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最大20個のフィルタで音を整えます。AutoEQまたはEqualizer APOのファイルを読み込むか、10バンドのグラフィックバンドを使います。選択は出力ごとに保持されます。DoP、およびそのままiOSに渡すサラウンドには適用されません。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 ವರೆಗಿನ ಫಿಲ್ಟರ್‌ಗಳಿಂದ ಧ್ವನಿಯನ್ನು ರೂಪಿಸುತ್ತದೆ. AutoEQ ಅಥವಾ Equalizer APO ಫೈಲ್ ಆಮದು ಮಾಡಿ, ಅಥವಾ ಹತ್ತು ಗ್ರಾಫಿಕ್ ಬ್ಯಾಂಡ್‌ಗಳನ್ನು ಬಳಸಿ. ಪ್ರತಿ ಔಟ್‌ಪುಟ್ ತನ್ನ ಆಯ್ಕೆಯನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ. DoP ಗೆ ಮತ್ತು ಪೂರ್ತಿಯಾಗಿ iOS ಗೆ ನೀಡುವ ಸರೌಂಡ್‌ಗೆ ಅನ್ವಯಿಸುವುದಿಲ್ಲ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최대 20개의 필터로 소리를 다듬습니다. AutoEQ 또는 Equalizer APO 파일을 가져오거나 10개의 그래픽 밴드를 사용하세요. 각 출력이 자신의 선택을 기억합니다. DoP와 iOS에 그대로 넘기는 서라운드에는 적용되지 않습니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 വരെ ഫിൽട്ടറുകൾ ഉപയോഗിച്ച് ശബ്ദത്തിന് രൂപം നൽകുന്നു. AutoEQ അല്ലെങ്കിൽ Equalizer APO ഫയൽ ഇറക്കുമതി ചെയ്യുക, അല്ലെങ്കിൽ പത്ത് ഗ്രാഫിക് ബാൻഡുകൾ ഉപയോഗിക്കുക. ഓരോ ഔട്ട്പുട്ടും സ്വന്തം തിരഞ്ഞെടുപ്പ് ഓർക്കുന്നു. DoP-ക്കും പൂർണ്ണമായി iOS-ന് നൽകുന്ന സറൗണ്ടിനും ബാധകമല്ല."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 पर्यंत फिल्टरने आवाजाला आकार देते. AutoEQ किंवा Equalizer APO फाइल इंपोर्ट करा, किंवा दहा ग्राफिक बँड वापरा. प्रत्येक आउटपुट स्वतःची निवड लक्षात ठेवतो. DoP ला आणि संपूर्ण iOS ला दिलेल्या सराउंडला लागू नाही."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membentuk bunyi dengan sehingga 20 penapis. Import fail AutoEQ atau Equalizer APO, atau gunakan sepuluh jalur grafik. Setiap output menyimpan pilihannya sendiri. Tidak digunakan pada DoP, mahupun pada surround yang diserahkan sepenuhnya kepada iOS."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Former lyden med opptil 20 filtre. Importer en AutoEQ- eller Equalizer APO-fil, eller bruk de ti grafiske båndene. Hver utgang husker sitt eget valg. Brukes ikke på DoP eller på surround som gis hel til iOS."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vormt het geluid met maximaal 20 filters. Importeer een AutoEQ- of Equalizer APO-bestand, of gebruik de tien grafische banden. Elke uitgang onthoudt zijn eigen keuze. Wordt niet toegepast op DoP, noch op surround dat volledig aan iOS wordt doorgegeven."
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 ਤੱਕ ਫ਼ਿਲਟਰਾਂ ਨਾਲ ਆਵਾਜ਼ ਨੂੰ ਢਾਲਦਾ ਹੈ। AutoEQ ਜਾਂ Equalizer APO ਫ਼ਾਈਲ ਇੰਪੋਰਟ ਕਰੋ, ਜਾਂ ਦਸ ਗ੍ਰਾਫ਼ਿਕ ਬੈਂਡ ਵਰਤੋ। ਹਰ ਆਊਟਪੁੱਟ ਆਪਣੀ ਚੋਣ ਯਾਦ ਰੱਖਦਾ ਹੈ। DoP ’ਤੇ ਅਤੇ ਪੂਰਾ iOS ਨੂੰ ਦਿੱਤੇ ਸਰਾਊਂਡ ’ਤੇ ਲਾਗੂ ਨਹੀਂ ਹੁੰਦਾ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kształtuje dźwięk za pomocą maksymalnie 20 filtrów. Zaimportuj plik AutoEQ lub Equalizer APO albo użyj dziesięciu pasm graficznych. Każde wyjście pamięta własny wybór. Nie dotyczy DoP ani dźwięku przestrzennego przekazanego w całości do iOS."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Molda o som com até 20 filtros. Importe um arquivo do AutoEQ ou Equalizer APO, ou use as dez bandas gráficas. Cada saída guarda a própria escolha. Não é aplicado a DoP nem a surround entregue inteiro ao iOS."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Molda o som com até 20 filtros. Importe um ficheiro do AutoEQ ou Equalizer APO, ou use as dez bandas gráficas. Cada saída guarda a sua própria escolha. Não é aplicado a DoP nem a surround entregue por inteiro ao iOS."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelează sunetul cu până la 20 de filtre. Importați un fișier AutoEQ sau Equalizer APO sau folosiți cele zece benzi grafice. Fiecare ieșire își păstrează propria alegere. Nu se aplică pentru DoP și nici pentru surround predat întreg lui iOS."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formar ljudet med upp till 20 filter. Importera en AutoEQ- eller Equalizer APO-fil, eller använd de tio grafiska banden. Varje utgång har sitt eget val. Tillämpas inte på DoP eller på surround som lämnas hel till iOS."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huunda sauti kwa vichujio hadi 20. Ingiza faili ya AutoEQ au Equalizer APO, au tumia bendi kumi za graphic. Kila kituo cha kutoa sauti hukumbuka chaguo lake. Haitumiki kwa DoP, wala kwa surround inayotolewa nzima kwa iOS."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 வரை வடிகட்டிகளால் ஒலியை வடிவமைக்கிறது. AutoEQ அல்லது Equalizer APO கோப்பை இறக்குமதி செய்யவும், அல்லது பத்து வரைகலை பட்டைகளைப் பயன்படுத்தவும். ஒவ்வொரு வெளியீடும் தனது தேர்வை நினைவில் வைக்கும். DoP-க்கும் முழுமையாக iOS-க்கு வழங்கப்படும் சரவுண்டுக்கும் பொருந்தாது."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 వరకు ఫిల్టర్లతో ధ్వనిని తీర్చిదిద్దుతుంది. AutoEQ లేదా Equalizer APO ఫైల్‌ను ఇంపోర్ట్ చేయండి, లేదా పది గ్రాఫిక్ బ్యాండ్‌లను ఉపయోగించండి. ప్రతి అవుట్‌పుట్ తన ఎంపికను గుర్తుంచుకుంటుంది. DoP కి, పూర్తిగా iOS కి ఇచ్చే సరౌండ్‌కి వర్తించదు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ปรับแต่งเสียงด้วยตัวกรองได้สูงสุด 20 ตัว นำเข้าไฟล์ AutoEQ หรือ Equalizer APO หรือใช้แบนด์กราฟิกสิบแบนด์ เอาต์พุตแต่ละตัวจะจำตัวเลือกของตัวเอง ไม่ใช้กับ DoP และไม่ใช้กับเสียงเซอร์ราวด์ที่ส่งทั้งหมดให้ iOS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesi en fazla 20 filtreyle şekillendirir. Bir AutoEQ veya Equalizer APO dosyası içe aktarın ya da on grafik bandı kullanın. Her çıkış kendi seçimini hatırlar. DoP’a ve bütünüyle iOS’a verilen surround’a uygulanmaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Формує звук за допомогою до 20 фільтрів. Імпортуйте файл AutoEQ або Equalizer APO чи скористайтеся десятьма графічними смугами. Кожен вихід запам’ятовує власний вибір. Не застосовується до DoP і до просторового звуку, переданого цілком до iOS."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 تک فلٹرز سے آواز کو ڈھالتا ہے۔ AutoEQ یا Equalizer APO فائل امپورٹ کریں، یا دس گرافک بینڈ استعمال کریں۔ ہر آؤٹ پٹ اپنا انتخاب یاد رکھتا ہے۔ DoP پر اور مکمل طور پر iOS کو دیے گئے سراؤنڈ پر لاگو نہیں ہوتا۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Định hình âm thanh bằng tối đa 20 bộ lọc. Nhập tệp AutoEQ hoặc Equalizer APO, hoặc dùng mười dải đồ thị. Mỗi đầu ra nhớ lựa chọn riêng của mình. Không áp dụng cho DoP, cũng không cho âm thanh vòm được chuyển nguyên vẹn cho iOS."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用最多 20 个滤波器塑造声音。可导入 AutoEQ 或 Equalizer APO 文件，也可使用十个图形频段。每个输出都会记住自己的选择。不适用于 DoP，也不适用于整体交给 iOS 的环绕声。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用最多 20 個濾波器塑造聲音。可匯入 AutoEQ 或 Equalizer APO 檔案，也可使用十個圖形頻段。每個輸出都會記住自己的選擇。不適用於 DoP，也不適用於整體交給 iOS 的環繞聲。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用最多 20 個濾波器塑造聲音。可匯入 AutoEQ 或 Equalizer APO 檔案，也可使用十個圖形頻段。每個輸出都會記住自己的選擇。不適用於 DoP，也不適用於整體交給 iOS 的環繞聲。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

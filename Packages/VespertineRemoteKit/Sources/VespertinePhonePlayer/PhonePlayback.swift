@@ -141,6 +141,12 @@ public final class PhonePlayback {
 
     // MARK: Effects
 
+    /// The equalizer preset to play with; nil: off. Carries on from the same place when it changes.
+    public var equalizer: PhoneEQPreset? {
+        get { player.equalizer }
+        set { if newValue != player.equalizer { player.equalizer = newValue } }
+    }
+
     /// What the listener asked to be done to the sound (speed). Neutral until asked. Changing it while a song plays carries on
     /// from the same place; DSD sent as DoP is never changed, whatever this says.
     public var effects: PhoneEffects {

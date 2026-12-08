@@ -28,4 +28,19 @@ nonisolated enum PlaybackWords {
         case .normal: String(localized: "Normal Speed", comment: "Playback speed preset and Controls menu item: back to the speed it was recorded at.")
         }
     }
+
+    /// The preset's name: the one to edit by hand has a name of ours (translated), an imported one is what it was called.
+    static func name(_ preset: PhoneEQPreset) -> String {
+        preset.id == PhoneEQPreset.graphicID ? String(localized: "Graphic", comment: "Name of the ten-band equalizer the listener edits by hand on the iPhone's Playback screen (a graphic equalizer).") : preset.name
+    }
+
+    /// "31 Hz", "1 kHz", "16 kHz": a band's centre.
+    static func frequency(_ hertz: Double) -> String {
+        hertz >= 1000 ? (hertz / 1000).formatted(.number.precision(.fractionLength(0...1))) + " kHz" : hertz.formatted(.number.precision(.fractionLength(0))) + " Hz"
+    }
+
+    /// "+3.5 dB": a gain with its sign.
+    static func gain(_ decibels: Double) -> String {
+        (decibels > 0 ? "+" : decibels < 0 ? "−" : "") + abs(decibels).formatted(.number.precision(.fractionLength(0...1))) + " dB"
+    }
 }

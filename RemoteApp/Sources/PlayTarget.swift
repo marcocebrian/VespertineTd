@@ -90,8 +90,26 @@ final class PlayTarget {
     private(set) var balances = BalanceByOutput(stored: UserDefaults.standard.data(forKey: PlayTarget.balancesKey))
     private static let balancesKey = "balanceByOutput"
 
-    /// The sound goes to another output: its own balance comes back (centered for one never seen).
+    /// The equalizer presets, and the one each output plays with.
+    private(set) var eqBook = PhoneEQBook(stored: UserDefaults.standard.data(forKey: PlayTarget.eqKey))
+    private static let eqKey = "equalizerBook"
+
+    /// Changes the book, keeps it, and plays with what the current output has chosen from it.
+    func updateEqualizer(_ change: (inout PhoneEQBook) -> Void) {
+        var next = eqBook
+        change(&next)
+        guard next != eqBook else { return }
+        eqBook = next
+        if next == PhoneEQBook() { UserDefaults.standard.removeObject(forKey: Self.eqKey) } else { UserDefaults.standard.set(next.stored, forKey: Self.eqKey) }
+        made?.remote.playback.equalizer = next.chosen(for: made?.remote.route)
+    }
+
+    /// The preset the current output plays with, by id.
+    func chosenEqualizerID(_ route: PhoneRoute?) -> String? { eqBook.chosenID(for: route) }
+
+    /// The sound goes to another output: its own balance and equalizer come back (centered and flat for one never seen).
     func follow(_ route: PhoneRoute?) {
+        made?.remote.playback.equalizer = eqBook.chosen(for: route)
         var next = effects
         next.balance = balances.value(for: route)
         if next != effects { effects = next }
@@ -197,6 +215,7 @@ final class PlayTarget {
         playback.onGainValues = { [weak keeper] song, values in keeper?.store.noteReplayGain(values, of: song) }
         playback.replayGain = replayGain
         playback.effects = effects
+        playback.equalizer = eqBook.chosen(for: remote.route)
         remote.onRouteChanged = { [weak self] route in self?.follow(route) }
         remote.macName = session.server?.name ?? session.pairing.name
         let system = PhoneSystem(remote: remote) { [weak session] key in
@@ -457,6 +476,9 @@ final class PlayTarget {
             let value = PlaybackWords.speed(speed)
             rows.append((String(localized: "Speed"), signal.keepsPitch ? String(localized: "\(value), pitch kept", comment: "Value on the iPhone's Output screen, for the row Speed: the song plays at another speed than it was recorded at, and its pitch is kept where it was recorded. %@ is the speed, e.g. 0.85×.")
                                                                       : String(localized: "\(value), pitch follows speed", comment: "Value on the iPhone's Output screen, for the row Speed: the song plays at another speed than it was recorded at, and its pitch moves with the speed, as a record's does. %@ is the speed, e.g. 0.85×.")))
+        }
+        if let preset = signal.equalizer {
+            rows.append((String(localized: "Equalizer"), PlaybackWords.name(preset)))
         }
         if let balance = signal.balance {
             rows.append((String(localized: "Balance"), MacSoundSection.caption(balance)))
