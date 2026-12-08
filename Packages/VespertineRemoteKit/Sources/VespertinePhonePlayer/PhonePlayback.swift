@@ -141,6 +141,17 @@ public final class PhonePlayback {
 
     // MARK: Effects
 
+    /// Seconds over which the end of a song blends into the start of the next (1 to 12); 0, the starting point, is off and every
+    /// song follows the one before it without a gap. Songs that belong together (an album's own order), songs at another rate
+    /// or channel count, and DoP are never blended. Changing it carries on from the same place; what follows is made ready again.
+    public var crossfade: Double = 0 {
+        didSet {
+            guard PhoneCrossfade.clamped(crossfade) != PhoneCrossfade.clamped(oldValue) else { return }
+            player.crossfade = crossfade
+            if let id = decoding ?? nowPlaying?.id, player.state != .idle { prepareFollowing(after: id) }
+        }
+    }
+
     /// The equalizer preset to play with; nil: off. Carries on from the same place when it changes.
     public var equalizer: PhoneEQPreset? {
         get { player.equalizer }
@@ -404,9 +415,9 @@ public final class PhonePlayback {
         }
     }
 
-    private func item(_ entry: PhoneQueue.Entry, _ opened: Open, _ applied: AppliedGain?) -> PhonePlayer.Item {
+    private func item(_ entry: PhoneQueue.Entry, _ opened: Open, _ applied: AppliedGain?, blendsIn: Bool = false) -> PhonePlayer.Item {
         PhonePlayer.Item(id: entry.id, source: opened.source, format: opened.descriptor.format,
-                         gain: opened.descriptor.dsdRate == nil ? applied?.scale ?? 1 : 1, passthrough: opened.descriptor.dsdRate != nil)
+                         gain: opened.descriptor.dsdRate == nil ? applied?.scale ?? 1 : 1, passthrough: opened.descriptor.dsdRate != nil, crossfadeIn: blendsIn)
     }
 
     /// The stream for `entry`: the one already open, or a new one (asking again while the Mac converts).
@@ -542,7 +553,10 @@ public final class PhonePlayback {
             let applied = await gain(for: next, opened)
             guard !Task.isCancelled, queue.following(after: id)?.id == next.id else { return }
             followingEntry = next.id
-            player.setFollowing(item(next, opened, applied))
+            // Blended in unless the two are an album's own order, which plays without a gap.
+            let before = queue.entries.first { $0.id == id }?.track
+            let blends = PhoneCrossfade.clamped(crossfade) > 0 && !(before.map { PhoneCrossfade.isAlbumJoin(from: $0, to: next.track) } ?? false)
+            player.setFollowing(item(next, opened, applied, blendsIn: blends))
         }
     }
 

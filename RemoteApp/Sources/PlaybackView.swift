@@ -17,6 +17,7 @@ struct PlaybackView: View {
             SpeedSection()
             BalanceSection(session: session)
             EqualizerSection(session: session)
+            CrossfadeSection()
             SleepSection(session: session)
         }
         .obsidianList()
@@ -27,9 +28,10 @@ struct PlaybackView: View {
 
 /// What the row in Output says about Playback: what is on, or Off.
 nonisolated enum PlaybackSummary {
-    static func value(_ effects: PhoneEffects, equalizer: PhoneEQPreset? = nil) -> String {
+    static func value(_ effects: PhoneEffects, equalizer: PhoneEQPreset? = nil, crossfade: Double = 0) -> String {
         var parts: [String] = []
         if let equalizer, !equalizer.isFlat { parts.append(PlaybackWords.name(equalizer)) }
+        if crossfade > 0 { parts.append(String(localized: "Crossfade")) }
         if !effects.speedIsNeutral { parts.append(PlaybackWords.speed(effects.speed)) }
         if effects.balance != 0 { parts.append(MacSoundSection.caption(effects.balance)) }
         return parts.isEmpty ? String(localized: "Off") : parts.joined(separator: ", ")
@@ -311,5 +313,47 @@ struct SleepSection: View {
     /// "15 minutes", in the person's language.
     static func length(_ minutes: Int) -> String {
         Duration.seconds(minutes * 60).formatted(.units(allowed: [.minutes], width: .wide))
+    }
+}
+
+/// Crossfade: songs blend into the next over 1 to 12 seconds (an album's own order stays gapless). Off until switched on.
+struct CrossfadeSection: View {
+    private var target: PlayTarget { PlayTarget.shared }
+
+    var body: some View {
+        let seconds = target.crossfade
+        Section {
+            Toggle("Crossfade", isOn: Binding(get: { seconds > 0 }, set: { on in
+                // Back to the length last chosen (6 seconds the first time).
+                target.crossfade = on ? max(PhoneCrossfade.range.lowerBound, PlayTarget.lastCrossfade) : 0
+            }))
+            .tint(Palette.brass)
+            .accessibilityIdentifier("crossfade-toggle")
+            if seconds > 0 {
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack {
+                        Text("Length")
+                        Spacer()
+                        Text(verbatim: Self.length(seconds)).monospacedDigit().foregroundStyle(Palette.copper)
+                    }
+                    .accessibilityHidden(true)
+                    Slider(value: Binding(get: { seconds }, set: { target.crossfade = PhoneCrossfade.clamped($0.rounded()); PlayTarget.lastCrossfade = target.crossfade }),
+                           in: PhoneCrossfade.range, step: 1)
+                        .tint(Palette.brass)
+                        .accessibilityLabel(Text("Length"))
+                        .accessibilityValue(Text(verbatim: Self.length(seconds)))
+                        .accessibilityIdentifier("crossfade-length")
+                }
+            }
+        } header: {
+            Text("Crossfade")
+        } footer: {
+            Text("Blends the end of a song into the start of the next with equal power. An album’s songs in their own order stay gapless, and so do songs at another sample rate, and DoP. While two songs overlap, their samples are mixed.")
+        }
+    }
+
+    /// "6 seconds", in the person's language.
+    static func length(_ seconds: Double) -> String {
+        Duration.seconds(Int(seconds.rounded())).formatted(.units(allowed: [.seconds], width: .wide))
     }
 }

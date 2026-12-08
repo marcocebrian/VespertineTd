@@ -98,6 +98,23 @@ final class PlayTarget {
     private(set) var balances = BalanceByOutput(stored: UserDefaults.standard.data(forKey: PlayTarget.balancesKey))
     private static let balancesKey = "balanceByOutput"
 
+    /// Seconds over which a song blends into the next (1 to 12); 0 is off (gapless, as always). The length chosen is kept
+    /// while it is off, so switching it on again comes back to it. Kept between launches.
+    var crossfade = PlayTarget.storedCrossfade() {
+        didSet {
+            UserDefaults.standard.set(crossfade, forKey: Self.crossfadeKey)
+            made?.remote.playback.crossfade = crossfade
+        }
+    }
+    private static let crossfadeKey = "crossfadeSeconds"
+    /// The length last chosen, kept while crossfade is off (6 seconds until one is).
+    static var lastCrossfade: Double {
+        get { PhoneCrossfade.clamped(UserDefaults.standard.double(forKey: "crossfadeLastSeconds")).nonZero ?? PhoneCrossfade.defaultSeconds }
+        set { if newValue > 0 { UserDefaults.standard.set(newValue, forKey: "crossfadeLastSeconds") } }
+    }
+    /// What is kept: 0 for off or nothing yet.
+    static func storedCrossfade() -> Double { PhoneCrossfade.clamped(UserDefaults.standard.double(forKey: crossfadeKey)) }
+
     /// The equalizer presets, and the one each output plays with.
     private(set) var eqBook = PhoneEQBook(stored: UserDefaults.standard.data(forKey: PlayTarget.eqKey))
     private static let eqKey = "equalizerBook"
@@ -223,6 +240,7 @@ final class PlayTarget {
         playback.onGainValues = { [weak keeper] song, values in keeper?.store.noteReplayGain(values, of: song) }
         playback.replayGain = replayGain
         playback.replayGainPreamp = replayGainPreamp
+        playback.crossfade = crossfade
         playback.effects = effects
         playback.equalizer = eqBook.chosen(for: remote.route)
         remote.onRouteChanged = { [weak self] route in self?.follow(route) }
@@ -540,4 +558,8 @@ extension RemoteSession {
         if let phone, PhoneRemote.handles(command) { return await phone.run(command) }
         return await send(command)
     }
+}
+
+private extension Double {
+    var nonZero: Double? { self == 0 ? nil : self }
 }

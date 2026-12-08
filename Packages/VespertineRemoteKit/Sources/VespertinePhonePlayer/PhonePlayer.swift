@@ -45,12 +45,16 @@ public final class PhonePlayer {
         /// The frames are not samples but DSD bits packed as DoP: nothing of Vespertine's touches them (no gain, no speed),
         /// and they never join a song that isn't such a stream without a gap.
         public let passthrough: Bool
+        /// When the song before it ends, it may blend in over the crossfade (set unless the two belong together, as an album's
+        /// own order does). Only has an effect while the player's `crossfade` is on.
+        public let crossfadeIn: Bool
 
-        public init(id: String, source: any ByteSource, format: StreamFormat, gain: Float = 1, passthrough: Bool = false) {
+        public init(id: String, source: any ByteSource, format: StreamFormat, gain: Float = 1, passthrough: Bool = false, crossfadeIn: Bool = false) {
             self.id = id
             self.source = source
             self.format = format
             self.passthrough = passthrough
+            self.crossfadeIn = crossfadeIn && !passthrough
             self.gain = passthrough || !(gain.isFinite && gain > 0) ? 1 : gain
         }
     }
@@ -76,6 +80,10 @@ public final class PhonePlayer {
     /// kinds of speed) connects the path again, which takes a moment.
     public var effects = PhoneEffects() {
         didSet { if effects != oldValue { effectsChanged(from: oldValue) } }
+    }
+    /// Seconds over which the end of a song and the start of the next are blended; 0 (off) joins them without a gap.
+    public var crossfade: Double = 0 {
+        didSet { pump.setCrossfade(seconds: PhoneCrossfade.clamped(crossfade)) }
     }
     /// The volume of everything this player plays, 1 unless the sleep timer is fading it out.
     public var fade: Float = 1 {
@@ -217,6 +225,12 @@ public final class PhonePlayer {
 
     /// Seconds of audio decoded ahead of what is being heard: what plays on if the Mac went away now.
     public var decodedAhead: Double { pump.ahead() }
+
+    /// The song after the current one is open and ready to be joined (tests wait for it before decoding on).
+    var nextIsOpen: Bool { pump.nextIsOpen() }
+
+    /// Decodes on, now, as far as `scheduleAhead` allows (tests that need the next song open first).
+    func decodeMore() { pump.queue.sync { pump.fillCurrent() } }
 
     /// The engine this player was made with, for tests that render it.
     var testEngine: AVAudioEngine { engine }
@@ -766,6 +780,16 @@ private final class Pump: @unchecked Sendable {
     private var decoder: StreamDecoder?
     /// The speakers of a multichannel output: surround is decoded onto them.
     private var outputs: [AudioChannelLabel]?
+    private var crossfadeSeconds: Double = 0
+    /// The end of a song being blended with the start of the next: where it has got to. Guarded by `lock`.
+    private struct Blend {
+        let from: StreamDecoder
+        let total: Int64
+        var done: Int64
+        let fromGain: Float
+        let toGain: Float
+    }
+    private var blend: Blend?
 
     /// Held so the node keeps its engine for as long as a fill may be in flight: a buffer scheduled on a node whose engine
     /// has gone is an exception, and the player can be let go while the pump's queue is still decoding.
@@ -793,9 +817,12 @@ private final class Pump: @unchecked Sendable {
     func setRunning(_ on: Bool) { lock.withLock { running = on } }
     func setAhead(seconds: Double) { lock.withLock { aheadSeconds = max(0.25, seconds) } }
     func isStarving() -> Bool { lock.withLock { starving } }
+    func nextIsOpen() -> Bool { lock.withLock { next?.decoder != nil } }
+    func fillCurrent() { fill(lock.withLock { generation }) }
     func processingFormat() -> AVAudioFormat? { lock.withLock { decoder?.processingFormat } }
     func isDiscrete() -> Bool { lock.withLock { decoder?.isDiscrete ?? false } }
     func setOutputs(_ speakers: [AudioChannelLabel]?) { lock.withLock { outputs = speakers } }
+    func setCrossfade(seconds: Double) { lock.withLock { crossfadeSeconds = seconds } }
     func sampleRate() -> Double { lock.withLock { decoder?.processingFormat.sampleRate ?? 0 } }
     func item(_ id: String) -> PhonePlayer.Item? { lock.withLock { known[id]?.item } }
 
@@ -811,6 +838,7 @@ private final class Pump: @unchecked Sendable {
     func reset(keepingNext: Bool, id: String? = nil, at frame: Int64 = 0) -> Int {
         let (mine, waiting): (Int, [any ByteSource]) = gate.withLock { lock.withLock { () -> (Int, [any ByteSource]) in
             generation += 1
+            blend = nil
             scheduled = 0
             consumed = 0
             clockEnd = 0
@@ -900,18 +928,61 @@ private final class Pump: @unchecked Sendable {
     func fill(_ mine: Int, buffers: Int = .max) {
         var made = 0
         while made < buffers {
-            let plan: (decoder: StreamDecoder, frames: AVAudioFrameCount, gain: Float)? = lock.withLock {
+            struct Plan {
+                var decoder: StreamDecoder
+                var frames: AVAudioFrameCount
+                var gain: Float
+                var blend: Blend?
+                var startedNext: String?
+            }
+            let plan: Plan? = lock.withLock {
                 guard generation == mine, !drained, let decoder else { return nil }
                 let rate = decoder.processingFormat.sampleRate
                 guard Double(scheduled - consumed) < aheadSeconds * rate else { return nil }
                 starving = running && scheduled <= consumed
+                var frames = AVAudioFrameCount(min(32_768, max(4_096, rate / 4)))
+                if let current = blend {
+                    // Mid-blend: the next chunk of both songs.
+                    return Plan(decoder: decoder, frames: AVAudioFrameCount(min(Int64(frames), max(1, current.total - current.done))), gain: 1, blend: current, startedNext: nil)
+                }
+                // Where the end of this song meets the start of the next one, over the crossfade.
+                if crossfadeSeconds > 0, let following = next, following.item.crossfadeIn, item?.passthrough != true,
+                   let opened = following.decoder, opened.processingFormat == decoder.processingFormat, opened.position == 0 {
+                    let total = Int64(crossfadeSeconds * rate)
+                    let remaining = decoder.length - decoder.position
+                    if total > 0, decoder.length > 0, opened.length > 2 * total, remaining >= total {
+                        if remaining > total {
+                            // Read up to where the overlap begins, not past it.
+                            frames = AVAudioFrameCount(min(Int64(frames), remaining - total))
+                        } else {
+                            let started = Blend(from: decoder, total: total, done: 0, fromGain: item?.gain ?? 1, toGain: following.item.gain)
+                            blend = started
+                            self.decoder = opened
+                            item = following.item
+                            next = nil
+                            known[following.item.id] = (following.item, opened.length, opened.processingFormat.sampleRate)
+                            // The second song is the one heard from here: its own place counts from the start of the overlap.
+                            segments.append(Segment(nodeStart: clockEnd, id: following.item.id, fileFrame: 0, frames: 0))
+                            return Plan(decoder: opened, frames: AVAudioFrameCount(min(Int64(frames), total)), gain: 1, blend: started, startedNext: following.item.id)
+                        }
+                    }
+                }
                 // The gain of the song this buffer is read from: the one after it has its own from its first frame.
-                return (decoder, AVAudioFrameCount(min(32_768, max(4_096, rate / 4))), item?.gain ?? 1)
+                return Plan(decoder: decoder, frames: frames, gain: item?.gain ?? 1, blend: nil, startedNext: nil)
             }
-            guard let plan, let buffer = AVAudioPCMBuffer(pcmFormat: plan.decoder.processingFormat, frameCapacity: plan.frames) else { return }
+            guard let plan else { return }
+            if let id = plan.startedNext { send(.scheduledNext(mine, id)) }
+            guard let buffer = AVAudioPCMBuffer(pcmFormat: plan.decoder.processingFormat, frameCapacity: plan.frames) else { return }
             let before = plan.decoder.position
             let count: Int
-            do { count = try plan.decoder.read(into: buffer) } catch {
+            do {
+                if let current = plan.blend {
+                    count = try Self.blended(from: current.from, to: plan.decoder, into: buffer, at: current.done, of: current.total,
+                                            fromGain: current.fromGain, toGain: current.toGain)
+                } else {
+                    count = try plan.decoder.read(into: buffer)
+                }
+            } catch {
                 let live = lock.withLock { () -> Bool in
                     starving = false
                     return generation == mine
@@ -919,7 +990,15 @@ private final class Pump: @unchecked Sendable {
                 if live { send(.failed(mine, error)) }
                 return
             }
+            if plan.blend != nil {
+                lock.withLock {
+                    guard generation == mine, var current = blend else { return }
+                    current.done += Int64(count)
+                    blend = count == 0 || current.done >= current.total ? nil : current
+                }
+            }
             if count == 0 {
+                if plan.blend != nil { continue }
                 guard moveToNext(mine, after: plan.decoder) else { return }
                 continue
             }
@@ -955,6 +1034,27 @@ private final class Pump: @unchecked Sendable {
             guard handed else { return }
             made += 1
         }
+    }
+
+    /// The next `buffer.frameCapacity` frames of the overlap, `done` of `total` frames in: the two songs read, each with its own
+    /// ReplayGain, and added with equal-power levels. A song that has run out contributes silence. Returns the frames made.
+    private static func blended(from: StreamDecoder, to: StreamDecoder, into buffer: AVAudioPCMBuffer, at done: Int64, of total: Int64,
+                                fromGain: Float, toGain: Float) throws -> Int {
+        guard let second = AVAudioPCMBuffer(pcmFormat: to.processingFormat, frameCapacity: buffer.frameCapacity) else { return 0 }
+        let first = try from.read(into: buffer)
+        let next = try to.read(into: second)
+        let count = max(first, next)
+        guard count > 0, let a = buffer.floatChannelData, let b = second.floatChannelData else { return 0 }
+        for channel in 0..<Int(buffer.format.channelCount) {
+            for index in 0..<count {
+                let gains = PhoneCrossfade.gains(at: Double(done + Int64(index)) / Double(total))
+                let out = index < first ? a[channel][index] * fromGain * Float(gains.out) : 0
+                let into = index < next ? b[channel][index] * toGain * Float(gains.in) : 0
+                a[channel][index] = out + into
+            }
+        }
+        buffer.frameLength = AVAudioFrameCount(count)
+        return count
     }
 
     /// The song ended. Carries on into the one after it when that is open and has the same rate and channels.

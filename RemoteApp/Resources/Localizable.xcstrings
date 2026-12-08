@@ -135659,6 +135659,813 @@
           }
         }
       }
+    },
+    "Crossfade": {
+      "comment": "Shown on the iPhone or iPad. Title of the Crossfade section on the Playback screen, the name of its switch, and a word in the Playback row's summary in Output: one song blends into the next.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ክሮስፌድ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تلاشٍ متداخل"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ক্রসফেড"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prolínání"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crossfade"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überblendung"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crossfade"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fundido"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محوشدن متقاطع"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ristihäivytys"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crossfade"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fondu enchaîné"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ક્રૉસફેડ"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haɗawar sauti"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מעבר הדרגתי"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्रॉसफ़ेड"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Átúsztatás"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crossfade"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dissolvenza incrociata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クロスフェード"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಕ್ರಾಸ್‌ಫೇಡ್"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "크로스페이드"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ക്രോസ്‌ഫേഡ്"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्रॉसफेड"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crossfade"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crossfade"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overvloeien"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਕ੍ਰਾਸਫ਼ੇਡ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenikanie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crossfade"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crossfade"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crossfade"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Övertoning"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mchanganyiko-fifia"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "கிராஸ்ஃபேட்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "క్రాస్‌ఫేడ్"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ครอสเฟด"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çapraz geçiş"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перехресне згасання"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کراس فیڈ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuyển mờ"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "交叉淡化"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "交叉淡化"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "交叉淡化"
+          }
+        }
+      }
+    },
+    "Length": {
+      "comment": "Shown on the iPhone or iPad. Label of the slider that sets how many seconds a crossfade lasts (1 to 12) on the Playback screen. Also its VoiceOver name.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ርዝመት"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المدة"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "দৈর্ঘ্য"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Délka"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Længde"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Länge"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Διάρκεια"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duración"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدت"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kesto"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haba"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durée"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "લંબાઈ"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tsawo"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אורך"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अवधि"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hossz"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durasi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "長さ"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಅವಧಿ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "길이"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ദൈർഘ്യം"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कालावधी"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempoh"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lengde"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duur"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮਿਆਦ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Długość"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duração"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duração"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durată"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Längd"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urefu"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "நீளம்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "నిడివి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ความยาว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süre"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тривалість"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دورانیہ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Độ dài"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "时长"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "長度"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "長度"
+          }
+        }
+      }
+    },
+    "Blends the end of a song into the start of the next with equal power. An album’s songs in their own order stay gapless, and so do songs at another sample rate, and DoP. While two songs overlap, their samples are mixed.": {
+      "comment": "Shown on the iPhone or iPad. Footnote under the Crossfade section of the Playback screen. DoP is DSD over PCM (a technical term, keep it).",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "የዘፈኑን መጨረሻ ከቀጣዩ መጀመሪያ ጋር በእኩል ኃይል ያዋህዳል። የአልበም ዘፈኖች በራሳቸው ቅደም ተከተል፣ እንዲሁም በሌላ የናሙና መጠን ያሉ ዘፈኖችና DoP ያለ ክፍተት ይቀጥላሉ። ሁለት ዘፈኖች ሲደራረቡ ናሙናዎቻቸው ይቀላቀላሉ።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمزج نهاية الأغنية ببداية التالية بقدرة متساوية. تبقى أغاني الألبوم بترتيبها الأصلي بلا فاصل، وكذلك الأغاني بمعدل عيّنات مختلف وDoP. أثناء تداخل أغنيتين تُمزج عيّناتهما."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "একটি গানের শেষ পরের গানের শুরুর সঙ্গে সমান শক্তিতে মেশায়। অ্যালবামের গান নিজস্ব ক্রমে, ভিন্ন স্যাম্পল রেটের গান এবং DoP বিরতিহীন থাকে। দুটি গান একে অপরের ওপর এলে তাদের স্যাম্পল মিশে যায়।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prolíná konec skladby se začátkem další se stejným výkonem. Skladby alba ve svém pořadí zůstávají bez mezery, stejně jako skladby s jinou vzorkovací frekvencí a DoP. Když se dvě skladby překrývají, jejich vzorky se mísí."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blander slutningen af et nummer ind i begyndelsen af det næste med lige effekt. Et albums numre i deres egen rækkefølge forbliver gapløse, og det samme gælder numre med en anden samplingfrekvens og DoP. Mens to numre overlapper, blandes deres samples."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blendet das Ende eines Titels mit gleicher Leistung in den Anfang des nächsten über. Die Titel eines Albums in ihrer eigenen Reihenfolge bleiben lückenlos, ebenso Titel mit anderer Abtastrate und DoP. Solange sich zwei Titel überlappen, werden ihre Samples gemischt."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Συγχωνεύει το τέλος ενός τραγουδιού με την αρχή του επόμενου με ίση ισχύ. Τα τραγούδια ενός άλμπουμ με τη δική τους σειρά παραμένουν χωρίς κενό, όπως και τα τραγούδια με άλλο ρυθμό δειγματοληψίας και το DoP. Όσο επικαλύπτονται δύο τραγούδια, τα δείγματά τους αναμειγνύονται."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mezcla el final de una canción con el principio de la siguiente con la misma potencia. Las canciones de un álbum en su propio orden siguen sin pausa, igual que las de otra frecuencia de muestreo y el DoP. Mientras dos canciones se solapan, sus muestras se mezclan."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پایان یک آهنگ را با توان برابر در ابتدای آهنگ بعدی محو می‌کند. آهنگ‌های یک آلبوم با ترتیب خودشان بدون فاصله می‌مانند، همچنین آهنگ‌هایی با نرخ نمونه‌برداری دیگر و DoP. تا وقتی دو آهنگ هم‌پوشانی دارند، نمونه‌هایشان ترکیب می‌شود."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sulauttaa kappaleen lopun seuraavan alkuun yhtä suurella teholla. Albumin kappaleet omassa järjestyksessään pysyvät saumattomina, samoin kappaleet eri näytetaajuudella ja DoP. Kun kaksi kappaletta on päällekkäin, niiden näytteet sekoitetaan."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinagsasama ang dulo ng isang kanta at ang simula ng susunod nang may pantay na lakas. Mananatiling walang puwang ang mga kanta ng album sa sarili nilang ayos, pati ang mga kantang may ibang sample rate at ang DoP. Habang nagpapatong ang dalawang kanta, pinaghahalo ang kanilang mga sample."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fond la fin d’un morceau dans le début du suivant à puissance égale. Les morceaux d’un album dans leur ordre restent sans interruption, tout comme ceux d’une autre fréquence d’échantillonnage et le DoP. Tant que deux morceaux se chevauchent, leurs échantillons sont mélangés."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ગીતના અંતને આગલા ગીતની શરૂઆત સાથે સમાન શક્તિથી ભેળવે છે. આલ્બમના ગીતો પોતાના ક્રમમાં, તેમજ અલગ સેમ્પલ રેટના ગીતો અને DoP વિરામ વગર ચાલે છે. બે ગીતો ઓવરલેપ થાય ત્યારે તેમના સેમ્પલ ભેળવાય છે."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yana haɗa ƙarshen waƙa da farkon ta gaba da ƙarfi daidai. Waƙoƙin album bisa tsarinsu suna ci gaba ba tazara, haka ma waƙoƙin da ke da wani sample rate da DoP. Yayin da waƙoƙi biyu suka mamaye juna, ana haɗa samples ɗinsu."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מערבב את סוף השיר בתחילת הבא בהספק שווה. שירי אלבום לפי הסדר שלהם נשארים ללא רווח, וכך גם שירים בקצב דגימה אחר ו-DoP. בזמן ששני שירים חופפים, הדגימות שלהם מעורבבות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक गाने के अंत को अगले गाने की शुरुआत में बराबर शक्ति से मिलाता है। एल्बम के गाने अपने क्रम में, अलग सैंपल रेट वाले गाने और DoP बिना अंतराल के बजते हैं। दो गाने ओवरलैप होने पर उनके सैंपल मिलाए जाते हैं।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egy szám végét azonos teljesítménnyel olvasztja bele a következő elejébe. Az album számai a saját sorrendjükben szünet nélkül szólnak, ahogy a más mintavételi frekvenciájú számok és a DoP is. Amíg két szám átfedésben van, a mintáik összekeverednek."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memadukan akhir lagu ke awal lagu berikutnya dengan daya yang sama. Lagu-lagu album dalam urutannya sendiri tetap tanpa jeda, begitu pula lagu dengan sample rate lain dan DoP. Selama dua lagu tumpang tindih, sampelnya dicampur."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonde la fine di un brano nell’inizio del successivo a pari potenza. I brani di un album nel loro ordine restano senza pause, come quelli con un’altra frequenza di campionamento e il DoP. Mentre due brani si sovrappongono, i loro campioni vengono mescolati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "曲の終わりを次の曲の始まりに等パワーでつなぎます。アルバムの曲を本来の順で再生するときや、サンプルレートが異なる曲、DoPはギャップレスのままです。2曲が重なっている間は、それぞれのサンプルが混ぜ合わされます。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಒಂದು ಹಾಡಿನ ಅಂತ್ಯವನ್ನು ಮುಂದಿನ ಹಾಡಿನ ಆರಂಭದೊಂದಿಗೆ ಸಮಾನ ಶಕ್ತಿಯಲ್ಲಿ ಬೆರೆಸುತ್ತದೆ. ಆಲ್ಬಮ್‌ನ ಹಾಡುಗಳು ತಮ್ಮದೇ ಕ್ರಮದಲ್ಲಿ, ಮತ್ತು ಬೇರೆ ಸ್ಯಾಂಪಲ್ ರೇಟ್‌ನ ಹಾಡುಗಳು ಹಾಗೂ DoP ಅಂತರವಿಲ್ಲದೆ ಮುಂದುವರಿಯುತ್ತವೆ. ಎರಡು ಹಾಡುಗಳು ಅತಿಕ್ರಮಿಸುವಾಗ ಅವುಗಳ ಸ್ಯಾಂಪಲ್‌ಗಳು ಬೆರೆಯುತ್ತವೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "곡의 끝을 다음 곡의 시작과 동일한 파워로 섞습니다. 앨범의 곡을 원래 순서대로 재생할 때와 샘플 레이트가 다른 곡, DoP는 끊김 없이 이어집니다. 두 곡이 겹치는 동안에는 두 곡의 샘플이 섞입니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഒരു പാട്ടിന്റെ അവസാനം അടുത്തതിന്റെ തുടക്കവുമായി തുല്യ പവറിൽ ചേർക്കുന്നു. ആൽബത്തിലെ പാട്ടുകൾ സ്വന്തം ക്രമത്തിൽ, മറ്റൊരു സാമ്പിൾ റേറ്റുള്ള പാട്ടുകൾ, DoP എന്നിവ വിടവില്ലാതെ തുടരും. രണ്ട് പാട്ടുകൾ ഓവർലാപ്പ് ചെയ്യുമ്പോൾ അവയുടെ സാമ്പിളുകൾ കലർത്തുന്നു."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एका गाण्याचा शेवट पुढच्या गाण्याच्या सुरुवातीत समान शक्तीने मिसळतो. अल्बमची गाणी त्यांच्या क्रमाने, तसेच वेगळ्या सॅम्पल रेटची गाणी आणि DoP अंतराशिवाय वाजतात. दोन गाणी एकमेकांवर आल्यावर त्यांचे सॅम्पल मिसळले जातात."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyatukan penghujung lagu dengan permulaan lagu seterusnya dengan kuasa yang sama. Lagu album dalam urutannya sendiri kekal tanpa jurang, begitu juga lagu berkadar sampel lain dan DoP. Semasa dua lagu bertindih, sampelnya dicampur."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blander slutten av en sang inn i starten av den neste med lik effekt. Sanger fra et album i sin egen rekkefølge forblir sømløse, det samme gjelder sanger med annen samplingsfrekvens og DoP. Mens to sanger overlapper, blandes samplene deres."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vloeit het einde van een nummer met gelijk vermogen over in het begin van het volgende. De nummers van een album in hun eigen volgorde blijven zonder onderbreking, net als nummers met een andere samplefrequentie en DoP. Terwijl twee nummers overlappen, worden hun samples gemengd."
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਇੱਕ ਗਾਣੇ ਦੇ ਅੰਤ ਨੂੰ ਅਗਲੇ ਦੀ ਸ਼ੁਰੂਆਤ ਨਾਲ ਬਰਾਬਰ ਤਾਕਤ ਨਾਲ ਮਿਲਾਉਂਦਾ ਹੈ। ਐਲਬਮ ਦੇ ਗਾਣੇ ਆਪਣੇ ਕ੍ਰਮ ਵਿੱਚ, ਅਤੇ ਹੋਰ ਸੈਂਪਲ ਰੇਟ ਵਾਲੇ ਗਾਣੇ ਅਤੇ DoP ਬਿਨਾਂ ਵਕਫ਼ੇ ਦੇ ਚੱਲਦੇ ਹਨ। ਦੋ ਗਾਣੇ ਇੱਕ ਦੂਜੇ ’ਤੇ ਆਉਣ ਸਮੇਂ ਉਨ੍ਹਾਂ ਦੇ ਸੈਂਪਲ ਮਿਲਾਏ ਜਾਂਦੇ ਹਨ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wtapia koniec utworu w początek następnego z równą mocą. Utwory z albumu w ich własnej kolejności pozostają bez przerwy, podobnie jak utwory o innej częstotliwości próbkowania i DoP. Gdy dwa utwory zachodzą na siebie, ich próbki są miksowane."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mistura o fim de uma música com o início da próxima com potência igual. As músicas de um álbum na ordem própria continuam sem pausa, assim como as de outra taxa de amostragem e o DoP. Enquanto duas músicas se sobrepõem, as amostras delas são misturadas."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mistura o fim de uma música com o início da seguinte com potência igual. As músicas de um álbum na sua própria ordem continuam sem pausa, tal como as de outra taxa de amostragem e o DoP. Enquanto duas músicas se sobrepõem, as suas amostras são misturadas."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Îmbină sfârșitul unei melodii cu începutul următoarei cu putere egală. Melodiile unui album în ordinea lor rămân fără pauză, la fel ca melodiile cu altă rată de eșantionare și DoP. Cât timp două melodii se suprapun, eșantioanele lor sunt amestecate."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blandar slutet av en låt med början av nästa med lika effekt. Ett albums låtar i sin egen ordning förblir glappfria, liksom låtar med annan samplingsfrekvens och DoP. Medan två låtar överlappar blandas deras samplingar."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huchanganya mwisho wa wimbo na mwanzo wa unaofuata kwa nguvu sawa. Nyimbo za albamu kwa mpangilio wake hubaki bila pengo, pamoja na nyimbo zenye sample rate nyingine na DoP. Nyimbo mbili zinapopishana, sampuli zao huchanganywa."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ஒரு பாடலின் முடிவை அடுத்ததின் தொடக்கத்துடன் சம ஆற்றலில் கலக்கிறது. ஆல்பத்தின் பாடல்கள் அவற்றின் வரிசையில், மேலும் வேறு மாதிரி விகிதப் பாடல்கள் மற்றும் DoP இடைவெளியின்றித் தொடரும். இரு பாடல்கள் ஒன்றோடொன்று மேலெழும்போது அவற்றின் மாதிரிகள் கலக்கப்படும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఒక పాట ముగింపును తర్వాతి పాట ఆరంభంతో సమాన శక్తితో కలుపుతుంది. ఆల్బమ్ పాటలు వాటి క్రమంలో, అలాగే వేరే శాంపిల్ రేట్ పాటలు మరియు DoP ఖాళీ లేకుండా కొనసాగుతాయి. రెండు పాటలు అతివ్యాప్తి చెందినప్పుడు వాటి శాంపిల్‌లు కలుస్తాయి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ผสมช่วงท้ายของเพลงเข้ากับช่วงต้นของเพลงถัดไปด้วยกำลังเท่ากัน เพลงในอัลบั้มตามลำดับของมันเอง รวมถึงเพลงที่มีอัตราสุ่มตัวอย่างต่างกันและ DoP จะเล่นต่อเนื่องไม่มีช่องว่าง ขณะที่สองเพลงซ้อนกัน ตัวอย่างเสียงของทั้งสองจะถูกผสมกัน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir şarkının sonunu bir sonrakinin başına eşit güçle karıştırır. Bir albümün şarkıları kendi sırasında, ayrıca başka örnekleme hızındaki şarkılar ve DoP boşluksuz kalır. İki şarkı üst üste bindiği sürece örnekleri karıştırılır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Змішує кінець пісні з початком наступної з однаковою потужністю. Пісні альбому у власному порядку, а також пісні з іншою частотою дискретизації та DoP залишаються без пауз. Поки дві пісні перекриваються, їхні семпли змішуються."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ایک گانے کے اختتام کو اگلے کے آغاز میں برابر طاقت سے ملاتا ہے۔ البم کے گانے اپنی ترتیب میں، نیز مختلف سیمپل ریٹ کے گانے اور DoP بغیر وقفے کے چلتے ہیں۔ جب دو گانے ایک دوسرے پر آتے ہیں تو ان کے سیمپل ملا دیے جاتے ہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hòa phần cuối bài hát vào phần đầu bài kế tiếp với công suất bằng nhau. Các bài trong album theo thứ tự riêng, các bài có tần số lấy mẫu khác và DoP vẫn phát liền mạch. Trong lúc hai bài chồng lên nhau, mẫu âm của chúng được trộn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以等功率把一首歌的结尾融入下一首的开头。专辑中按原顺序播放的歌曲、采样率不同的歌曲以及 DoP 仍保持无间隙。两首歌重叠期间，它们的采样会被混合。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以等功率將一首歌的結尾融入下一首的開頭。專輯中依原順序播放的歌曲、取樣率不同的歌曲以及 DoP 仍保持無間隙。兩首歌重疊期間，它們的取樣會被混合。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以等功率將一首歌的結尾融入下一首的開頭。專輯中依原順序播放的歌曲、取樣率不同的歌曲以及 DoP 仍保持無間隙。兩首歌重疊期間，它們的取樣會被混合。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

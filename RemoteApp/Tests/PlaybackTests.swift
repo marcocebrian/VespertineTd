@@ -192,4 +192,31 @@ import VespertineRemoteProtocol
         target.replayGainPreamp = 0
         #expect(UserDefaults.standard.object(forKey: "replayGainPreampOnThisDevice") == nil)
     }
+
+    // MARK: Crossfade
+
+    @Test func crossfadeIsOffUntilSwitchedOnAndComesBackToTheLengthLastChosen() {
+        let target = PlayTarget.shared
+        let before = target.crossfade, lastBefore = UserDefaults.standard.object(forKey: "crossfadeLastSeconds")
+        defer {
+            target.crossfade = before
+            if let lastBefore { UserDefaults.standard.set(lastBefore, forKey: "crossfadeLastSeconds") } else { UserDefaults.standard.removeObject(forKey: "crossfadeLastSeconds") }
+        }
+        UserDefaults.standard.removeObject(forKey: "crossfadeLastSeconds")
+        target.crossfade = 0
+        #expect(PlayTarget.storedCrossfade() == 0 && PlayTarget.lastCrossfade == 6, "6 seconds the first time it is switched on")
+        PlayTarget.lastCrossfade = 9
+        #expect(PlayTarget.lastCrossfade == 9)
+        target.crossfade = 9
+        #expect(PlayTarget.storedCrossfade() == 9)
+        target.crossfade = 0
+        #expect(PlayTarget.lastCrossfade == 9, "the length is kept while it is off")
+    }
+
+    @Test func theLengthIsSaidInSecondsAndTheSummaryNamesCrossfade() {
+        #expect(CrossfadeSection.length(6).contains("6"))
+        #expect(PlaybackSummary.value(PhoneEffects(), crossfade: 6) == "Crossfade")
+        #expect(PlaybackSummary.value(PhoneEffects(speed: 0.9), crossfade: 6).contains("Crossfade") && PlaybackSummary.value(PhoneEffects(speed: 0.9), crossfade: 6).contains("0.90"))
+        #expect(PlaybackSummary.value(PhoneEffects(), crossfade: 0) == "Off")
+    }
 }
