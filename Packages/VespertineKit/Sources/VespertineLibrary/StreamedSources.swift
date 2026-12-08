@@ -154,6 +154,14 @@ public struct StreamedSong: Sendable, Hashable {
         }
     }
 
+    /// The song as a track that is in no list of the library: for a catalogue page (an album or a search on the service) that
+    /// plays songs without writing them anywhere. `sourceID`: the account's source, so the player knows where it streams from.
+    public func transientTrack(provider: String, account: String, sourceID: Int64?) -> Track {
+        var track = track(location: StreamLocation.location(provider: provider, account: account, id: id), sourceID: sourceID ?? 0, at: .now)
+        track.sourceId = sourceID
+        return track
+    }
+
     func track(location: String, sourceID: Int64, at date: Date) -> Track {
         let format = Self.format(suffix: suffix, bitDepth: bitDepth)
         var track = Track.transient(location: location, title: title.isEmpty ? id : title, artist: artist, album: album, duration: duration)
@@ -533,6 +541,17 @@ public extension LibraryDatabase {
                 }
             }
             for id in known.values { try db.execute(sql: "DELETE FROM playlist WHERE id = ?", arguments: [id]) }
+        }
+    }
+
+    /// The playlists that stand for one provider's own, on any of its accounts (TIDAL's, for its place in the sidebar).
+    public func streamedPlaylistIDs(provider: String) throws -> Set<Int64> {
+        try writer.read { db in
+            guard try db.tableExists("streamedPlaylist") else { return [] }
+            return Set(try Int64.fetchAll(db, sql: """
+                SELECT streamedPlaylist.playlistId FROM streamedPlaylist JOIN source ON source.id = streamedPlaylist.sourceId
+                WHERE substr(source.path, 1, ?) = ?
+                """, arguments: [StreamLocation.sourcePath(provider: provider, account: "").count, StreamLocation.sourcePath(provider: provider, account: "")]))
         }
     }
 

@@ -362,7 +362,7 @@
     "compare": {
       "eyebrow": "Srovnání",
       "title": "Jak obstojí.",
-      "intro": "Bit-perfect přehrávání nabízí několik přehrávačů pro Mac. Toto srovnání vychází z toho, co uvádí vlastní dokumentace nebo zdrojový kód každého přehrávače. „Nezdokumentováno“ znamená, že výrobce neuvádí ani jedno, ne že funkce chybí. Vespertine používá konvoluci ke korekci místnosti; pluginy zvukových efektů ani streamovací služby nemá.",
+      "intro": "Bit-perfect přehrávání nabízí několik přehrávačů pro Mac. Toto srovnání vychází z toho, co uvádí vlastní dokumentace nebo zdrojový kód každého přehrávače. „Nezdokumentováno“ znamená, že výrobce neuvádí ani jedno, ne že funkce chybí. Vespertine používá konvoluci ke korekci místnosti; pluginy zvukových efektů nemá a jeho jediná streamovací služba, TIDAL, je volitelná neoficiální beta.",
       "hint": "Posuňte pro další →",
       "region": "Srovnávací tabulka (posouvá se do stran)",
       "caption": "Vespertine ve srovnání se sedmi dalšími hudebními přehrávači pro Mac, podle vlastní dokumentace nebo zdrojového kódu každého z nich",
@@ -492,7 +492,7 @@
         ],
         [
           "Streamovací služby",
-          "Ne",
+          "TIDAL (neoficiální, beta)",
           "Apple Music",
           "Studio: ano; Origin: ne",
           "Ano",
@@ -538,7 +538,7 @@
         },
         {
           "q": "Streamuje z Qobuzu, TIDALu nebo Apple Music?",
-          "a": "Z komerční služby ne: Vespertine nemá klienta pro Qobuz, TIDAL ani Apple Music a stažené skladby z Apple Music chráněné DRM přehrát nelze. Přehrává hudbu, kterou vlastníte, na vašem Macu, na externích discích nebo na síťovém sdílení. Dvě volitelné beta funkce přidávají váš vlastní server OpenSubsonic (Navidrome a další) a hudbu posílanou z ovládacích aplikací UPnP."
+          "a": "Jen z TIDALu, a to neoficiálně: volitelný přepínač TIDAL (neoficiální, beta), ve výchozím stavu vypnutý, přehrává vaše vlastní předplatné TIDAL vlastní zvukovou cestou Vespertine. TIDAL ho nevytvořil ani neschválil, může přestat fungovat, když TIDAL něco změní, a TIDAL by mohl omezit účet, který ho používá. Klient pro Qobuz ani Apple Music neexistuje a stažené skladby z Apple Music chráněné DRM přehrát nelze. Přehrává hudbu, kterou vlastníte, na vašem Macu, na externích discích nebo na síťovém sdílení. Dvě volitelné beta funkce přidávají váš vlastní server OpenSubsonic (Navidrome a další) a hudbu posílanou z ovládacích aplikací UPnP."
         },
         {
           "q": "Jak poznám, že je přehrávání opravdu bit-perfect?",

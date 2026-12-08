@@ -362,7 +362,7 @@
     "compare": {
       "eyebrow": "So sánh",
       "title": "Đặt lên bàn cân.",
-      "intro": "Một số trình phát nhạc trên Mac có phát bit-perfect. Bảng này so sánh những gì tài liệu hoặc mã nguồn của chính từng trình phát ghi nhận. “Không nêu trong tài liệu” nghĩa là hãng không nói có hay không, chứ không có nghĩa là thiếu tính năng đó. Xử lý tích chập của Vespertine dùng cho hiệu chỉnh phòng; ứng dụng không có plugin hiệu ứng âm thanh hay dịch vụ phát trực tuyến.",
+      "intro": "Một số trình phát nhạc trên Mac có phát bit-perfect. Bảng này so sánh những gì tài liệu hoặc mã nguồn của chính từng trình phát ghi nhận. “Không nêu trong tài liệu” nghĩa là hãng không nói có hay không, chứ không có nghĩa là thiếu tính năng đó. Xử lý tích chập của Vespertine dùng cho hiệu chỉnh phòng; ứng dụng không có plugin hiệu ứng âm thanh, và dịch vụ phát trực tuyến duy nhất của nó, TIDAL, là bản beta tùy chọn không chính thức.",
       "hint": "Cuộn để xem thêm →",
       "region": "Bảng so sánh (cuộn ngang)",
       "caption": "So sánh Vespertine với bảy trình phát nhạc khác trên Mac, dựa trên tài liệu hoặc mã nguồn của chính từng trình phát",
@@ -492,7 +492,7 @@
         ],
         [
           "Dịch vụ phát trực tuyến",
-          "Không",
+          "TIDAL (không chính thức, beta)",
           "Apple Music",
           "Studio: có; Origin: không",
           "Có",
@@ -538,7 +538,7 @@
         },
         {
           "q": "Có phát trực tuyến từ Qobuz, TIDAL hay Apple Music không?",
-          "a": "Không phải từ dịch vụ thương mại: Vespertine không có ứng dụng khách cho Qobuz, TIDAL hay Apple Music, và không thể phát các bản tải xuống từ Apple Music có bảo vệ DRM. Ứng dụng phát nhạc bạn sở hữu, trên máy Mac của bạn, trên ổ đĩa ngoài hoặc trên chia sẻ mạng. Hai tính năng beta tùy chọn bổ sung máy chủ OpenSubsonic của riêng bạn (Navidrome và các máy chủ khác) và nhạc do các ứng dụng điều khiển UPnP gửi đến."
+          "a": "Chỉ TIDAL, và chỉ theo cách không chính thức: một công tắc tùy chọn, TIDAL (không chính thức, beta), mặc định tắt, phát gói đăng ký TIDAL của chính bạn qua đường âm thanh riêng của Vespertine. TIDAL không làm hay phê duyệt nó, nó có thể ngừng hoạt động khi TIDAL thay đổi điều gì đó, và TIDAL có thể hạn chế tài khoản dùng nó. Không có ứng dụng khách cho Qobuz hay Apple Music, và không thể phát các bản tải xuống từ Apple Music được bảo vệ bằng DRM. Ứng dụng phát nhạc bạn sở hữu, trên máy Mac của bạn, trên ổ đĩa ngoài hoặc trên chia sẻ mạng. Hai tính năng beta tùy chọn bổ sung máy chủ OpenSubsonic của riêng bạn (Navidrome và các máy chủ khác) và nhạc do các ứng dụng điều khiển UPnP gửi đến."
         },
         {
           "q": "Làm sao biết nó thực sự bit-perfect?",

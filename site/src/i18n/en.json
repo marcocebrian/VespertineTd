@@ -362,7 +362,7 @@
     "compare": {
       "eyebrow": "Compare",
       "title": "How it stacks up.",
-      "intro": "Several Mac players offer bit-perfect playback. This compares what each player’s own documentation or source code says. “Not documented” means the vendor doesn’t say either way, not that the feature is missing. Vespertine’s convolution is for room correction; it has no audio effect plugins or streaming services.",
+      "intro": "Several Mac players offer bit-perfect playback. This compares what each player’s own documentation or source code says. “Not documented” means the vendor doesn’t say either way, not that the feature is missing. Vespertine’s convolution is for room correction; it has no audio effect plugins, and its one streaming service, TIDAL, is an optional unofficial beta.",
       "hint": "Scroll for more →",
       "region": "Comparison table (scrolls sideways)",
       "caption": "Vespertine compared with seven other Mac music players, from each player’s own documentation or source",
@@ -492,7 +492,7 @@
         ],
         [
           "Streaming services",
-          "No",
+          "TIDAL (unofficial, beta)",
           "Apple Music",
           "Studio: yes; Origin: no",
           "Yes",
@@ -538,7 +538,7 @@
         },
         {
           "q": "Does it stream from Qobuz, TIDAL or Apple Music?",
-          "a": "Not from a commercial service: Vespertine has no client for Qobuz, TIDAL or Apple Music, and DRM-protected Apple Music downloads cannot be played. It plays music you own, on your Mac, on external drives or on a network share. Two optional betas add your own OpenSubsonic server (Navidrome and others) and music sent by UPnP control apps."
+          "a": "Only TIDAL, and only unofficially: an optional switch, TIDAL (unofficial, beta), off by default, plays your own TIDAL subscription through Vespertine’s own sound path. TIDAL didn’t make or approve it, it may stop working when TIDAL changes things, and TIDAL could limit an account that uses it. There is no client for Qobuz or Apple Music, and DRM-protected Apple Music downloads cannot be played. It plays music you own, on your Mac, on external drives or on a network share. Two optional betas add your own OpenSubsonic server (Navidrome and others) and music sent by UPnP control apps."
         },
         {
           "q": "How do I know it’s actually bit-perfect?",

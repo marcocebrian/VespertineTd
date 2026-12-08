@@ -172,7 +172,14 @@ struct RemoteBridge {
                      albumKey: track.albumKey, duration: track.duration, trackNumber: track.trackNumber, discNumber: track.discNumber,
                      format: track.formatSummary, artworkKey: model.artworkKey(track), favorite: library.isFavorite(track),
                      surround: track.isMultichannel, plays: track.playCount, lastPlayed: track.lastPlayedAt?.timeIntervalSince1970,
-                     added: track.addedAt.timeIntervalSince1970)
+                     added: track.addedAt.timeIntervalSince1970, macOnly: Self.macOnly(track, server: model.streaming.serverName(of: track)))
+    }
+
+    /// For a streamed song (a music server's, TIDAL's), where it streams from: the phone marks it "Plays on the Mac" and doesn't
+    /// try to play it itself. The name is the account's (TIDAL's is "TIDAL"); nil for a file.
+    nonisolated static func macOnly(_ track: Track, server: String?) -> String? {
+        guard track.isStreamed else { return nil }
+        return server ?? track.streamRef.map(\.provider) ?? ""
     }
 
     /// Songs as a phone that plays them itself is given them: each with its version in the other layout beside it

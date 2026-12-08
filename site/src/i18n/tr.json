@@ -362,7 +362,7 @@
     "compare": {
       "eyebrow": "Karşılaştırma",
       "title": "Rakipleri karşısında nerede duruyor?",
-      "intro": "Birçok Mac oynatıcısı bit-perfect oynatma sunuyor. Bu karşılaştırma, her oynatıcının kendi belgelerinin veya kaynak kodunun söylediklerine dayanır. “Belgelenmemiş”, özelliğin olmadığı anlamına gelmez; üreticinin bu konuda olumlu ya da olumsuz bir şey söylemediği anlamına gelir. Vespertine’deki konvolüsyon oda düzeltmesi içindir; ses efekti eklentileri veya akış hizmetleri ise yoktur.",
+      "intro": "Birçok Mac oynatıcısı bit-perfect oynatma sunuyor. Bu karşılaştırma, her oynatıcının kendi belgelerinin veya kaynak kodunun söylediklerine dayanır. “Belgelenmemiş”, özelliğin olmadığı anlamına gelmez; üreticinin bu konuda olumlu ya da olumsuz bir şey söylemediği anlamına gelir. Vespertine’deki konvolüsyon oda düzeltmesi içindir; ses efekti eklentileri yoktur, tek akış hizmeti olan TIDAL ise isteğe bağlı, resmî olmayan bir betadır.",
       "hint": "Devamı için kaydırın →",
       "region": "Karşılaştırma tablosu (yana kayar)",
       "caption": "Vespertine ile diğer yedi Mac müzik oynatıcısının, her oynatıcının kendi belgelerine veya kaynak koduna dayanan karşılaştırması",
@@ -492,7 +492,7 @@
         ],
         [
           "Akış hizmetleri",
-          "Hayır",
+          "TIDAL (resmî olmayan, beta)",
           "Apple Music",
           "Studio: evet; Origin: hayır",
           "Evet",
@@ -538,7 +538,7 @@
         },
         {
           "q": "Qobuz, TIDAL veya Apple Music’ten akış yapıyor mu?",
-          "a": "Ticari bir servisten hayır: Vespertine’de Qobuz, TIDAL veya Apple Music istemcisi yoktur ve DRM korumalı Apple Music indirmeleri çalınamaz. Mac’inizdeki, harici disklerdeki veya bir ağ paylaşımındaki, sahibi olduğunuz müziği çalar. İsteğe bağlı iki beta özellik, kendi OpenSubsonic sunucunuzu (Navidrome ve diğerleri) ve UPnP kumanda uygulamalarının gönderdiği müziği ekler."
+          "a": "Yalnızca TIDAL ve yalnızca resmî olmayan yoldan: varsayılan olarak kapalı isteğe bağlı bir anahtar, TIDAL (resmî olmayan, beta), kendi TIDAL aboneliğinizi Vespertine’in kendi ses yolundan çalar. TIDAL tarafından yapılmamış veya onaylanmamıştır, TIDAL bir şeyi değiştirdiğinde çalışmayı bırakabilir ve TIDAL onu kullanan bir hesabı kısıtlayabilir. Qobuz veya Apple Music istemcisi yoktur ve DRM korumalı Apple Music indirmeleri çalınamaz. Mac’inizdeki, harici disklerdeki veya bir ağ paylaşımındaki, sahibi olduğunuz müziği çalar. İsteğe bağlı iki beta özellik, kendi OpenSubsonic sunucunuzu (Navidrome ve diğerleri) ve UPnP kumanda uygulamalarının gönderdiği müziği ekler."
         },
         {
           "q": "Gerçekten bit-perfect olduğunu nasıl bilebilirim?",

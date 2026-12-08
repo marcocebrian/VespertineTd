@@ -81,6 +81,9 @@ final class PlayerController {
     private(set) var position: TimeInterval = 0
     private(set) var duration: TimeInterval = 0
     private(set) var signalPath: SignalPath?
+    /// What a service that sends tiers (TIDAL) said it sent for the song playing: the signal path's first row. Nil for files
+    /// and for servers that send their file.
+    private(set) var streamDelivery: StreamDelivery?
     /// Set while macOS renders the track itself (Dolby Atmos).
     private(set) var systemRendering: SystemRendering?
     /// The channels of the bed decoded beside the output while macOS renders Atmos or a receiver decodes a bitstream.
@@ -1315,6 +1318,10 @@ final class PlayerController {
         if requested == nil {
             let path = streamVerdict(snap.signalPath)
             if signalPath != path { signalPath = path }
+            // What the service sent, for the engine's signal path or for macOS's player of a protected stream.
+            let delivery = path == nil && snap.systemRendering == nil ? nil
+                : current?.track.streamRef.flatMap { StreamFindings.finding(cacheKey: $0.cacheKey)?.delivery }
+            if streamDelivery != delivery { streamDelivery = delivery }
             confirmStreamedFormat()
             reportServerAnswering(snap)
             if systemRendering != snap.systemRendering { systemRendering = snap.systemRendering }

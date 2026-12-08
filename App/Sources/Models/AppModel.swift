@@ -34,6 +34,9 @@ enum DetailRoute: Hashable {
     case albumFamily(String)
     case artist(String)
     case genre(String)
+    /// A page of TIDAL's catalogue, by TIDAL's id: read when opened, written nowhere.
+    case tidalAlbum(String)
+    case tidalArtist(String)
 }
 
 enum InspectorTab: String, CaseIterable, Identifiable {
@@ -205,6 +208,8 @@ final class AppModel {
     /// Music servers. Always there, and does nothing while every provider's switch is off: no provider is made, nothing is
     /// sent and no Keychain item is read (see StreamingModel).
     let streaming: StreamingModel
+    /// Covers of TIDAL catalogue songs playing without being in the library, kept in memory only.
+    let catalogueCovers = CatalogueCovers()
     /// Mac Sound Output (beta): speaker groups published as outputs of the Mac.
     let systemOutput: SystemOutputModel
     let library: LibraryStore
@@ -236,6 +241,8 @@ final class AppModel {
     /// Typing a search shows its results (on top of any album or artist page you were on). Cleared here rather than by the
     /// window watching the text, which ran after the change and so also threw away a page opened in the same step.
     var searchText = "" { didSet { if searchText != oldValue { path = [] } } }
+    /// Search looks in TIDAL's catalogue rather than the library (only offered while TIDAL is on and has an account).
+    var searchTidal = false { didSet { if searchTidal != oldValue { path = [] } } }
     /// Each page's filter (see Browsing.swift). The sidebar's pages keep theirs across launches.
     var filters: [FilterScope: LibraryFilter] = [:] { didSet { if filters != oldValue { saveFilters() } } }
     /// Where filters are saved; nil for QA runs on a test library (`-VespertineDataDirectory`), so screenshots
@@ -334,7 +341,10 @@ final class AppModel {
         player = PlayerController(library: library, settings: settings, shares: shares)
         // A QA run that signs in to a test server by itself (`-VespertineStreamingDemo`) keeps its made-up sign-in in memory:
         // the listener's Keychain is not touched.
-        let demoServer = arguments.string(forKey: "VespertineStreamingDemo") != nil
+        let demoServer = arguments.string(forKey: "VespertineStreamingDemo") != nil || arguments.string(forKey: "VespertineTidalPreview") != nil
+            || arguments.string(forKey: "VespertineTidalSignIn") != nil || arguments.string(forKey: "VespertineTidalState") != nil
+            || arguments.string(forKey: "VespertineTidalDemo") != nil
+            || (arguments.string(forKey: "VespertineTidalLive") != nil && arguments.string(forKey: "VespertineDataDirectory") != nil)
         streaming = StreamingModel(library: library, defaults: settings.store, player: player,
                                    credentials: demoServer ? MemoryCredentialStore() : KeychainCredentialStore())
         player.streamedSongPlayed = { [weak streaming = self.streaming] track, date in streaming?.played(track, at: date) }
@@ -951,9 +961,16 @@ final class AppModel {
     /// embedded art, or art from a folder image), so Now Playing matches the album page.
     func artworkKey(_ track: Track?) -> String? {
         guard let track else { return nil }
-        // A control app's song belongs to no album of the library: it shows the picture it came with, or none.
         if track.isTransient { return track.artworkKey }
-        return track.artworkKey ?? library.album(key: track.albumKey)?.artworkKey
+        return Self.artworkKey(track, album: library.album(key: track.albumKey)?.artworkKey, catalogue: catalogueCovers.key(for: track))
+    }
+
+    /// The picture of `track`: its own, else its album's in the library, else (a TIDAL catalogue song outside the library)
+    /// the cover kept for it in memory. A control app's song belongs to no album of the library: it shows the picture it
+    /// came with, or none.
+    nonisolated static func artworkKey(_ track: Track, album: String?, catalogue: String?) -> String? {
+        if track.isTransient { return track.artworkKey }
+        return track.artworkKey ?? album ?? catalogue
     }
 
     func openAlbum(_ key: String) {

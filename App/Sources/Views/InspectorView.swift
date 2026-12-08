@@ -7,6 +7,7 @@ import AppKit
 import VespertineAudio
 import VespertineUPnP
 import VespertineLibrary
+import VespertineStreaming
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -85,7 +86,7 @@ struct NowPlayingPanel: View {
                         Text([track.displayAlbum.libraryDisplayName, track.year.map(String.init)].compactMap { $0 }.joined(separator: " · "))
                             .font(Typeface.ui(12.5)).foregroundStyle(Palette.text2).padding(.top, 2)
                     }
-                    if let mark = track.formatMark {
+                    if let mark = FormatMark.nowPlaying(track, delivered: player.streamDelivery) {
                         FormatMarkView(mark: mark).padding(.top, 14)
                     }
                     if model.settings.showLyrics, let lyrics {
@@ -96,7 +97,8 @@ struct NowPlayingPanel: View {
                         let sender = entry.received ? player.receiverSession?.app : nil
                         StatusBadges(path: path, receivedFrom: sender).padding(.top, 16)
                         Hairline().padding(.top, 18)
-                        SignalPathView(path: path, loopback: model.loopback.result(for: path), callMode: model.bluetoothCallMode, receivedFrom: sender).padding(.top, 14)
+                        SignalPathView(path: path, loopback: model.loopback.result(for: path), callMode: model.bluetoothCallMode, receivedFrom: sender,
+                                       streamedFrom: player.streamDelivery).padding(.top, 14)
                         DoPSetupCard(path: path).padding(.top, 10)
                         DoPOffer(path: path).padding(.top, 10)
                         if path.plan.mode == .bitstream, let bed = player.bedMeters, bed.names.count > 2 {
@@ -106,6 +108,7 @@ struct NowPlayingPanel: View {
                         }
                     } else if let system = player.systemRendering {
                         SystemRenderingView(rendering: system, device: player.outputDevice?.name, callMode: model.bluetoothCallMode,
+                                            streamedFrom: player.streamDelivery,
                                             bypassedEqualizer: player.outputDevice.flatMap { model.settings.eqPreset(for: $0) }.flatMap { $0.isFlat ? nil : $0.name }).padding(.top, 16)
                         if let bed = player.bedMeters, bed.names.count > 2 {
                             ChannelMetersView(bed: bed, bitstream: false, levels: model.player.channelLevels).padding(.top, 14)
@@ -205,6 +208,8 @@ struct SignalPathView: View {
     /// The control app that sent the song (Receive from Other Apps): the path then begins with where the song came from. Everything
     /// after that step is the path of a file, unchanged.
     var receivedFrom: ReceiverControlApp? = nil
+    /// What a service that sends tiers (TIDAL) sent: the path then begins with the service, the tier and how it arrived.
+    var streamedFrom: StreamDelivery? = nil
 
     struct Step: Identifiable {
         let id = UUID()
@@ -216,8 +221,21 @@ struct SignalPathView: View {
     }
 
     var steps: [Step] {
+        if let streamedFrom { return [Self.streamStep(streamedFrom)] + pathSteps }
         guard let receivedFrom else { return pathSteps }
         return [Step(title: ReceiverText.pathTitle(receivedFrom), detail: ReceiverText.pathDetail, value: ReceiverText.pathValue)] + pathSteps
+    }
+
+    /// "From TIDAL · Max (24-bit/96 kHz, FLAC, rewrapped from DASH)". A tier the service refused is said, in the changed tone.
+    static func streamStep(_ delivery: StreamDelivery) -> Step {
+        let detail = [delivery.summary, delivery.note].compactMap { $0 }.joined(separator: ". ")
+        let value = delivery.protected
+            ? String(localized: "protected", comment: "Signal path, streamed song: a stream protected by FairPlay, which only macOS’s own player plays.")
+            : delivery.rewrapped
+            ? String(localized: "frames untouched", comment: "Signal path, streamed song: FLAC rewrapped from DASH keeps every frame as it was sent.")
+            : (delivery.quality == .high ? String(localized: "lossy tier", comment: "Signal path, streamed song: the service sent its lossy (AAC) tier.")
+                                         : String(localized: "as sent", comment: "Signal path, streamed song: the service's stream reaches the decoder as it was sent."))
+        return Step(title: delivery.title, detail: detail, value: value, tone: delivery.steppedDown ? .changed : .plain)
     }
 
     private var pathSteps: [Step] {
@@ -526,6 +544,8 @@ struct SystemRenderingView: View {
     /// The output is a Bluetooth headset in call mode: macOS renders to it at phone quality, without Spatial Audio, whatever
     /// the setting says, so that is what the path shows (on 2026-11-13 it said "Spatial Audio on" through eight minutes of it).
     var callMode: BluetoothCallMode? = nil
+    /// What a streaming service sent (a protected Dolby Atmos stream from TIDAL), shown first.
+    var streamedFrom: StreamDelivery? = nil
     /// The equalizer chosen for this output, which macOS's renderer doesn't pass through.
     var bypassedEqualizer: String?
 
@@ -553,9 +573,12 @@ struct SystemRenderingView: View {
         }
     }
 
-    private var steps: [SignalPathView.Step] {
-        [
-            .init(title: String(localized: "Source", comment: "First step of the signal path: the file being played"), detail: String(localized: "Dolby Digital Plus with Atmos objects (JOC) · lossy"),
+    var steps: [SignalPathView.Step] {
+        (streamedFrom.map { [SignalPathView.streamStep($0)] } ?? []) + [
+            .init(title: String(localized: "Source", comment: "First step of the signal path: the file being played"),
+                  detail: rendering.protected
+                      ? String(localized: "Dolby Digital Plus with Atmos objects (JOC) · lossy · protected (FairPlay)", comment: "Signal path: a streamed Dolby Atmos mix protected by FairPlay.")
+                      : String(localized: "Dolby Digital Plus with Atmos objects (JOC) · lossy"),
                   value: rendering.objectLayout.map { String(localized: "up to \($0)", comment: "Up to a speaker layout, e.g. up to 9.1.6") }
                       ?? String(localized: "objects", comment: "Dolby Atmos audio objects")),
             .init(title: String(localized: "Dolby Atmos renderer"), detail: String(localized: "macOS renders the objects for this output (the same renderer Apple Music uses)"),
@@ -569,7 +592,10 @@ struct SystemRenderingView: View {
                   value: spatial ? String(localized: "on", comment: "A signal path step (equalizer, Spatial Audio) is switched on")
                       : String(localized: "channels", comment: "Audio goes out as the output's channels"),
                   tone: spatial ? .changed : .plain),
-            .init(title: device ?? String(localized: "Output"), detail: String(localized: "Frames go to macOS untouched; the meters and the Visualizer read a separate decode of the bed"),
+            .init(title: device ?? String(localized: "Output"),
+                  detail: rendering.protected
+                      ? String(localized: "macOS decrypts, decodes and renders the stream itself; Vespertine never sees the samples, so the meters and the Visualizer stay still", comment: "Signal path: a FairPlay-protected Dolby Atmos stream played by macOS’s own player.")
+                      : String(localized: "Frames go to macOS untouched; the meters and the Visualizer read a separate decode of the bed"),
                   value: String(localized: "system", comment: "The macOS system renderer handles this step")),
         ] + (bypassedEqualizer.map { [.init(title: String(localized: "Equalizer"), detail: "\($0) · \(EqualizerStatus.Bypass.systemRendered.explanation)",
                                            value: String(localized: "bypassed", comment: "A signal path step (equalizer) is chosen but not applied to this stream"))] } ?? [])
@@ -1018,5 +1044,16 @@ struct SpectrumPlot: View {
         }
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: 6))
         .clipShape(RoundedRectangle(cornerRadius: 6))
+    }
+}
+
+extension FormatMark {
+    /// Now Playing's mark for `track`: once a service that sends tiers (TIDAL) has said what it sent, that (24-bit FLAC is
+    /// HI-RES LOSSLESS, 16-bit/44.1 kHz is LOSSLESS, AAC has no lossless mark), else what the track lists. A song TIDAL lists
+    /// as hi-res but sends at the listener's lower ceiling is marked as it plays.
+    static func nowPlaying(_ track: Track, delivered: StreamDelivery?) -> FormatMark? {
+        guard let delivered else { return track.formatMark }
+        return FormatMark.of(codec: delivered.isAtmos ? "Dolby Atmos" : delivered.codec, lossless: delivered.quality != .high, dsd: false,
+                             sampleRate: Double(delivered.sampleRate ?? 0), bitDepth: delivered.bitDepth)
     }
 }

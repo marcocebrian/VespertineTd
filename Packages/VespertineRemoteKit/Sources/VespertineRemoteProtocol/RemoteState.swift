@@ -223,10 +223,14 @@ public struct TrackSummary: Codable, Sendable, Equatable, Identifiable {
     public var plays: Int?
     public var lastPlayed: Double?
     public var added: Double?
+    /// The service or server the Mac streams the song from (a music server's name, "TIDAL"), when the song has no file and
+    /// so plays on the Mac only: the phone can control it there, but can't play it itself. nil for a file, and from an older Mac.
+    public var macOnly: String?
 
     public init(id: Int64?, title: String, artist: String, album: String, albumKey: String, duration: Double,
                 trackNumber: Int?, discNumber: Int?, format: String, artworkKey: String?, favorite: Bool, copies: [TrackCopy]? = nil,
-                surround: Bool? = nil, otherLayout: TrackVersion? = nil, plays: Int? = nil, lastPlayed: Double? = nil, added: Double? = nil) {
+                surround: Bool? = nil, otherLayout: TrackVersion? = nil, plays: Int? = nil, lastPlayed: Double? = nil, added: Double? = nil,
+                macOnly: String? = nil) {
         self.id = id
         self.title = title
         self.artist = artist
@@ -244,6 +248,7 @@ public struct TrackSummary: Codable, Sendable, Equatable, Identifiable {
         self.plays = plays
         self.lastPlayed = lastPlayed
         self.added = added
+        self.macOnly = macOnly
     }
 
     /// The song as its version in the other layout, with this one as that version's other layout, so the choice can be
@@ -254,7 +259,7 @@ public struct TrackSummary: Codable, Sendable, Equatable, Identifiable {
                             trackNumber: trackNumber, discNumber: discNumber, format: other.format, artworkKey: other.artworkKey,
                             favorite: favorite, copies: copies, surround: !surround,
                             otherLayout: TrackVersion(id: id, album: album, albumKey: albumKey, duration: duration, format: format, artworkKey: artworkKey),
-                            plays: plays, lastPlayed: lastPlayed, added: added)
+                            plays: plays, lastPlayed: lastPlayed, added: added, macOnly: macOnly)
     }
 }
 

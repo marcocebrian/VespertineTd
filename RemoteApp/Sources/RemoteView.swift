@@ -618,6 +618,15 @@ private struct ConnectionDetails: View {
 final class CommandFeedback {
     var message: String?
 
+    /// Says something for a few seconds, the way a refusal is said.
+    func show(_ words: String) {
+        message = words
+        Task {
+            try? await Task.sleep(for: .seconds(4))
+            if message == words { message = nil }
+        }
+    }
+
     func run(_ session: RemoteSession, _ command: RemoteCommand) {
         Task {
             if case .failed(let reason) = await session.run(command), !reason.isEmpty {

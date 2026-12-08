@@ -362,7 +362,7 @@
     "compare": {
       "eyebrow": "Vergleich",
       "title": "Im Vergleich.",
-      "intro": "Mehrere Player für den Mac bieten bit-perfekte Wiedergabe. Dieser Vergleich stützt sich darauf, was die eigene Dokumentation oder der Quellcode des jeweiligen Players sagt. „Nicht dokumentiert“ heißt, dass sich der Hersteller weder in die eine noch in die andere Richtung äußert, nicht, dass die Funktion fehlt. Die Faltung in Vespertine dient der Raumkorrektur; Audioeffekt-Plug-ins und Streamingdienste bietet Vespertine nicht.",
+      "intro": "Mehrere Player für den Mac bieten bit-perfekte Wiedergabe. Dieser Vergleich stützt sich darauf, was die eigene Dokumentation oder der Quellcode des jeweiligen Players sagt. „Nicht dokumentiert“ heißt, dass sich der Hersteller weder in die eine noch in die andere Richtung äußert, nicht, dass die Funktion fehlt. Die Faltung in Vespertine dient der Raumkorrektur; Audioeffekt-Plug-ins gibt es nicht, und der einzige Streamingdienst, TIDAL, ist eine optionale, inoffizielle Beta.",
       "hint": "Für mehr scrollen →",
       "region": "Vergleichstabelle (seitlich scrollbar)",
       "caption": "Vespertine im Vergleich mit sieben anderen Musikplayern für den Mac, laut der eigenen Dokumentation oder dem Quellcode des jeweiligen Players",
@@ -492,7 +492,7 @@
         ],
         [
           "Streamingdienste",
-          "Nein",
+          "TIDAL (inoffiziell, Beta)",
           "Apple Music",
           "Studio: ja; Origin: nein",
           "Ja",
@@ -538,7 +538,7 @@
         },
         {
           "q": "Streamt es von Qobuz, TIDAL oder Apple Music?",
-          "a": "Nicht von einem kommerziellen Dienst: Vespertine hat keinen Client für Qobuz, TIDAL oder Apple Music, und DRM-geschützte Downloads von Apple Music können nicht wiedergegeben werden. Es spielt Musik, die dir gehört – auf deinem Mac, auf externen Laufwerken oder auf einer Netzwerkfreigabe. Zwei optionale Betas ergänzen deinen eigenen OpenSubsonic-Server (Navidrome und andere) und Musik, die UPnP-Steuer-Apps schicken."
+          "a": "Nur TIDAL, und nur inoffiziell: Ein optionaler Schalter, TIDAL (inoffiziell, Beta), standardmäßig aus, spielt dein eigenes TIDAL-Abo über Vespertines eigenen Klangweg. TIDAL hat ihn weder gemacht noch freigegeben, er kann aufhören zu funktionieren, wenn TIDAL etwas ändert, und TIDAL könnte ein Konto einschränken, das ihn nutzt. Einen Client für Qobuz oder Apple Music gibt es nicht, und DRM-geschützte Downloads von Apple Music können nicht abgespielt werden. Es spielt Musik, die dir gehört – auf deinem Mac, auf externen Laufwerken oder auf einer Netzwerkfreigabe. Zwei optionale Betas ergänzen deinen eigenen OpenSubsonic-Server (Navidrome und andere) und Musik, die UPnP-Steuer-Apps schicken."
         },
         {
           "q": "Woher weiß ich, dass es wirklich bit-perfekt ist?",

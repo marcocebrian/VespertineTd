@@ -362,7 +362,7 @@
     "compare": {
       "eyebrow": "Kwatanta",
       "title": "Yadda yake a kwatance.",
-      "intro": "Manhajojin kunna kiɗa da dama a Mac suna bayar da kunnawa bit-perfect. Wannan kwatancen yana nuna abin da takardun kowace manhaja ko lambar tushenta suka ce. “Ba a bayyana a takardu ba” yana nufin mai samarwa bai faɗi ko akwai ko babu ba, ba wai babu fasalin ba. Convolution na Vespertine don gyaran sautin ɗaki ne; ba shi da ƙarin manhajojin tasirin sauti ko sabis na yaɗa kiɗa.",
+      "intro": "Manhajojin kunna kiɗa da dama a Mac suna bayar da kunnawa bit-perfect. Wannan kwatancen yana nuna abin da takardun kowace manhaja ko lambar tushenta suka ce. “Ba a bayyana a takardu ba” yana nufin mai samarwa bai faɗi ko akwai ko babu ba, ba wai babu fasalin ba. Convolution na Vespertine don gyaran sautin ɗaki ne; ba shi da ƙarin manhajojin tasirin sauti, kuma sabis ɗin yaɗa kiɗa ɗaya tilo da yake da shi, TIDAL, beta ce ta zaɓi wadda ba ta hukuma ba.",
       "hint": "Gungura don ganin ƙari →",
       "region": "Jadawalin kwatance (yana gungurawa a kwance)",
       "caption": "Kwatancen Vespertine da wasu manhajojin kiɗa bakwai na Mac, daga takardun kowace manhaja ko lambar tushenta",
@@ -492,7 +492,7 @@
         ],
         [
           "Sabis na yaɗa kiɗa",
-          "A'a",
+          "TIDAL (ba na hukuma ba, beta)",
           "Apple Music",
           "Studio: i; Origin: a'a",
           "I",
@@ -538,7 +538,7 @@
         },
         {
           "q": "Yana yaɗa kiɗa daga Qobuz, TIDAL ko Apple Music?",
-          "a": "Ba daga sabis na kasuwanci ba: Vespertine ba shi da manhajar Qobuz, TIDAL ko Apple Music a cikinsa, kuma ba zai iya kunna abubuwan da aka sauke daga Apple Music masu kariyar DRM ba. Yana kunna kiɗan da kuka mallaka, a Mac ɗinku, a ma'ajiyoyin waje ko a Folda ta cibiyar sadarwa. Fasaloli biyu na beta na zaɓi suna ƙara sabar OpenSubsonic taku (Navidrome da sauransu) da kiɗan da manhajojin sarrafa UPnP suke aikowa."
+          "a": "TIDAL kaɗai, kuma ba bisa hukuma ba: wani maɓalli na zaɓi, TIDAL (ba na hukuma ba, beta), a kashe tun farko, yana kunna biyan kuɗin TIDAL naka ta hanyar sauti na Vespertine na kansa. Ba TIDAL ne ya yi shi ko ya amince da shi ba, zai iya daina aiki idan TIDAL ya canza wani abu, kuma TIDAL zai iya taƙaita asusun da ke amfani da shi. Babu manhajar Qobuz ko Apple Music, kuma ba za a iya kunna abubuwan da aka sauke daga Apple Music masu kariyar DRM ba. Yana kunna kiɗan da kuka mallaka, a Mac ɗinku, a ma'ajiyoyin waje ko a Folda ta cibiyar sadarwa. Fasaloli biyu na beta na zaɓi suna ƙara sabar OpenSubsonic taku (Navidrome da sauransu) da kiɗan da manhajojin sarrafa UPnP suke aikowa."
         },
         {
           "q": "Ta yaya zan san cewa da gaske bit-perfect ne?",

@@ -64,6 +64,9 @@ targets:
         product: VespertineStreaming
       - package: VespertineKit
         product: VespertineOpenSubsonic
+      # TIDAL (unofficial, beta): Mac only, never in the iPhone app (its code is GPL without the App Store exception).
+      - package: VespertineKit
+        product: VespertineTidal
       - package: VespertineRemoteKit
         product: VespertineRemoteProtocol
       - package: VespertineRemoteKit

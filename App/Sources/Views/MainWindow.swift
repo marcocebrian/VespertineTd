@@ -191,7 +191,17 @@ struct ContentRouter: View {
                 ZStack {
                     RouteLayer(visible: !searching && path.isEmpty) { root.id(model.sidebar) }
                     if searching {
-                        RouteLayer(visible: path.isEmpty) { SearchResultsView(query: model.searchText) }
+                        RouteLayer(visible: path.isEmpty) {
+                            // While TIDAL is on, search can look in its catalogue instead of the library.
+                            VStack(spacing: 0) {
+                                if model.streaming.tidalShown { SearchScopeBar() }
+                                if model.streaming.tidalShown && model.searchTidal {
+                                    TidalSearchResultsView(query: model.searchText)
+                                } else {
+                                    SearchResultsView(query: model.searchText)
+                                }
+                            }
+                        }
                     }
                     ForEach(Array(path.enumerated()), id: \.offset) { index, route in
                         RouteLayer(visible: index == path.count - 1) { page(route) }
@@ -222,6 +232,8 @@ struct ContentRouter: View {
         case .albumFamily(let key): AlbumFamilyDetailView(memberKey: key).id(key)
         case .artist(let name): ArtistDetailView(name: name).id(name)
         case .genre(let key): GenreDetailView(genreKey: key).id(key)
+        case .tidalAlbum(let id): TidalAlbumView(albumID: id).id(id)
+        case .tidalArtist(let id): TidalArtistView(artistID: id).id(id)
         }
     }
 }

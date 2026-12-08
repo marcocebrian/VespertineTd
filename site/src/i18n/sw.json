@@ -362,7 +362,7 @@
     "compare": {
       "eyebrow": "Linganisha",
       "title": "Inavyolinganishwa na vingine.",
-      "intro": "Vicheza muziki kadhaa vya Mac hutoa uchezaji wa bit-perfect. Ulinganisho huu unaonyesha kile ambacho nyaraka au msimbo chanzo wa kila kicheza muziki unasema wenyewe. “Haijaandikwa” inamaanisha mtengenezaji hasemi lolote kuhusu hilo, si kwamba kipengele hakipo. Convolution ya Vespertine ni kwa ajili ya urekebishaji wa chumba; haina programu-jalizi za athari za sauti wala huduma za kutiririsha.",
+      "intro": "Vicheza muziki kadhaa vya Mac hutoa uchezaji wa bit-perfect. Ulinganisho huu unaonyesha kile ambacho nyaraka au msimbo chanzo wa kila kicheza muziki unasema wenyewe. “Haijaandikwa” inamaanisha mtengenezaji hasemi lolote kuhusu hilo, si kwamba kipengele hakipo. Convolution ya Vespertine ni kwa ajili ya urekebishaji wa chumba; haina programu-jalizi za athari za sauti, na huduma yake pekee ya kutiririsha, TIDAL, ni beta ya hiari isiyo rasmi.",
       "hint": "Sogeza kuona zaidi →",
       "region": "Jedwali la ulinganisho (husogezwa kando)",
       "caption": "Vespertine ikilinganishwa na vicheza muziki vingine saba vya Mac, kutoka kwenye nyaraka au msimbo chanzo wa kila kicheza muziki",
@@ -492,7 +492,7 @@
         ],
         [
           "Huduma za kutiririsha",
-          "Hapana",
+          "TIDAL (isiyo rasmi, beta)",
           "Apple Music",
           "Studio: ndiyo; Origin: hapana",
           "Ndiyo",
@@ -538,7 +538,7 @@
         },
         {
           "q": "Je, inatiririsha kutoka Qobuz, TIDAL au Apple Music?",
-          "a": "Si kutoka huduma ya kibiashara: Vespertine haina programu teja ya Qobuz, TIDAL wala Apple Music, na vipakuliwa vya Apple Music vilivyolindwa kwa DRM haviwezi kuchezwa. Hucheza muziki unaoumiliki, kwenye Mac yako, kwenye diski za nje au kwenye folda ya mtandao. Vipengele viwili vya beta vya hiari huongeza seva yako mwenyewe ya OpenSubsonic (Navidrome na nyinginezo) na muziki unaotumwa na programu za kudhibiti za UPnP."
+          "a": "TIDAL pekee, na kwa njia isiyo rasmi tu: swichi ya hiari, TIDAL (isiyo rasmi, beta), iliyozimwa kwa chaguo-msingi, hucheza usajili wako mwenyewe wa TIDAL kupitia njia ya sauti ya Vespertine yenyewe. TIDAL haikuitengeneza wala kuiidhinisha, inaweza kuacha kufanya kazi TIDAL ikibadilisha kitu, na TIDAL inaweza kuzuia akaunti inayoitumia. Hakuna programu teja ya Qobuz wala Apple Music, na vipakuliwa vya Apple Music vilivyolindwa kwa DRM haviwezi kuchezwa. Hucheza muziki unaoumiliki, kwenye Mac yako, kwenye diski za nje au kwenye folda ya mtandao. Vipengele viwili vya beta vya hiari huongeza seva yako mwenyewe ya OpenSubsonic (Navidrome na nyinginezo) na muziki unaotumwa na programu za kudhibiti za UPnP."
         },
         {
           "q": "Nitajuaje kuwa ni bit-perfect kweli?",

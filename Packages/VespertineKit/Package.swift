@@ -17,6 +17,7 @@ let package = Package(
         .library(name: "VespertineAirPlay", targets: ["VespertineAirPlay"]),
         .library(name: "VespertineStreaming", targets: ["VespertineStreaming"]),
         .library(name: "VespertineOpenSubsonic", targets: ["VespertineOpenSubsonic"]),
+        .library(name: "VespertineTidal", targets: ["VespertineTidal"]),
     ],
     dependencies: [
         .package(url: "https://github.com/sbooth/SFBAudioEngine", exact: "0.14.0"),
@@ -102,6 +103,11 @@ let package = Package(
         ),
         // The OpenSubsonic provider: the listener's own server (Navidrome, Gonic, Airsonic and the like).
         .target(name: "VespertineOpenSubsonic", dependencies: ["VespertineStreaming", "VespertineAudio", "VespertineLibrary"]),
+        // TIDAL (unofficial, beta): the listener's own TIDAL subscription through the streaming core. Mac only: the phone app's
+        // licence exception can't take it. Its client credentials come from a git-ignored resource of a release build or from
+        // the listener's own file, never from the repository (docs/STREAMING.md, rule 2).
+        .target(name: "VespertineTidal", dependencies: ["VespertineStreaming", "VespertineAudio", "VespertineLibrary"],
+                linkerSettings: [.linkedFramework("Security")]),
         // The visualizer window's analysis (FFT, bands, beats) and Metal renderer. Reads a copy of the samples only.
         .target(
             name: "VespertineVisualizer",
@@ -143,6 +149,11 @@ let package = Package(
         // The fake server the provider is tested against is the UPnP target's small HTTP server, on 127.0.0.1.
         .testTarget(name: "VespertineOpenSubsonicTests", dependencies: ["VespertineOpenSubsonic", "VespertineStreaming", "VespertineLibrary",
                                                                         "VespertineAudio", "VespertineUPnP"]),
+        // TIDAL's tests run against a fake TIDAL on 127.0.0.1 (the UPnP target's HTTP server) and synthetic DASH fixtures
+        // (docs/fixtures/make-tidal-dash-fixtures.sh); never against tidal.com.
+        .testTarget(name: "VespertineTidalTests", dependencies: ["VespertineTidal", "VespertineStreaming", "VespertineLibrary", "VespertineAudio",
+                                                                "VespertineUPnP", .product(name: "SFBAudioEngine", package: "SFBAudioEngine")],
+                    resources: [.copy("Fixtures")]),
         .testTarget(name: "VespertineVisualizerTests", dependencies: ["VespertineVisualizer"]),
         .testTarget(name: "VespertineLibraryTests", dependencies: ["VespertineLibrary", "CVespertineTags", "VespertineTestSupport"]),
     ],

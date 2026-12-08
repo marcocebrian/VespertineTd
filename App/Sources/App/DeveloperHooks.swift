@@ -12,6 +12,7 @@ import VespertineAudio
 import VespertineLibrary
 import VespertineOpenSubsonic
 import VespertineStreaming
+import VespertineTidal
 import VespertineUPnP
 import SwiftUI
 
@@ -35,6 +36,9 @@ nonisolated struct LaunchArguments: Sendable {
 
 @MainActor
 enum DeveloperHooks {
+    /// The fake TIDAL a QA run started (`-VespertineTidalDemo`), kept for as long as the app runs.
+    @MainActor static var tidalDemo: TidalDemoServer?
+
     static func run(_ model: AppModel, openWindow: OpenWindowAction?) async {
         let d = LaunchArguments()
         let open = d.string(forKey: "VespertineOpenAlbum")
@@ -167,6 +171,85 @@ enum DeveloperHooks {
                                                        name: d.string(forKey: "VespertineStreamingDemoName") ?? "Home Server",
                                                        request: ProviderSignIn(server: address, user: "listener", secret: .password("demo")))
             print("[qa] streaming demo: \(failure ?? "signed in")")
+        }
+        // `-VespertineTidalPreview off|on|signedIn|code|codeOnly|waiting|failed|syncing|own|unavailable`: on a test library only, shows
+        // Settings › Library's TIDAL section in that state, in a window of its own. `-VespertineTidalSignIn choosing|code|page|done|
+        // failed|codeOnly|finishing` shows the TIDAL sign-in at that step. Sign-ins are held in memory, a made-up client is used when
+        // the build has none, and nothing is sent to TIDAL.
+        if d.string(forKey: "VespertineDataDirectory") != nil, let state = d.string(forKey: "VespertineTidalPreview") {
+            await model.streaming.previewTidalForQA(state)
+            showForQA(titled: "TIDAL Settings \(state)", width: 640, height: 860, model: model) {
+                Form { TidalSettingsSection() }.formStyle(.grouped)
+            }
+            print("[qa] tidal preview: \(state)")
+        }
+        // `-VespertineTidalDemo <media dir>`: on a test library only, starts a fake TIDAL on 127.0.0.1 with a fictional catalogue and
+        // the media `scripts/make-tidal-demo-media.sh` makes, signs in to it in memory and lists its collection, so TIDAL's pages
+        // and a TIDAL song playing (its signal path) can be looked at. `-VespertineTidalAlbum <id>` / `-VespertineTidalArtist <id>`
+        // open a catalogue page; `-VespertineTidalPlay <track id>` plays that song (88800001: 24/192, 88800002: 24/96, 88800003:
+        // Lossless, 88800004: the Atmos stand-in, 88800005: High, 88800006: protected; a song's id is 999<album's last two
+        // digits>0<number>). `-VespertineSearch` with `-VespertineSearchTidal YES` searches it.
+        if d.string(forKey: "VespertineDataDirectory") != nil, let dir = d.string(forKey: "VespertineTidalDemo") {
+            do {
+                let server = try await TidalDemoServer(media: URL(fileURLWithPath: (dir as NSString).expandingTildeInPath))
+                tidalDemo = server
+                await model.streaming.startTidalDemoForQA(server)
+                print("[qa] tidal demo on \(server.base)")
+                for _ in 0..<60 where model.streaming.accounts(Tidal.providerID).first.map({ model.streaming.state($0).syncing || model.streaming.state($0).lastSync == nil }) ?? true {
+                    try? await Task.sleep(for: .milliseconds(250))
+                }
+                if let source = model.streaming.accounts(Tidal.providerID).first {
+                    let state = model.streaming.state(source)
+                    print("[qa] tidal demo synced: \(state.lastSync.map { "\($0.added) added, \($0.playlists) playlists" } ?? "-") \(state.problem ?? "")")
+                }
+                if d.bool(forKey: "VespertineSearchTidal") {
+                    model.searchTidal = true
+                    if let query = d.string(forKey: "VespertineSearch") { model.searchText = query }
+                }
+                if let id = d.string(forKey: "VespertineTidalAlbum") { model.openTidalAlbum(id) }
+                if let id = d.string(forKey: "VespertineTidalArtist") { model.openTidalArtist(id) }
+                if let id = d.string(forKey: "VespertineTidalPlay"), let (_, provider) = model.streaming.tidalAccount() {
+                    let albumID = "888000" + id.dropFirst(3).prefix(2)
+                    if let page = try? await provider.albumPage(albumID), let index = page.songs.firstIndex(where: { $0.id == id }) {
+                        model.playTidal(page.songs, startAt: index)
+                        print("[qa] tidal play: \(page.songs[index].title) from \(page.album.title)")
+                    } else {
+                        print("[qa] tidal play: no song \(id)")
+                    }
+                }
+            } catch {
+                print("[qa] tidal demo: \(error)")
+            }
+        }
+        // `-VespertineTidalLive <dir>`: the live pass against the real TIDAL (see `runTidalLive`), on a test library only.
+        if d.string(forKey: "VespertineDataDirectory") != nil, d.string(forKey: "VespertineTidalDemo") == nil, let dir = d.string(forKey: "VespertineTidalLive") {
+            Task { await runTidalLive(model, dir: dir) }
+        }
+        // `-VespertineTidalState off|on|signedIn|code|unavailable`: the same states, with no window of their own, for the screens
+        // that show TIDAL elsewhere (Setup's "More ways to play" with `-VespertineSetup show -VespertineSetupStep more`).
+        if d.string(forKey: "VespertineDataDirectory") != nil, let state = d.string(forKey: "VespertineTidalState") {
+            await model.streaming.previewTidalForQA(state)
+            print("[qa] tidal state: \(state)")
+        }
+        if d.string(forKey: "VespertineDataDirectory") != nil, let step = d.string(forKey: "VespertineTidalSignIn") {
+            await model.streaming.previewTidalForQA(step == "codeOnly" ? "codeOnly" : "on")
+            let flow = ServiceSignIn(Tidal.providerID, streaming: model.streaming)
+            switch step {
+            case "code":
+                flow.previewForQA(.code(userCode: "VSPR-QRTT", url: URL(string: "https://link.tidal.com/VSPR-QRTT")!, expires: Date().addingTimeInterval(272)))
+            case "page":
+                let page = "<html><body style='background:#16161A;color:#A29B8F;font:14px -apple-system;display:flex;align-items:center;justify-content:center;height:90vh'>TIDAL’s own sign-in page appears here.</body></html>"
+                flow.previewForQA(.page(url: URL(string: "data:text/html;charset=utf-8," + (page.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ""))!,
+                                        redirectPrefix: TidalClientCredentials.defaultRedirectURI))
+            case "done": flow.previewForQA(.done(user: "vesper.listener", limit: nil))
+            case "failed": flow.previewForQA(.failed(StreamingError.signInExpired.localizedDescription, method: .deviceCode))
+            case "finishing": flow.previewForQA(.finishing)
+            default: flow.previewForQA(.choosing)
+            }
+            showForQA(titled: "TIDAL Sign-In \(step)", width: 440, height: step == "page" ? 604 : 420, model: model) {
+                TidalSignInSheet(source: nil, preview: flow)
+            }
+            print("[qa] tidal sign-in: \(step)")
         }
         // `-VespertineSpeakerGroupsDemo quad|5.1|7.1.4`: on a test library only (`-VespertineDataDirectory`), turns Speaker Groups on
         // and saves a group of pretend DACs laid out that way, so its screens can be looked at with no DAC attached and nothing
@@ -625,5 +708,229 @@ private struct QAChosenRendererDetails: View {
         ScrollView {
             if let renderer = model.chosenRenderer { RendererDetails(renderer: renderer).padding(.vertical, 12) }
         }
+    }
+}
+
+// MARK: - TIDAL live pass
+
+/// `-VespertineTidalLive <dir>`: on a test library only, the live pass against the real TIDAL, with the build's or the listener's
+/// client and the sign-in held in memory (a rebuilt test copy would otherwise be asked about the Keychain item it made). Turns
+/// TIDAL on, then reads commands, one a line, as they are added to `<dir>/cmd`, and prints what happens (`[live]` lines):
+///   signin page|code · status · quality max|lossless|high · search <text> · album <id> · artist <id> · collection ·
+///   heart <albumID> · unheart <albumID> · play <albumID> <trackID> · seek <seconds> · pause · resume · next · stop ·
+///   probe <label> · watch <seconds> · inspector on|off · settings · wait <seconds> · quit ·
+///   adopt <credential file> (a sign-in made outside the app) · atmos on|off (the Dolby Atmos switch)
+/// A sign-in shows the real sign-in sheet in a window. Its page address or code is written to `<dir>/challenge.txt`; for the
+/// page, the address it ended on is read from `<dir>/redirect.txt` when someone who finished it there writes it (the file is
+/// then emptied).
+extension DeveloperHooks {
+    static func runTidalLive(_ model: AppModel, dir: String) async {
+        setvbuf(stdout, nil, _IOLBF, 0)
+        let folder = URL(fileURLWithPath: (dir as NSString).expandingTildeInPath, isDirectory: true)
+        let commands = folder.appending(path: "cmd")
+        model.streaming.setOn(true, Tidal.providerID)
+        print("[live] tidal on: available \(model.streaming.tidal.credentials != nil) · methods \(model.streaming.tidal.credentials?.methods ?? [])")
+        var done = 0
+        while true {
+            try? await Task.sleep(for: .milliseconds(500))
+            let lines = ((try? String(contentsOf: commands, encoding: .utf8)) ?? "").split(separator: "\n", omittingEmptySubsequences: false)
+                .map { $0.trimmingCharacters(in: .whitespaces) }
+            let complete = lines.count - 1   // the last piece has no newline yet
+            while done < complete {
+                let line = lines[done]
+                done += 1
+                guard !line.isEmpty, !line.hasPrefix("#") else { continue }
+                print("[live] > \(line)")
+                await liveCommand(line, model: model, folder: folder)
+            }
+        }
+    }
+
+    private static func liveCommand(_ line: String, model: AppModel, folder: URL) async {
+        let parts = line.split(separator: " ", maxSplits: 1).map(String.init)
+        let name = parts[0], arg = parts.count > 1 ? parts[1] : ""
+        let account = model.streaming.tidalAccount()
+        do {
+            switch name {
+            case "signin":
+                await liveSignIn(arg == "code" ? .deviceCode : .browser, model: model, folder: folder)
+            case "status":
+                for source in model.streaming.accounts(Tidal.providerID) {
+                    let state = model.streaming.state(source)
+                    print("[live] account \(source.displayName): session \(String(describing: state.session)) · limit \(String(describing: state.limit)) · syncing \(state.syncing) · last sync \(state.lastSync.map { "\($0.added) added, \($0.updated) updated, \($0.removed) removed, \($0.playlists) playlists" } ?? "-") · problem \(state.problem ?? "-")")
+                }
+                print("[live] ceiling \(String(describing: model.streaming.quality(Tidal.providerID)))")
+            case "quality":
+                let quality: StreamQuality = arg == "high" ? .high : arg == "lossless" ? .lossless : .max
+                model.streaming.setQuality(quality, Tidal.providerID)
+                print("[live] ceiling now \(String(describing: model.streaming.quality(Tidal.providerID)))")
+            case "search":
+                model.path = []
+                model.searchTidal = true
+                model.searchText = arg
+                guard let (_, provider) = account else { print("[live] not signed in"); return }
+                let page = try await provider.searchCatalogue(arg, limit: 12)
+                for artist in page.artists.prefix(4) { print("[live] artist \(artist.id) \(artist.name)") }
+                for album in page.albums.prefix(10) { print("[live] album \(album.id) \"\(album.title)\" · \(album.artist ?? "-") · \(album.quality) atmos \(album.hasAtmos) · \(album.songCount ?? 0) songs") }
+                for song in page.songs.prefix(10) { print("[live] song \(song.id) \"\(song.title)\" · \(song.artist ?? "-") · album \(song.albumId ?? "-") · \(song.suffix ?? "-") \(song.bitDepth ?? 0)/\(Int(song.sampleRate ?? 0))") }
+            case "album":
+                guard let (_, provider) = account else { print("[live] not signed in"); return }
+                let page = try await provider.albumPage(arg)
+                print("[live] album \(page.album.id) \"\(page.album.title)\" · \(page.album.artist ?? "-") · \(page.album.quality) atmos \(page.album.hasAtmos) · in collection \(page.inCollection)")
+                for song in page.songs { print("[live]   \(song.discNumber ?? 1)-\(song.trackNumber ?? 0) \(song.id) \"\(song.title)\" \(Int(song.duration)) s · \(song.suffix ?? "-") \(song.bitDepth ?? 0)/\(Int(song.sampleRate ?? 0))") }
+                model.searchText = ""
+                model.path = []
+                model.openTidalAlbum(arg)
+            case "artist":
+                model.searchText = ""
+                model.path = []
+                model.openTidalArtist(arg)
+            case "collection":
+                guard let (source, _) = account, let id = source.id else { print("[live] not signed in"); return }
+                model.searchText = ""
+                model.sidebar = .source(id)
+            case "heart", "unheart":
+                guard let (source, provider) = account else { print("[live] not signed in"); return }
+                try await provider.setStarred(name == "heart", albumID: arg)
+                model.streaming.sync(source)
+                for _ in 0..<240 {
+                    try? await Task.sleep(for: .milliseconds(250))
+                    if !model.streaming.state(source).syncing { break }
+                }
+                let state = model.streaming.state(source)
+                print("[live] \(name) \(arg): done · last sync \(state.lastSync.map { "\($0.added) added, \($0.removed) removed" } ?? "-") · problem \(state.problem ?? "-")")
+            case "play":
+                guard let (_, provider) = account else { print("[live] not signed in"); return }
+                let ids = arg.split(separator: " ").map(String.init)
+                guard ids.count == 2 else { print("[live] play <albumID> <trackID>"); return }
+                let page = try await provider.albumPage(ids[0])
+                guard let index = page.songs.firstIndex(where: { $0.id == ids[1] }) else { print("[live] no song \(ids[1]) on \(ids[0])"); return }
+                model.playTidal(page.songs, startAt: index)
+                print("[live] playing \"\(page.songs[index].title)\" from \"\(page.album.title)\"")
+            case "seek":
+                model.player.seek(to: Double(arg) ?? 0)
+            case "pause":
+                model.player.pause()
+            case "resume":
+                if !model.player.isPlaying { model.player.togglePlayPause() }
+            case "next":
+                model.player.next()
+            case "stop":
+                model.player.stop()
+            case "probe":
+                print(liveProbe(model, arg))
+            case "watch":
+                await liveWatch(model, seconds: Double(arg) ?? 30)
+            case "inspector":
+                model.showInspector = arg != "off"
+            case "settings":
+                showForQA(titled: "TIDAL Settings live", width: 640, height: 860, model: model) {
+                    Form { TidalSettingsSection() }.formStyle(.grouped)
+                }
+            case "adopt":
+                let file = URL(fileURLWithPath: (arg as NSString).expandingTildeInPath)
+                guard let data = try? Data(contentsOf: file) else { print("[live] adopt: can't read the file"); return }
+                print("[live] adopt: \(model.streaming.adoptTidalCredentialForQA(data) ? "signed in" : "not a TIDAL credential")")
+            case "atmos":
+                model.streaming.setImmersive(arg != "off", Tidal.providerID)
+                print("[live] atmos now \(model.streaming.immersive(Tidal.providerID) ? "on" : "off")")
+            case "wait":
+                try? await Task.sleep(for: .seconds(Double(arg) ?? 1))
+            case "quit":
+                NSApp.terminate(nil)
+            default:
+                print("[live] unknown command \(name)")
+            }
+        } catch {
+            print("[live] \(name) failed: \(error.localizedDescription)")
+        }
+    }
+
+    private static func liveSignIn(_ method: SignInMethod, model: AppModel, folder: URL) async {
+        let challengeFile = folder.appending(path: "challenge.txt"), redirectFile = folder.appending(path: "redirect.txt")
+        let flow = ServiceSignIn(Tidal.providerID, source: model.streaming.accounts(Tidal.providerID).first, streaming: model.streaming)
+        showForQA(titled: "TIDAL Sign-In live", width: 440, height: method == .browser ? 604 : 420, model: model) {
+            TidalSignInSheet(source: nil, preview: flow)
+        }
+        flow.start(method)
+        var last: ServiceSignIn.Phase?
+        while true {
+            try? await Task.sleep(for: .milliseconds(500))
+            let phase = flow.phase
+            if phase != last {
+                last = phase
+                switch phase {
+                case .page(let url, let prefix):
+                    try? "page\n\(url.absoluteString)\n\(prefix)\n".write(to: challengeFile, atomically: true, encoding: .utf8)
+                    print("[live] sign-in: page ready (challenge.txt)")
+                case .code(let code, let url, let expires):
+                    try? "code\n\(code)\n\(url.absoluteString)\n\(ISO8601DateFormatter().string(from: expires))\n".write(to: challengeFile, atomically: true, encoding: .utf8)
+                    print("[live] sign-in: code ready (challenge.txt), expires \(expires)")
+                case .done(let user, let limit):
+                    print("[live] sign-in: done · \(user.isEmpty ? "-" : "signed in") · limit \(String(describing: limit))")
+                    return
+                case .failed(let message, _):
+                    print("[live] sign-in: failed · \(message)")
+                    return
+                default:
+                    print("[live] sign-in: \(phase)")
+                }
+            }
+            if case .page = phase, let text = try? String(contentsOf: redirectFile, encoding: .utf8),
+               let first = text.split(separator: "\n").first.map({ $0.trimmingCharacters(in: .whitespaces) }), !first.isEmpty {
+                try? "".write(to: redirectFile, atomically: true, encoding: .utf8)
+                if let url = URL(string: first) {
+                    print("[live] sign-in: redirect read; caught \(flow.pageWent(to: url))")
+                } else {
+                    print("[live] sign-in: redirect.txt isn't an address")
+                }
+            }
+        }
+    }
+
+    static func liveProbe(_ model: AppModel, _ label: String) -> String {
+        let player = model.player
+        var line = String(format: "[live] probe %@: \"%@\" %.1f/%.1f s · %@", label, player.current?.track.title ?? "-", player.position, player.duration,
+                          String(describing: player.state))
+        if let delivery = player.streamDelivery {
+            line += " · delivery \"\(delivery.title)\" \"\(delivery.summary)\" note \(delivery.note ?? "-") · tier \(delivery.quality) asked \(delivery.asked) codec \(delivery.codec) \(delivery.bitDepth.map { "\($0)-bit" } ?? "-") \(delivery.sampleRate.map { "\($0) Hz" } ?? "-") atmos \(delivery.isAtmos) protected \(delivery.protected) atmosMix \(delivery.atmosMix.map { "\($0)" } ?? "-") rewrapped \(delivery.rewrapped) .\(delivery.fileExtension)"
+        } else {
+            line += " · delivery -"
+        }
+        if let path = player.signalPath {
+            line += " · source \(path.source.codec) \(path.source.bitDepth.map { "\($0)-bit" } ?? "-") \(Int(path.source.sampleRate)) Hz \(path.source.channels) ch · decoder \(path.decoderName) · device \(path.deviceName) at \(Int(path.applied.sampleRate)) Hz \(path.applied.physicalBitDepth)-bit integer \(path.applied.physicalIsInteger) exclusive \(path.applied.exclusive) · bit-perfect \(path.isBitPerfect) · concealed \(path.concealedFrames) · converted \(path.convertedByServer) · next \(String(describing: path.transition?.next))"
+        } else {
+            line += " · path -"
+        }
+        if let rendering = player.systemRendering { line += " · macOS renders: \(rendering)" }
+        line += " · underruns \(player.underruns) · buffering \(player.buffering)"
+        return line
+    }
+
+    /// Prints each change of song (where the last one was when it changed), each new underrun, and the path every 5 s.
+    private static func liveWatch(_ model: AppModel, seconds: Double) async {
+        let player = model.player
+        let end = Date().addingTimeInterval(seconds)
+        var song = player.current?.id, title = player.current?.track.title ?? "-"
+        var position = player.position, duration = player.duration, underruns = player.underruns, buffering = player.buffering
+        var ticks = 0
+        while Date() < end {
+            try? await Task.sleep(for: .milliseconds(50))
+            if player.current?.id != song {
+                print(String(format: "[live] change: \"%@\" last seen at %.2f of %.2f s → \"%@\" at %.2f s · underruns %d → %d · buffering %@",
+                             title, position, duration, player.current?.track.title ?? "-", player.position, underruns, player.underruns, String(player.buffering)))
+                song = player.current?.id
+                title = player.current?.track.title ?? "-"
+            }
+            if player.underruns != underruns { print(String(format: "[live] underruns %d at %.2f s", player.underruns, player.position)) }
+            if player.buffering != buffering { print(String(format: "[live] buffering %@ at %.2f s", String(player.buffering), player.position)) }
+            position = player.position
+            duration = player.duration
+            underruns = player.underruns
+            buffering = player.buffering
+            ticks += 1
+            if ticks % 100 == 0 { print(liveProbe(model, "watch")) }
+        }
+        print(liveProbe(model, "watch end"))
     }
 }

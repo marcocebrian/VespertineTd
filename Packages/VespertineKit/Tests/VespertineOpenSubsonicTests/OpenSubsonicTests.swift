@@ -44,6 +44,17 @@ struct OpenSubsonicTests {
 
     // MARK: Signing in
 
+    @Test("OpenSubsonic signs in by typed fields, has no quality to choose and no catalogue, and refuses an OAuth sign-in")
+    func typedContract() async throws {
+        let descriptor = OpenSubsonicProvider.descriptor
+        #expect(descriptor.authStyle == .typed)
+        #expect(descriptor.qualityCeiling == nil)
+        #expect(!descriptor.capabilities.contains(.catalog))
+        let provider = OpenSubsonicProvider(account: "home", credentials: MemoryCredentialStore())
+        await #expect(throws: StreamingError.unsupported) { try await provider.beginSignIn(.browser) }
+        #expect(await provider.signInQualityLimit() == nil)
+    }
+
     @Test("An API key signs in, is the only credential sent, and is what the Keychain item holds")
     func apiKey() async throws {
         let (server, provider, store) = try await rig()

@@ -5,13 +5,14 @@ import AppKit
 import Foundation
 import SwiftUI
 import Testing
+import VespertineTidal
 @testable import Vespertine
 
 /// The pane is hosted in a window and its accessibility tree is read the way VoiceOver reads it. A switch with no name is
 /// announced as "switch, off" and nothing else.
 @Suite("Settings › Library: switch names for VoiceOver", .serialized) @MainActor
 struct LibrarySwitchNamesTests {
-    /// What the pane offers with Music Servers off and Local Library on: six switches.
+    /// What the pane offers with Music Servers off and Local Library on: six switches, in a build without a TIDAL client.
     static let expected = [
         LocalLibrarySwitch.title,
         StreamingSwitch.title,
@@ -46,6 +47,13 @@ struct LibrarySwitchNamesTests {
             .compactMap { $0 as? String }.first { !$0.trimmingCharacters(in: .whitespaces).isEmpty } ?? ""
     }
 
+    /// A build with a TIDAL client (a release build, or a test build given one) has TIDAL's switch too, and "Tell TIDAL what I
+    /// play" while TIDAL is on.
+    @MainActor static func expected(_ model: AppModel) -> [String] {
+        guard model.streaming.isAvailable(Tidal.providerID) else { return expected }
+        return expected + [TidalSwitch.title] + (model.streaming.isOn(Tidal.providerID) ? [TidalSwitch.atmosTitle, TidalSwitch.reportsTitle] : [])
+    }
+
     @Test("Each of the six switches in Settings › Library has a name, and the names are the ones on the screen")
     func everySwitchIsNamed() async throws {
         for _ in 0..<600 where LibraryStartup.current?.model == nil { try? await Task.sleep(for: .seconds(0.05)) }
@@ -66,16 +74,17 @@ struct LibrarySwitchNamesTests {
         NSApp.accessibilitySetValue(true as NSNumber, forAttribute: assistive)
         defer { NSApp.accessibilitySetValue(false as NSNumber, forAttribute: assistive) }
 
+        let expected = Self.expected(model)
         var switches: [Any] = []
         for _ in 0..<200 {   // the tree follows the first layout: a bound, not a measure
             host.layoutSubtreeIfNeeded()
             switches = elements(under: host).filter(isSwitch)
-            if switches.count >= Self.expected.count { break }
+            if switches.count >= expected.count { break }
             try? await Task.sleep(for: .seconds(0.05))
         }
         let names = switches.map(name(of:))
-        #expect(switches.count == Self.expected.count, "switches found: \(names)")
+        #expect(switches.count == expected.count, "switches found: \(names)")
         #expect(!names.contains(""), "a switch has no name: \(names)")
-        for title in Self.expected { #expect(names.contains(title), "no switch named “\(title)” in \(names)") }
+        for title in expected { #expect(names.contains(title), "no switch named “\(title)” in \(names)") }
     }
 }

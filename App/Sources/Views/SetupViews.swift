@@ -8,6 +8,8 @@ import AppKit
 import VespertineAudio
 import VespertineLibrary
 import VespertineOpenSubsonic
+import VespertineStreaming
+import VespertineTidal
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -1022,9 +1024,10 @@ private struct SetupExtras: View {
 // MARK: - More ways to play
 
 /// What 1.2 added, each behind its own Settings switch and off until turned on: playing to network and AirPlay players,
-/// taking music from other apps, and the listener's own music server. The page shows those switches, in their own words.
+/// taking music from other apps, the listener's own music server, and TIDAL (unofficial, beta). The page shows those
+/// switches, in their own words. TIDAL's is shown only in a build that has a client to sign in with (`shown(_:)`).
 nonisolated enum SetupMoreSwitch: CaseIterable {
-    case networkPlayers, airPlayPlayers, receiveFromOtherApps, musicServers
+    case networkPlayers, airPlayPlayers, receiveFromOtherApps, musicServers, tidal
 
     var symbol: String {
         switch self {
@@ -1032,6 +1035,7 @@ nonisolated enum SetupMoreSwitch: CaseIterable {
         case .airPlayPlayers: "airplayaudio"
         case .receiveFromOtherApps: "arrow.down.circle"
         case .musicServers: "server.rack"
+        case .tidal: "waveform"
         }
     }
 
@@ -1042,6 +1046,7 @@ nonisolated enum SetupMoreSwitch: CaseIterable {
         case .airPlayPlayers: AirPlaySwitch.title
         case .receiveFromOtherApps: ReceiverSwitch.title
         case .musicServers: StreamingSwitch.title
+        case .tidal: TidalSwitch.title
         }
     }
 
@@ -1052,6 +1057,7 @@ nonisolated enum SetupMoreSwitch: CaseIterable {
         case .airPlayPlayers: AirPlaySwitch.explanation
         case .receiveFromOtherApps: ReceiverSwitch.explanation
         case .musicServers: StreamingSwitch.explanation
+        case .tidal: TidalSwitch.explanation
         }
     }
 
@@ -1059,7 +1065,7 @@ nonisolated enum SetupMoreSwitch: CaseIterable {
     var settingsTab: SettingsTab {
         switch self {
         case .networkPlayers, .airPlayPlayers, .receiveFromOtherApps: .playback
-        case .musicServers: .library
+        case .musicServers, .tidal: .library
         }
     }
 
@@ -1069,6 +1075,7 @@ nonisolated enum SetupMoreSwitch: CaseIterable {
         case .airPlayPlayers: model.settings.airPlayPlayersFeature
         case .receiveFromOtherApps: model.settings.upnpReceiverFeature
         case .musicServers: model.streaming.isOn(Self.musicServerProvider)
+        case .tidal: model.streaming.isOn(Tidal.providerID)
         }
     }
 
@@ -1079,8 +1086,15 @@ nonisolated enum SetupMoreSwitch: CaseIterable {
         case .airPlayPlayers: model.setAirPlayFeature(on)
         case .receiveFromOtherApps: model.setReceiverFeature(on)
         case .musicServers: model.streaming.setOn(on, Self.musicServerProvider)
+        case .tidal: model.streaming.setOn(on, Tidal.providerID)
         }
     }
+
+    /// The rows this copy shows: TIDAL's only when there is a client to sign in with (the build's or the listener's own).
+    /// Without one it is "not available in this build", and Settings › Library is where a client file can be added.
+    @MainActor static func shown(_ model: AppModel) -> [SetupMoreSwitch] { shown(tidalAvailable: model.streaming.isAvailable(Tidal.providerID)) }
+
+    static func shown(tidalAvailable: Bool) -> [SetupMoreSwitch] { allCases.filter { $0 != .tidal || tidalAvailable } }
 
     static let musicServerProvider = OpenSubsonicProvider.providerID
 }
@@ -1089,6 +1103,7 @@ private struct SetupMore: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openSettings) private var openSettings
     @State private var shown = false
+    @State private var signingIn = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -1096,7 +1111,7 @@ private struct SetupMore: View {
                          detail: "Play to other players on your network, take music from other apps, or add your own music server. Each stays off until you switch it on, here or in Settings.",
                          shown: shown)
             VStack(spacing: 10) {
-                ForEach(Array(SetupMoreSwitch.allCases.enumerated()), id: \.element) { index, item in
+                ForEach(Array(SetupMoreSwitch.shown(model).enumerated()), id: \.element) { index, item in
                     let on = item.isOn(model)
                     SetupOption(symbol: item.symbol, title: Text(verbatim: item.title), detail: Text(verbatim: item.explanation), on: on, padding: 12) {
                         HStack(spacing: 12) {
@@ -1109,6 +1124,24 @@ private struct SetupMore: View {
                                 .buttonStyle(QuietButtonStyle())
                                 .fixedSize()
                                 .transition(.opacity)
+                            }
+                            // TIDAL is signed in to right here, on TIDAL's own page or with a code; once signed in, the rest
+                            // (quality, play reports) is in Settings › Library.
+                            if on, item == .tidal {
+                                if SetupMore.tidalSignedIn(model) {
+                                    Button("Open Settings") {
+                                        model.settingsTab = item.settingsTab
+                                        openSettings()
+                                    }
+                                    .buttonStyle(QuietButtonStyle())
+                                    .fixedSize()
+                                    .transition(.opacity)
+                                } else {
+                                    Button("Sign In…") { signingIn = true }
+                                        .buttonStyle(QuietButtonStyle())
+                                        .fixedSize()
+                                        .transition(.opacity)
+                                }
                             }
                             Toggle(item.title, isOn: Binding(get: { item.isOn(model) }, set: { item.set($0, model) }))
                                 .labelsHidden().toggleStyle(.switch).tint(Palette.brass)
@@ -1123,6 +1156,16 @@ private struct SetupMore: View {
         }
         .padding(.horizontal, 40)
         .onAppear { shown = true }
+        .sheet(isPresented: $signingIn) {
+            TidalSignInSheet(source: model.streaming.accounts(Tidal.providerID).first)
+        }
+    }
+
+    /// Whether TIDAL has an account that is signed in.
+    static func tidalSignedIn(_ model: AppModel) -> Bool {
+        model.streaming.accounts(Tidal.providerID).contains {
+            if case .signedIn = model.streaming.state($0).session { true } else { false }
+        }
     }
 }
 

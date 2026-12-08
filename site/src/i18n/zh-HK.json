@@ -362,7 +362,7 @@
     "compare": {
       "eyebrow": "比較",
       "title": "一較高下。",
-      "intro": "多款 Mac 播放器都提供位元完美播放。下表比較的是各播放器本身的說明文件或原始碼所述內容。「未有記載」表示開發商並未說明支援與否，並不代表欠缺該功能。Vespertine 的卷積功能用於房間校正；它不具備音效插件或串流服務。",
+      "intro": "多款 Mac 播放器都提供位元完美播放。下表比較的是各播放器本身的說明文件或原始碼所述內容。「未有記載」表示開發商並未說明支援與否，並不代表欠缺該功能。Vespertine 的卷積功能用於房間校正；它不具備音效插件，唯一的串流服務 TIDAL 是一個選用的非官方測試版。",
       "hint": "捲動查看更多 →",
       "region": "比較表（可左右捲動）",
       "caption": "Vespertine 與其他七款 Mac 音樂播放器的比較，資料取自各播放器本身的說明文件或原始碼",
@@ -492,7 +492,7 @@
         ],
         [
           "串流服務",
-          "否",
+          "TIDAL（非官方，測試版）",
           "Apple Music",
           "Studio：是；Origin：否",
           "是",
@@ -538,7 +538,7 @@
         },
         {
           "q": "可以從 Qobuz、TIDAL 或 Apple Music 串流嗎？",
-          "a": "無法串流商業服務：Vespertine 沒有 Qobuz、TIDAL 或 Apple Music 的用戶端，受 DRM 保護的 Apple Music 下載內容亦無法播放。它播放你擁有的音樂，無論存放在你的 Mac、外置磁碟機還是網絡共享上。兩項選用的測試版功能可接入你自己的 OpenSubsonic 伺服器（Navidrome 等），以及接收 UPnP 控制 App 傳來的音樂。"
+          "a": "只有 TIDAL，而且是非官方的：一個預設關閉的選用開關「TIDAL（非官方，測試版）」，透過 Vespertine 自己的聲音路徑播放你自己的 TIDAL 訂閱。它並非由 TIDAL 製作或批准，TIDAL 作出更改時可能失效，TIDAL 亦可能限制使用它的帳戶。沒有 Qobuz 或 Apple Music 的用戶端，受 DRM 保護的 Apple Music 下載內容亦無法播放。它播放你擁有的音樂，無論存放在你的 Mac、外置磁碟機還是網絡共享上。兩項選用的測試版功能可接入你自己的 OpenSubsonic 伺服器（Navidrome 等），以及接收 UPnP 控制 App 傳來的音樂。"
         },
         {
           "q": "怎樣知道它真的是位元完美？",

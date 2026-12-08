@@ -362,7 +362,7 @@
     "compare": {
       "eyebrow": "Comparație",
       "title": "Cum se compară.",
-      "intro": "Mai multe playere pentru Mac oferă redare bit-perfect. Această comparație se bazează pe ce spun documentația sau codul sursă al fiecărui player. „Nedocumentat” înseamnă că producătorul nu precizează nimic în niciun sens, nu că funcția lipsește. Vespertine folosește convoluția pentru corecția camerei; nu are pluginuri de efecte audio sau servicii de streaming.",
+      "intro": "Mai multe playere pentru Mac oferă redare bit-perfect. Această comparație se bazează pe ce spun documentația sau codul sursă al fiecărui player. „Nedocumentat” înseamnă că producătorul nu precizează nimic în niciun sens, nu că funcția lipsește. Vespertine folosește convoluția pentru corecția camerei; nu are pluginuri de efecte audio, iar singurul său serviciu de streaming, TIDAL, este o versiune beta opțională, neoficială.",
       "hint": "Derulați pentru mai multe →",
       "region": "Tabel comparativ (se derulează lateral)",
       "caption": "Vespertine comparat cu alte șapte playere de muzică pentru Mac, pe baza documentației sau a codului sursă al fiecărui player",
@@ -492,7 +492,7 @@
         ],
         [
           "Servicii de streaming",
-          "Nu",
+          "TIDAL (neoficial, beta)",
           "Apple Music",
           "Studio: da; Origin: nu",
           "Da",
@@ -538,7 +538,7 @@
         },
         {
           "q": "Poate reda în streaming de pe Qobuz, TIDAL sau Apple Music?",
-          "a": "Nu dintr-un serviciu comercial: Vespertine nu are client pentru Qobuz, TIDAL sau Apple Music, iar descărcările Apple Music protejate prin DRM nu pot fi redate. Redă muzica pe care o dețineți, de pe Mac, de pe unități externe sau de pe o partajare de rețea. Două funcții beta opționale adaugă propriul server OpenSubsonic (Navidrome și altele) și muzica trimisă de aplicațiile de control UPnP."
+          "a": "Doar TIDAL, și doar neoficial: un comutator opțional, TIDAL (neoficial, beta), dezactivat implicit, redă propriul tău abonament TIDAL prin calea de sunet proprie a Vespertine. TIDAL nu l-a făcut și nu l-a aprobat, poate înceta să funcționeze când TIDAL schimbă ceva, iar TIDAL ar putea limita un cont care îl folosește. Nu există client pentru Qobuz sau Apple Music, iar descărcările Apple Music protejate prin DRM nu pot fi redate. Redă muzica pe care o dețineți, de pe Mac, de pe unități externe sau de pe o partajare de rețea. Două funcții beta opționale adaugă propriul server OpenSubsonic (Navidrome și altele) și muzica trimisă de aplicațiile de control UPnP."
         },
         {
           "q": "De unde știu că este cu adevărat bit-perfect?",

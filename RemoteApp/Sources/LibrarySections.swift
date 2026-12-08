@@ -436,6 +436,30 @@ struct SourceChips: View {
 }
 
 /// The mark on an album or a song that only this device can play while the Mac plays.
+/// Beside a song the Mac streams from a music server or a service (TIDAL): it plays on the Mac only.
+struct MacOnlyMark: View {
+    let service: String
+
+    var body: some View {
+        Label {
+            Text("Plays on the Mac")
+        } icon: {
+            Image(systemName: "desktopcomputer")
+        }
+        .labelStyle(.iconOnly)
+        .font(.caption)
+        .foregroundStyle(.secondary)
+        .accessibilityLabel(Text("Plays on the Mac"))
+        .accessibilityHint(Text("Streams from \(service)"))
+        .accessibilityIdentifier("mac-only")
+    }
+
+    /// What tapping it on this device says.
+    static func refusal(title: String, service: String) -> String {
+        String(localized: "“\(title)” streams from \(service) to the Mac, so it plays there only. Choose the Mac to play it.")
+    }
+}
+
 struct OnlyHereMark: View {
     var body: some View {
         Image(systemName: UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone")

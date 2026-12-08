@@ -8,6 +8,7 @@ import SwiftUI
 import VespertineLibrary
 import VespertineOpenSubsonic
 import VespertineStreaming
+import VespertineTidal
 
 enum StreamingSwitch {
     static var title: String {
@@ -213,9 +214,11 @@ struct ServerSidebarSection: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        if model.streaming.anyOn, !model.library.streamedAccounts.isEmpty {
+        // TIDAL's account has a section of its own (TidalSidebarSection).
+        let servers = model.library.streamedAccounts.filter { $0.streamedAccount?.provider != Tidal.providerID }
+        if model.streaming.anyOn, !servers.isEmpty {
             Section(StreamingSwitch.sectionTitle) {
-                ForEach(model.library.streamedAccounts, id: \.path) { source in
+                ForEach(servers, id: \.path) { source in
                     if let id = source.id {
                         Label {
                             HStack {
@@ -243,15 +246,18 @@ struct ServerSourceView: View {
 
     var body: some View {
         let state = model.streaming.state(source)
+        // TIDAL's account is the listener's collection there: hearted songs and albums and their playlists.
+        let tidal = source.streamedAccount?.provider == Tidal.providerID
         VStack(spacing: 0) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(source.displayName).font(Typeface.serif(26, weight: .medium)).foregroundStyle(Palette.text)
+                    Text(tidal ? TidalWords.collection : source.displayName).font(Typeface.serif(26, weight: .medium)).foregroundStyle(Palette.text)
                     if let provider = source.streamedAccount?.provider, let name = model.streaming.core.descriptor(provider)?.name {
-                        Text(verbatim: name.uppercased()).font(Typeface.mono(10.5)).foregroundStyle(Palette.text3)
+                        Text(verbatim: name.uppercased()).font(Typeface.mono(10.5)).foregroundStyle(tidal ? Palette.brass : Palette.text3)
                     }
                     TimelineView(.periodic(from: .now, by: 5)) { _ in
-                        Text(ServerStatus.line(state, waitingUntil: model.streaming.waitingUntil(source)))
+                        Text(tidal ? TidalStatus.line(state, waitingUntil: model.streaming.waitingUntil(source), ceiling: model.streaming.quality(Tidal.providerID))
+                                   : ServerStatus.line(state, waitingUntil: model.streaming.waitingUntil(source)))
                             .font(Typeface.ui(12)).foregroundStyle(Palette.text2)
                     }
                 }

@@ -691,7 +691,9 @@ public final class DemoMac: RemoteChannel {
                 total += length
                 tracks[id] = TrackSummary(id: id, title: song, artist: artist, album: title, albumKey: key, duration: length,
                                           trackNumber: number + 1, discNumber: 1, format: format, artworkKey: key,
-                                          favorite: (index + number) % 5 == 0)
+                                          favorite: (index + number) % 5 == 0,
+                                          // One album is on a music server, streamed by the Mac: it plays on the Mac only.
+                                          macOnly: title == "Brass and Rain" ? "Home Server" : nil)
                 ids.append(id)
             }
             albums.append(Album(summary: AlbumSummary(key: key, title: title, artist: artist, year: year, trackCount: ids.count,

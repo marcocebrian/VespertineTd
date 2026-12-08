@@ -315,7 +315,10 @@ struct AlbumsGrid: View {
         }
         .task(id: session.isConnected) {
             if albums.isEmpty { await loadMore() }
-            if model.startScreen == "album", let first = albums.first { model.startScreen = nil; sample = first }
+            // `-VTAlbum <title>` (screenshots): that album rather than the first.
+            if model.startScreen == "album", let first = LaunchOptions.album.flatMap({ title in albums.first { $0.title == title } }) ?? albums.first {
+                model.startScreen = nil; sample = first
+            }
         }
     }
 
@@ -615,7 +618,15 @@ struct TrackRows: View {
             let row = RemoteLayout.rowStacks(accessibilityText: typeSize.isAccessibilitySize)
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 10))
             row {
-                Button { feedback.run(session, play(index)) } label: {
+                Button {
+                    // A song the Mac streams (a music server's, TIDAL's) has no file to send: on this device it is refused
+                    // in words, and the Mac can still play it.
+                    if let service = track.macOnly, session.phone != nil {
+                        feedback.show(MacOnlyMark.refusal(title: track.title, service: service))
+                    } else {
+                        feedback.run(session, play(index))
+                    }
+                } label: {
                     MediaRow(title: track.title, subtitle: numbered ? track.format : "\(track.artist) — \(track.album)") {
                         if numbered {
                             Text(track.trackNumber.map(String.init) ?? "").font(.callout.monospacedDigit()).foregroundStyle(.secondary).rowIconColumn(alignment: .trailing)
@@ -624,6 +635,7 @@ struct TrackRows: View {
                         }
                     } trailing: {
                         if model.onlyHere(id: track.id) { OnlyHereMark() }
+                        if let service = track.macOnly { MacOnlyMark(service: service) }
                         if let detail, let words = detail(track) {
                             Text(words).font(.caption.monospacedDigit()).foregroundStyle(.secondary).lineLimit(1)
                         }

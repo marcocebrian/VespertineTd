@@ -1,11 +1,13 @@
 import Foundation
 import VespertineOpenSubsonic
 import VespertineStreaming
+import VespertineTidal
 import Testing
 @testable import Vespertine
 
 /// Setup's "More ways to play" step shows what 1.2 added (network players, AirPlay players, Receive from Other Apps, music
-/// servers) as the Settings switches they are: the same words, every one off until it is switched on.
+/// servers) and TIDAL (unofficial, beta) as the Settings switches they are: the same words, every one off until it is
+/// switched on. TIDAL's row is there only in a copy that has a client to sign in with.
 @Suite("Setup: More ways to play", .serialized) @MainActor
 struct SetupMoreTests {
     private func scratch() throws -> (root: URL, defaults: UserDefaults, suite: String) {
@@ -38,7 +40,7 @@ struct SetupMoreTests {
 
     @Test("Each card is named and explained in its Settings switch's own words")
     func wordsAreTheSettingsSwitches() {
-        #expect(SetupMoreSwitch.allCases == [.networkPlayers, .airPlayPlayers, .receiveFromOtherApps, .musicServers])
+        #expect(SetupMoreSwitch.allCases == [.networkPlayers, .airPlayPlayers, .receiveFromOtherApps, .musicServers, .tidal])
         #expect(SetupMoreSwitch.networkPlayers.title == RendererSwitch.title)
         #expect(SetupMoreSwitch.networkPlayers.explanation == RendererSwitch.explanation)
         #expect(SetupMoreSwitch.airPlayPlayers.title == AirPlaySwitch.title)
@@ -47,6 +49,9 @@ struct SetupMoreTests {
         #expect(SetupMoreSwitch.receiveFromOtherApps.explanation == ReceiverSwitch.explanation)
         #expect(SetupMoreSwitch.musicServers.title == StreamingSwitch.title)
         #expect(SetupMoreSwitch.musicServers.explanation == StreamingSwitch.explanation)
+        #expect(SetupMoreSwitch.tidal.title == TidalSwitch.title)
+        #expect(SetupMoreSwitch.tidal.explanation == TidalSwitch.explanation)
+        #expect(SetupMoreSwitch.tidal.title.contains("unofficial") && SetupMoreSwitch.tidal.title.contains("beta"))
         for item in SetupMoreSwitch.allCases {
             #expect(!item.title.isEmpty && !item.explanation.isEmpty && !item.symbol.isEmpty)
         }
@@ -58,6 +63,7 @@ struct SetupMoreTests {
         #expect(SetupMoreSwitch.airPlayPlayers.settingsTab == .playback)
         #expect(SetupMoreSwitch.receiveFromOtherApps.settingsTab == .playback)
         #expect(SetupMoreSwitch.musicServers.settingsTab == .library)
+        #expect(SetupMoreSwitch.tidal.settingsTab == .library)
         #expect(SetupMoreSwitch.musicServerProvider == OpenSubsonicProvider.providerID)
     }
 
@@ -68,5 +74,16 @@ struct SetupMoreTests {
         let settings = AppSettings(defaults: defaults, dataDirectory: root)
         #expect(!settings.upnpRenderersFeature && !settings.airPlayPlayersFeature && !settings.upnpReceiverFeature)
         #expect(!defaults.bool(forKey: StreamingCore.enabledKey(SetupMoreSwitch.musicServerProvider)))
+        StreamingModel.registerDefaults(defaults)
+        #expect(!defaults.bool(forKey: StreamingCore.enabledKey(Tidal.providerID)))
+        #expect(!defaults.bool(forKey: StreamingCore.playReportsKey(Tidal.providerID)))
+    }
+
+    @Test("Five rows with a TIDAL client; without one TIDAL's row is not shown and the other four are")
+    func tidalRowOnlyWithAClient() {
+        #expect(SetupMoreSwitch.shown(tidalAvailable: true) == SetupMoreSwitch.allCases)
+        #expect(SetupMoreSwitch.shown(tidalAvailable: true).count == 5)
+        #expect(SetupMoreSwitch.shown(tidalAvailable: false) == [.networkPlayers, .airPlayPlayers, .receiveFromOtherApps, .musicServers])
+        #expect(SetupMoreSwitch.tidal.symbol == "waveform")
     }
 }

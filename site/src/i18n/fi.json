@@ -362,7 +362,7 @@
     "compare": {
       "eyebrow": "Vertailu",
       "title": "Miten se pärjää.",
-      "intro": "Useat Mac-soittimet tarjoavat bittitarkan toiston. Tässä vertaillaan, mitä kunkin soittimen oma dokumentaatio tai lähdekoodi kertoo. ”Ei dokumentoitu” tarkoittaa, ettei valmistaja kerro asiasta suuntaan eikä toiseen. Se ei tarkoita, että ominaisuus puuttuu. Vespertinen konvoluutio on tarkoitettu huonekorjaukseen. Siinä ei ole ääniefektilaajennuksia eikä suoratoistopalveluita.",
+      "intro": "Useat Mac-soittimet tarjoavat bittitarkan toiston. Tässä vertaillaan, mitä kunkin soittimen oma dokumentaatio tai lähdekoodi kertoo. ”Ei dokumentoitu” tarkoittaa, ettei valmistaja kerro asiasta suuntaan eikä toiseen. Se ei tarkoita, että ominaisuus puuttuu. Vespertinen konvoluutio on tarkoitettu huonekorjaukseen. Siinä ei ole ääniefektilaajennuksia, ja sen ainoa suoratoistopalvelu, TIDAL, on valinnainen epävirallinen beta.",
       "hint": "Vieritä nähdäksesi lisää →",
       "region": "Vertailutaulukko (vierittyy sivusuunnassa)",
       "caption": "Vespertine verrattuna seitsemään muuhun Mac-musiikkisoittimeen kunkin soittimen oman dokumentaation tai lähdekoodin perusteella",
@@ -492,7 +492,7 @@
         ],
         [
           "Suoratoistopalvelut",
-          "Ei",
+          "TIDAL (epävirallinen, beta)",
           "Apple Music",
           "Studio: kyllä; Origin: ei",
           "Kyllä",
@@ -538,7 +538,7 @@
         },
         {
           "q": "Toistaako se Qobuzista, TIDALista tai Apple Musicista?",
-          "a": "Ei kaupallisesta palvelusta: Vespertinessä ei ole Qobuz-, TIDAL- tai Apple Music -asiakasohjelmaa, eikä DRM-suojattuja Apple Music -latauksia voi toistaa. Se toistaa omistamaasi musiikkia: Macillasi, ulkoisilla asemilla tai verkkojaossa. Kaksi valinnaista betatoimintoa lisää oman OpenSubsonic-palvelimesi (Navidrome ja muut) sekä UPnP-ohjaussovellusten lähettämän musiikin."
+          "a": "Vain TIDAL, ja vain epävirallisesti: valinnainen kytkin, TIDAL (epävirallinen, beta), oletuksena pois päältä, soittaa omaa TIDAL-tilaustasi Vespertinen oman äänipolun kautta. TIDAL ei ole tehnyt eikä hyväksynyt sitä, se voi lakata toimimasta, kun TIDAL muuttaa jotain, ja TIDAL voi rajoittaa tiliä, joka käyttää sitä. Qobuz- tai Apple Music -asiakasohjelmaa ei ole, eikä DRM-suojattuja Apple Music -latauksia voi toistaa. Se toistaa omistamaasi musiikkia: Macillasi, ulkoisilla asemilla tai verkkojaossa. Kaksi valinnaista betatoimintoa lisää oman OpenSubsonic-palvelimesi (Navidrome ja muut) sekä UPnP-ohjaussovellusten lähettämän musiikin."
         },
         {
           "q": "Mistä tiedän, että se on todella bittitarkka?",

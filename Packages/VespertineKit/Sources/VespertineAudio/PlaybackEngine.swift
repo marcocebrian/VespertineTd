@@ -503,7 +503,8 @@ public final class PlaybackEngine: @unchecked Sendable {
     private var pausedAt: Date?
     private var parked: (item: PlayableItem, position: TimeInterval)?
     /// Dolby Atmos being rendered by macOS (instead of `session`).
-    private var atmos: SystemRendererSession?
+    /// macOS's own player of the song: its renderer fed from a Dolby Atmos file, or its player of a protected stream.
+    private var atmos: (any SystemPlayback)?
     /// Playback asked for while the chosen output is missing: held (parked) until it's back or `until` passes.
     /// `thenStandIn`: when the time is up, play on another output (`OutputFallback`) rather than give up.
     private var awaitingDevice: (uid: String, until: Date, checkedAt: Date, thenStandIn: Bool)?
@@ -1476,6 +1477,11 @@ public final class PlaybackEngine: @unchecked Sendable {
         // Opening the song can keep the engine busy for a long while (a track is copied from a share first) and the
         // snapshot is only published between commands: say now that the old output isn't what's being waited for.
         shared.withLock { $0.snapshot.beginOpeningOutput(keepingSession: session != nil) }
+        // A song whose service plays it from a protected stream (a Dolby Atmos mix under FairPlay) is played by macOS's own
+        // player; if that can't start, the song's ordinary stream plays below.
+        if settings.atmosBySystem, !GroupOutput.isGroupOutput(device), try beginProtectedRendering(item, device: device, at: seconds) {
+            return
+        }
         // Retrying an output that wasn't ready reuses the file already opened: on a share, opening it again
         // costs seconds each time, and only the device needs another try.
         let url = try prepareFile(item)
@@ -1962,8 +1968,40 @@ public final class PlaybackEngine: @unchecked Sendable {
         lastAudibleSegmentID = nil
     }
 
+    /// Plays `item` with macOS's own player when its service sends it as a protected stream. False when it has none, or when
+    /// macOS's player couldn't start it (no licence, no stream): the service is told, and the song's ordinary stream plays.
+    private func beginProtectedRendering(_ item: PlayableItem, device: OutputDevice, at seconds: TimeInterval) throws -> Bool {
+        let stream: (any ProtectedStream)?
+        do { stream = try ProtectedStreams.open(item.url) } catch {
+            log.error("Couldn't ask for the protected stream of \(item.url.lastPathComponent, privacy: .public): \(error.localizedDescription, privacy: .public)")
+            return false
+        }
+        guard let stream else { return false }
+        if startSuperseded { throw Superseded() }
+        teardown(releaseHog: true, idle: true)
+        let volume = Float(settings.digitalVolume(for: device).map { pow(10, $0 / 20) } ?? 1)
+        let session = ProtectedRendererSession(item: item, stream: stream, deviceUID: device.uid,
+                                               spatial: settings.spatialMode(for: device) != .off, volume: volume)
+        do {
+            try session.prepare(at: seconds)
+        } catch {
+            session.stop()
+            if startSuperseded { throw Superseded() }
+            log.error("macOS couldn't play the protected stream of \(item.url.lastPathComponent, privacy: .public); playing its ordinary stream: \(error.localizedDescription, privacy: .public)")
+            stream.couldNotPlay(error)
+            return false
+        }
+        sessionLock.lock()
+        atmos = session
+        systemTap = session
+        sessionDevice = device
+        sessionLock.unlock()
+        lastAudibleSegmentID = nil
+        return true
+    }
+
     /// Moves on when macOS has played the Atmos track out (or couldn't).
-    private func checkSystemRenderer(_ session: SystemRendererSession) {
+    private func checkSystemRenderer(_ session: any SystemPlayback) {
         if let failure = session.failure {
             emitFailure(session.item, failure)
         } else if !session.finished {
@@ -2590,6 +2628,14 @@ public final class PlaybackEngine: @unchecked Sendable {
         while let next = candidate, attempts < 8 {
             attempts += 1
             do {
+                // A song its service plays from a protected stream (a Dolby Atmos mix under FairPlay): macOS's own player
+                // takes it once this one has played out, as for an Atmos file.
+                if settings.atmosBySystem, !GroupOutput.isGroupOutput(device), (try? ProtectedStreams.open(next.url)) != nil {
+                    pendingSystem = next
+                    draining = true
+                    nrt_context_set_draining(session.context, true)
+                    return
+                }
                 let probed = try SourceOpener.probe(prepareFile(next), area: next.sacdArea, dvd: next.dvd, audioStream: next.audioStream)
                 let bitstream = settings.bitstreamDeviceUIDs.contains(device.uid) && SourceInspector.canBitstream(probed.url, codec: probed.format.codec)
                 if probed.format.codec == DolbyAtmos.codecName, settings.atmosBySystem, !bitstream {

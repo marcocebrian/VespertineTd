@@ -224,6 +224,8 @@ extension AppModel {
     func carryFilter(from old: [DetailRoute]) {
         guard path.count == old.count + 1, Array(path.dropLast()) == old, let route = path.last else { return }
         if case .album = route { return }
+        if case .tidalAlbum = route { return }
+        if case .tidalArtist = route { return }
         let searching = !searchText.trimmingCharacters(in: .whitespaces).isEmpty
         let parent: FilterScope = old.last.map { .route($0) } ?? (searching ? .search : .sidebar(sidebar))
         let scope = FilterScope.route(route)

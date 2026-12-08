@@ -10,13 +10,35 @@ import Observation
 import VespertineLibrary
 import VespertineOpenSubsonic
 import VespertineStreaming
+import VespertineTidal
 
 @Observable
 @MainActor
 final class StreamingModel {
-    /// Every provider the app has. A provider is made from its descriptor only while its switch is on.
-    nonisolated static let descriptors: [ProviderDescriptor] = [OpenSubsonicProvider.descriptor]
-    nonisolated static var ids: [String] { descriptors.map(\.id) }
+    /// Every provider switch the app has, registered off. TIDAL's is here even in a build that can't sign in to it, so a
+    /// switch turned on before stays a stored choice and nothing else.
+    nonisolated static let ids: [String] = [OpenSubsonicProvider.providerID, Tidal.providerID]
+
+    /// The providers this build can make: OpenSubsonic always, TIDAL (unofficial, beta) only when a client to sign in with
+    /// is there, the listener's own file or the release build's. Without one it is not available in this build: never
+    /// registered, so never made.
+    nonisolated static func descriptors(tidal: TidalConfig.Availability) -> [ProviderDescriptor] {
+        var descriptors = [OpenSubsonicProvider.descriptor]
+        if let credentials = tidal.credentials { descriptors.append(TidalProvider.descriptor(credentials: credentials)) }
+        return descriptors
+    }
+
+    /// Where TIDAL's client comes from on this Mac. Reads two local files at most; sends nothing.
+    nonisolated static func tidalAvailability() -> TidalConfig.Availability {
+        TidalConfig.availability(bundled: TidalConfig.bundledFile(in: .main), listener: TidalConfig.defaultListenerFile())
+    }
+
+    /// Registers every switch and play report off, and each quality ceiling at its provider's best (TIDAL: Max).
+    nonisolated static func registerDefaults(_ defaults: UserDefaults) {
+        StreamingCore.registerDefaults(defaults, providers: ids)
+        defaults.register(defaults: [StreamingCore.qualityKey(Tidal.providerID): StreamQuality.max.rawValue,
+                                     StreamingCore.immersiveKey(Tidal.providerID): true])
+    }
 
     /// The providers whose switch is on, as stored. Read before the library is, so that the first list drawn already
     /// leaves out those that are off.
@@ -33,6 +55,8 @@ final class StreamingModel {
         var listed = 0
         var problem: String?
         var lastSync: StreamSyncSummary?
+        /// The best the account's sign-in lets the service send, when less than the provider's (TIDAL with a code: Lossless).
+        var limit: StreamQuality?
     }
 
     let core: StreamingCore
@@ -44,15 +68,38 @@ final class StreamingModel {
     private(set) var reporting: Set<String>
     /// By the account's source path.
     private(set) var states: [String: AccountState] = [:]
+    /// Where TIDAL's client comes from, or that this build has none.
+    private(set) var tidal: TidalConfig.Availability
+    @ObservationIgnored private let tidalFile: URL
+    /// The build's own client file (a release build's git-ignored resource), if it has one.
+    @ObservationIgnored private let tidalBundled: URL?
+    @ObservationIgnored private var makeTidal: (TidalClientCredentials) -> ProviderDescriptor
+    @ObservationIgnored private let credentials: any CredentialStore
 
+    /// `tidal`, `tidalFile`, `tidalBundled`, `makeTidal`: where TIDAL's client comes from and how its provider is made (tests pass
+    /// their own).
     init(library: LibraryStore, defaults: UserDefaults, player: PlayerController?, credentials: any CredentialStore = KeychainCredentialStore(),
-         descriptors: [ProviderDescriptor] = StreamingModel.descriptors) {
+         descriptors: [ProviderDescriptor]? = nil, tidal: TidalConfig.Availability? = nil, tidalFile: URL = TidalConfig.defaultListenerFile(),
+         tidalBundled: URL? = TidalConfig.bundledFile(in: .main),
+         makeTidal: @escaping (TidalClientCredentials) -> ProviderDescriptor = { TidalProvider.descriptor(credentials: $0) }) {
         self.library = library
         self.defaults = defaults
         self.player = player
+        self.tidalFile = tidalFile
+        self.tidalBundled = tidalBundled
+        self.makeTidal = makeTidal
+        self.credentials = credentials
+        let tidal = tidal ?? (descriptors == nil ? Self.tidalAvailability() : .notAvailable)
+        self.tidal = tidal
         core = StreamingCore(database: library.database, credentials: credentials)
-        for descriptor in descriptors { core.register(descriptor) }
-        let ids = descriptors.map(\.id)
+        var all = descriptors ?? [OpenSubsonicProvider.descriptor]
+        if let client = tidal.credentials, !all.contains(where: { $0.id == Tidal.providerID }) { all.append(makeTidal(client)) }
+        for descriptor in all { core.register(descriptor) }
+        for descriptor in all {
+            if let quality = StreamingCore.storedQuality(defaults, descriptor: descriptor) { core.setQualityCeiling(quality, for: descriptor.id) }
+            Self.applyImmersive(descriptor, core: core, defaults: defaults)
+        }
+        let ids = all.map(\.id)
         enabled = Set(ids.filter { defaults.bool(forKey: StreamingCore.enabledKey($0)) })
         reporting = Set(ids.filter { defaults.bool(forKey: StreamingCore.playReportsKey($0)) })
         core.setEnabled(enabled)
@@ -62,6 +109,161 @@ final class StreamingModel {
 
     var anyOn: Bool { !enabled.isEmpty }
     func isOn(_ id: String) -> Bool { enabled.contains(id) }
+
+    /// Whether this build can make the provider (TIDAL needs a client to sign in with).
+    /// Reads `tidal` too, so a view that asks draws again when a client file is added or removed.
+    func isAvailable(_ id: String) -> Bool {
+        _ = tidal
+        return core.descriptor(id) != nil
+    }
+
+    func descriptor(_ id: String) -> ProviderDescriptor? { core.descriptor(id) }
+
+    // MARK: Quality
+
+    /// The most the provider may send: the listener's choice, its best until lowered. Nil for one with nothing to choose.
+    func quality(_ id: String) -> StreamQuality? { core.qualityCeiling(id) }
+
+    /// Sets the most the provider may send, from the next song on, and keeps the choice.
+    func setQuality(_ quality: StreamQuality, _ id: String) {
+        guard let best = core.descriptor(id)?.qualityCeiling else { return }
+        let kept = min(quality, best)
+        defaults.set(kept.rawValue, forKey: StreamingCore.qualityKey(id))
+        core.setQualityCeiling(kept, for: id)
+        qualityVersion += 1
+    }
+
+    /// Bumped when a ceiling changes, so views that read it through `quality(_:)` draw again.
+    private(set) var qualityVersion = 0
+
+    // MARK: Dolby Atmos
+
+    /// Whether the provider plays songs' Dolby Atmos mixes through macOS's own player when its service has them (on until the
+    /// listener turns it off). False for a provider that can't.
+    func immersive(_ id: String) -> Bool {
+        _ = immersiveVersion
+        return core.immersive(id)
+    }
+
+    /// Sets the listener's Dolby Atmos switch, from the next song on, and keeps the choice.
+    func setImmersive(_ on: Bool, _ id: String) {
+        guard core.descriptor(id)?.capabilities.contains(.immersive) == true else { return }
+        defaults.set(on, forKey: StreamingCore.immersiveKey(id))
+        core.setImmersive(on, for: id)
+        immersiveVersion += 1
+    }
+
+    /// Bumped when the Atmos switch changes, so views that read it draw again.
+    private(set) var immersiveVersion = 0
+
+    private static func applyImmersive(_ descriptor: ProviderDescriptor, core: StreamingCore, defaults: UserDefaults) {
+        guard descriptor.capabilities.contains(.immersive) else { return }
+        let key = StreamingCore.immersiveKey(descriptor.id)
+        core.setImmersive(defaults.object(forKey: key) == nil ? true : defaults.bool(forKey: key), for: descriptor.id)
+    }
+
+    // MARK: QA
+
+    /// QA only: the wait TIDAL "asked for", for a snapshot of that state.
+    @ObservationIgnored private var previewWaiting: Date?
+
+    /// QA only (`-VespertineTidalPreview`, on a test library with an in-memory credential store): draws TIDAL's Settings
+    /// section in a given state. A made-up client is used when the build has none; nothing is sent to TIDAL.
+    func previewTidalForQA(_ state: String) async {
+        let demo = TidalClientCredentials.Client(id: "qa-preview")
+        let client = state == "codeOnly" ? TidalClientCredentials(deviceCode: demo) : TidalClientCredentials(deviceCode: demo, pkce: demo)
+        if state == "unavailable" {
+            useTidal(.notAvailable)
+            return
+        }
+        useTidal(.available(client, origin: state == "own" ? .listener : .bundled))
+        guard state != "off" else { return }
+        setOn(true, Tidal.providerID)
+        guard ["signedIn", "code", "waiting", "failed", "own", "syncing"].contains(state),
+              let account = try? core.addAccount(Tidal.providerID, name: Tidal.name) else { return }
+        // After the account's own look at the Keychain (which finds nothing in memory) has finished.
+        try? await Task.sleep(for: .seconds(1))
+        let path = StreamLocation.sourcePath(provider: Tidal.providerID, account: account)
+        var shown = AccountState(session: .signedIn(user: "vesper.listener"))
+        switch state {
+        case "code": shown.limit = .lossless
+        case "waiting": previewWaiting = Date().addingTimeInterval(60)
+        case "failed": shown.session = .signedOut
+        case "syncing": shown.syncing = true; shown.listed = 412
+        default: break
+        }
+        states[path] = shown
+    }
+
+    /// QA only (`-VespertineTidalDemo`, on a test library with an in-memory credential store): signs in to the fake TIDAL at
+    /// `server` with a made-up client and lists its fictional collection. Nothing is sent to TIDAL.
+    func startTidalDemoForQA(_ server: TidalDemoServer) async {
+        let endpoints = TidalEndpoints.local(server.base)
+        makeTidal = { TidalProvider.descriptor(credentials: $0, endpoints: endpoints, allowsLoopbackHTTP: true) }
+        useTidal(.available(TidalDemoServer.credentials, origin: .bundled))
+        setOn(true, Tidal.providerID)
+        guard let account = try? accounts(Tidal.providerID).first?.streamedAccount?.account ?? core.addAccount(Tidal.providerID, name: Tidal.name),
+              let data = try? JSONEncoder().encode(TidalDemoServer.credential) else { return }
+        try? credentials.save(data, provider: Tidal.providerID, account: account)
+        signedIn(Tidal.providerID, account: account, session: .signedIn(user: "vesper.listener"))
+    }
+
+    /// QA only (`-VespertineTidalLive`, on a test library with an in-memory credential store): takes a sign-in made outside the
+    /// app (a TIDAL credential, as the Keychain item holds it), so a rebuilt test copy needs no second sign-in. False when the
+    /// data isn't one.
+    func adoptTidalCredentialForQA(_ data: Data) -> Bool {
+        guard credentials is MemoryCredentialStore, let credential = try? JSONDecoder().decode(TidalCredential.self, from: data),
+              let clean = try? JSONEncoder().encode(credential),
+              let account = try? accounts(Tidal.providerID).first?.streamedAccount?.account ?? core.addAccount(Tidal.providerID, name: Tidal.name)
+        else { return false }
+        try? credentials.save(clean, provider: Tidal.providerID, account: account)
+        // A provider made before (an account kept by the test library) read the empty store once and keeps that: make it again.
+        core.setEnabled(enabled.subtracting([Tidal.providerID]))
+        core.setEnabled(enabled)
+        signedIn(Tidal.providerID, account: account, session: .signedIn(user: credential.userName ?? ""))
+        return true
+    }
+
+    // MARK: TIDAL's client
+
+    /// Checks a TIDAL client file the listener pasted or imported, keeps it (readable by this user only) and signs in with
+    /// it from now on. Answers nil when it worked, else the sentence to show; a file that can't be read changes nothing.
+    func installTidalClient(_ data: Data) -> String? {
+        do {
+            let credentials = try TidalConfig.install(data, at: tidalFile)
+            useTidal(.available(credentials, origin: .listener))
+            return nil
+        } catch {
+            return error.localizedDescription
+        }
+    }
+
+    /// Deletes the listener's own TIDAL client file: the build's own is used again, or TIDAL is not available.
+    func removeTidalClient() {
+        TidalConfig.removeListenerFile(at: tidalFile)
+        let bundled = TidalConfig.availability(bundled: tidalBundled, listener: nil)
+        useTidal(bundled)
+    }
+
+    /// Registers TIDAL's provider for a new client (or none). Providers made with the old one are let go first, so nothing
+    /// signs in or refreshes with a client that is no longer chosen.
+    private func useTidal(_ availability: TidalConfig.Availability) {
+        let wasOn = enabled
+        core.setEnabled(enabled.subtracting([Tidal.providerID]))
+        tidal = availability
+        if let credentials = availability.credentials {
+            let descriptor = makeTidal(credentials)
+            core.register(descriptor)
+            if let quality = StreamingCore.storedQuality(defaults, descriptor: descriptor) { core.setQualityCeiling(quality, for: descriptor.id) }
+            Self.applyImmersive(descriptor, core: core, defaults: defaults)
+        } else {
+            core.unregister(Tidal.providerID)
+        }
+        core.setEnabled(wasOn)
+        library.streamingVisibilityChanged()
+        if wasOn.contains(Tidal.providerID) { refresh(Tidal.providerID) }
+        qualityVersion += 1
+    }
 
     /// Turns a provider on or off. Off: its work is cancelled, a song of its that is playing stops, its songs leave the queue
     /// and every list, and nothing more is sent. Nothing is deleted: the accounts, their songs and their Keychain items are
@@ -98,6 +300,7 @@ final class StreamingModel {
 
     /// When the account's server asked to wait, until when.
     func waitingUntil(_ source: LibrarySource) -> Date? {
+        if let previewWaiting, source.streamedAccount?.provider == Tidal.providerID { return previewWaiting }
         guard let account = source.streamedAccount, let until = core.provider(account.provider, account: account.account)?.waitingUntil,
               until > .now else { return nil }
         return until
@@ -116,8 +319,10 @@ final class StreamingModel {
         Task { [weak self] in
             let session = await provider.session()
             let remembered = await provider.rememberedSignIn()
+            let limit = await provider.signInQualityLimit()
             self?.states[path, default: AccountState()].session = session
             self?.states[path, default: AccountState()].server = remembered?.server
+            self?.states[path, default: AccountState()].limit = limit
         }
     }
 
@@ -161,6 +366,17 @@ final class StreamingModel {
     /// The server's host, for an account the listener gave no name. Kept with the library like a folder's name.
     static func defaultName(server: String) -> String? {
         (try? OpenSubsonicAddress.parse(server))?.host
+    }
+
+    /// A sign-in on the service's own terms finished (`ServiceSignIn`): the account says so, and its library is listed.
+    func signedIn(_ id: String, account: String, session: ProviderSession) {
+        let path = StreamLocation.sourcePath(provider: id, account: account)
+        states[path, default: AccountState()].session = session
+        states[path, default: AccountState()].problem = nil
+        if let provider = core.provider(id, account: account) {
+            Task { [weak self] in self?.states[path, default: AccountState()].limit = await provider.signInQualityLimit() }
+        }
+        sync(id, account: account)
     }
 
     /// Deletes the account's Keychain item. Its songs stay listed until it signs in again or is removed.
@@ -231,6 +447,16 @@ final class StreamingModel {
             states[path]?.problem = error.localizedDescription
             if (error as? StreamingError) == .signedOut { states[path]?.session = .signedOut }
         }
+    }
+
+    // MARK: TIDAL in the sidebar
+
+    /// The library's playlists that stand for TIDAL's (the sidebar lists them under TIDAL rather than with the listener's own).
+    private(set) var tidalPlaylists: Set<Int64> = []
+
+    func refreshTidalPlaylists(_ database: LibraryDatabase) {
+        let ids = isOn(Tidal.providerID) ? ((try? database.streamedPlaylistIDs(provider: Tidal.providerID)) ?? []) : []
+        if ids != tidalPlaylists { tidalPlaylists = ids }
     }
 
     // MARK: What the server is told

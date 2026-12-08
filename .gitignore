@@ -38,6 +38,10 @@ vespertine-sparkle-key.txt
 !/.github/
 nocturne-sparkle-key.txt
 *sparkle-private-key*
+# TIDAL client credentials: a release build's (App/Resources/TidalClient.json) and a listener's own file. Never committed
+# (docs/STREAMING.md, rule 2).
+TidalClient.json
+tidal-client.json
 
 # Verification: the local copy of the specifications (paywalled text must never be committed; see verification/README.md)
 verification/spec-cache/

@@ -275,8 +275,8 @@ final class AppSettings {
             "deviceOnQuit": "restore", "visualizerEnabled": false, "showLyrics": false, "fetchLyricsOnline": false, "transitionsFeature": false, "speakerGroupsFeature": false, "upnpRenderersFeature": false, "airPlayPlayersFeature": false,
             "upnpReceiverFeature": false, "upnpReceiverVolume": false, "upnpReceiverOwnNetworks": true, "bundleCopies": false, "combineVersions": true,
         ])
-        // Every streaming provider's switch, and its play reports, start off.
-        StreamingCore.registerDefaults(defaults, providers: StreamingModel.ids)
+        // Every streaming provider's switch, and its play reports, start off; a quality ceiling starts at the provider's best.
+        StreamingModel.registerDefaults(defaults)
         Self.migrateAutomaticWorkToOff(defaults)
         exclusiveMode = defaults.bool(forKey: "exclusiveMode")
         keepDisplayAwake = defaults.bool(forKey: "keepDisplayAwake")

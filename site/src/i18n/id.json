@@ -362,7 +362,7 @@
     "compare": {
       "eyebrow": "Perbandingan",
       "title": "Perbandingan dengan pemutar lain.",
-      "intro": "Beberapa pemutar Mac menawarkan pemutaran bit-perfect. Perbandingan ini didasarkan pada apa yang dinyatakan dokumentasi atau kode sumber masing-masing pemutar. “Tidak didokumentasikan” berarti vendor tidak menyatakan ada atau tidaknya, bukan berarti fiturnya tidak ada. Konvolusi di Vespertine digunakan untuk koreksi ruangan; Vespertine tidak memiliki plugin efek audio maupun layanan streaming.",
+      "intro": "Beberapa pemutar Mac menawarkan pemutaran bit-perfect. Perbandingan ini didasarkan pada apa yang dinyatakan dokumentasi atau kode sumber masing-masing pemutar. “Tidak didokumentasikan” berarti vendor tidak menyatakan ada atau tidaknya, bukan berarti fiturnya tidak ada. Konvolusi di Vespertine digunakan untuk koreksi ruangan; Vespertine tidak memiliki plugin efek audio, dan satu-satunya layanan streaming-nya, TIDAL, adalah beta opsional yang tidak resmi.",
       "hint": "Gulir untuk melihat lebih banyak →",
       "region": "Tabel perbandingan (dapat digulir ke samping)",
       "caption": "Vespertine dibandingkan dengan tujuh pemutar musik Mac lainnya, berdasarkan dokumentasi atau kode sumber masing-masing pemutar",
@@ -492,7 +492,7 @@
         ],
         [
           "Layanan streaming",
-          "Tidak",
+          "TIDAL (tidak resmi, beta)",
           "Apple Music",
           "Studio: ya; Origin: tidak",
           "Ya",
@@ -538,7 +538,7 @@
         },
         {
           "q": "Apakah bisa streaming dari Qobuz, TIDAL, atau Apple Music?",
-          "a": "Tidak dari layanan komersial: Vespertine tidak punya klien untuk Qobuz, TIDAL, atau Apple Music, dan unduhan Apple Music yang dilindungi DRM tidak dapat diputar. Vespertine memutar musik milik Anda, di Mac Anda, di drive eksternal, atau di share jaringan. Dua fitur beta opsional menambahkan server OpenSubsonic Anda sendiri (Navidrome dan lainnya) serta musik yang dikirim oleh app kontrol UPnP."
+          "a": "Hanya TIDAL, dan hanya secara tidak resmi: sakelar opsional, TIDAL (tidak resmi, beta), mati secara default, memutar langganan TIDAL Anda sendiri melalui jalur suara Vespertine sendiri. TIDAL tidak membuat atau menyetujuinya, ini bisa berhenti berfungsi saat TIDAL mengubah sesuatu, dan TIDAL dapat membatasi akun yang menggunakannya. Tidak ada klien untuk Qobuz atau Apple Music, dan unduhan Apple Music yang dilindungi DRM tidak dapat diputar. Vespertine memutar musik milik Anda, di Mac Anda, di drive eksternal, atau di share jaringan. Dua fitur beta opsional menambahkan server OpenSubsonic Anda sendiri (Navidrome dan lainnya) serta musik yang dikirim oleh app kontrol UPnP."
         },
         {
           "q": "Bagaimana saya tahu pemutarannya benar-benar bit-perfect?",

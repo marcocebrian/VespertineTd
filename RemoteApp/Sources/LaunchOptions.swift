@@ -29,6 +29,8 @@ enum LaunchOptions {
 
     static var demo: Bool { defaults.bool(forKey: "VTDemo") }
     static var screen: String? { defaults.string(forKey: "VTScreen") }
+    /// With `-VTScreen album`: the demo album to open, by title (the first when not given).
+    static var album: String? { defaults.string(forKey: "VTAlbum") }
     static var samplePairing: Bool { defaults.bool(forKey: "VTSamplePairing") }
     static var unreachable: Bool { defaults.bool(forKey: "VTUnreachable") }
     static var screenshot: Bool { defaults.bool(forKey: "VTScreenshot") }

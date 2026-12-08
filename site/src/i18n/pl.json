@@ -362,7 +362,7 @@
     "compare": {
       "eyebrow": "Porównanie",
       "title": "Jak wypada na tle innych.",
-      "intro": "Kilka odtwarzaczy na Maca oferuje odtwarzanie bit-perfect. To porównanie opiera się na tym, co podaje dokumentacja lub kod źródłowy każdego z nich. „Nieudokumentowane” oznacza, że producent nie podaje tej informacji, a nie, że funkcji brakuje. Konwolucja w Vespertine służy do korekcji pomieszczenia; aplikacja nie oferuje wtyczek efektów audio ani serwisów streamingowych.",
+      "intro": "Kilka odtwarzaczy na Maca oferuje odtwarzanie bit-perfect. To porównanie opiera się na tym, co podaje dokumentacja lub kod źródłowy każdego z nich. „Nieudokumentowane” oznacza, że producent nie podaje tej informacji, a nie, że funkcji brakuje. Konwolucja w Vespertine służy do korekcji pomieszczenia; aplikacja nie oferuje wtyczek efektów audio, a jej jedyny serwis streamingowy, TIDAL, to opcjonalna, nieoficjalna beta.",
       "hint": "Przewiń, by zobaczyć więcej →",
       "region": "Tabela porównawcza (przewijana w poziomie)",
       "caption": "Vespertine w porównaniu z siedmioma innymi odtwarzaczami muzyki na Maca, na podstawie dokumentacji lub kodu źródłowego każdego z nich",
@@ -492,7 +492,7 @@
         ],
         [
           "Serwisy streamingowe",
-          "Nie",
+          "TIDAL (nieoficjalnie, beta)",
           "Apple Music",
           "Studio: tak; Origin: nie",
           "Tak",
@@ -538,7 +538,7 @@
         },
         {
           "q": "Czy odtwarza strumieniowo z Qobuz, TIDAL lub Apple Music?",
-          "a": "Nie z serwisu komercyjnego: Vespertine nie ma klienta Qobuz, TIDAL ani Apple Music, a chronionych DRM plików pobranych z Apple Music nie można odtworzyć. Odtwarza muzykę, którą masz na własność: na Macu, na dyskach zewnętrznych lub w zasobie sieciowym. Dwie opcjonalne funkcje beta dodają własny serwer OpenSubsonic (Navidrome i inne) oraz muzykę wysyłaną przez aplikacje sterujące UPnP."
+          "a": "Tylko TIDAL, i to nieoficjalnie: opcjonalny przełącznik TIDAL (nieoficjalnie, beta), domyślnie wyłączony, odtwarza Twoją własną subskrypcję TIDAL przez własną ścieżkę dźwięku Vespertine. TIDAL go nie stworzył ani nie zatwierdził, może przestać działać, gdy TIDAL coś zmieni, a TIDAL może ograniczyć konto, które z niego korzysta. Nie ma klienta Qobuz ani Apple Music, a chronionych DRM plików pobranych z Apple Music nie można odtworzyć. Odtwarza muzykę, którą masz na własność: na Macu, na dyskach zewnętrznych lub w zasobie sieciowym. Dwie opcjonalne funkcje beta dodają własny serwer OpenSubsonic (Navidrome i inne) oraz muzykę wysyłaną przez aplikacje sterujące UPnP."
         },
         {
           "q": "Skąd mam wiedzieć, że to naprawdę bit-perfect?",

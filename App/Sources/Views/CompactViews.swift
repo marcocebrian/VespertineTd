@@ -381,6 +381,8 @@ struct LibrarySettings: View {
             }
             // Music servers sit with the other places music comes from, under the folders and network shares.
             StreamingSettingsSection()
+            // TIDAL (unofficial, beta), beside the music servers.
+            TidalSettingsSection()
             if rows.contains(.importing) {
             Section("Importing") {
                 Picker("When adding music", selection: $s.defaultImportMode) {

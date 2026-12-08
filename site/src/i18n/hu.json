@@ -362,7 +362,7 @@
     "compare": {
       "eyebrow": "Összehasonlítás",
       "title": "Hol áll a mezőnyben?",
-      "intro": "Több Mac-lejátszó is kínál bit-perfect lejátszást. Ez az összehasonlítás azt veti össze, amit az egyes lejátszók saját dokumentációja vagy forráskódja állít. A „Nincs dokumentálva” azt jelenti, hogy a gyártó egyik irányban sem nyilatkozik, nem azt, hogy a funkció hiányzik. A Vespertine konvolúciója a szobakorrekciót szolgálja; hangeffekt-bővítmény és streamingszolgáltatás nincs benne.",
+      "intro": "Több Mac-lejátszó is kínál bit-perfect lejátszást. Ez az összehasonlítás azt veti össze, amit az egyes lejátszók saját dokumentációja vagy forráskódja állít. A „Nincs dokumentálva” azt jelenti, hogy a gyártó egyik irányban sem nyilatkozik, nem azt, hogy a funkció hiányzik. A Vespertine konvolúciója a szobakorrekciót szolgálja; hangeffekt-bővítmény nincs benne, egyetlen streamingszolgáltatása, a TIDAL pedig választható, nem hivatalos béta.",
       "hint": "Görgessen a továbbiakért →",
       "region": "Összehasonlító táblázat (oldalra görgethető)",
       "caption": "A Vespertine hét másik Mac-zenelejátszóval összevetve, az egyes lejátszók saját dokumentációja vagy forráskódja alapján",
@@ -492,7 +492,7 @@
         ],
         [
           "Streamingszolgáltatások",
-          "Nem",
+          "TIDAL (nem hivatalos, béta)",
           "Apple Music",
           "Studio: igen; Origin: nem",
           "Igen",
@@ -538,7 +538,7 @@
         },
         {
           "q": "Streamel a Qobuzról, a TIDAL-ról vagy az Apple Musicról?",
-          "a": "Kereskedelmi szolgáltatásból nem: a Vespertine-ben nincs kliens a Qobuzhoz, a TIDAL-hoz vagy az Apple Musichoz, és a DRM-védett Apple Music-letöltések nem játszhatók le. Az Ön saját zenéjét játssza le, a Macről, külső meghajtókról vagy hálózati megosztásról. Két választható béta funkció hozzáadja a saját OpenSubsonic-szerverét (Navidrome és mások), valamint az UPnP-vezérlőappokból küldött zenét."
+          "a": "Csak a TIDAL-ból, és csak nem hivatalosan: egy alapból kikapcsolt választható kapcsoló, a TIDAL (nem hivatalos, béta), a saját TIDAL-előfizetésedet játssza le a Vespertine saját hangútján. Nem a TIDAL készítette vagy hagyta jóvá, leállhat, amikor a TIDAL valamit megváltoztat, és a TIDAL korlátozhat egy fiókot, amely használja. Qobuz- és Apple Music-kliens nincs, a DRM-védett Apple Music-letöltések pedig nem játszhatók le. Az Ön saját zenéjét játssza le, a Macről, külső meghajtókról vagy hálózati megosztásról. Két választható béta funkció hozzáadja a saját OpenSubsonic-szerverét (Navidrome és mások), valamint az UPnP-vezérlőappokból küldött zenét."
         },
         {
           "q": "Honnan tudhatom, hogy tényleg bit-perfect?",

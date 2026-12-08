@@ -61,6 +61,15 @@ public struct SystemRendering: Sendable, Equatable {
     public var format: String          // "Dolby Atmos"
     public var objectLayout: String?   // "up to 9.1.6"
     public var spatial: Bool           // Spatial Audio allowed for the device
+    /// A protected stream (FairPlay) that macOS's own player plays: Vespertine never sees its samples, so there are no meters.
+    public var protected: Bool
+
+    public init(format: String, objectLayout: String?, spatial: Bool, protected: Bool = false) {
+        self.format = format
+        self.objectLayout = objectLayout
+        self.spatial = spatial
+        self.protected = protected
+    }
 }
 
 /// What a `SystemRendererSession` asks of the renderer it feeds and of the clock that renderer plays by. The player's is

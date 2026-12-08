@@ -38,7 +38,7 @@ struct SidebarView: View {
             }
 
             Section {
-                ForEach(model.library.playlists) { playlist in
+                ForEach(model.library.playlists.filter { !model.streaming.tidalPlaylists.contains($0.id ?? -1) }) { playlist in
                     if let id = playlist.id {
                         Label {
                             Text(playlist.name.libraryDisplayName).lineLimit(1)
@@ -126,6 +126,8 @@ struct SidebarView: View {
 
             // The listener's music servers, while that is switched on and they have a place of their own here.
             ServerSidebarSection()
+            // TIDAL (unofficial, beta): My Collection and its playlists, while it is on and signed in to.
+            TidalSidebarSection()
         }
         .listStyle(.sidebar)
         .tint(Palette.brass)

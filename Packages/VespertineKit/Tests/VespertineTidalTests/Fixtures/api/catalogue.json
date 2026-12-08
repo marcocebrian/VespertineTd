@@ -1,0 +1,63 @@
+{
+  "_comment": "A fictional TIDAL catalogue for the tests: made-up ids, names, ISRCs (ZZ is no country) and picture UUIDs. Shaped like the v1 API's answers, with the extra fields, nulls and mixed id types real answers have.",
+  "artists": [
+    {"id": 7700001, "name": "The Vesper Quartet", "picture": "0f1e2d3c-0000-4000-8000-00000000b001", "popularity": 12, "url": "http://www.tidal.com/artist/7700001", "artistTypes": ["ARTIST"]},
+    {"id": "7700002", "name": "Lena Marsh", "picture": null, "popularity": 3}
+  ],
+  "albums": [
+    {"id": 88800001, "title": "Night Garden", "version": null, "cover": "1a2b3c4d-0000-4000-8000-00000000a001", "vibrantColor": "#a07a4a", "videoCover": null,
+     "duration": 912, "numberOfTracks": 3, "numberOfVolumes": 1, "numberOfVideos": 0, "releaseDate": "2026-03-21", "type": "ALBUM", "upc": "0000000000017",
+     "explicit": false, "copyright": "℗ 2026 Vesper Test Recordings", "audioQuality": "LOSSLESS", "audioModes": ["STEREO"],
+     "mediaMetadata": {"tags": ["LOSSLESS", "HIRES_LOSSLESS"]}, "streamReady": true, "allowStreaming": true, "premiumStreamingOnly": false,
+     "artist": {"id": 7700001, "name": "The Vesper Quartet", "type": "MAIN"}, "artists": [{"id": 7700001, "name": "The Vesper Quartet", "type": "MAIN"}]},
+    {"id": "88800002", "title": "Lamps at Dusk", "cover": "1a2b3c4d-0000-4000-8000-00000000a002", "duration": 400, "numberOfTracks": 2, "numberOfVolumes": 2,
+     "releaseDate": "2019-11-02", "type": "ALBUM", "audioQuality": "LOSSLESS", "audioModes": ["STEREO"], "mediaMetadata": {"tags": ["LOSSLESS"]},
+     "streamReady": true, "artist": {"id": "7700002", "name": "Lena Marsh", "type": "MAIN"},
+     "artists": [{"id": "7700002", "name": "Lena Marsh", "type": "MAIN"}, {"id": 7700001, "name": "The Vesper Quartet", "type": "FEATURED"}]},
+    {"id": 88800003, "title": "Radio Edits", "cover": "1a2b3c4d-0000-4000-8000-00000000a003", "duration": 210, "numberOfTracks": 1, "releaseDate": "2021",
+     "type": "SINGLE", "audioQuality": "HIGH", "audioModes": ["STEREO"], "mediaMetadata": {"tags": []},
+     "artist": {"id": 7700001, "name": "The Vesper Quartet", "type": "MAIN"}}
+  ],
+  "tracks": [
+    {"id": 99900001, "title": "Moonlit Path", "version": null, "duration": 301, "replayGain": -7.25, "peak": 0.977, "allowStreaming": true, "streamReady": true,
+     "streamStartDate": "2026-03-21T00:00:00.000+0000", "premiumStreamingOnly": false, "trackNumber": 1, "volumeNumber": 1, "popularity": 4,
+     "copyright": "℗ 2026 Vesper Test Recordings", "url": "http://www.tidal.com/track/99900001", "isrc": "ZZVSP2600001", "editable": false, "explicit": false,
+     "audioQuality": "LOSSLESS", "audioModes": ["STEREO"], "mediaMetadata": {"tags": ["LOSSLESS", "HIRES_LOSSLESS"]},
+     "artist": {"id": 7700001, "name": "The Vesper Quartet", "type": "MAIN", "picture": null},
+     "artists": [{"id": 7700001, "name": "The Vesper Quartet", "type": "MAIN"}],
+     "album": {"id": 88800001, "title": "Night Garden", "cover": "1a2b3c4d-0000-4000-8000-00000000a001", "vibrantColor": "#a07a4a", "videoCover": null},
+     "mixes": {"TRACK_MIX": "0000000000000000000000000000ab"}},
+    {"id": 99900002, "title": "Fireflies", "version": "Quartet Version", "duration": 288, "trackNumber": 2, "volumeNumber": 1, "isrc": "ZZVSP2600002",
+     "audioQuality": "HI_RES_LOSSLESS", "audioModes": ["STEREO", "DOLBY_ATMOS"], "mediaMetadata": {"tags": ["LOSSLESS", "HIRES_LOSSLESS", "DOLBY_ATMOS"]},
+     "streamReady": true, "allowStreaming": true,
+     "artist": {"id": 7700001, "name": "The Vesper Quartet", "type": "MAIN"},
+     "artists": [{"id": "7700002", "name": "Lena Marsh", "type": "FEATURED"}, {"id": 7700001, "name": "The Vesper Quartet", "type": "MAIN"}],
+     "album": {"id": 88800001, "title": "Night Garden", "cover": "1a2b3c4d-0000-4000-8000-00000000a001"}},
+    {"id": "99900003", "title": "Dew", "duration": 323, "trackNumber": 3, "volumeNumber": 1, "isrc": "ZZVSP2600003", "audioQuality": "LOSSLESS",
+     "audioModes": ["STEREO"], "mediaMetadata": {"tags": ["LOSSLESS", "HIRES_LOSSLESS"]}, "streamReady": true,
+     "artist": {"id": 7700001, "name": "The Vesper Quartet", "type": "MAIN"}, "album": {"id": 88800001, "title": "Night Garden", "cover": "1a2b3c4d-0000-4000-8000-00000000a001"}},
+    {"id": 99900004, "title": "Last Light 夜", "duration": 210, "trackNumber": 1, "volumeNumber": 1, "isrc": "ZZVSP1900001", "audioQuality": "LOSSLESS",
+     "audioModes": ["STEREO"], "mediaMetadata": {"tags": ["LOSSLESS"]}, "streamReady": true,
+     "artist": {"id": "7700002", "name": "Lena Marsh", "type": "MAIN"}, "album": {"id": "88800002", "title": "Lamps at Dusk", "cover": "1a2b3c4d-0000-4000-8000-00000000a002"}},
+    {"id": 99900005, "title": "Harbour Lamps", "duration": 190, "trackNumber": 1, "volumeNumber": 2, "isrc": "ZZVSP1900002", "audioQuality": "LOSSLESS",
+     "audioModes": ["STEREO"], "mediaMetadata": {"tags": ["LOSSLESS"]}, "streamReady": true,
+     "artist": {"id": "7700002", "name": "Lena Marsh", "type": "MAIN"}, "album": {"id": "88800002", "title": "Lamps at Dusk", "cover": "1a2b3c4d-0000-4000-8000-00000000a002"}},
+    {"id": 99900006, "title": "Moonlit Path (Radio Edit)", "duration": 210, "trackNumber": 1, "volumeNumber": 1, "isrc": "ZZVSP2100001", "audioQuality": "HIGH",
+     "audioModes": ["STEREO"], "mediaMetadata": {"tags": []}, "streamReady": true,
+     "artist": {"id": 7700001, "name": "The Vesper Quartet", "type": "MAIN"}, "album": {"id": 88800003, "title": "Radio Edits", "cover": "1a2b3c4d-0000-4000-8000-00000000a003"}},
+    {"id": 99900007, "title": "Withdrawn Song", "duration": 200, "trackNumber": 4, "volumeNumber": 1, "audioQuality": "LOSSLESS", "streamReady": false,
+     "allowStreaming": false, "artist": {"id": 7700001, "name": "The Vesper Quartet", "type": "MAIN"},
+     "album": {"id": 88800001, "title": "Night Garden", "cover": "1a2b3c4d-0000-4000-8000-00000000a001"}}
+  ],
+  "playlists": [
+    {"uuid": "5e6f7a8b-0000-4000-8000-00000000c001", "title": "Evening Quartets", "description": "Made by the listener", "numberOfTracks": 3,
+     "numberOfVideos": 1, "duration": 800, "lastUpdated": "2026-11-30T20:00:00.000+0000", "created": "2026-01-01T10:00:00.000+0000",
+     "type": "USER", "publicPlaylist": false, "image": "5e6f7a8b-0000-4000-8000-0000000d0001", "squareImage": "5e6f7a8b-0000-4000-8000-0000000d0002",
+     "creator": {"id": 31415926}},
+    {"uuid": "5e6f7a8b-0000-4000-8000-00000000c002", "title": "Hearted Mix", "numberOfTracks": 1, "type": "EDITORIAL", "creator": {"id": 0}}
+  ],
+  "playlistItems": {
+    "5e6f7a8b-0000-4000-8000-00000000c001": [99900004, "video", 99900001, 99900004],
+    "5e6f7a8b-0000-4000-8000-00000000c002": [99900002]
+  }
+}

@@ -21,7 +21,8 @@ final class ArtworkCache {
 
     /// Pictures that are never written anywhere (a song a control app sent came with one): the last few, by a key made here.
     private var memoryOnly: [(key: String, image: NSImage)] = []
-    static let memoryOnlyLimit = 8
+    /// Enough for the covers of a TIDAL search played from its first song (`CatalogueCovers.coversPerStart`), and a few more.
+    static let memoryOnlyLimit = 32
 
     /// Keeps `image` in memory under a new key, for as long as it is among the last few kept.
     func keepInMemory(_ image: NSImage) -> String {

@@ -362,7 +362,7 @@
     "compare": {
       "eyebrow": "Jämförelse",
       "title": "Så står den sig.",
-      "intro": "Flera spelare för Mac erbjuder bitperfekt uppspelning. Här jämförs vad varje spelares egen dokumentation eller källkod säger. ”Inte dokumenterat” betyder att utvecklaren inte uttalar sig åt något håll, inte att funktionen saknas. Vespertines faltning är till för rumskorrigering; appen har inga insticksprogram för ljudeffekter och inga strömningstjänster.",
+      "intro": "Flera spelare för Mac erbjuder bitperfekt uppspelning. Här jämförs vad varje spelares egen dokumentation eller källkod säger. ”Inte dokumenterat” betyder att utvecklaren inte uttalar sig åt något håll, inte att funktionen saknas. Vespertines faltning är till för rumskorrigering; appen har inga insticksprogram för ljudeffekter, och dess enda strömningstjänst, TIDAL, är en valfri, inofficiell beta.",
       "hint": "Skrolla för mer →",
       "region": "Jämförelsetabell (skrollar i sidled)",
       "caption": "Vespertine jämförd med sju andra musikspelare för Mac, utifrån varje spelares egen dokumentation eller källkod",
@@ -492,7 +492,7 @@
         ],
         [
           "Strömningstjänster",
-          "Nej",
+          "TIDAL (inofficiellt, beta)",
           "Apple Music",
           "Studio: ja; Origin: nej",
           "Ja",
@@ -538,7 +538,7 @@
         },
         {
           "q": "Strömmar den från Qobuz, TIDAL eller Apple Music?",
-          "a": "Inte från en kommersiell tjänst: Vespertine har ingen klient för Qobuz, TIDAL eller Apple Music, och DRM-skyddade nedladdningar från Apple Music kan inte spelas. Den spelar musik du äger, på din Mac, på externa diskar eller på en nätverksresurs. Två valfria betafunktioner lägger till din egen OpenSubsonic-server (Navidrome med flera) och musik som skickas från UPnP-kontrollappar."
+          "a": "Bara TIDAL, och bara inofficiellt: ett valfritt reglage, TIDAL (inofficiellt, beta), avstängt som standard, spelar ditt eget TIDAL-abonnemang genom Vespertines egen ljudväg. TIDAL har inte gjort eller godkänt det, det kan sluta fungera när TIDAL ändrar något, och TIDAL kan begränsa ett konto som använder det. Det finns ingen klient för Qobuz eller Apple Music, och DRM-skyddade nedladdningar från Apple Music kan inte spelas. Den spelar musik du äger, på din Mac, på externa diskar eller på en nätverksresurs. Två valfria betafunktioner lägger till din egen OpenSubsonic-server (Navidrome med flera) och musik som skickas från UPnP-kontrollappar."
         },
         {
           "q": "Hur vet jag att den verkligen är bitperfekt?",
