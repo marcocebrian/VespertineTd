@@ -871,8 +871,9 @@ struct AnalysisPanel: View {
     @ViewBuilder
     private func content(for track: Track) -> some View {
         let busy = model.analysis.isAnalyzing(track)
-        if track.isDSD || !track.isLossless {
-            (track.isDSD ? Text("DSD sources don't have a PCM word length to check.") : Text("Lossy files are what they say they are; analysis is for lossless files."))
+        if !track.analysisOffer.hasButton {
+            // No file (a streamed song), DSD or lossy: the reason, and no button that would do nothing.
+            Text(track.analysisOffer.explanation)
                 .font(Typeface.ui(11.5)).foregroundStyle(Palette.text2).fixedSize(horizontal: false, vertical: true)
         } else if let stored {
             results(stored.analysis)

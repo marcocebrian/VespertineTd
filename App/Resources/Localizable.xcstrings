@@ -304562,6 +304562,274 @@
         }
       }
     },
+    "Analysis reads a file, and a song streamed from a service has none here.": {
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ትንተና ፋይልን ያነባል፤ ከአገልግሎት የሚለቀቅ ዘፈን እዚህ ፋይል የለውም።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يقرأ التحليل ملفًا، والأغنية المبثوثة من خدمة ليس لها ملف هنا."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বিশ্লেষণ একটি ফাইল পড়ে, আর কোনো সেবা থেকে স্ট্রিম করা গানের এখানে কোনো ফাইল নেই।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analýza čte soubor a skladba streamovaná ze služby tu žádný nemá."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analysen læser en fil, og en sang streamet fra en tjeneste har ingen her."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Analyse liest eine Datei, und ein Titel, der von einem Dienst gestreamt wird, hat hier keine."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η ανάλυση διαβάζει ένα αρχείο και ένα τραγούδι που μεταδίδεται από υπηρεσία δεν έχει εδώ κανένα."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El análisis lee un archivo, y una canción en streaming de un servicio no tiene ninguno aquí."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحلیل یک فایل را می‌خواند و آهنگی که از یک سرویس پخش می‌شود اینجا فایلی ندارد."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyysi lukee tiedoston, eikä palvelusta suoratoistetulla kappaleella ole sellaista täällä."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagbabasa ng file ang pagsusuri, at walang file rito ang kantang ini-stream mula sa isang serbisyo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’analyse lit un fichier, et un morceau diffusé depuis un service n’en a pas ici."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વિશ્લેષણ ફાઇલ વાંચે છે, અને સેવામાંથી સ્ટ્રીમ થતા ગીતની અહીં કોઈ ફાઇલ નથી."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazari yana karanta fayil, kuma waƙar da ake kunnawa daga sabis ba ta da shi a nan."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הניתוח קורא קובץ, ולשיר שמוזרם משירות אין קובץ כזה כאן."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विश्लेषण एक फ़ाइल पढ़ता है, और किसी सेवा से स्ट्रीम किए गए गाने की यहाँ कोई फ़ाइल नहीं होती।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az elemzés fájlt olvas, a szolgáltatásból streamelt dalnak pedig nincs ilyen itt."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analisis membaca sebuah file, dan lagu yang di-streaming dari layanan tidak punya file di sini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’analisi legge un file, e un brano in streaming da un servizio qui non ne ha."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解析はファイルを読み取りますが、サービスからストリーミングされる曲にはここにファイルがありません。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ವಿಶ್ಲೇಷಣೆ ಒಂದು ಫೈಲ್ ಅನ್ನು ಓದುತ್ತದೆ, ಮತ್ತು ಸೇವೆಯಿಂದ ಸ್ಟ್ರೀಮ್ ಆಗುವ ಹಾಡಿಗೆ ಇಲ್ಲಿ ಫೈಲ್ ಇರುವುದಿಲ್ಲ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "분석은 파일을 읽는데, 서비스에서 스트리밍하는 노래에는 여기에 파일이 없습니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "വിശകലനം ഒരു ഫയൽ വായിക്കുന്നു, ഒരു സേവനത്തിൽ നിന്ന് സ്ട്രീം ചെയ്യുന്ന പാട്ടിന് ഇവിടെ ഫയൽ ഇല്ല."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विश्लेषण एक फाइल वाचते, आणि सेवेवरून स्ट्रीम होणाऱ्या गाण्याची इथे कोणतीही फाइल नसते."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analisis membaca fail, dan lagu yang distrim daripada perkhidmatan tidak mempunyai fail di sini."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analysen leser en fil, og en sang som strømmes fra en tjeneste har ingen her."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyse leest een bestand, en een nummer dat vanaf een dienst wordt gestreamd heeft hier geen."
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਵਿਸ਼ਲੇਸ਼ਣ ਇੱਕ ਫ਼ਾਈਲ ਪੜ੍ਹਦਾ ਹੈ, ਅਤੇ ਕਿਸੇ ਸੇਵਾ ਤੋਂ ਸਟ੍ਰੀਮ ਹੋਣ ਵਾਲੇ ਗੀਤ ਦੀ ਇੱਥੇ ਕੋਈ ਫ਼ਾਈਲ ਨਹੀਂ ਹੁੰਦੀ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analiza odczytuje plik, a utwór strumieniowany z usługi nie ma tu żadnego."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A análise lê um arquivo, e uma música transmitida de um serviço não tem nenhum aqui."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A análise lê um ficheiro, e uma música transmitida por um serviço não tem nenhum aqui."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analiza citește un fișier, iar o melodie transmisă de la un serviciu nu are niciunul aici."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analysen läser en fil, och en låt som strömmas från en tjänst har ingen här."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uchambuzi husoma faili, na wimbo unaotiririshwa kutoka huduma haina faili hapa."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பகுப்பாய்வு ஒரு கோப்பைப் படிக்கிறது; ஒரு சேவையிலிருந்து ஸ்ட்ரீம் செய்யப்படும் பாடலுக்கு இங்கே கோப்பு இல்லை."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "విశ్లేషణ ఒక ఫైల్‌ను చదువుతుంది, సేవ నుండి స్ట్రీమ్ అయ్యే పాటకు ఇక్కడ ఫైల్ ఉండదు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การวิเคราะห์อ่านจากไฟล์ และเพลงที่สตรีมจากบริการไม่มีไฟล์ที่นี่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analiz bir dosyayı okur; bir hizmetten akışla gelen şarkının burada dosyası yoktur."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Аналіз читає файл, а пісня, яку транслює сервіс, не має тут жодного."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجزیہ ایک فائل پڑھتا ہے، اور کسی سروس سے اسٹریم ہونے والے گانے کی یہاں کوئی فائل نہیں ہوتی۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phân tích đọc một tệp, còn bài hát phát trực tuyến từ một dịch vụ thì không có tệp nào ở đây."
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分析會讀取檔案，而從服務串流的歌曲在這裡沒有檔案。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分析会读取文件，而从服务串流的歌曲在这里没有文件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分析會讀取檔案，而從服務串流的歌曲在這裡沒有檔案。"
+          }
+        }
+      }
+    },
     "LOSSY ORIGIN?": {
       "localizations": {
         "am": {

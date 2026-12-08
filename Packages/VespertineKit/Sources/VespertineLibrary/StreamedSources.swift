@@ -86,6 +86,39 @@ public extension Track {
     var formatIsListed: Bool { extraTags[Track.listedFormatTag] != nil }
 }
 
+/// What the Analysis tab can do for a song. Analysis decodes a file: a song a service streams (TIDAL, a music server) has no file
+/// to read, so the tab offers no button for it and says why.
+public enum AnalysisOffer: Sendable, Equatable {
+    /// A lossless file: it can be analyzed.
+    case file
+    /// DSD: there is no PCM word length to check.
+    case dsd
+    /// A lossy file: it is what it says it is.
+    case lossy
+    /// A streamed song: no file here.
+    case streamed
+
+    public var hasButton: Bool { self == .file }
+
+    /// The sentence the tab shows where the button would be; empty when there is a button.
+    public var explanation: String {
+        switch self {
+        case .file: ""
+        case .dsd: String(localized: "DSD sources don't have a PCM word length to check.")
+        case .lossy: String(localized: "Lossy files are what they say they are; analysis is for lossless files.")
+        case .streamed: String(localized: "Analysis reads a file, and a song streamed from a service has none here.", comment: "Analysis tab, for a song of TIDAL or a music server: nothing is offered because there is no file to analyze.")
+        }
+    }
+}
+
+public extension Track {
+    var analysisOffer: AnalysisOffer {
+        if isStreamed { return .streamed }
+        if isDSD { return .dsd }
+        return isLossless ? .file : .lossy
+    }
+}
+
 /// A song as a music server lists it.
 public struct StreamedSong: Sendable, Hashable {
     public var id: String

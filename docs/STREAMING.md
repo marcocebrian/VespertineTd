@@ -92,7 +92,7 @@ Several servers can be added. Each is an account under the one switch.
 ### What is not in this version
 
 - No offline copies of a server's music. Songs are streamed through the transient playback cache and removed afterwards.
-- No editing of a server's tags or playlists from Vespertine, and no analysis of a server's songs (analysis reads a file).
+- No editing of a server's tags or playlists from Vespertine, and no analysis of a server's or TIDAL's songs (analysis reads a file): the Analysis tab says so for them and has no Analyze button.
 - A server's songs can't be sent on to a phone by the remote's own streaming.
 - Not yet tested against a real Navidrome, Gonic or Airsonic server: the tests use Vespertine's own test server over loopback. Reports are welcome.
 
