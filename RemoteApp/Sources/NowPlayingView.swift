@@ -68,7 +68,7 @@ struct NowPlayingView: View {
         .fullScreenCover(isPresented: $showingLyrics) { LyricsScreen(session: session) }
         .sheet(isPresented: $showingPlayback) {
             NavigationStack {
-                PlaybackView()
+                PlaybackView(session: session)
                     .solidTopEdge()
                     .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showingPlayback = false } } }
             }

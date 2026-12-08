@@ -93,21 +93,30 @@ public struct PhoneEffects: Equatable, Sendable, Codable {
     /// With the speed away from 1, keep the pitch where it was recorded (time stretching) instead of letting it follow the
     /// speed as a turntable's does (resampling).
     public var keepsPitch: Bool
-
-    public init(speed: Double = PhoneSpeed.normal, keepsPitch: Bool = false) {
-        self.speed = PhoneSpeed.rounded(speed)
-        self.keepsPitch = keepsPitch
+    /// -1 (all left) ... 0 (centered) ... 1 (all right), for the output the music plays to now (`PhoneBalance`).
+    public var balance: Double {
+        didSet { balance = PhoneBalance.clamped((balance * 100).rounded() / 100) }
     }
 
-    /// Nothing is asked for: no effect is in the path.
-    public var isNeutral: Bool { speed == PhoneSpeed.normal }
+    public init(speed: Double = PhoneSpeed.normal, keepsPitch: Bool = false, balance: Double = 0) {
+        self.speed = PhoneSpeed.rounded(speed)
+        self.keepsPitch = keepsPitch
+        self.balance = PhoneBalance.clamped((balance * 100).rounded() / 100)
+    }
 
-    private enum Keys: String, CodingKey { case speed, keepsPitch }
+    /// The speed is normal: no speed unit is in the path.
+    public var speedIsNeutral: Bool { speed == PhoneSpeed.normal }
+
+    /// Nothing is asked for: no effect is in the path and nothing is turned down.
+    public var isNeutral: Bool { speedIsNeutral && balance == 0 }
+
+    private enum Keys: String, CodingKey { case speed, keepsPitch, balance }
 
     public init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: Keys.self)
         self.init(speed: try values.decodeIfPresent(Double.self, forKey: .speed) ?? PhoneSpeed.normal,
-                  keepsPitch: try values.decodeIfPresent(Bool.self, forKey: .keepsPitch) ?? false)
+                  keepsPitch: try values.decodeIfPresent(Bool.self, forKey: .keepsPitch) ?? false,
+                  balance: try values.decodeIfPresent(Double.self, forKey: .balance) ?? 0)
     }
 
     /// What was kept, or neutral for nothing (a first launch) or something unreadable.

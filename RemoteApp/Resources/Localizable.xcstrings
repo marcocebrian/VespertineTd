@@ -132424,6 +132424,544 @@
           }
         }
       }
+    },
+    "Not applied to the song playing now": {
+      "comment": "Shown on the iPhone or iPad. Small note under the balance slider while the balance is off center but the song playing now can't take it (a mono or surround song, or DSD sent as DoP).",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "አሁን ለሚጫወተው ዘፈን አልተተገበረም"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير مطبّق على الأغنية الحالية"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এখন বাজছে এমন গানে প্রযোজ্য নয়"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro právě hranou skladbu se nepoužívá"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruges ikke på det nummer, der spiller nu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird auf den laufenden Titel nicht angewendet"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεν εφαρμόζεται στο τραγούδι που παίζει τώρα"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se aplica a la canción actual"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "روی آهنگ در حال پخش اعمال نمی‌شود"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ei käytössä parhaillaan soivassa kappaleessa"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hindi ipinapatupad sa kasalukuyang kanta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non appliqué au morceau en cours"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "હાલમાં વાગતા ગીત પર લાગુ નથી"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ba a yi amfani da shi a waƙar da ake kunnawa yanzu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא חל על השיר המתנגן כעת"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी बज रहे गाने पर लागू नहीं"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az éppen szóló számra nem érvényes"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak diterapkan pada lagu yang sedang diputar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non applicato al brano in riproduzione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生中の曲には適用されません"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಈಗ ಪ್ಲೇ ಆಗುತ್ತಿರುವ ಹಾಡಿಗೆ ಅನ್ವಯಿಸಿಲ್ಲ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금 재생 중인 곡에는 적용되지 않음"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഇപ്പോൾ പ്ലേ ചെയ്യുന്ന പാട്ടിന് ബാധകമല്ല"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सध्या वाजत असलेल्या गाण्यासाठी लागू नाही"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak digunakan pada lagu yang sedang dimainkan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brukes ikke på sangen som spilles nå"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet toegepast op het nummer dat nu speelt"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਹੁਣ ਚੱਲ ਰਹੇ ਗਾਣੇ ’ਤੇ ਲਾਗੂ ਨਹੀਂ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie dotyczy aktualnie granego utworu"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não aplicado à música atual"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não aplicado à música atual"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu se aplică melodiei care se redă acum"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tillämpas inte på låten som spelas nu"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haitumiki kwa wimbo unaochezwa sasa"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இப்போது இயங்கும் பாடலுக்குப் பொருந்தாது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఇప్పుడు ప్లే అవుతున్న పాటకు వర్తించదు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่ได้ใช้กับเพลงที่กำลังเล่นอยู่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu an çalan şarkıya uygulanmıyor"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не застосовується до пісні, що грає зараз"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اس وقت چلنے والے گانے پر لاگو نہیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không áp dụng cho bài đang phát"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不适用于当前播放的歌曲"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不適用於目前播放的歌曲"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不適用於目前播放的歌曲"
+          }
+        }
+      }
+    },
+    "Turns one side down and never the other one up; centered, nothing is changed. Each output, a speaker, headphones or a DAC, keeps its own balance. It applies to stereo songs, not to mono, surround or DoP.": {
+      "comment": "Shown on the iPhone or iPad. Footnote under the Balance section of the Playback screen. DoP is DSD over PCM (a technical term, keep it); a DAC is a digital-to-analog converter.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "አንዱን ጎን ያወርዳል፣ ሌላውን ግን ፈጽሞ አያሳድግም፤ በመሃል ምንም አይቀየርም። እያንዳንዱ ውጤት (ድምፅ ማጉያ፣ ጆሮ ማዳመጫ ወይም DAC) የራሱን ሚዛን ይይዛል። ለስቴሪዮ ዘፈኖች ይሠራል፤ ለሞኖ፣ ለዙሪያ ድምፅ ወይም ለDoP አይሠራም።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يخفض أحد الجانبين ولا يرفع الآخر أبداً؛ وفي المنتصف لا يتغير شيء. لكل مخرج، سماعة خارجية أو سماعات رأس أو DAC، توازنه الخاص. يسري على الأغاني الستيريو، لا على الأحادية أو المحيطية أو DoP."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এক পাশ কমায়, অন্য পাশ কখনও বাড়ায় না; মাঝখানে কিছুই বদলায় না। প্রতিটি আউটপুট, স্পিকার, হেডফোন বা DAC, নিজস্ব ব্যালান্স মনে রাখে। এটি স্টেরিও গানে প্রযোজ্য, মনো, সারাউন্ড বা DoP-তে নয়।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ztlumí jednu stranu a druhou nikdy nezesílí; ve středu se nic nemění. Každý výstup, reproduktor, sluchátka nebo DAC, si pamatuje vlastní vyvážení. Platí pro stereofonní skladby, ne pro mono, prostorový zvuk ani DoP."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skruer ned for den ene side og skruer aldrig op for den anden; i midten ændres intet. Hvert output, en højttaler, hovedtelefoner eller en DAC, husker sin egen balance. Gælder stereonumre, ikke mono, surround eller DoP."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senkt eine Seite ab und hebt die andere nie an; in der Mitte wird nichts verändert. Jeder Ausgang, ob Lautsprecher, Kopfhörer oder DAC, merkt sich seine eigene Balance. Gilt für Stereo-Titel, nicht für Mono, Surround oder DoP."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Χαμηλώνει τη μία πλευρά και δεν ανεβάζει ποτέ την άλλη· στο κέντρο δεν αλλάζει τίποτα. Κάθε έξοδος, ηχείο, ακουστικά ή DAC, θυμάται τη δική της ισορροπία. Ισχύει για στερεοφωνικά τραγούδια, όχι για μονοφωνικά, surround ή DoP."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baja un lado y nunca sube el otro; centrado, no se cambia nada. Cada salida, altavoz, auriculares o DAC, conserva su propio balance. Se aplica a canciones estéreo, no a mono, envolvente ni DoP."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "یک طرف را کم می‌کند و طرف دیگر را هرگز زیاد نمی‌کند؛ در حالت وسط هیچ چیز تغییر نمی‌کند. هر خروجی، بلندگو، هدفون یا DAC، تعادل خودش را نگه می‌دارد. برای آهنگ‌های استریو اعمال می‌شود، نه مونو، فراگیر یا DoP."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaimentaa toista puolta eikä koskaan voimista toista; keskellä mitään ei muuteta. Jokainen ulostulo, kaiutin, kuulokkeet tai DAC, muistaa oman balanssinsa. Koskee stereokappaleita, ei monoa, tilaääntä eikä DoP:ta."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ibinababa ang isang panig at hindi kailanman itinataas ang kabila; kapag nasa gitna, walang binabago. Ang bawat output, speaker, headphones o DAC, ay may sariling balanse. Para ito sa mga stereo na kanta, hindi sa mono, surround o DoP."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baisse un côté sans jamais monter l’autre ; au centre, rien n’est modifié. Chaque sortie, enceinte, casque ou DAC, garde sa propre balance. S’applique aux morceaux stéréo, pas au mono, au surround ni au DoP."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "એક બાજુ ઓછી કરે છે અને બીજી બાજુ ક્યારેય વધારતું નથી; મધ્યમાં કંઈ બદલાતું નથી. દરેક આઉટપુટ, સ્પીકર, હેડફોન અથવા DAC, પોતાનું બેલેન્સ યાદ રાખે છે. તે સ્ટીરિયો ગીતો પર લાગુ પડે છે, મોનો, સરાઉન્ડ કે DoP પર નહીં."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yana rage gefe ɗaya kuma ba ya ƙara ɗayan ba; idan a tsakiya yake, babu abin da ake canzawa. Kowace tashar fitarwa, lasifika, belun kunne ko DAC, tana tuna ma’aunin ta. Yana aiki a waƙoƙin stereo, ba mono, surround ko DoP ba."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מנמיך צד אחד ואף פעם לא מגביר את השני; במרכז דבר אינו משתנה. כל יציאה, רמקול, אוזניות או DAC, זוכרת את האיזון שלה. חל על שירי סטריאו, לא על מונו, צליל היקפי או DoP."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक तरफ़ को कम करता है और दूसरी तरफ़ को कभी नहीं बढ़ाता; बीच में कुछ नहीं बदलता। हर आउटपुट, स्पीकर, हेडफ़ोन या DAC, अपना संतुलन याद रखता है। यह स्टीरियो गानों पर लागू होता है, मोनो, सराउंड या DoP पर नहीं।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az egyik oldalt lehalkítja, a másikat soha nem hangosítja; középen semmi sem változik. Minden kimenet, hangszóró, fejhallgató vagy DAC, megjegyzi a saját egyensúlyát. Sztereó számokra érvényes, monóra, térhatású hangra és DoP-ra nem."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menurunkan satu sisi dan tidak pernah menaikkan sisi lain; di tengah, tidak ada yang diubah. Setiap output, speaker, headphone, atau DAC, menyimpan balance-nya sendiri. Berlaku untuk lagu stereo, bukan mono, surround, atau DoP."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbassa un lato e non alza mai l’altro; al centro non cambia nulla. Ogni uscita, altoparlante, cuffie o DAC, mantiene il proprio bilanciamento. Si applica ai brani stereo, non a mono, surround o DoP."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "片側を下げるだけで、もう片側を上げることはありません。中央では何も変わりません。スピーカー、ヘッドフォン、DACなど、出力ごとに独自のバランスを保持します。ステレオの曲に適用され、モノラル、サラウンド、DoPには適用されません。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಒಂದು ಬದಿಯನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತದೆ, ಇನ್ನೊಂದನ್ನು ಎಂದಿಗೂ ಹೆಚ್ಚಿಸುವುದಿಲ್ಲ; ಮಧ್ಯದಲ್ಲಿ ಏನೂ ಬದಲಾಗುವುದಿಲ್ಲ. ಪ್ರತಿ ಔಟ್‌ಪುಟ್, ಸ್ಪೀಕರ್, ಹೆಡ್‌ಫೋನ್ ಅಥವಾ DAC, ತನ್ನದೇ ಬ್ಯಾಲೆನ್ಸ್ ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ. ಇದು ಸ್ಟಿರಿಯೊ ಹಾಡುಗಳಿಗೆ ಅನ್ವಯಿಸುತ್ತದೆ, ಮೊನೊ, ಸರೌಂಡ್ ಅಥವಾ DoP ಗೆ ಅಲ್ಲ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한쪽만 낮추고 다른 쪽은 절대 높이지 않으며, 가운데에서는 아무것도 바뀌지 않습니다. 스피커, 헤드폰, DAC 등 각 출력이 자신의 밸런스를 기억합니다. 스테레오 곡에 적용되며 모노, 서라운드, DoP에는 적용되지 않습니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഒരു വശം കുറയ്ക്കുന്നു, മറ്റേത് ഒരിക്കലും കൂട്ടുന്നില്ല; മധ്യത്തിൽ ഒന്നും മാറുന്നില്ല. ഓരോ ഔട്ട്പുട്ടും, സ്പീക്കർ, ഹെഡ്ഫോൺ അല്ലെങ്കിൽ DAC, സ്വന്തം ബാലൻസ് ഓർക്കുന്നു. ഇത് സ്റ്റീരിയോ പാട്ടുകൾക്ക് ബാധകം, മോണോ, സറൗണ്ട്, DoP എന്നിവയ്ക്കല്ല."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक बाजू कमी करते आणि दुसरी कधीही वाढवत नाही; मध्यभागी काहीही बदलत नाही. प्रत्येक आउटपुट, स्पीकर, हेडफोन किंवा DAC, स्वतःचा बॅलन्स लक्षात ठेवतो. हे स्टिरिओ गाण्यांना लागू होते, मोनो, सराउंड किंवा DoP ला नाही."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menurunkan satu sisi dan tidak pernah menaikkan sisi yang lain; di tengah, tiada apa yang diubah. Setiap output, pembesar suara, fon kepala atau DAC, menyimpan imbangannya sendiri. Terpakai untuk lagu stereo, bukan mono, surround atau DoP."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skrur ned den ene siden og aldri opp den andre; i midten endres ingenting. Hver utgang, en høyttaler, hodetelefoner eller en DAC, husker sin egen balanse. Gjelder stereolåter, ikke mono, surround eller DoP."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet één kant zachter en nooit de andere harder; in het midden verandert er niets. Elke uitgang, luidspreker, hoofdtelefoon of DAC, onthoudt zijn eigen balans. Geldt voor stereonummers, niet voor mono, surround of DoP."
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਇੱਕ ਪਾਸੇ ਨੂੰ ਘਟਾਉਂਦਾ ਹੈ ਅਤੇ ਦੂਜੇ ਨੂੰ ਕਦੇ ਨਹੀਂ ਵਧਾਉਂਦਾ; ਵਿਚਕਾਰ ਕੁਝ ਨਹੀਂ ਬਦਲਦਾ। ਹਰ ਆਊਟਪੁੱਟ, ਸਪੀਕਰ, ਹੈੱਡਫ਼ੋਨ ਜਾਂ DAC, ਆਪਣਾ ਬੈਲੈਂਸ ਯਾਦ ਰੱਖਦਾ ਹੈ। ਇਹ ਸਟੀਰੀਓ ਗਾਣਿਆਂ ’ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ, ਮੋਨੋ, ਸਰਾਊਂਡ ਜਾਂ DoP ’ਤੇ ਨਹੀਂ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ścisza jedną stronę i nigdy nie podgłaśnia drugiej; na środku nic się nie zmienia. Każde wyjście, głośnik, słuchawki lub DAC, pamięta własne wyważenie. Dotyczy utworów stereo, nie mono, dźwięku przestrzennego ani DoP."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abaixa um lado e nunca aumenta o outro; centralizado, nada é alterado. Cada saída, alto-falante, fones ou DAC, guarda o próprio balanço. Vale para músicas estéreo, não para mono, surround ou DoP."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixa um lado e nunca aumenta o outro; ao centro, nada é alterado. Cada saída, altifalante, auscultadores ou DAC, guarda o seu próprio equilíbrio. Aplica-se a músicas estéreo, não a mono, surround ou DoP."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reduce o parte și nu o ridică niciodată pe cealaltă; la centru nu se schimbă nimic. Fiecare ieșire, difuzor, căști sau DAC, își păstrează propriul balans. Se aplică melodiilor stereo, nu celor mono, surround sau DoP."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sänker ena sidan och höjer aldrig den andra; i mitten ändras ingenting. Varje utgång, en högtalare, hörlurar eller en DAC, har sin egen balans. Gäller stereolåtar, inte mono, surround eller DoP."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hupunguza upande mmoja na haupandishi upande mwingine kamwe; ukiwa katikati, hakuna kinachobadilishwa. Kila kituo cha kutoa sauti, spika, vipokea sauti au DAC, hukumbuka salio lake. Inatumika kwa nyimbo za stereo, si mono, surround wala DoP."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ஒரு பக்கத்தைக் குறைக்கிறது, மற்றதை ஒருபோதும் உயர்த்தாது; நடுவில் எதுவும் மாறாது. ஒவ்வொரு வெளியீடும், ஸ்பீக்கர், ஹெட்ஃபோன் அல்லது DAC, தனது சமநிலையை நினைவில் வைக்கும். இது ஸ்டீரியோ பாடல்களுக்குப் பொருந்தும், மோனோ, சரவுண்ட் அல்லது DoP-க்கு அல்ல."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఒక వైపును తగ్గిస్తుంది, మరొకదాన్ని ఎప్పుడూ పెంచదు; మధ్యలో ఏదీ మారదు. ప్రతి అవుట్‌పుట్, స్పీకర్, హెడ్‌ఫోన్లు లేదా DAC, తనదైన బ్యాలెన్స్‌ను గుర్తుంచుకుంటుంది. ఇది స్టీరియో పాటలకు వర్తిస్తుంది, మోనో, సరౌండ్ లేదా DoP కి కాదు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลดเสียงด้านหนึ่งลงและไม่เคยเพิ่มอีกด้าน เมื่ออยู่ตรงกลางจะไม่มีอะไรเปลี่ยนแปลง เอาต์พุตแต่ละตัว ไม่ว่าจะเป็นลำโพง หูฟัง หรือ DAC จะจำสมดุลของตัวเอง ใช้กับเพลงสเตอริโอ ไม่ใช้กับโมโน เซอร์ราวด์ หรือ DoP"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir tarafı kısar, diğerini asla yükseltmez; ortadayken hiçbir şey değişmez. Her çıkış, hoparlör, kulaklık veya DAC, kendi dengesini hatırlar. Stereo şarkılara uygulanır; mono, surround veya DoP’a uygulanmaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приглушує одну сторону й ніколи не підсилює іншу; посередині нічого не змінюється. Кожен вихід, динамік, навушники чи ЦАП, запам’ятовує власний баланс. Застосовується до стереопісень, не до моно, просторового звуку чи DoP."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ایک طرف کو کم کرتا ہے اور دوسری طرف کو کبھی نہیں بڑھاتا؛ درمیان میں کچھ نہیں بدلتا۔ ہر آؤٹ پٹ، اسپیکر، ہیڈ فون یا DAC، اپنا توازن یاد رکھتا ہے۔ یہ اسٹیریو گانوں پر لاگو ہوتا ہے، مونو، سراؤنڈ یا DoP پر نہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giảm một bên và không bao giờ tăng bên kia; ở giữa thì không thay đổi gì. Mỗi đầu ra, loa, tai nghe hay DAC, nhớ cân bằng riêng của mình. Áp dụng cho bài hát stereo, không áp dụng cho mono, âm thanh vòm hay DoP."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只降低一侧，从不提高另一侧；居中时不做任何更改。扬声器、耳机或 DAC 等每个输出都会记住自己的平衡。适用于立体声歌曲，不适用于单声道、环绕声或 DoP。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只降低一側，從不提高另一側；置中時不會變更任何內容。喇叭、耳機或 DAC 等每個輸出都會記住自己的平衡。適用於立體聲歌曲，不適用於單聲道、環繞聲或 DoP。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只降低一側，從不提高另一側；置中時不會更改任何內容。喇叭、耳機或 DAC 等每個輸出都會記住自己的平衡。適用於立體聲歌曲，不適用於單聲道、環繞聲或 DoP。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -68,4 +68,44 @@ import VespertineRemoteProtocol
         #expect(!said.untouched && !said.verifiedOnDAC)
         #expect(!PlayTarget.report(said, route: nil).contains { $0.label == "Original file" && $0.value == "No processing" })
     }
+
+    // MARK: Balance
+
+    private let speaker = PhoneRoute(name: "Speaker", portType: "Speaker", sampleRate: 48_000, channels: 2, spatial: false)
+    private let dac = PhoneRoute(name: "K11", portType: "USBAudio", sampleRate: 192_000, channels: 2, spatial: false, uid: "usb-k11")
+
+    @Test func theBalanceIsKeptByOutputAndNotWithTheRestOfThePlayback() throws {
+        let target = PlayTarget.shared
+        let before = target.effects, memory = target.balances
+        defer {
+            target.effects = before
+            for route in [speaker, dac] { target.follow(route); target.effects.balance = memory.value(for: route) }
+        }
+        target.follow(speaker)
+        target.effects.balance = 0
+        target.effects.speed = 1
+        #expect(UserDefaults.standard.data(forKey: Self.key) == nil, "a balance alone is not part of what is kept with the speed")
+        target.effects.speed = 0.9
+        let kept = try #require(UserDefaults.standard.data(forKey: Self.key))
+        #expect(PhoneEffects(stored: kept).balance == 0)
+        target.effects.speed = 1
+        // Another output has its own, and the first comes back with it.
+        target.follow(dac)
+        #expect(target.effects.balance == 0, "an output never seen is centered")
+    }
+
+    @Test func theSummarySaysWhatIsOnInOneLine() {
+        #expect(PlaybackSummary.value(PhoneEffects(balance: -0.2)).contains("20"))
+        let both = PlaybackSummary.value(PhoneEffects(speed: 0.85, balance: 0.35))
+        #expect(both.hasPrefix("0.85×, ") && both.contains("35"))
+    }
+
+    @Test func theOutputScreenSaysTheBalanceOnlyWhileItIsApplied() {
+        var said = signal()
+        #expect(!PlayTarget.report(said, route: nil).contains { $0.label == "Balance" })
+        said.balance = -0.2
+        said.processed = true
+        #expect(PlayTarget.report(said, route: nil).first { $0.label == "Balance" }?.value == MacSoundSection.caption(-0.2))
+        #expect(!said.untouched)
+    }
 }

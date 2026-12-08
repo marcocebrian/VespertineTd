@@ -75,9 +75,26 @@ final class PlayTarget {
     /// also what Reset puts back. Kept between launches.
     var effects = PhoneEffects(stored: UserDefaults.standard.data(forKey: PlayTarget.effectsKey)) {
         didSet {
-            if effects.isNeutral, !effects.keepsPitch { UserDefaults.standard.removeObject(forKey: Self.effectsKey) } else { UserDefaults.standard.set(effects.stored, forKey: Self.effectsKey) }
+            // The balance is kept by output (`balances`), not here: it belongs to where the sound goes.
+            var kept = effects
+            kept.balance = 0
+            if kept == PhoneEffects() { UserDefaults.standard.removeObject(forKey: Self.effectsKey) } else { UserDefaults.standard.set(kept.stored, forKey: Self.effectsKey) }
+            if effects.balance != oldValue.balance {
+                balances.set(effects.balance, for: made?.remote.route)
+                if balances.values.isEmpty { UserDefaults.standard.removeObject(forKey: Self.balancesKey) } else { UserDefaults.standard.set(balances.stored, forKey: Self.balancesKey) }
+            }
             made?.remote.playback.effects = effects
         }
+    }
+    /// The balance each output was left at (a speaker, headphones and each DAC have their own).
+    private(set) var balances = BalanceByOutput(stored: UserDefaults.standard.data(forKey: PlayTarget.balancesKey))
+    private static let balancesKey = "balanceByOutput"
+
+    /// The sound goes to another output: its own balance comes back (centered for one never seen).
+    func follow(_ route: PhoneRoute?) {
+        var next = effects
+        next.balance = balances.value(for: route)
+        if next != effects { effects = next }
     }
     private static let effectsKey = "playbackEffectsOnThisDevice"
 
@@ -180,6 +197,7 @@ final class PlayTarget {
         playback.onGainValues = { [weak keeper] song, values in keeper?.store.noteReplayGain(values, of: song) }
         playback.replayGain = replayGain
         playback.effects = effects
+        remote.onRouteChanged = { [weak self] route in self?.follow(route) }
         remote.macName = session.server?.name ?? session.pairing.name
         let system = PhoneSystem(remote: remote) { [weak session] key in
             guard let session, case .artwork(_, _, _, let data) = await session.send(.artwork(key: key, size: 600)) else { return nil }
@@ -439,6 +457,9 @@ final class PlayTarget {
             let value = PlaybackWords.speed(speed)
             rows.append((String(localized: "Speed"), signal.keepsPitch ? String(localized: "\(value), pitch kept", comment: "Value on the iPhone's Output screen, for the row Speed: the song plays at another speed than it was recorded at, and its pitch is kept where it was recorded. %@ is the speed, e.g. 0.85×.")
                                                                       : String(localized: "\(value), pitch follows speed", comment: "Value on the iPhone's Output screen, for the row Speed: the song plays at another speed than it was recorded at, and its pitch moves with the speed, as a record's does. %@ is the speed, e.g. 0.85×.")))
+        }
+        if let balance = signal.balance {
+            rows.append((String(localized: "Balance"), MacSoundSection.caption(balance)))
         }
         // Always said while there is an output: a volume iOS doesn't report is a fact too, and it rules out "no processing".
         if route != nil { rows.append((String(localized: "Volume"), volumeWords(signal.volume, onDAC: signal.volumeOnDAC))) }

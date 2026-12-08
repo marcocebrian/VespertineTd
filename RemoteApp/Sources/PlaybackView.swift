@@ -6,11 +6,15 @@
 
 import SwiftUI
 import VespertinePhonePlayer
+import VespertineRemoteClient
 
 struct PlaybackView: View {
+    let session: RemoteSession
+
     var body: some View {
         List {
             SpeedSection()
+            BalanceSection(session: session)
         }
         .obsidianList()
         .navigationTitle(Text("Playback")).navigationBarTitleDisplayMode(.inline)
@@ -21,7 +25,10 @@ struct PlaybackView: View {
 /// What the row in Output says about Playback: what is on, or Off.
 nonisolated enum PlaybackSummary {
     static func value(_ effects: PhoneEffects) -> String {
-        effects.isNeutral ? String(localized: "Off") : PlaybackWords.speed(effects.speed)
+        var parts: [String] = []
+        if !effects.speedIsNeutral { parts.append(PlaybackWords.speed(effects.speed)) }
+        if effects.balance != 0 { parts.append(MacSoundSection.caption(effects.balance)) }
+        return parts.isEmpty ? String(localized: "Off") : parts.joined(separator: ", ")
     }
 }
 
@@ -38,7 +45,7 @@ struct SpeedSection: View {
                     Spacer()
                     Text(verbatim: PlaybackWords.speed(effects.speed))
                         .monospacedDigit()
-                        .foregroundStyle(effects.isNeutral ? Color.secondary : Palette.copper)
+                        .foregroundStyle(effects.speedIsNeutral ? Color.secondary : Palette.copper)
                 }
                 .accessibilityHidden(true)
                 HStack(spacing: 8) {
@@ -76,8 +83,11 @@ struct SpeedSection: View {
             Toggle("Keep Pitch", isOn: Binding(get: { effects.keepsPitch }, set: { target.effects.keepsPitch = $0 }))
                 .tint(Palette.brass)
                 .accessibilityIdentifier("speed-keep-pitch")
-            if effects != PhoneEffects() {
-                Button("Reset", role: .destructive) { target.effects = PhoneEffects() }
+            if !effects.speedIsNeutral || effects.keepsPitch {
+                Button("Reset", role: .destructive) {
+                    target.effects.speed = PhoneSpeed.normal
+                    target.effects.keepsPitch = false
+                }
                     .accessibilityIdentifier("speed-reset")
             }
         } header: {
@@ -95,5 +105,60 @@ struct SpeedSection: View {
         .foregroundStyle(Palette.text2)
         .accessibilityLabel(label)
         .accessibilityIdentifier(id)
+    }
+}
+
+/// Balance: a slider from the left speaker to the right, in steps of 5, and Center Balance. Each output keeps its own.
+struct BalanceSection: View {
+    let session: RemoteSession
+    private var target: PlayTarget { PlayTarget.shared }
+
+    var body: some View {
+        let balance = target.effects.balance
+        let player = session.phone?.playback.player
+        Section {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text("Balance")
+                    Spacer()
+                    Text(verbatim: MacSoundSection.caption(balance))
+                        .monospacedDigit()
+                        .foregroundStyle(balance == 0 ? Color.secondary : Palette.copper)
+                }
+                .accessibilityHidden(true)
+                // Left is the left speaker in every language: this row never mirrors.
+                HStack(spacing: 10) {
+                    Text("Left").font(.caption).foregroundStyle(Color.secondary).accessibilityHidden(true)
+                    Slider(value: Binding(get: { balance }, set: { target.effects.balance = PhoneBalance.settled(PhoneBalance.quantized($0)) }), in: -1...1)
+                        // Neither side of the knob is "filled": this is a position, not a level.
+                        .tint(Color(uiColor: .systemGray4))
+                        .accessibilityLabel(Text("Balance"))
+                        .accessibilityValue(Text(verbatim: MacSoundSection.caption(balance)))
+                        .accessibilityAdjustableAction { direction in
+                            switch direction {
+                            case .increment: target.effects.balance = PhoneBalance.apply(.right, to: target.effects.balance)
+                            case .decrement: target.effects.balance = PhoneBalance.apply(.left, to: target.effects.balance)
+                            @unknown default: break
+                            }
+                        }
+                        .accessibilityIdentifier("balance-slider")
+                    Text("Right").font(.caption).foregroundStyle(Color.secondary).accessibilityHidden(true)
+                }
+                .environment(\.layoutDirection, .leftToRight)
+                if balance != 0, let player, player.state != .idle, !player.balanceApplies {
+                    Text("Not applied to the song playing now").font(.caption).foregroundStyle(Color.secondary)
+                        .accessibilityIdentifier("balance-not-applied")
+                }
+            }
+            .padding(.vertical, 4)
+            if balance != 0 {
+                Button("Center Balance", role: .destructive) { target.effects.balance = 0 }
+                    .accessibilityIdentifier("balance-center")
+            }
+        } header: {
+            Text("Balance")
+        } footer: {
+            Text("Turns one side down and never the other one up; centered, nothing is changed. Each output, a speaker, headphones or a DAC, keeps its own balance. It applies to stereo songs, not to mono, surround or DoP.")
+        }
     }
 }

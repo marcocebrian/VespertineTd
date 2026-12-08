@@ -274,7 +274,7 @@ struct DeviceSoundView: View {
             if playsHere {
                 Section {
                     NavigationLink {
-                        PlaybackView()
+                        PlaybackView(session: session)
                     } label: {
                         LabeledContent("Playback", value: PlaybackSummary.value(PlayTarget.shared.effects))
                     }

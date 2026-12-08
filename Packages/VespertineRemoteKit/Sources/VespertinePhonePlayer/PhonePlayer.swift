@@ -79,6 +79,8 @@ public final class PhonePlayer {
     }
     /// The speed is being applied to the song being heard (it isn't 1, and the song and the way it is output can take it).
     public private(set) var speedApplies = false
+    /// The balance is being applied to the song being heard (it isn't centered, and the song is stereo PCM played straight).
+    public private(set) var balanceApplies = false
     /// Attached to the engine the first time speed is asked for, so a player that never is has nothing of it in its engine.
     @ObservationIgnored private lazy var varispeed: AVAudioUnitVarispeed = {
         let made = AVAudioUnitVarispeed()
@@ -328,6 +330,7 @@ public final class PhonePlayer {
         if let speedUnit { engine.disconnectNodeOutput(speedUnit) }
         speedUnit = nil
         speedApplies = false
+        balanceApplies = false
         if toSystem {
             // Surround handed to iOS whole: the engine is out of the path, and stays stopped.
             let sink = systemSink ?? {
@@ -355,6 +358,7 @@ public final class PhonePlayer {
         engine.mainMixerNode.outputVolume = 1
         node.volume = 1
         node.pan = 0
+        balanceApplies = false
         if discrete != direct {
             if !discrete { engine.connect(engine.mainMixerNode, to: engine.outputNode, format: nil) }
             direct = discrete
@@ -385,13 +389,25 @@ public final class PhonePlayer {
             link(node, to: engine.mainMixerNode, format: processing)
             rendering = processing.channelCount > 2 ? .downmix : .untouched
         }
+        applyBalance()
         noteGain()
         pump.setAhead(seconds: scheduleAhead)
     }
 
+    /// Gives the player node its pan for the balance asked for, when the song can take it: two channels through the main
+    /// mixer, nothing rendering them for headphones, and not DoP frames.
+    private func applyBalance() {
+        let two = pump.processingFormat()?.channelCount == 2
+        let can = two && rendering == .untouched && current?.passthrough != true && !direct
+        node.pan = can ? PhoneBalance.pan(for: effects.balance) : 0
+        let applies = can && effects.balance != 0
+        if balanceApplies != applies { balanceApplies = applies }
+        noteGain()
+    }
+
     /// Connects `source` to `destination`, through the speed unit when speed is asked for (and the song can take it).
     private func link(_ source: AVAudioNode, to destination: AVAudioNode, format: AVAudioFormat?) {
-        guard !effects.isNeutral, current?.passthrough != true else {
+        guard !effects.speedIsNeutral, current?.passthrough != true else {
             engine.connect(source, to: destination, format: format)
             return
         }
@@ -412,7 +428,9 @@ public final class PhonePlayer {
 
     /// The speed or its kind changed. Between two speeds of the same kind the unit is told; otherwise the path is made again.
     private func effectsChanged(from old: PhoneEffects) {
-        let kindChanged = old.isNeutral != effects.isNeutral || (!effects.isNeutral && old.keepsPitch != effects.keepsPitch)
+        if old.balance != effects.balance { applyBalance() }
+        guard old.speed != effects.speed || old.keepsPitch != effects.keepsPitch else { return }
+        let kindChanged = old.speedIsNeutral != effects.speedIsNeutral || (!effects.speedIsNeutral && old.keepsPitch != effects.keepsPitch)
         if !kindChanged, speedApplies {
             if effects.keepsPitch { timePitch.rate = Float(effects.speed) } else { varispeed.rate = Float(effects.speed) }
             return
@@ -433,7 +451,7 @@ public final class PhonePlayer {
     private func noteGain() {
         let now = current?.gain ?? 1
         if gain != now { gain = now }
-        let processing = now != 1 || speedApplies
+        let processing = now != 1 || speedApplies || balanceApplies
         if isProcessing != processing { isProcessing = processing }
         let untouched = rendering == .untouched && !processing
         if isUntouchedPath != untouched { isUntouchedPath = untouched }
@@ -490,6 +508,7 @@ public final class PhonePlayer {
     /// Stops and forgets the song.
     public func halt() {
         speedApplies = false
+        balanceApplies = false
         output.stop()
         _ = pump.reset(keepingNext: false)
         pump.setNext(nil)
