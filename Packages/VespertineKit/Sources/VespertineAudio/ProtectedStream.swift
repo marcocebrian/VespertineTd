@@ -24,23 +24,41 @@ public protocol ProtectedStream: AnyObject, Sendable {
     func couldNotPlay(_ error: any Error)
 }
 
+/// Why an output can't take a protected stream, told to the song's service so its ordinary stream can say why it played.
+public enum ProtectedStreamRefusal: Sendable, Equatable {
+    /// Several DACs played as one output (a speaker group): macOS's player renders to one device, so there is no mix to give it.
+    case speakerGroup
+}
+
 /// Who answers, for an address scheme, whether a song plays from a protected stream.
 public enum ProtectedStreams {
     public typealias Opener = @Sendable (URL) throws -> (any ProtectedStream)?
+    public typealias Declined = @Sendable (URL, ProtectedStreamRefusal) -> Void
     private static let openers = Locked([String: Opener]())
+    private static let decliners = Locked([String: Declined]())
 
-    public static func register(scheme: String, _ opener: @escaping Opener) {
+    /// `declined` is told when the output can't take the song's protected stream and its ordinary stream plays instead.
+    public static func register(scheme: String, _ opener: @escaping Opener, declined: Declined? = nil) {
         openers.withLock { $0[scheme.lowercased()] = opener }
+        decliners.withLock { $0[scheme.lowercased()] = declined }
     }
 
     public static func unregister(scheme: String) {
         openers.withLock { $0[scheme.lowercased()] = nil }
+        decliners.withLock { $0[scheme.lowercased()] = nil }
     }
 
     /// The protected stream `url` plays from, if its scheme's service says it has one. Blocks while the service is asked.
     public static func open(_ url: URL) throws -> (any ProtectedStream)? {
         guard let scheme = url.scheme?.lowercased(), let opener = openers.withLock({ $0[scheme] }) else { return nil }
         return try opener(url)
+    }
+
+    /// Tells the song's service that this output can't take its protected stream, so nothing is asked for and the ordinary
+    /// stream plays. Not blocking; a scheme nobody registered, or a file, is not told.
+    public static func decline(_ url: URL, because reason: ProtectedStreamRefusal) {
+        guard let scheme = url.scheme?.lowercased(), let declined = decliners.withLock({ $0[scheme] }) else { return }
+        declined(url, reason)
     }
 }
 

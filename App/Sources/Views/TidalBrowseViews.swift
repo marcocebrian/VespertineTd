@@ -76,8 +76,12 @@ enum TidalBadges {
         return tier(listed, ceiling: ceiling, limit: limit).map(TidalWords.badge)
     }
 
+    /// Whether a song's Dolby Atmos mix plays here: the listener's switch is on and the output is one macOS can render to (not
+    /// a speaker group, where the stereo version plays).
+    static func playsAtmos(immersive: Bool, onSpeakerGroup: Bool) -> Bool { immersive && !onSpeakerGroup }
+
     static var atmosInStereo: String {
-        String(localized: "Dolby Atmos album, plays in stereo here", comment: "A TIDAL album page: the album is a Dolby Atmos mix, and the listener’s Dolby Atmos switch is off, so its stereo version plays.")
+        String(localized: "Dolby Atmos album, plays in stereo here", comment: "A TIDAL album page: the album is a Dolby Atmos mix, and its stereo version plays here, because the listener’s Dolby Atmos switch is off or the output is a speaker group.")
     }
 
     /// An album's marks after its year and song count: its tier (as above), then DOLBY ATMOS, or that it plays in stereo here.
@@ -285,7 +289,7 @@ struct TidalAlbumView: View {
         if let year = page.album.year { parts.append("\(year)") }
         parts.append(String(localized: "\(page.songs.count) songs"))
         let (ceiling, limit) = model.streaming.tidalCeiling
-        parts += TidalBadges.albumLine(page.album, ceiling: ceiling, limit: limit, immersive: model.streaming.immersive(Tidal.providerID))
+        parts += TidalBadges.albumLine(page.album, ceiling: ceiling, limit: limit, immersive: model.tidalAtmosPlaysHere)
         return parts.joined(separator: " · ")
     }
 
@@ -534,7 +538,7 @@ private struct TidalSongRow: View {
 
     var body: some View {
         let (ceiling, limit) = model.streaming.tidalCeiling
-        let badge = TidalBadges.song(song, ceiling: ceiling, limit: limit, immersive: model.streaming.immersive(Tidal.providerID))
+        let badge = TidalBadges.song(song, ceiling: ceiling, limit: limit, immersive: model.tidalAtmosPlaysHere)
         HStack(spacing: 12) {
             ZStack {
                 if playing {

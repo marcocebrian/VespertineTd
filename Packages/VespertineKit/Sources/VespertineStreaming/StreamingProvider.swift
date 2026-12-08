@@ -40,6 +40,16 @@ public protocol ProtectedStreamProviding: AnyObject {
     /// The protected stream to play `songID` from, or nil to play its ordinary stream. `allowed`: the listener's Atmos switch;
     /// off, nothing is asked of the service, and the ordinary stream says the song has a mix that is off here. Blocks.
     func openProtectedStream(_ songID: String, allowed: Bool) throws -> (any ProtectedStream)?
+    /// The output can't take a protected stream (a speaker group), so `songID`'s ordinary stream plays: remembered, for the
+    /// ordinary stream's signal path to say why, only when the song has a mix. Nothing is asked of the service; never blocks.
+    /// Whether it was remembered (the song has a mix).
+    @discardableResult
+    func ordinaryStreamPlays(_ songID: String, because reason: ProtectedStreamRefusal) -> Bool
+}
+
+public extension ProtectedStreamProviding {
+    @discardableResult
+    func ordinaryStreamPlays(_ songID: String, because reason: ProtectedStreamRefusal) -> Bool { false }
 }
 
 /// How good a stream a service sends, for a provider that offers several. The listener chooses the most a provider may send
@@ -360,6 +370,8 @@ public struct StreamDelivery: Sendable, Equatable {
         case notSent
         /// macOS's player couldn't play it (no licence, no stream).
         case couldNotPlay
+        /// The output is a speaker group (several DACs played as one), and macOS's player renders to one device.
+        case speakerGroup
     }
     /// The extension of the file the engine reads.
     public var fileExtension: String
@@ -425,6 +437,8 @@ public struct StreamDelivery: Sendable, Equatable {
             return String(localized: "\(service) didn’t send its Dolby Atmos mix, so the stereo version played.", comment: "Signal path note: the service didn’t send a song’s Dolby Atmos mix. %@ is the service (TIDAL).")
         case .couldNotPlay:
             return String(localized: "\(service)’s Dolby Atmos mix couldn’t play here, so the stereo version played.", comment: "Signal path note: macOS couldn’t play a song’s Dolby Atmos mix. %@ is the service (TIDAL).")
+        case .speakerGroup:
+            return String(localized: "This song has a Dolby Atmos mix on \(service). It plays in stereo here because macOS renders Dolby Atmos to one output, and this is a speaker group.", comment: "Signal path note: the output is a speaker group (several DACs played as one), where macOS can’t render a song’s Dolby Atmos mix. %@ is the service (TIDAL).")
         case nil:
             break
         }

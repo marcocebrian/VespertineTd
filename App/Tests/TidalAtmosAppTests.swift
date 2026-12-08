@@ -54,6 +54,18 @@ struct TidalAtmosAppTests {
         #expect(TidalBadges.song(hires, ceiling: .max, limit: .lossless, immersive: true) == "LOSSLESS")
     }
 
+    @Test("On a speaker group the Atmos mix doesn't play, so no row or album claims it (seen live: an ATMOS row played Lossless stereo)")
+    func atmosOnSpeakerGroup() {
+        #expect(TidalBadges.playsAtmos(immersive: true, onSpeakerGroup: false))
+        #expect(!TidalBadges.playsAtmos(immersive: true, onSpeakerGroup: true))
+        #expect(!TidalBadges.playsAtmos(immersive: false, onSpeakerGroup: false))
+        let atmos = StreamedSong(id: "1", title: "All My Ex's Live In Texas", duration: 202, suffix: "m4a", mediaType: "audio/eac3")
+        let plays = TidalBadges.playsAtmos(immersive: true, onSpeakerGroup: true)
+        #expect(TidalBadges.song(atmos, ceiling: .max, limit: nil, immersive: plays) == nil)
+        let album = TidalCatalogueAlbum(id: "2", title: "Ocean Front Property (Dolby Atmos)", quality: .high, hasAtmos: true, atmosOnly: true)
+        #expect(TidalBadges.albumLine(album, ceiling: .max, limit: nil, immersive: plays) == ["Dolby Atmos album, plays in stereo here"])
+    }
+
     @Test("The Dolby Atmos switch starts on, and the listener's choice is kept")
     func atmosSwitchKept() throws {
         let defaults = try #require(UserDefaults(suiteName: "tidal-atmos-app-\(UUID().uuidString)"))

@@ -9,6 +9,7 @@ import VespertineAirPlay
 import VespertineAudio
 import VespertineLibrary
 import VespertineStreaming
+import VespertineTidal
 import VespertineUPnP
 import Observation
 import SwiftUI
@@ -502,6 +503,12 @@ final class AppModel {
     /// The device playback is (or would be) routed to.
     var activeDevice: OutputDevice? {
         player.outputDevice.flatMap { d in devices.devices.first { $0.id == d.id } } ?? plannedDevice
+    }
+
+    /// Whether a TIDAL song's Dolby Atmos mix would play on the active output: the switch is on, and the output is not a
+    /// speaker group (macOS renders Atmos to one device; a group gets the stereo version).
+    var tidalAtmosPlaysHere: Bool {
+        TidalBadges.playsAtmos(immersive: streaming.immersive(Tidal.providerID), onSpeakerGroup: activeDevice.map(GroupOutput.isGroupOutput) ?? false)
     }
 
     /// The active output is a Bluetooth headset macOS has put in call mode (an app has its microphone open), with the apps

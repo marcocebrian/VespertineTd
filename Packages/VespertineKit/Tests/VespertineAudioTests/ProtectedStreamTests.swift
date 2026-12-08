@@ -40,4 +40,20 @@ struct ProtectedStreamTests {
         #expect(FairPlay.contentIdentifier("skd://") == nil)
         #expect(FairPlay.contentIdentifier(nil) == nil)
     }
+
+    @Test("An output that can't take the stream is told to the scheme's service, so the song's ordinary stream can say why (a speaker group)")
+    func declined() {
+        let scheme = "vespertine-declined-test"
+        let told = Locked<[String]>([])
+        ProtectedStreams.register(scheme: scheme, { _ in nil }, declined: { url, reason in told.withLock { $0.append("\(url.host ?? "")/\(reason)") } })
+        defer { ProtectedStreams.unregister(scheme: scheme) }
+        ProtectedStreams.decline(URL(string: "\(scheme)://song/1")!, because: .speakerGroup)
+        ProtectedStreams.decline(URL(string: "other-scheme://song/2")!, because: .speakerGroup)
+        ProtectedStreams.decline(URL(fileURLWithPath: "/tmp/a.flac"), because: .speakerGroup)
+        #expect(told.withLock { $0 } == ["song/speakerGroup"])
+        // A scheme registered without a decliner is simply not told.
+        ProtectedStreams.register(scheme: scheme) { _ in nil }
+        ProtectedStreams.decline(URL(string: "\(scheme)://song/3")!, because: .speakerGroup)
+        #expect(told.withLock { $0.count } == 1)
+    }
 }

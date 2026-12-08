@@ -131,7 +131,8 @@ TIDAL's private API sends Vespertine the stereo version of a Dolby Atmos song, w
 - Only songs TIDAL lists with a mix are asked for (a song not seen in a list yet is looked up once), and only FairPlay is taken.
 - When the mix can't play (switched off, not sent, or no licence within 20 seconds), the stereo version plays and its signal path says why: "This song has a Dolby Atmos mix on TIDAL. It plays in stereo here because Dolby Atmos is off in Settings.", "TIDAL didn't send its Dolby Atmos mix, so the stereo version played." or "TIDAL's Dolby Atmos mix couldn't play here, so the stereo version played."
 - Badges never promise more than you get. A tier badge is what TIDAL lists, kept within your quality and what your sign-in allows. An album that is only an Atmos mix has no tier badge (TIDAL lists such mixes as LOW or HIGH, which describes the lossy mix), its songs read ATMOS, and with the switch off it says "Dolby Atmos album, plays in stereo here".
-- Group outputs play the stereo version. Songs that are Atmos mixes each start with their own licence, so they aren't gapless with each other.
+- A speaker group (several DACs played as one output) plays the stereo version, because macOS's player renders to one device. Nothing is asked of TIDAL for the mix, the signal path says so ("It plays in stereo here because macOS renders Dolby Atmos to one output, and this is a speaker group."), and while a group is the output no song row says ATMOS and an Atmos album says "plays in stereo here". Pick a single output (a receiver, a multichannel DAC or headphones) to hear the mix.
+- Songs that are Atmos mixes each start with their own licence, so they aren't gapless with each other.
 
 ### What you see
 

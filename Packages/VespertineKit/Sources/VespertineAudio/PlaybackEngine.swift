@@ -1479,8 +1479,14 @@ public final class PlaybackEngine: @unchecked Sendable {
         shared.withLock { $0.snapshot.beginOpeningOutput(keepingSession: session != nil) }
         // A song whose service plays it from a protected stream (a Dolby Atmos mix under FairPlay) is played by macOS's own
         // player; if that can't start, the song's ordinary stream plays below.
-        if settings.atmosBySystem, !GroupOutput.isGroupOutput(device), try beginProtectedRendering(item, device: device, at: seconds) {
-            return
+        if settings.atmosBySystem {
+            if GroupOutput.isGroupOutput(device) {
+                // macOS renders to one device, not to several played as one: the song's service is told, so its ordinary
+                // stream's signal path says why the mix didn't play.
+                ProtectedStreams.decline(item.url, because: .speakerGroup)
+            } else if try beginProtectedRendering(item, device: device, at: seconds) {
+                return
+            }
         }
         // Retrying an output that wasn't ready reuses the file already opened: on a share, opening it again
         // costs seconds each time, and only the device needs another try.
@@ -2630,11 +2636,15 @@ public final class PlaybackEngine: @unchecked Sendable {
             do {
                 // A song its service plays from a protected stream (a Dolby Atmos mix under FairPlay): macOS's own player
                 // takes it once this one has played out, as for an Atmos file.
-                if settings.atmosBySystem, !GroupOutput.isGroupOutput(device), (try? ProtectedStreams.open(next.url)) != nil {
-                    pendingSystem = next
-                    draining = true
-                    nrt_context_set_draining(session.context, true)
-                    return
+                if settings.atmosBySystem {
+                    if GroupOutput.isGroupOutput(device) {
+                        ProtectedStreams.decline(next.url, because: .speakerGroup)
+                    } else if (try? ProtectedStreams.open(next.url)) != nil {
+                        pendingSystem = next
+                        draining = true
+                        nrt_context_set_draining(session.context, true)
+                        return
+                    }
                 }
                 let probed = try SourceOpener.probe(prepareFile(next), area: next.sacdArea, dvd: next.dvd, audioStream: next.audioStream)
                 let bitstream = settings.bitstreamDeviceUIDs.contains(device.uid) && SourceInspector.canBitstream(probed.url, codec: probed.format.codec)

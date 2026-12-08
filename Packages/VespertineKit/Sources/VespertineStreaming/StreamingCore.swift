@@ -336,6 +336,20 @@ public final class StreamingCore: @unchecked Sendable {
                                     delivery: delivery ?? StreamDelivery(service: provider.id, quality: .max, asked: .max, codec: "", isAtmos: true, fileExtension: "m3u8"))
     }
 
+    /// The output can't take `ref`'s protected stream (a speaker group): its ordinary stream plays, and says why when the song
+    /// has a mix and the listener's switch is on (off stays the reason when it is off). Nothing is asked of the service.
+    func declineProtected(_ ref: StreamLocation.Ref, because reason: ProtectedStreamRefusal) {
+        guard owns(ref), let provider = provider(ref.provider, account: ref.account) as? (any StreamingProvider & ProtectedStreamProviding),
+              provider.capabilities.contains(.immersive), immersive(ref.provider) else { return }
+        StreamFindings.setProtected(false, cacheKey: ref.cacheKey)
+        // The song's stereo stream may be open already (the next song of a queue is staged ahead): its finding says why too.
+        guard provider.ordinaryStreamPlays(ref.id, because: reason), var finding = StreamFindings.finding(cacheKey: ref.cacheKey),
+              var delivery = finding.delivery, !delivery.isAtmos, delivery.atmosMix == nil else { return }
+        delivery.atmosMix = .speakerGroup
+        finding.delivery = delivery
+        StreamFindings.record(finding, cacheKey: ref.cacheKey)
+    }
+
     // MARK: What the server is told
 
     /// The providers that are told what was played. Empty until the listener turns that on, provider by provider.
@@ -461,7 +475,7 @@ enum StreamScheme {
     private static func update(had: Bool, has: Bool) {
         if has, !had {
             NetworkPlaybackCache.registerRemoteReader(scheme: StreamLocation.scheme, notAnsweringMessage: notAnswering) { try open($0) }
-            ProtectedStreams.register(scheme: StreamLocation.scheme) { try openProtected($0) }
+            ProtectedStreams.register(scheme: StreamLocation.scheme, { try openProtected($0) }, declined: { declineProtected($0, because: $1) })
         } else if had, !has {
             NetworkPlaybackCache.unregisterRemoteReader(scheme: StreamLocation.scheme)
             ProtectedStreams.unregister(scheme: StreamLocation.scheme)
@@ -480,6 +494,12 @@ enum StreamScheme {
         let candidates = cores.withLock { $0.values.compactMap(\.core) }
         guard let core = candidates.first(where: { $0.owns(ref) }) else { return nil }
         return try core.openProtected(ref)
+    }
+
+    static func declineProtected(_ url: URL, because reason: ProtectedStreamRefusal) {
+        guard let ref = StreamLocation.ref(url) else { return }
+        let candidates = cores.withLock { $0.values.compactMap(\.core) }
+        candidates.first(where: { $0.owns(ref) })?.declineProtected(ref, because: reason)
     }
 
     static var notAnswering: String {

@@ -226,6 +226,17 @@ public final class TidalProvider: StreamingProvider, ProtectedStreamProviding, @
         }
     }
 
+    /// The output is a speaker group: the stereo version plays, and says why, for a song known to have a mix.
+    @discardableResult
+    public func ordinaryStreamPlays(_ songID: String, because reason: ProtectedStreamRefusal) -> Bool {
+        guard reason == .speakerGroup else { return false }
+        return atmos.withLock { book in
+            guard book.hasMix[songID] == true else { return false }
+            book.stereoBecause[songID] = .speakerGroup
+            return true
+        }
+    }
+
     // MARK: Playing
 
     public func openStream(_ songID: String) throws -> any RemoteCacheReader { try openStream(songID, ceiling: nil) }

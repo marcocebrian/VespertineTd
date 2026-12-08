@@ -150701,6 +150701,274 @@
         }
       }
     },
+    "This song has a Dolby Atmos mix on %@. It plays in stereo here because macOS renders Dolby Atmos to one output, and this is a speaker group.": {
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ይህ ዘፈን በ%@ ላይ የDolby Atmos ቅይጥ አለው። macOS Dolby Atmosን ወደ አንድ ውፅዓት ብቻ ስለሚያቀርብ እና ይህ የድምጽ ማጉያ ቡድን ስለሆነ እዚህ በስቴሪዮ ይጫወታል።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لهذه الأغنية مزج Dolby Atmos على %@. تُشغَّل هنا بالستيريو لأن macOS يعرض Dolby Atmos على مخرج واحد، وهذه مجموعة مكبرات صوت."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এই গানের %@-এ একটি Dolby Atmos মিক্স আছে। macOS Dolby Atmos একটি আউটপুটে রেন্ডার করে, আর এটি একটি স্পিকার গ্রুপ, তাই এটি এখানে স্টেরিওতে বাজে।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tato skladba má na %@ mix v Dolby Atmos. Tady hraje stereo, protože macOS vykresluje Dolby Atmos na jeden výstup a toto je skupina reproduktorů."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denne sang har et Dolby Atmos-mix på %@. Den afspilles i stereo her, fordi macOS afspiller Dolby Atmos til ét output, og det her er en højttalergruppe."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Titel hat bei %@ einen Dolby Atmos-Mix. Er spielt hier in Stereo, weil macOS Dolby Atmos auf einen Ausgang rendert und dies eine Lautsprechergruppe ist."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτό το τραγούδι έχει μίξη Dolby Atmos στο %@. Παίζει στερεοφωνικά εδώ επειδή το macOS αποδίδει το Dolby Atmos σε μία έξοδο και αυτή είναι ομάδα ηχείων."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta canción tiene una mezcla Dolby Atmos en %@. Suena en estéreo aquí porque macOS renderiza Dolby Atmos en una sola salida y esto es un grupo de altavoces."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "این آهنگ در %@ میکس Dolby Atmos دارد. اینجا استریو پخش می‌شود چون macOS صدای Dolby Atmos را روی یک خروجی رندر می‌کند و این یک گروه بلندگو است."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tällä kappaleella on Dolby Atmos -miksaus palvelussa %@. Se soi täällä stereona, koska macOS renderöi Dolby Atmosin yhteen ulostuloon, ja tämä on kaiutinryhmä."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "May Dolby Atmos mix ang kantang ito sa %@. Naka-stereo ito rito dahil isang output lang ang nire-render ng macOS para sa Dolby Atmos, at speaker group ito."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce morceau a un mixage Dolby Atmos sur %@. Il est lu en stéréo ici parce que macOS restitue Dolby Atmos sur une seule sortie, et ceci est un groupe d’enceintes."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ ગીતનું %@ પર Dolby Atmos મિક્સ છે. macOS Dolby Atmos ને એક જ આઉટપુટ પર રેન્ડર કરે છે અને આ સ્પીકર ગ્રુપ છે, તેથી તે અહીં સ્ટીરિયોમાં વાગે છે."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wannan waƙar tana da gaurayen Dolby Atmos a %@. Tana kunna da stereo a nan saboda macOS yana fassara Dolby Atmos zuwa fitarwa guda ɗaya, kuma wannan ƙungiyar lasifika ce."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לשיר הזה יש מיקס Dolby Atmos ב-%@. הוא מתנגן כאן בסטריאו כי macOS מעבד את Dolby Atmos ליציאה אחת, וזו קבוצת רמקולים."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस गाने का %@ पर Dolby Atmos मिक्स है। यह यहाँ स्टीरियो में बजता है क्योंकि macOS Dolby Atmos को एक ही आउटपुट पर रेंडर करता है, और यह स्पीकर ग्रुप है।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ennek a dalnak van Dolby Atmos keverése a(z) %@ szolgáltatásban. Itt sztereóban szól, mert a macOS a Dolby Atmost egyetlen kimenetre rendereli, ez pedig egy hangszórócsoport."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagu ini punya mix Dolby Atmos di %@. Di sini diputar stereo karena macOS merender Dolby Atmos ke satu output, dan ini adalah grup speaker."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo brano ha un mix Dolby Atmos su %@. Qui suona in stereo perché macOS esegue il rendering di Dolby Atmos su un’unica uscita e questo è un gruppo di altoparlanti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この曲には%@にDolby Atmosミックスがあります。macOSはDolby Atmosを1つの出力にレンダリングし、これはスピーカーグループのため、ここではステレオで再生されます。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಈ ಹಾಡಿಗೆ %@ ನಲ್ಲಿ Dolby Atmos ಮಿಕ್ಸ್ ಇದೆ. macOS Dolby Atmos ಅನ್ನು ಒಂದೇ ಔಟ್‌ಪುಟ್‌ಗೆ ರೆಂಡರ್ ಮಾಡುತ್ತದೆ ಮತ್ತು ಇದು ಸ್ಪೀಕರ್ ಗುಂಪು ಆಗಿರುವುದರಿಂದ ಇದು ಇಲ್ಲಿ ಸ್ಟೀರಿಯೋದಲ್ಲಿ ಪ್ಲೇ ಆಗುತ್ತದೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 노래는 %@에 Dolby Atmos 믹스가 있습니다. macOS는 Dolby Atmos를 하나의 출력으로만 렌더링하는데 이 출력은 스피커 그룹이라서 여기서는 스테레오로 재생됩니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഈ പാട്ടിന് %@-ൽ ഒരു Dolby Atmos മിക്സ് ഉണ്ട്. macOS Dolby Atmos ഒരു ഔട്ട്പുട്ടിലേക്ക് മാത്രമേ റെൻഡർ ചെയ്യൂ, ഇത് ഒരു സ്പീക്കർ ഗ്രൂപ്പ് ആയതിനാൽ ഇത് ഇവിടെ സ്റ്റീരിയോയിൽ പ്ലേ ചെയ്യുന്നു."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "या गाण्याचा %@ वर Dolby Atmos मिक्स आहे. macOS Dolby Atmos एकाच आउटपुटवर रेंडर करते आणि हा स्पीकर ग्रुप आहे, म्हणून ते इथे स्टिरिओमध्ये वाजते."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagu ini mempunyai adunan Dolby Atmos di %@. Ia dimainkan dalam stereo di sini kerana macOS memaparkan Dolby Atmos ke satu output sahaja, dan ini ialah kumpulan pembesar suara."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denne sangen har en Dolby Atmos-miks på %@. Den spilles i stereo her fordi macOS gjengir Dolby Atmos til én utgang, og dette er en høyttalergruppe."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit nummer heeft een Dolby Atmos-mix op %@. Het speelt hier in stereo omdat macOS Dolby Atmos naar één uitgang rendert en dit een luidsprekergroep is."
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਇਸ ਗੀਤ ਦਾ %@ ’ਤੇ Dolby Atmos ਮਿਕਸ ਹੈ। macOS Dolby Atmos ਨੂੰ ਇੱਕ ਹੀ ਆਊਟਪੁੱਟ ’ਤੇ ਰੈਂਡਰ ਕਰਦਾ ਹੈ ਅਤੇ ਇਹ ਸਪੀਕਰ ਗਰੁੱਪ ਹੈ, ਇਸ ਕਰਕੇ ਇਹ ਇੱਥੇ ਸਟੀਰੀਓ ਵਿੱਚ ਵੱਜਦਾ ਹੈ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten utwór ma miks Dolby Atmos w %@. Gra tu w stereo, bo macOS renderuje Dolby Atmos na jedno wyjście, a to jest grupa głośników."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta música tem uma mixagem Dolby Atmos no %@. Ela toca em estéreo aqui porque o macOS renderiza o Dolby Atmos em uma única saída, e este é um grupo de alto-falantes."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta música tem uma mistura Dolby Atmos no %@. Toca em estéreo aqui porque o macOS processa o Dolby Atmos numa única saída, e este é um grupo de altifalantes."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Această melodie are un mixaj Dolby Atmos pe %@. Se aude în stereo aici pentru că macOS redă Dolby Atmos pe o singură ieșire, iar acesta este un grup de boxe."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den här låten har en Dolby Atmos-mix på %@. Den spelas i stereo här eftersom macOS renderar Dolby Atmos till en enda utgång, och det här är en högtalargrupp."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wimbo huu una mchanganyiko wa Dolby Atmos kwenye %@. Unacheza kwa stereo hapa kwa sababu macOS hutoa Dolby Atmos kwenye kifaa kimoja tu cha kutoa sauti, na hiki ni kikundi cha spika."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இந்தப் பாடலுக்கு %@-இல் Dolby Atmos கலவை உள்ளது. macOS Dolby Atmos-ஐ ஒரே வெளியீட்டுக்கு மட்டுமே ரெண்டர் செய்கிறது, இது ஸ்பீக்கர் குழு என்பதால் இது இங்கே ஸ்டீரியோவில் ஒலிக்கிறது."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ పాటకు %@లో Dolby Atmos మిక్స్ ఉంది. macOS Dolby Atmosను ఒకే అవుట్‌పుట్‌కు రెండర్ చేస్తుంది, ఇది స్పీకర్ గ్రూప్ కావడంతో ఇది ఇక్కడ స్టీరియోలో ప్లే అవుతుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เพลงนี้มีมิกซ์ Dolby Atmos บน %@ ที่นี่จะเล่นแบบสเตอริโอเพราะ macOS เรนเดอร์ Dolby Atmos ไปยังเอาต์พุตเดียว และนี่คือกลุ่มลำโพง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu şarkının %@ üzerinde bir Dolby Atmos miksi var. macOS Dolby Atmos'u tek bir çıkışa işlediği ve bu bir hoparlör grubu olduğu için burada stereo çalar."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ця пісня має мікс Dolby Atmos у %@. Тут вона грає в стерео, бо macOS відтворює Dolby Atmos на один вихід, а це група гучномовців."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اس گانے کا %@ پر Dolby Atmos مکس ہے۔ یہ یہاں اسٹیریو میں چلتا ہے کیونکہ macOS Dolby Atmos کو ایک ہی آؤٹ پٹ پر رینڈر کرتا ہے اور یہ اسپیکر گروپ ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bài hát này có bản phối Dolby Atmos trên %@. Ở đây nó phát stereo vì macOS chỉ kết xuất Dolby Atmos ra một đầu ra, còn đây là nhóm loa."
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這首歌在 %@ 上有 Dolby Atmos 混音。由於 macOS 只會將 Dolby Atmos 渲染到單一輸出，而這是喇叭群組，這裡以立體聲播放。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这首歌在 %@ 上有杜比全景声混音。由于 macOS 只会将杜比全景声渲染到单一输出，而这是扬声器组，这里以立体声播放。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這首歌在 %@ 上有杜比全景聲混音。由於 macOS 只會將杜比全景聲渲染到單一輸出，而這是喇叭群組，這裡以立體聲播放。"
+          }
+        }
+      }
+    },
     "TIDAL sends its Dolby Atmos mixes protected (FairPlay), so macOS’s own player plays them, as TIDAL’s app does: Spatial Audio on headphones, the speakers of a multichannel output. Vespertine never sees those samples: no meters, never bit-perfect. Off, the stereo version plays.": {
       "localizations": {
         "am": {

@@ -165,6 +165,45 @@ struct TidalAtmosTests {
         #expect(delivery.note == "TIDAL’s Dolby Atmos mix couldn’t play here, so the stereo version played.")
     }
 
+    @Test("On a speaker group macOS can't render Atmos: the song's stereo version says so, with no request to TIDAL (seen live: Bar 118 + ZD3 + K11)")
+    func speakerGroup() async throws {
+        let rig = try await rig()
+        defer { finish(rig) }
+        let core = rig.core, songRef = ref(rig, "99900002")
+        core.declineProtected(songRef, because: .speakerGroup)
+        #expect(manifestRequests(rig).isEmpty)
+        let delivery = try await stereo(rig, "99900002")
+        #expect(delivery.atmosMix == .speakerGroup && !delivery.isAtmos)
+        #expect(delivery.note == "This song has a Dolby Atmos mix on TIDAL. It plays in stereo here because macOS renders Dolby Atmos to one output, and this is a speaker group.")
+        // The next play on a single output asks for the mix again, and the reason is gone.
+        #expect(try await protected(rig, "99900002") != nil)
+        #expect(try await stereo(rig, "99900002").atmosMix == nil)
+    }
+
+    @Test("A song's stereo stream opened ahead of the decision (the next song, staged) is told too")
+    func speakerGroupAfterStagedOpen() async throws {
+        let rig = try await rig()
+        defer { finish(rig) }
+        let staged = try await stereo(rig, "99900002")
+        #expect(staged.atmosMix == nil)
+        rig.core.declineProtected(ref(rig, "99900002"), because: .speakerGroup)
+        let finding = try #require(StreamFindings.finding(cacheKey: ref(rig, "99900002").cacheKey)?.delivery)
+        #expect(finding.atmosMix == .speakerGroup && finding.note?.hasSuffix("this is a speaker group.") == true)
+    }
+
+    @Test("A speaker group says nothing of a stereo song, or of a song not yet known to have a mix; Atmos off stays the reason when it is off")
+    func speakerGroupOnlyWhereItMatters() async throws {
+        let rig = try await rig()
+        defer { finish(rig) }
+        let core = rig.core
+        core.declineProtected(ref(rig, "99900001"), because: .speakerGroup)
+        #expect(try await stereo(rig, "99900001").atmosMix == nil)
+        core.setImmersive(false, for: Tidal.providerID)
+        #expect(try await protected(rig, "99900002") == nil)
+        core.declineProtected(ref(rig, "99900002"), because: .speakerGroup)
+        #expect(try await stereo(rig, "99900002").atmosMix == .off)
+    }
+
     // MARK: Albums
 
     @Test("TIDAL's Atmos-only albums are read as such from what TIDAL lists")
