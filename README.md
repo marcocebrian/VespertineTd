@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <strong>The free, open-source Mac player for surround and hi-res music collections.</strong>
+  <strong>The free, open-source Mac player for surround and hi-res music collections, and now for TIDAL.</strong>
 </p>
 
 <p align="center">
@@ -16,6 +16,7 @@
 
 - **One library for stereo and surround.** FLAC, DSD, SACD and DVD-Video images, DTS CDs, TrueHD, DTS-HD MA and Atmos, listed once.
 - **A signal path you can check.** Every step from the file to your DAC, read back from Core Audio. BIT-PERFECT appears only when the [conditions in code](Packages/VespertineKit/Sources/VespertineAudio/SignalPath.swift) are met.
+- **TIDAL through the same path (new in 1.4, unofficial beta).** Max streams up to 24-bit/192 kHz, put back together frame for frame, so your DAC switches to each song's rate and BIT-PERFECT is possible, as for a file.
 - **Surround where you listen.** Spatial Audio on AirPods, an AV receiver over HDMI, several USB DACs as one speaker system (beta), and room correction measured in your room.
 - **A collection worth looking at.** Albums on a 3D carousel, shelf or record crate, a photoreal turntable that plays the song, and lyrics that follow along.
 
@@ -35,8 +36,35 @@
 </p>
 
 <p align="center">
-  <a href="#the-sound">The sound</a> · <a href="#the-collection">The collection</a> · <a href="#the-room">The room</a> · <a href="#around-the-house">Around the house</a> · <a href="#everything-else">Everything else</a> · <a href="#compared-with-other-mac-players">Compared</a> · <a href="#known-limitations">Limitations</a>
+  <a href="#tidal-new-in-14">TIDAL</a> · <a href="#what-makes-it-different">What makes it different</a> · <a href="#the-sound">The sound</a> · <a href="#the-collection">The collection</a> · <a href="#the-room">The room</a> · <a href="#around-the-house">Around the house</a> · <a href="#everything-else">Everything else</a> · <a href="#compared-with-other-mac-players">Compared</a> · <a href="#known-limitations">Limitations</a>
 </p>
+
+## TIDAL (new in 1.4)
+
+Your own TIDAL subscription, played by the same engine as your files. It is an **unofficial beta, off by default**: turn it on in Settings › Library › TIDAL (or on Setup's "More ways to play" page) and sign in. You need a paid TIDAL subscription of your own.
+
+- **Your music and the whole catalogue.** The sidebar gets a TIDAL section with My Collection (your hearted songs and albums) and your TIDAL playlists. Search gets a Library | TIDAL switch that searches TIDAL's artists, albums and songs. Album and artist pages from the catalogue play without adding anything to your library, and Add to My Collection hearts an album on TIDAL and brings it in.
+- **Max, put back together untouched.** Choose Max (up to 24-bit/192 kHz FLAC, the default), Lossless (16-bit/44.1 kHz FLAC) or High (AAC). TIDAL sends hi-res FLAC in DASH segments; Vespertine joins the FLAC frames back into a plain FLAC stream without changing them, so the decoder sees what it would see in a file.
+- **Your DAC at the song's own rate.** The device switches to each TIDAL song's sample rate, exclusive (hog) mode and integer mode work as they do for files, and BIT-PERFECT appears under the same conditions as for a FLAC file. AAC never reads BIT-PERFECT.
+- **A signal path that names the stream.** Its first row says what TIDAL actually sent, for example "From TIDAL · Max (24-bit/192 kHz, FLAC, rewrapped from DASH)". If TIDAL refuses the tier you chose and a lower one plays, the path says so.
+- **The rest of the player still applies.** Gapless playback, the equalizer, room correction and Speaker Groups (several USB DACs as one output) work on TIDAL songs as they do on files, and the signal path shows each one.
+- **Badges that don't overpromise.** An album's or song's badge (MAX, LOSSLESS) never shows more than you'll get: not above the quality you chose, and not above what your sign-in allows.
+- **Your password stays with TIDAL.** Sign in on TIDAL's own page, in a window that keeps nothing (this one gets Max), or with a short code at TIDAL's site on any device (TIDAL limits that one to Lossless, and Settings says so). Only the sign-in is kept, in your login Keychain.
+- **Nothing is downloaded or kept.** Songs stream through the temporary playback cache and are deleted when they're done. No downloads, no offline copies.
+- **Dolby Atmos from TIDAL is coming.**
+- **On your iPhone or iPad,** the remote shows TIDAL songs with a "Plays on the Mac" mark and controls them there.
+
+> **Please read this before you turn it on.** TIDAL hasn't made or approved this. Vespertine uses the same private interface TIDAL's own apps use, so it can stop working whenever TIDAL changes it, and TIDAL could limit an account that uses an unofficial player. Nothing protected is worked around. "Tell TIDAL what I play" is its own switch, off by default, and in this beta it sends nothing even when on. [How it works, and what is and isn't verified](docs/STREAMING.md#tidal-unofficial-beta).
+
+## What makes it different
+
+Plenty of Mac players are bit-perfect. These are the things Vespertine does that most don't:
+
+- **It shows its work.** The signal path is read back from Core Audio, not assumed, and the BIT-PERFECT conditions are in the source, with tests, a [loopback test](docs/LOOPBACK.md) you can run yourself and a [verification guide](docs/VERIFICATION.md). A TIDAL stream gets the same scrutiny as a file.
+- **Surround is first class.** SACD and DVD-Video images, DTS CDs, TrueHD, DTS-HD MA and Atmos sit in the same library as your stereo albums, and the right version plays for the output you have: AirPods, an AV receiver, or several USB DACs placed in a 3D room.
+- **It measures your room.** Room correction with a USB microphone, designed in the app from your own measurement, not only imported.
+- **It tells you when hi-res isn't.** Padded bit depths, upsampled masters and lossy sources are flagged, with the evidence.
+- **It's yours.** Free, GPL-3.0, no account, no telemetry, no subscription (TIDAL is the one exception, and only if you add your own). In English and 44 more languages.
 
 ## The sound
 
@@ -56,7 +84,7 @@
 
 - **Albums in 3D.** Any albums page, and Favorites, can swap its grid for a Carousel of covers on a mirror floor, CD Cases with the disc sliding out, Records in their sleeves, a CD Shelf of spines or a Record Crate to flip through. Swipe, scroll, use the arrow keys or type a name; your filters and sort order still apply. Optional: the grid stays the default.
 - **A turntable that plays the song.** The Visualizer's Vinyl style is a photoreal record and tonearm on one of five turntables, seen from four camera views. The needle sets down when the song starts and reaches the run-out as it ends, and the cover stands beside the deck. Nothing in it flashes with the music.
-- **Lyrics.** Plain or synced, from the file's tags or a `.lrc` or `.txt` beside it, and optionally from LRCLIB for songs that have none (off by default). They show in Now Playing, in a big Lyrics window over the cover, or as a Visualizer style; click a synced line to play from there.
+- **Lyrics.** Plain or synced, from the file's tags or a `.lrc` or `.txt` beside it, and optionally from LRCLIB for songs that have none (off by default). They show in Now Playing, in a big Lyrics window over the cover, or as a Visualizer style; click a synced line to play from there. The iPhone and iPad app shows them too, asking the Mac.
 - **More to watch.** Spectrum bars, a spectrogram, club lights, a goniometer and oscilloscope, particles, mirrored bars, and VU and PPM meters modelled on real broadcast, studio and tape-deck instruments. The Visualizer reads a copy of what the DAC gets and never touches the sound. [How it works](docs/VISUALIZER.md).
 - **Your folders, too.** Each source opens in the sidebar to its folders, nested as they are on disk, next to albums, artists, songs and genres with combinable filters.
 
@@ -100,7 +128,7 @@ Two or more USB DACs, played as one multichannel system: a Fosi ZD3 and a FiiO K
 
 - **Your room, in three dimensions.** Drag the speakers and your seat to where they are in a room you can turn, zoom, or look at from above, the back or the side. Each speaker's distance, angle, delay and level are worked out from it, so every speaker reaches the seat together.
 - **Layouts from stereo to 9.1.6,** up to 16 output channels, with an Identify button that plays quiet pink noise on one channel of one DAC to check the wiring, and level, delay and polarity for each speaker.
-- **Surround placed by where your speakers stand.** Stereo, 5.1 and 7.1 files, and the channel bed of a Dolby Digital Plus Atmos file, are routed to the speakers you actually have. Fill the room makes every speaker play the whole song for a room where people listen from anywhere.
+- **Surround placed by where your speakers stand.** Stereo, 5.1 and 7.1 files, and the channel bed of a Dolby Digital Plus Atmos file, are routed to the speakers you actually have. Fill the room makes every speaker play the whole song for a room where people listen from anywhere. TIDAL songs play to a group like files do.
 - **A signal path that stays honest.** Only the clock leader's channels can be bit-perfect, and the signal path says which DAC got what.
 - **Mac Sound Output (beta).** A group can become an output of the Mac under the name you gave it, so a browser, the TV app or a video player can play stereo, 5.1 or 7.1 to it. [Details and limits](docs/MAC-SOUND-OUTPUT.md).
 
@@ -116,10 +144,10 @@ Two or more USB DACs, played as one multichannel system: a Fosi ZD3 and a FiiO K
 
 Everything here is optional and off until you switch it on.
 
+- **TIDAL (unofficial, beta).** Your own subscription, through the same engine and signal path as a file: [above](#tidal-new-in-14), and in detail in [Streaming](docs/STREAMING.md#tidal-unofficial-beta).
 - **Network Players (Sonos and UPnP, beta).** Sonos rooms and UPnP AV and OpenHome players on your network (moOde, Volumio, streamers) are listed as outputs. A player gets the original file. If the equalizer, room correction, ReplayGain or Vespertine's volume is in use, it gets 24-bit FLAC made after that processing, and the signal path says so. Sonos plays stereo up to 24-bit / 48 kHz: a song above that is resampled to 48 or 44.1 kHz, surround is folded to stereo, and the output list says what each output will get before you choose it. Not yet tested on a real Sonos. Details: [Output routes](docs/output-routes.md).
 - **AirPlay Players (beta).** AirPlay receivers are listed as outputs too, AirPlay 2 ones included. A receiver that asks for a password or shows a code is asked once, and the answer is kept in your keychain. A CD-quality file goes out as its own samples in ALAC; everything else is converted, and the signal path says which. An Apple TV 4K is sent 24-bit / 48 kHz for anything above CD quality. Receivers that show covers get the album art.
 - **Music Servers (OpenSubsonic, beta).** The music on your own Navidrome, Gonic or Airsonic server gets its own section in the sidebar and plays through the same engine and signal path as a file. If the server converts a song, the signal path says "Converted by the server" and the badge is not BIT-PERFECT.
-- **TIDAL (unofficial, beta).** Your own TIDAL subscription in its own sidebar section, with search and album pages, played through the same engine and signal path as a file, up to 24-bit/192 kHz FLAC (Max) where TIDAL has it. Hi-res FLAC is put back together frame for frame, so BIT-PERFECT is possible. Not made or approved by TIDAL: it uses the interface TIDAL's own apps use, may stop working when TIDAL changes it, and TIDAL could limit an account that uses it. Mac only, nothing downloaded, off by default. Details: [Streaming](docs/STREAMING.md#tidal-unofficial-beta).
 - **Receive from Other Apps (beta).** Control apps such as mconnect and BubbleUPnP list this Mac as a player and send it music, which plays on the output you chose with the same signal path as a file. Your own queue waits and comes back afterwards.
 - **A remote for your phone.** Play, queue, browse and search from a phone, a tablet or any browser on your network, and add the page to a home screen to open it like an app. Phones pair with a QR code or a 6-digit code, each with its own key. Off by default, in Settings › Remote.
 
@@ -144,7 +172,7 @@ Receive from Other Apps and Music Servers have been tested with Vespertine's own
   <img src="docs/screenshots/languages-wall.png" width="800" alt="Vespertine written in each of its 45 interface languages, from ヴェスパタイン and Веспертайн to فسبرتاين and वेस्परटाइन, at mixed sizes and typefaces">
 </p>
 
-**Formats:** FLAC, ALAC, WAV, AIFF, DSF, DSDIFF, SACD ISO, DVD-Video LPCM, Dolby Digital, Dolby Digital Plus with Atmos, Dolby TrueHD, MLP, DTS, DTS-HD MA, DTS CDs, APE, WavPack (including DSD), TTA, TAK, Opus, Vorbis, Musepack, MP3 and AAC, the audio of Matroska and WebM files, plus CUE sheets (beside the file, or inside a FLAC).
+**Formats:** FLAC, ALAC, WAV, AIFF, DSF, DSDIFF, SACD ISO, DVD-Video LPCM, Dolby Digital, Dolby Digital Plus with Atmos, Dolby TrueHD, MLP, DTS, DTS-HD MA, DTS CDs, APE, WavPack (including DSD), TTA, TAK, Opus, Vorbis, Musepack, MP3 and AAC, the audio of Matroska and WebM files, plus CUE sheets (beside the file, or inside a FLAC). From TIDAL: FLAC (Max and Lossless) and AAC (High).
 
 [All features, formats and screenshots](docs/FEATURES.md)
 
@@ -175,7 +203,7 @@ Bit-perfect playback is available in several Mac players. Vespertine focuses on 
 
 ⁴ Tested on foobar2000 2.26 (macOS 27.0.1), with no components: DSF, DFF and SACD ISO files fail with "Unsupported file format". DSF and DFF play only as 352.8 kHz PCM after installing FFmpeg separately and adding them to its FFmpeg Decoder Wrapper; SACD ISO still fails.
 
-⁵ Music servers: your own server that speaks the open OpenSubsonic API (Navidrome, Gonic, Airsonic and others), tested against Vespertine's own test server, not yet against real ones. TIDAL (unofficial, beta): not made or approved by TIDAL; tried against a real account at Max, Lossless and High, and Dolby Atmos (which TIDAL sends only protected, so macOS's own player plays it, never bit-perfect). Receive from Other Apps: a UPnP control app that signs in to a service itself and hands over an ordinary http address can play through it; protected streams (Apple Music, Spotify, Amazon Music) can't. Tested against Vespertine's own test control point, not yet against real control apps. See [docs/STREAMING.md](docs/STREAMING.md).
+⁵ Music servers: your own server that speaks the open OpenSubsonic API (Navidrome, Gonic, Airsonic and others), tested against Vespertine's own test server, not yet against real ones. TIDAL (unofficial, beta): not made or approved by TIDAL; tried against a real account at Max, Lossless and High; Dolby Atmos from TIDAL is coming. Receive from Other Apps: a UPnP control app that signs in to a service itself and hands over an ordinary http address can play through it; protected streams (Apple Music, Spotify, Amazon Music) can't. Tested against Vespertine's own test control point, not yet against real control apps. See [docs/STREAMING.md](docs/STREAMING.md).
 
 [Comparison sources and scope](docs/COMPARISON.md). Corrections welcome: [open an issue](https://github.com/vespertineapp/Vespertine/issues).
 
@@ -186,6 +214,7 @@ PCM playback has been tested up to 768 kHz and DSD256 on a Fosi Audio ZD3, and u
 - Channel-for-channel output has been tested on an AV receiver, an Onkyo TX-NR717 over HDMI: 5.1 and 7.1 at 32 to 192 kHz reached their own HDMI channels with the samples unchanged, checked with a capture of every channel and a speaker-by-speaker listening test; 5.1 DSD was converted to PCM; Dolby Digital, Dolby Digital Plus and DTS bitstream were decoded by the receiver. Earlier, a Sony TV over HDMI (developer report without a capture). See [Tested devices](docs/DEVICES.md). Multichannel USB DACs are untested on real hardware; reports wanted.
 - Intel Macs are untested (the Intel build has run under Rosetta). DoP is reported to work up to DSD256 on the Fosi Audio ZD3, up to DSD128 on the FiiO K11, and up to DSD256 on the FiiO KA15 (developer reports, no capture); DSD512 over DoP is untested on hardware.
 - No audio effect plugins, and no client for any commercial streaming service except TIDAL's, which is unofficial. Convolution is only part of room correction. Network Players (Sonos and UPnP), AirPlay Players, Receive from Other Apps, Music Servers (OpenSubsonic) and TIDAL (unofficial) are beta and off by default. A network player or AirPlay receiver is never labelled BIT-PERFECT: the badge says what was sent.
+- TIDAL: no downloads or offline copies, one account at a time, no editing of TIDAL playlists from Vespertine, and Dolby Atmos from TIDAL is coming. It was tried against a real account at Max (24-bit at 192, 96 and 44.1 kHz), Lossless and High; the code sign-in to its end and a token refresh after a day are not yet verified ([details](docs/STREAMING.md#tidal-unofficial-beta)).
 - No DVD-Audio or DRM-protected Apple Music downloads. Dolby AC-4 and MPEG-H 3D Audio (Sony 360 Reality Audio) files are listed and named but not decoded, MQA plays as the plain FLAC it contains, and Auro-3D as ordinary surround PCM (no decoder for any of them; see [docs/FEATURES.md](docs/FEATURES.md)). TrueHD Atmos and DTS:X objects are not rendered, and TrueHD and DTS-HD MA receiver passthrough is unsupported on macOS.
 
 ## Building
@@ -196,7 +225,7 @@ You need Xcode and XcodeGen (`brew install xcodegen`):
 scripts/generate-project.sh && open Vespertine.xcodeproj
 ```
 
-Run the tests with `swift test` in `Packages/VespertineKit` and `Packages/VespertineAnalysis` (the analysis core also builds on Linux), or `scripts/audit.sh` for everything. [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) covers command-line builds, a synthesized demo library, and the tools for checking playback on your own hardware.
+Run the tests with `swift test` in `Packages/VespertineKit` and `Packages/VespertineAnalysis` (the analysis core also builds on Linux), or `scripts/audit.sh` for everything. [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) covers command-line builds, a synthesized demo library, and the tools for checking playback on your own hardware. A build from source has no TIDAL client id: TIDAL says "Not available in this build" until you add your own client file ([details](docs/STREAMING.md#signing-in)).
 
 ## Contributing
 
@@ -208,6 +237,6 @@ GPL-3.0-or-later. See [LICENSE](LICENSE). Third-party components and their licen
 
 ## Trademarks
 
-Dolby, Dolby Atmos, Dolby Digital, Dolby Digital Plus and Dolby TrueHD are trademarks of Dolby Laboratories. DTS, DTS-HD Master Audio and DTS:X are trademarks of DTS, Inc. Apple, AirPods, AirPods Max and Spatial Audio are trademarks of Apple Inc. Vespertine names these formats and products only to describe what it plays and where. It is not certified, licensed or endorsed by Dolby, DTS or Apple, and it doesn't use their logos.
+Dolby, Dolby Atmos, Dolby Digital, Dolby Digital Plus and Dolby TrueHD are trademarks of Dolby Laboratories. DTS, DTS-HD Master Audio and DTS:X are trademarks of DTS, Inc. Apple, AirPods, AirPods Max and Spatial Audio are trademarks of Apple Inc. TIDAL is a trademark of its owner. Vespertine names these formats, products and services only to describe what it plays and where. It is not certified, licensed or endorsed by Dolby, DTS, Apple or TIDAL, and it doesn't use their logos.
 
 Vespertine was called Nocturne until version 0.6.0.

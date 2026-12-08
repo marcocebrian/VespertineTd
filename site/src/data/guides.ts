@@ -9,7 +9,7 @@ import { rivals } from './compare';
 export const guides: Guide[] = [
   {
     path: '/hi-res-audio-player-for-mac/',
-    updated: '2026-11-03',
+    updated: '2026-12-08',
     linkText: 'Hi-res audio player for Mac',
     summary: 'what hi-res playback takes on a Mac, the formats Vespertine plays, how to check playback is bit-perfect, and install',
   },

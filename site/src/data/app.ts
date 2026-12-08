@@ -59,6 +59,7 @@ export const links = {
   dvd: `${BLOB}/docs/DVD-VIDEO-LPCM.md`,
   roomCorrection: `${BLOB}/docs/ROOM-CORRECTION.md`,
   speakerGroups: `${BLOB}/docs/SPEAKER-GROUPS.md`,
+  tidal: `${BLOB}/docs/STREAMING.md#tidal-unofficial-beta`,
   development: `${BLOB}/docs/DEVELOPMENT.md`,
   contributing: `${BLOB}/CONTRIBUTING.md`,
   signalPath: `${BLOB}/Packages/VespertineKit/Sources/VespertineAudio/SignalPath.swift`,
