@@ -134852,6 +134852,813 @@
           }
         }
       }
+    },
+    "Sleep Timer": {
+      "comment": "Shown on the iPhone or iPad. Title of the Sleep Timer section on the Playback screen and the name of its picker: pause the music after a time or at the end of the song. Also the VoiceOver name of the moon button on Now Playing while a timer runs.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "የእንቅልፍ ሰዓት ቆጣሪ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مؤقّت النوم"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "স্লিপ টাইমার"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Časovač vypnutí"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sovetimer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einschlaftimer"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Χρονοδιακόπτης ύπνου"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temporizador de apagado"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زمان‌سنج خواب"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uniajastin"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep Timer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minuteur de sommeil"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સ્લીપ ટાઈમર"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokacin Barci"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טיימר שינה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्लीप टाइमर"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elalvásidőzítő"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timer tidur"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timer di spegnimento"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スリープタイマー"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಸ್ಲೀಪ್ ಟೈಮರ್"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "취침 타이머"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "സ്ലീപ് ടൈമർ"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्लीप टाइमर"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemasa tidur"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sovetimer"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slaaptimer"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸਲੀਪ ਟਾਈਮਰ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyłącznik czasowy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timer de repouso"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temporizador de sono"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temporizator de somn"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sovtimer"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kipima Muda cha Kulala"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "தூக்க நேரங்காட்டி"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "స్లీప్ టైమర్"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตั้งเวลาปิด"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyku zamanlayıcısı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Таймер сну"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سلیپ ٹائمر"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hẹn giờ ngủ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡眠定时"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡眠定時"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡眠定時"
+          }
+        }
+      }
+    },
+    "End of Song": {
+      "comment": "Shown on the iPhone or iPad. A choice of the Sleep Timer: pause the music when the song playing now ends.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "የዘፈኑ መጨረሻ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نهاية الأغنية"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "গানের শেষে"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konec skladby"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ved slutningen af nummeret"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ende des Titels"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τέλος τραγουδιού"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al final de la canción"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پایان آهنگ"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kappaleen lopussa"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagtatapos ng Kanta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fin du morceau"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ગીતના અંતે"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ƙarshen Waƙa"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוף השיר"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गाने के अंत में"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A szám végén"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akhir lagu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fine del brano"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "曲の終わり"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಹಾಡಿನ ಕೊನೆಯಲ್ಲಿ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "곡이 끝날 때"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "പാട്ടിന്റെ അവസാനം"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गाण्याच्या शेवटी"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akhir lagu"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ved sangens slutt"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einde van het nummer"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਗਾਣੇ ਦੇ ਅੰਤ ’ਤੇ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koniec utworu"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fim da música"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fim da música"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sfârșitul melodiei"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vid låtens slut"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mwisho wa Wimbo"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பாடல் முடிவில்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పాట ముగింపులో"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เมื่อจบเพลง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şarkının sonu"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кінець пісні"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گانے کے اختتام پر"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuối bài hát"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌曲结束时"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌曲結束時"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌曲結束時"
+          }
+        }
+      }
+    },
+    "Pauses the music after a time, or when the song ends. The last ten seconds fade out. Off until you set it, and off again once it has paused the music.": {
+      "comment": "Shown on the iPhone or iPad. Footnote under the Sleep Timer section of the Playback screen.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ሙዚቃውን ከተወሰነ ጊዜ በኋላ ወይም ዘፈኑ ሲያልቅ ያቆማል። የመጨረሻዎቹ አሥር ሰከንዶች እየቀነሱ ይጠፋሉ። እስኪያዘጋጁት ድረስ ጠፍቷል፣ ሙዚቃውን ካቆመ በኋላም እንደገና ይጠፋል።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يوقف الموسيقى مؤقتاً بعد مدة محددة أو عند انتهاء الأغنية. تتلاشى آخر عشر ثوانٍ تدريجياً. يكون متوقفاً حتى تضبطه، ويعود متوقفاً بعد أن يوقف الموسيقى."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কিছু সময় পরে বা গান শেষ হলে সংগীত থামায়। শেষ দশ সেকেন্ড ধীরে ধীরে মিলিয়ে যায়। আপনি সেট না করা পর্যন্ত বন্ধ থাকে, আর সংগীত থামানোর পর আবার বন্ধ হয়ে যায়।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozastaví hudbu po určité době nebo po skončení skladby. Posledních deset sekund se ztlumuje. Dokud ho nenastavíte, je vypnutý, a po pozastavení hudby se zase vypne."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sætter musikken på pause efter et stykke tid eller når nummeret slutter. De sidste ti sekunder toner ud. Slået fra, indtil du indstiller den, og slået fra igen, når musikken er sat på pause."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausiert die Musik nach einer Zeit oder wenn der Titel endet. Die letzten zehn Sekunden werden ausgeblendet. Aus, bis du ihn einstellst, und wieder aus, sobald er die Musik pausiert hat."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Θέτει τη μουσική σε παύση μετά από ένα χρονικό διάστημα ή όταν τελειώσει το τραγούδι. Τα τελευταία δέκα δευτερόλεπτα σβήνουν σταδιακά. Είναι ανενεργός μέχρι να τον ορίσετε και ξανά ανενεργός μόλις θέσει τη μουσική σε παύση."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa la música después de un tiempo o cuando termina la canción. Los últimos diez segundos se desvanecen. Está desactivado hasta que lo programes y se desactiva de nuevo cuando ha pausado la música."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موسیقی را پس از مدتی یا با پایان آهنگ متوقف می‌کند. ده ثانیهٔ آخر کم‌کم محو می‌شود. تا وقتی تنظیمش نکنید خاموش است و پس از متوقف کردن موسیقی دوباره خاموش می‌شود."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keskeyttää musiikin tietyn ajan kuluttua tai kun kappale päättyy. Viimeiset kymmenen sekuntia häivytetään. Pois päältä, kunnes asetat sen, ja taas pois päältä, kun se on keskeyttänyt musiikin."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ipinapahinga ang musika pagkalipas ng ilang oras, o kapag tapos na ang kanta. Unti-unting hihina ang huling sampung segundo. Naka-off hangga’t hindi mo itinatakda, at nagiging off ulit kapag naipahinga na nito ang musika."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met la musique en pause après un délai, ou à la fin du morceau. Les dix dernières secondes s’estompent. Désactivé tant que vous ne le réglez pas, et de nouveau désactivé une fois la musique mise en pause."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "થોડા સમય પછી અથવા ગીત પૂરું થાય ત્યારે સંગીત થોભાવે છે. છેલ્લી દસ સેકન્ડ ધીમે ધીમે ઓછી થાય છે. તમે સેટ કરો ત્યાં સુધી બંધ રહે છે, અને સંગીત થોભાવ્યા પછી ફરી બંધ થઈ જાય છે."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yana dakatar da kiɗan bayan wani lokaci, ko lokacin da waƙar ta ƙare. Daƙiƙa goma na ƙarshe suna raguwa a hankali. A kashe yake har sai ka saita shi, kuma yana sake kashewa bayan ya dakatar da kiɗan."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "משהה את המוזיקה לאחר זמן מסוים או כשהשיר מסתיים. עשר השניות האחרונות מתעמעמות. כבוי עד שתגדירו אותו, וכבוי שוב לאחר שהשהה את המוזיקה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुछ समय बाद या गाना खत्म होने पर संगीत रोक देता है। आख़िरी दस सेकंड धीरे-धीरे धीमे होते हैं। आपके सेट करने तक बंद रहता है, और संगीत रोकने के बाद फिर बंद हो जाता है।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egy idő után vagy a szám végén szünetelteti a zenét. Az utolsó tíz másodperc elhalkul. Kikapcsolt, amíg be nem állítja, és a zene szüneteltetése után újra kikapcsol."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menjeda musik setelah beberapa waktu, atau saat lagu selesai. Sepuluh detik terakhir memudar. Mati sampai Anda mengaturnya, dan mati lagi setelah musik dijeda."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mette in pausa la musica dopo un certo tempo o al termine del brano. Gli ultimi dieci secondi sfumano. Spento finché non lo imposti, e di nuovo spento dopo aver messo in pausa la musica."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一定時間後、または曲の終わりに音楽を一時停止します。最後の10秒はフェードアウトします。設定するまではオフで、音楽を一時停止するとまたオフに戻ります。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಅಥವಾ ಹಾಡು ಮುಗಿದಾಗ ಸಂಗೀತವನ್ನು ವಿರಾಮಗೊಳಿಸುತ್ತದೆ. ಕೊನೆಯ ಹತ್ತು ಸೆಕೆಂಡುಗಳು ಮಸುಕಾಗುತ್ತವೆ. ನೀವು ಹೊಂದಿಸುವವರೆಗೆ ಆಫ್ ಆಗಿರುತ್ತದೆ ಮತ್ತು ಸಂಗೀತ ವಿರಾಮಗೊಂಡ ನಂತರ ಮತ್ತೆ ಆಫ್ ಆಗುತ್ತದೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일정 시간이 지나거나 곡이 끝나면 음악을 일시정지합니다. 마지막 10초는 서서히 줄어듭니다. 설정하기 전까지는 꺼져 있고, 음악을 일시정지한 뒤에는 다시 꺼집니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "കുറച്ച് സമയത്തിനു ശേഷമോ പാട്ട് അവസാനിക്കുമ്പോഴോ സംഗീതം താൽക്കാലികമായി നിർത്തുന്നു. അവസാനത്തെ പത്ത് സെക്കൻഡ് മങ്ങിപ്പോകുന്നു. നിങ്ങൾ സജ്ജമാക്കുന്നതുവരെ ഓഫായിരിക്കും, സംഗീതം നിർത്തിയ ശേഷം വീണ്ടും ഓഫാകും."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "काही वेळानंतर किंवा गाणे संपल्यावर संगीत थांबवते. शेवटचे दहा सेकंद हळूहळू कमी होतात. तुम्ही सेट करेपर्यंत बंद असते आणि संगीत थांबवल्यानंतर पुन्हा बंद होते."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menjeda muzik selepas beberapa waktu, atau apabila lagu tamat. Sepuluh saat terakhir dipudarkan. Mati sehingga anda menetapkannya, dan mati semula selepas muzik dijeda."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setter musikken på pause etter en tid eller når sangen er slutt. De siste ti sekundene tones ut. Av til du stiller den inn, og av igjen når den har satt musikken på pause."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauzeert de muziek na een tijd of wanneer het nummer eindigt. De laatste tien seconden worden uitgefaded. Uit totdat je hem instelt, en weer uit zodra de muziek is gepauzeerd."
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਜਾਂ ਗਾਣਾ ਖ਼ਤਮ ਹੋਣ ’ਤੇ ਸੰਗੀਤ ਰੋਕ ਦਿੰਦਾ ਹੈ। ਆਖ਼ਰੀ ਦਸ ਸਕਿੰਟ ਹੌਲੀ-ਹੌਲੀ ਘਟਦੇ ਹਨ। ਤੁਹਾਡੇ ਸੈੱਟ ਕਰਨ ਤੱਕ ਬੰਦ ਰਹਿੰਦਾ ਹੈ, ਅਤੇ ਸੰਗੀਤ ਰੋਕਣ ਤੋਂ ਬਾਅਦ ਮੁੜ ਬੰਦ ਹੋ ਜਾਂਦਾ ਹੈ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wstrzymuje muzykę po pewnym czasie lub po zakończeniu utworu. Ostatnie dziesięć sekund jest wyciszane. Wyłączony, dopóki go nie ustawisz, i znów wyłączony po wstrzymaniu muzyki."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa a música depois de um tempo ou quando a música termina. Os últimos dez segundos diminuem aos poucos. Fica desligado até você ajustá-lo e volta a ficar desligado depois de pausar a música."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coloca a música em pausa após algum tempo ou quando a música termina. Os últimos dez segundos desvanecem. Desligado até o definir e volta a ficar desligado depois de pôr a música em pausa."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pune muzica pe pauză după un timp sau când se termină melodia. Ultimele zece secunde se estompează. Oprit până îl setați și oprit din nou după ce a pus muzica pe pauză."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar musiken efter en tid eller när låten är slut. De sista tio sekunderna tonas ut. Av tills du ställer in den, och av igen när den har pausat musiken."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Husitisha muziki baada ya muda, au wimbo unapoisha. Sekunde kumi za mwisho hufifia. Imezimwa hadi uiweke, na huzimika tena baada ya kusitisha muziki."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "சிறிது நேரத்திற்குப் பிறகு அல்லது பாடல் முடிந்ததும் இசையை இடைநிறுத்தும். கடைசி பத்து விநாடிகள் மெதுவாகக் குறையும். நீங்கள் அமைக்கும் வரை அணைந்திருக்கும்; இசையை இடைநிறுத்திய பிறகு மீண்டும் அணைந்துவிடும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "కొంత సమయం తర్వాత లేదా పాట ముగిసినప్పుడు సంగీతాన్ని పాజ్ చేస్తుంది. చివరి పది సెకన్లు మసకబారుతాయి. మీరు సెట్ చేసే వరకు ఆఫ్‌లో ఉంటుంది, సంగీతాన్ని పాజ్ చేసిన తర్వాత మళ్లీ ఆఫ్ అవుతుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หยุดเพลงชั่วคราวหลังจากเวลาที่กำหนดหรือเมื่อจบเพลง สิบวินาทีสุดท้ายจะค่อย ๆ เบาลง ปิดอยู่จนกว่าคุณจะตั้งค่า และจะปิดอีกครั้งหลังจากหยุดเพลงแล้ว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Müziği bir süre sonra veya şarkı bittiğinde duraklatır. Son on saniye kısılarak biter. Siz ayarlayana kadar kapalıdır ve müziği duraklattıktan sonra yine kapanır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Призупиняє музику через певний час або коли закінчується пісня. Останні десять секунд поступово затихають. Вимкнений, доки ви його не задасте, і знову вимикається після того, як призупинить музику."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کچھ وقت کے بعد یا گانا ختم ہونے پر موسیقی روک دیتا ہے۔ آخری دس سیکنڈ آہستہ آہستہ مدھم ہوتے ہیں۔ جب تک آپ سیٹ نہ کریں بند رہتا ہے، اور موسیقی روکنے کے بعد دوبارہ بند ہو جاتا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạm dừng nhạc sau một khoảng thời gian hoặc khi bài hát kết thúc. Mười giây cuối nhỏ dần. Tắt cho đến khi bạn đặt, và tắt lại sau khi đã tạm dừng nhạc."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在一段时间后或歌曲结束时暂停音乐，最后十秒会渐弱。设置之前保持关闭，暂停音乐后会再次关闭。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在一段時間後或歌曲結束時暫停音樂，最後十秒會漸弱。設定之前保持關閉，暫停音樂後會再次關閉。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在一段時間後或歌曲結束時暫停音樂，最後十秒會漸弱。設定之前保持關閉，暫停音樂後會再次關閉。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

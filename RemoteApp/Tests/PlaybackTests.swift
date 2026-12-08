@@ -172,4 +172,24 @@ import VespertineRemoteProtocol
         #expect(PlayTarget.report(said, route: nil).first { $0.label == "Equalizer" }?.value == "Graphic")
         #expect(!said.untouched)
     }
+
+    // MARK: Sleep timer and ReplayGain preamp
+
+    @Test func theTimerLengthsAreSaidInMinutesInThePersonsLanguage() {
+        #expect(SleepSection.length(15).contains("15") && SleepSection.length(90).contains("90"))
+        #expect(SleepClock.minuteChoices.map(SleepSection.length).count == 5)
+    }
+
+    @Test func theReplayGainPreampIsKeptInTheMacsRangeAndZeroKeepsNothing() {
+        let target = PlayTarget.shared
+        let before = target.replayGainPreamp
+        defer { target.replayGainPreamp = before }
+        target.replayGainPreamp = 0
+        #expect(UserDefaults.standard.object(forKey: "replayGainPreampOnThisDevice") == nil)
+        target.replayGainPreamp = -3.5
+        #expect(UserDefaults.standard.double(forKey: "replayGainPreampOnThisDevice") == -3.5)
+        #expect(PhoneReplayGain.clampedPreamp(UserDefaults.standard.double(forKey: "replayGainPreampOnThisDevice")) == -3.5)
+        target.replayGainPreamp = 0
+        #expect(UserDefaults.standard.object(forKey: "replayGainPreampOnThisDevice") == nil)
+    }
 }

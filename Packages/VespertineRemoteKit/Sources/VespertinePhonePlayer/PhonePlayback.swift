@@ -186,6 +186,13 @@ public final class PhonePlayback {
     public var replayGain: ReplayGainChoice = .off {
         didSet { if replayGain != oldValue { replayGainChanged() } }
     }
+    /// Decibels added to every gain ReplayGain gives (-12...6), as the Mac's pre-amp does; 0 unless asked. Only songs that have
+    /// ReplayGain values are moved by it, and none is ever taken past full scale.
+    public var replayGainPreamp = 0.0 {
+        didSet {
+            if PhoneReplayGain.clampedPreamp(replayGainPreamp) != PhoneReplayGain.clampedPreamp(oldValue), replayGain != .off { replayGainChanged() }
+        }
+    }
     /// What is being done to the song being heard for ReplayGain; nil when nothing is (off, DoP, a song with no values).
     public private(set) var appliedGain: AppliedGain?
     /// ReplayGain is on and the song being heard has nothing done to it: its file has no values (or they come to no
@@ -223,7 +230,7 @@ public final class PhonePlayback {
         }
         let values = await values(for: opened.song)
         // The choice as it is now: it may have changed while the Mac was being asked.
-        let applied = PhoneReplayGain.applied(values, choice: replayGain)
+        let applied = PhoneReplayGain.applied(values, choice: replayGain, preamp: replayGainPreamp)
         gains[entry.id] = applied
         return applied
     }
@@ -770,9 +777,39 @@ public final class PhonePlayback {
         }
     }
 
+    // MARK: Sleep timer
+
+    /// What time it is (tests set it).
+    @ObservationIgnored var now: () -> Date = { Date() }
+    public private(set) var sleepClock = SleepClock()
+    public var sleepMode: PhoneSleep { sleepClock.mode }
+    /// When a timer by length goes off; nil for none and for "end of song".
+    public var sleepDeadline: Date? { sleepClock.deadline }
+
+    /// Starts, changes or cancels the sleep timer. Off until asked, and never kept between launches.
+    public func setSleep(_ mode: PhoneSleep) {
+        sleepClock.set(mode, now: now())
+        if sleepClock.mode == .off, player.fade != 1 { player.fade = 1 }
+    }
+
+    private func sleepStep() {
+        guard sleepClock.mode != .off else { return }
+        switch sleepClock.step(now: now(), position: player.position, duration: duration, rate: speedRate, playing: player.state == .playing) {
+        case .nothing:
+            if player.fade != 1 { player.fade = 1 }
+        case .fade(let fraction):
+            player.fade = Float(fraction)
+        case .sleep:
+            if player.state == .playing { pause() }
+            // The volume is back for whenever the music is played again.
+            player.fade = 1
+        }
+    }
+
     /// Reads where the song is (and whether the next one has begun).
     public func tick() {
         player.tick()
+        sleepStep()
         if player.state == .playing || player.state == .paused {
             var next = anchor
             if next.read(player.position, moving: advancing, rate: speedRate) { anchor = next }

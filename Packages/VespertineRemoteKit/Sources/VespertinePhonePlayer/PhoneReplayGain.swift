@@ -41,10 +41,18 @@ public struct AppliedGain: Equatable, Sendable {
 public enum PhoneReplayGain {
     /// The same limits the Mac player keeps a gain within.
     public static let range: ClosedRange<Double> = -30...15
+    /// How far the listener's preamp can move every gain: the Mac's range.
+    public static let preampRange: ClosedRange<Double> = -12...6
+
+    /// A preamp within `preampRange`; anything that isn't a number is none.
+    public static func clampedPreamp(_ preamp: Double) -> Double {
+        guard preamp.isFinite else { return 0 }
+        return min(max(preamp, preampRange.lowerBound), preampRange.upperBound)
+    }
 
     /// What to do to a song with these values, or nil when nothing is to be done: the choice is Off, the file says
     /// nothing usable, or what it asks for comes to no change at all.
-    public static func applied(_ values: ReplayGain?, choice: ReplayGainChoice) -> AppliedGain? {
+    public static func applied(_ values: ReplayGain?, choice: ReplayGainChoice, preamp: Double = 0) -> AppliedGain? {
         guard let values else { return nil }
         let gain: Double?, peak: Double?
         switch choice {
@@ -53,7 +61,7 @@ public enum PhoneReplayGain {
         case .album: gain = values.albumGain ?? values.trackGain; peak = values.albumPeak ?? values.trackPeak
         }
         guard let gain, gain.isFinite else { return nil }
-        var decibels = min(max(gain, range.lowerBound), range.upperBound)
+        var decibels = min(max(gain + clampedPreamp(preamp), range.lowerBound), range.upperBound)
         var held = false
         if let peak, peak.isFinite, peak > 0 {
             let room = -20 * log10(peak)

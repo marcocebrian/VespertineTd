@@ -17,6 +17,7 @@ struct PlaybackView: View {
             SpeedSection()
             BalanceSection(session: session)
             EqualizerSection(session: session)
+            SleepSection(session: session)
         }
         .obsidianList()
         .navigationTitle(Text("Playback")).navigationBarTitleDisplayMode(.inline)
@@ -276,5 +277,39 @@ struct GraphicEqualizerView: View {
             edit(&graphic)
             book.setGraphic(graphic)
         }
+    }
+}
+
+/// Sleep Timer: pause after 15 to 90 minutes (the last ten seconds fade) or at the end of the song. Off until set.
+struct SleepSection: View {
+    let session: RemoteSession
+
+    var body: some View {
+        if let playback = session.phone?.playback {
+            Section {
+                Picker("Sleep Timer", selection: Binding(get: { playback.sleepMode }, set: { playback.setSleep($0) })) {
+                    Text("Off").tag(PhoneSleep.off)
+                    ForEach(SleepClock.minuteChoices, id: \.self) { minutes in
+                        Text(verbatim: Self.length(minutes)).tag(PhoneSleep.after(minutes: minutes))
+                    }
+                    Text("End of Song").tag(PhoneSleep.endOfSong)
+                }
+                .accessibilityIdentifier("sleep-picker")
+                if let deadline = playback.sleepDeadline {
+                    Text(deadline, style: .timer).font(.caption.monospacedDigit()).foregroundStyle(Palette.copper)
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                        .accessibilityIdentifier("sleep-countdown")
+                }
+            } header: {
+                Text("Sleep Timer")
+            } footer: {
+                Text("Pauses the music after a time, or when the song ends. The last ten seconds fade out. Off until you set it, and off again once it has paused the music.")
+            }
+        }
+    }
+
+    /// "15 minutes", in the person's language.
+    static func length(_ minutes: Int) -> String {
+        Duration.seconds(minutes * 60).formatted(.units(allowed: [.minutes], width: .wide))
     }
 }

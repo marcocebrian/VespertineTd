@@ -226,6 +226,32 @@ struct NowPlayingView: View {
                 .accessibilityValue(Text(verbatim: PlaybackWords.spokenSpeed(speed)))
                 .accessibilityIdentifier("speed-chip")
         }
+        // A timer that is running shows its countdown; a tap opens the controls.
+        if output, let deadline = session.phone?.playback.sleepDeadline {
+            Button { showingPlayback = true } label: {
+                HStack(spacing: 4) {
+                    Image(systemName: "moon.zzz")
+                    Text(deadline, style: .timer).monospacedDigit()
+                }
+                .font(.signal(.caption2).weight(.medium)).foregroundStyle(Palette.brassHi)
+                .padding(.horizontal, 7).padding(.vertical, 3)
+                .background(Capsule().fill(Palette.brass.opacity(0.14)))
+                .overlay(Capsule().strokeBorder(Palette.brass.opacity(0.45), lineWidth: 0.5))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("Sleep Timer"))
+            .accessibilityIdentifier("sleep-chip")
+        } else if output, session.phone?.playback.sleepMode == .endOfSong {
+            Button { showingPlayback = true } label: {
+                Image(systemName: "moon.zzz").font(.caption2).foregroundStyle(Palette.brassHi)
+                    .padding(.horizontal, 7).padding(.vertical, 3)
+                    .background(Capsule().fill(Palette.brass.opacity(0.14)))
+                    .overlay(Capsule().strokeBorder(Palette.brass.opacity(0.45), lineWidth: 0.5))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("Sleep Timer"))
+            .accessibilityValue(Text("End of Song"))
+        }
         if output, let name = player?.output {
             Label(name, systemImage: "hifispeaker").font(.caption2).foregroundStyle(Palette.text3).lineLimit(1)
         }

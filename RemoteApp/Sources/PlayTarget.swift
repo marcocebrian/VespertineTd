@@ -70,6 +70,14 @@ final class PlayTarget {
         }
     }
     private static let replayGainKey = "replayGainOnThisDevice"
+    /// Decibels added to every ReplayGain (-12...6, as the Mac's pre-amp); 0 until moved. Kept between launches.
+    var replayGainPreamp = PhoneReplayGain.clampedPreamp(UserDefaults.standard.double(forKey: PlayTarget.replayGainPreampKey)) {
+        didSet {
+            if replayGainPreamp == 0 { UserDefaults.standard.removeObject(forKey: Self.replayGainPreampKey) } else { UserDefaults.standard.set(replayGainPreamp, forKey: Self.replayGainPreampKey) }
+            made?.remote.playback.replayGainPreamp = replayGainPreamp
+        }
+    }
+    private static let replayGainPreampKey = "replayGainPreampOnThisDevice"
 
     /// What the listener asked to be done to the sound of what plays on this device (speed). Neutral until asked, which is
     /// also what Reset puts back. Kept between launches.
@@ -214,6 +222,7 @@ final class PlayTarget {
         playback.keptGain = { [weak keeper] song in keeper?.store.kept(song)?.replayGain }
         playback.onGainValues = { [weak keeper] song, values in keeper?.store.noteReplayGain(values, of: song) }
         playback.replayGain = replayGain
+        playback.replayGainPreamp = replayGainPreamp
         playback.effects = effects
         playback.equalizer = eqBook.chosen(for: remote.route)
         remote.onRouteChanged = { [weak self] route in self?.follow(route) }

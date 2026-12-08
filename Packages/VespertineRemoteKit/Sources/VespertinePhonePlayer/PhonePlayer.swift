@@ -77,6 +77,13 @@ public final class PhonePlayer {
     public var effects = PhoneEffects() {
         didSet { if effects != oldValue { effectsChanged(from: oldValue) } }
     }
+    /// The volume of everything this player plays, 1 unless the sleep timer is fading it out.
+    public var fade: Float = 1 {
+        didSet {
+            engine.mainMixerNode.outputVolume = min(max(fade, 0), 1)
+            (systemSink as? RendererSink)?.renderer.volume = min(max(fade, 0), 1)
+        }
+    }
     /// The speed is being applied to the song being heard (it isn't 1, and the song and the way it is output can take it).
     public private(set) var speedApplies = false
     /// The balance is being applied to the song being heard (it isn't centered, and the song is stereo PCM played straight).
@@ -372,7 +379,7 @@ public final class PhonePlayer {
             return
         }
         switchSink(to: nodeSink)
-        engine.mainMixerNode.outputVolume = 1
+        engine.mainMixerNode.outputVolume = min(max(fade, 0), 1)
         node.volume = 1
         node.pan = 0
         balanceApplies = false

@@ -267,6 +267,27 @@ struct DeviceSoundView: View {
                         Text("Track").tag(ReplayGainChoice.track)
                         Text("Album").tag(ReplayGainChoice.album)
                     }
+                    if PlayTarget.shared.replayGain != .off {
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack {
+                                Text("Preamp")
+                                Spacer()
+                                Text(verbatim: PlaybackWords.gain(PlayTarget.shared.replayGainPreamp)).monospacedDigit()
+                                    .foregroundStyle(PlayTarget.shared.replayGainPreamp == 0 ? Color.secondary : Palette.copper)
+                            }
+                            .accessibilityHidden(true)
+                            Slider(value: Binding(get: { PlayTarget.shared.replayGainPreamp }, set: { PlayTarget.shared.replayGainPreamp = $0 }),
+                                   in: PhoneReplayGain.preampRange, step: 0.5)
+                                .tint(Palette.brass)
+                                .accessibilityLabel(Text("Preamp"))
+                                .accessibilityValue(Text(verbatim: PlaybackWords.gain(PlayTarget.shared.replayGainPreamp)))
+                                .accessibilityIdentifier("replaygain-preamp")
+                        }
+                        if PlayTarget.shared.replayGainPreamp != 0 {
+                            Button("Reset", role: .destructive) { PlayTarget.shared.replayGainPreamp = 0 }
+                                .accessibilityIdentifier("replaygain-preamp-reset")
+                        }
+                    }
                 } footer: {
                     Text("Plays songs at a matched loudness, using the ReplayGain values in their files: Track for each song by itself, Album to keep an album’s quiet and loud songs as they are. Off, no sample is changed. A song without values, and DSD sent to a DAC as DoP, play unchanged either way.")
                 }
