@@ -315,10 +315,16 @@ struct AlbumsGrid: View {
         }
         .task(id: session.isConnected) {
             if albums.isEmpty { await loadMore() }
+            #if DEBUG
             // `-VTAlbum <title>` (screenshots): that album rather than the first.
-            if model.startScreen == "album", let first = LaunchOptions.album.flatMap({ title in albums.first { $0.title == title } }) ?? albums.first {
-                model.startScreen = nil; sample = first
+            if model.startScreen == "album" {
+                var chosen: AlbumSummary?
+                if let title = LaunchOptions.album { chosen = albums.first { $0.title == title } }
+                if let first = chosen ?? albums.first {
+                    model.startScreen = nil; sample = first
+                }
             }
+            #endif
         }
     }
 
