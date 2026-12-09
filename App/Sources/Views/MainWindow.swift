@@ -65,6 +65,7 @@ struct MainWindow: View {
             if case .success(let urls) = result { model.importFolders(urls) }
         }
         .onKeyPress(.space) {
+            guard SpaceKeyRouting.togglesPlayback(firstResponder: NSApp.keyWindow?.firstResponder) else { return .ignored }
             model.player.togglePlayPause()
             return .handled
         }
