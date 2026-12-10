@@ -4,6 +4,7 @@
 //
 
 import Foundation
+import VespertineTidal
 import VespertineAudio
 import VespertineLibrary
 import VespertineStreaming
@@ -191,6 +192,16 @@ final class AppSettings {
     var showLyrics: Bool { didSet { defaults.set(showLyrics, forKey: "showLyrics") } }
     /// Each song's cover beside its title in Songs, Favorites, playlists and search (View › Covers in Song Lists): on by default.
     var songListCovers: Bool { didSet { defaults.set(songListCovers, forKey: "songListCovers") } }
+    /// Settings › Library › TIDAL › "Treat local and TIDAL copies as one" (`LibraryStore.linksStreamedCopies`). Until the listener
+    /// chooses, it follows TIDAL's switch: on while TIDAL is on, off while it is off.
+    var treatTidalCopiesAsOne: Bool {
+        get {
+            _ = tidalCopiesChoice
+            return tidalCopiesChoice ?? defaults.bool(forKey: StreamingCore.enabledKey(Tidal.providerID))
+        }
+        set { tidalCopiesChoice = newValue }
+    }
+    private var tidalCopiesChoice: Bool? { didSet { defaults.set(tidalCopiesChoice, forKey: "treatTidalCopiesAsOne") } }
     /// Asks LRCLIB (lrclib.net) for the lyrics of a song that has none of its own: off until switched on. While it's
     /// off nothing is sent, and lyrics it gave before aren't shown.
     var fetchLyricsOnline: Bool { didSet { defaults.set(fetchLyricsOnline, forKey: "fetchLyricsOnline") } }
@@ -359,6 +370,7 @@ final class AppSettings {
         visualizerEnabled = defaults.bool(forKey: "visualizerEnabled")
         showLyrics = defaults.bool(forKey: "showLyrics")
         songListCovers = defaults.bool(forKey: "songListCovers")
+        tidalCopiesChoice = defaults.object(forKey: "treatTidalCopiesAsOne") as? Bool
         fetchLyricsOnline = defaults.bool(forKey: "fetchLyricsOnline")
         visualizer = VisualizerSettings.load(from: defaults)
         visualizerWindow = VisualizerWindowState.load(from: defaults)

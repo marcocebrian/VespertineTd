@@ -238,6 +238,12 @@ struct SongCopiesPopover: View {
             }
             Spacer(minLength: 4)
             Text(copy.duration.clock).font(Typeface.mono(10.5)).foregroundStyle(Palette.text3)
+            // TIDAL's copy of a song you have as a file: one song by its ISRC or tags, which may be wrong.
+            if copy.isStreamed, let file = model.library.copyPartner(of: copy), copies.contains(where: { $0.location == file.location }) {
+                Button(TidalSwitch.notSame) { model.notTheSameSong(copy) }
+                    .buttonStyle(QuietButtonStyle(compact: true))
+                    .help(TidalSwitch.notSameHelp)
+            }
             Button { model.library.setPreferredCopy(!preferred, track: copy) } label: {
                 Image(systemName: preferred ? "star.fill" : "star").font(.system(size: 11))
                     .foregroundStyle(preferred ? Palette.brass : Palette.text3)

@@ -53,6 +53,22 @@ enum TidalSwitch {
         String(localized: "Dolby Atmos when TIDAL has it", comment: "Settings, TIDAL: play a song’s Dolby Atmos mix when TIDAL has one.")
     }
 
+    static var copiesTitle: String {
+        String(localized: "Treat local and TIDAL copies as one", comment: "Settings, TIDAL: a song the listener has as a file and on TIDAL is one song.")
+    }
+
+    static var copiesExplanation: String {
+        String(localized: "A song you have as a file and on TIDAL (the same ISRC, or the same artist, album, title and length) is listed once in Songs, Favorites and search, and plays from the file wherever you start it, TIDAL’s playlists included. TIDAL’s copy plays when the file can’t: it is gone, or its drive or share isn’t there. If two songs are joined by mistake, choose Not the Same Song on either.", comment: "Settings, TIDAL: what the switch that treats local and TIDAL copies as one does. “Not the Same Song” is a menu item.")
+    }
+
+    static var notSame: String {
+        String(localized: "Not the Same Song", comment: "Menu item and button: a song the library has as a file and on TIDAL was taken for one song by mistake; they become two songs.")
+    }
+
+    static var notSameHelp: String {
+        String(localized: "Taken for the same song as your file. If it isn’t, this makes them two songs again, for good.", comment: "Help tag of the Not the Same Song button beside TIDAL’s copy of a song the listener also has as a file.")
+    }
+
     static var atmosExplanation: String {
         String(localized: "TIDAL sends its Dolby Atmos mixes protected (FairPlay), so macOS’s own player plays them, as TIDAL’s app does: Spatial Audio on headphones, the speakers of a multichannel output. Vespertine never sees those samples: no meters, never bit-perfect. Off, the stereo version plays.", comment: "Settings, TIDAL: what the Dolby Atmos switch does.")
     }
@@ -85,7 +101,10 @@ struct TidalSettingsSection: View {
         let streaming = model.streaming
         Section {
             if streaming.isAvailable(id) {
-                Toggle(TidalSwitch.title, isOn: Binding(get: { streaming.isOn(id) }, set: { streaming.setOn($0, id) }))
+                Toggle(TidalSwitch.title, isOn: Binding(get: { streaming.isOn(id) }, set: {
+                    streaming.setOn($0, id)
+                    model.library.linksStreamedCopies = model.settings.treatTidalCopiesAsOne   // follows the switch until chosen
+                }))
                     .accessibilityLabel(TidalSwitch.title)
                 Text(TidalSwitch.explanation).font(.caption).foregroundStyle(.secondary)
                 if streaming.isOn(id) { onRows(streaming) }
@@ -127,6 +146,13 @@ struct TidalSettingsSection: View {
         Toggle(TidalSwitch.atmosTitle, isOn: Binding(get: { streaming.immersive(id) }, set: { streaming.setImmersive($0, id) }))
             .accessibilityLabel(TidalSwitch.atmosTitle)
         Text(TidalSwitch.atmosExplanation).font(.caption).foregroundStyle(.secondary)
+        Toggle(TidalSwitch.copiesTitle, isOn: Binding(get: { model.settings.treatTidalCopiesAsOne }, set: {
+            model.settings.treatTidalCopiesAsOne = $0
+            model.library.linksStreamedCopies = $0
+            model.player.resolveVersions()
+        }))
+        .accessibilityLabel(TidalSwitch.copiesTitle)
+        Text(TidalSwitch.copiesExplanation).font(.caption).foregroundStyle(.secondary)
         Toggle(TidalSwitch.reportsTitle, isOn: Binding(get: { streaming.reports(id) }, set: { streaming.setReports($0, id) }))
             .accessibilityLabel(TidalSwitch.reportsTitle)
         Text(TidalSwitch.reportsExplanation).font(.caption).foregroundStyle(.secondary)

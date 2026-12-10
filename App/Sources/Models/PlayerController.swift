@@ -226,10 +226,11 @@ final class PlayerController {
             // Bundled copies are one entry whichever is asked for. Otherwise only a song's other-layout version
             // is the same entry: two copies in one layout asked for together (both put in a playlist) both play.
             if let key, let before = queued[key], song.mergesCopies || before.layouts.contains(!track.isMultichannel) { return nil }
-            // A copy of the same song plays as the best copy; versions follow the output (stereo or surround).
+            // A copy of the same song plays as the best copy; versions follow the output (stereo or surround). A song with one
+            // version plays that one: itself, or for a song linked across a file and TIDAL, the copy that plays (`playbackSongs`).
             let isLocal: (Track) -> Bool = { [shares] in !shares.isNetwork($0) }
             let chosen = versions.count > 1 ? TrackVersions.choose(versions, multichannel: wanted ?? track.isMultichannel, isLocal: isLocal,
-                                                                   isPreferred: library.isPreferredCopy) ?? track : track
+                                                                   isPreferred: library.isPreferredCopy) ?? track : versions.first ?? track
             if let key {
                 // Two stereo copies asked for on a surround output would both play the song's one surround version: once.
                 if chosen.location != track.location, queued[key]?.playing.contains(chosen.location) == true { return nil }

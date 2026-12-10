@@ -717,6 +717,10 @@ struct TrackMenu: View {
           Button("Look Up on MusicBrainz…") { model.lookupTracks = tracks }
         }
         if tracks.contains(where: { !$0.isStreamed }) { Button("Show in Finder") { model.showInFinder(tracks) } }
+        // A song taken for one song as a file and on TIDAL: parts them (Edit › Undo joins them again).
+        if tracks.count == 1, let track = tracks.first, model.library.copyPartner(of: track) != nil {
+            Button(TidalSwitch.notSame) { model.notTheSameSong(track) }
+        }
         if let playlist, !playlist.isSmart {
             Divider()
             Button("Remove from Playlist", role: .destructive) {
@@ -787,7 +791,8 @@ struct SongsPage<Extra: View, Empty: View>: View {
         let favorites = model.library.favoriteIDs
         let indices = filter.isEmpty || list.facts.count != list.tracks.count ? Array(list.tracks.indices)
             : list.tracks.indices.filter { filter.matches(list.facts[$0], favorite: favorites.contains(list.tracks[$0].id ?? -1)) }
-        let (shown, others): ([Track], [Int64: [Track]]) = list.songOf.map { oneVersionEach(indices, songOf: $0) } ?? (indices.map { list.tracks[$0] }, [:])
+        let (shown, songCopies): ([Track], [Int64: [Track]]) = list.songOf.map { oneVersionEach(indices, songOf: $0) } ?? (indices.map { list.tracks[$0] }, [:])
+        let others = model.withLinkedCopies(shown, songCopies)
         VStack(spacing: 0) {
             PageHeader(title: title, meta: meta(shown, filtered: !filter.isEmpty)) {
                 extra
@@ -936,7 +941,7 @@ struct SearchResultsView: View {
                 }
                 if !songs.isEmpty {
                     sectionTitle("Songs", count: songs.count).padding(.top, 6)
-                    TrackTable(tracks: songs, kind: .search)
+                    TrackTable(tracks: songs, copies: model.withLinkedCopies(songs), kind: .search)
                 } else {
                     Spacer(minLength: 0)
                 }

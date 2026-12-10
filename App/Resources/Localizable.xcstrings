@@ -81604,6 +81604,275 @@
         }
       }
     },
+    "A song you have as a file and on TIDAL (the same ISRC, or the same artist, album, title and length) is listed once in Songs, Favorites and search, and plays from the file wherever you start it, TIDAL’s playlists included. TIDAL’s copy plays when the file can’t: it is gone, or its drive or share isn’t there. If two songs are joined by mistake, choose Not the Same Song on either.": {
+      "comment": "Settings, TIDAL: what the switch that treats local and TIDAL copies as one does. “Not the Same Song” is a menu item.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "እንደ ፋይል እና በTIDAL ላይ ያለዎት ዘፈን (ተመሳሳይ ISRC፣ ወይም ተመሳሳይ አርቲስት፣ አልበም፣ ርዕስ እና ርዝመት) በዘፈኖች፣ በተወዳጆች እና በፍለጋ አንድ ጊዜ ይዘረዘራል፣ እና የትም ቢጀምሩት ከፋይሉ ይጫወታል፣ የTIDAL አጫዋች ዝርዝሮችንም ጨምሮ። ፋይሉ መጫወት ሳይችል ሲቀር የTIDAL ቅጂ ይጫወታል፦ ፋይሉ ጠፍቷል ወይም ድራይቩ ወይም ማጋሪያው የለም። ሁለት ዘፈኖች በስህተት ከተጣመሩ በአንዱ ላይ «አንድ ዘፈን አይደለም»ን ይምረጡ።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأغنية التي لديك كملف وعلى TIDAL (برمز ISRC نفسه، أو بالفنان والألبوم والعنوان والمدة نفسها) تظهر مرة واحدة في الأغاني والمفضلة والبحث، وتُشغَّل من الملف أينما بدأتها، بما في ذلك قوائم TIDAL. تُشغَّل نسخة TIDAL عندما يتعذر تشغيل الملف: إذا حُذف أو لم يكن قرصه أو مشاركته متاحًا. إذا جُمعت أغنيتان عن طريق الخطأ، فاختر «ليست الأغنية نفسها» على أيٍّ منهما."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "যে গান আপনার কাছে ফাইল হিসেবে এবং TIDAL-এ আছে (একই ISRC, অথবা একই শিল্পী, অ্যালবাম, শিরোনাম ও দৈর্ঘ্য), সেটি গান, প্রিয় ও অনুসন্ধানে একবারই দেখায়, এবং যেখান থেকেই শুরু করুন ফাইল থেকে বাজে, TIDAL-এর প্লেলিস্টসহ। ফাইল বাজাতে না পারলে TIDAL-এর কপি বাজে: ফাইলটি নেই, বা তার ড্রাইভ বা শেয়ার নেই। দুটি গান ভুল করে যুক্ত হলে, যেকোনোটিতে “একই গান নয়” বেছে নিন।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skladba, kterou máte jako soubor i na TIDALu (stejný ISRC, nebo stejný interpret, album, název a délka), se v Skladbách, Oblíbených a hledání zobrazí jednou a hraje ze souboru, ať ji spustíte kdekoli, i z playlistů TIDALu. Kopie z TIDALu hraje, když soubor hrát nemůže: zmizel, nebo jeho disk či sdílená složka nejsou k dispozici. Pokud se dvě skladby spojí omylem, zvolte u kterékoli z nich Není to stejná skladba."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En sang, du har som fil og på TIDAL (samme ISRC, eller samme kunstner, album, titel og længde), vises én gang i Sange, Favoritter og søgning og afspilles fra filen, uanset hvor du starter den, også fra TIDALs playlister. TIDALs kopi afspilles, når filen ikke kan: den er væk, eller dens drev eller deling er der ikke. Hvis to sange er slået sammen ved en fejl, så vælg Ikke samme sang på en af dem."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Titel, den du als Datei und auf TIDAL hast (gleicher ISRC oder gleicher Künstler, gleiches Album, gleicher Titel und gleiche Länge), erscheint in Titel, Favoriten und der Suche nur einmal und wird aus der Datei gespielt, wo immer du ihn startest, auch aus TIDAL-Playlists. Die TIDAL-Kopie spielt, wenn die Datei nicht kann: Sie ist weg, oder ihr Laufwerk oder ihre Freigabe ist nicht da. Wurden zwei Titel versehentlich zusammengeführt, wähle bei einem davon „Nicht derselbe Titel“."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ένα τραγούδι που έχετε ως αρχείο και στο TIDAL (ίδιο ISRC ή ίδιος καλλιτέχνης, άλμπουμ, τίτλος και διάρκεια) εμφανίζεται μία φορά στα Τραγούδια, στα Αγαπημένα και στην αναζήτηση, και παίζει από το αρχείο όπου κι αν το ξεκινήσετε, και από τις λίστες του TIDAL. Το αντίγραφο του TIDAL παίζει όταν το αρχείο δεν μπορεί: έχει χαθεί ή ο δίσκος ή ο κοινόχρηστος φάκελός του δεν είναι διαθέσιμος. Αν δύο τραγούδια ενωθούν κατά λάθος, επιλέξτε «Δεν είναι το ίδιο τραγούδι» σε οποιοδήποτε από τα δύο."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una canción que tienes como archivo y en TIDAL (el mismo ISRC, o el mismo artista, álbum, título y duración) aparece una sola vez en Canciones, Favoritos y la búsqueda, y suena desde el archivo dondequiera que la empieces, incluidas las listas de TIDAL. La copia de TIDAL suena cuando el archivo no puede: ya no está, o su disco o recurso compartido no está disponible. Si dos canciones se unen por error, elige No es la misma canción en cualquiera de ellas."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آهنگی که هم به‌صورت فایل دارید و هم در TIDAL (همان ISRC، یا همان هنرمند، آلبوم، عنوان و مدت) در آهنگ‌ها، علاقه‌مندی‌ها و جست‌وجو یک بار نمایش داده می‌شود و هر جا شروعش کنید از فایل پخش می‌شود، حتی از فهرست‌های پخش TIDAL. وقتی فایل قابل پخش نباشد، نسخهٔ TIDAL پخش می‌شود: فایل حذف شده، یا درایو یا اشتراک آن در دسترس نیست. اگر دو آهنگ اشتباهی یکی شدند، روی هر کدام «آهنگ یکسانی نیست» را انتخاب کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kappale, joka sinulla on tiedostona ja TIDALissa (sama ISRC tai sama artisti, albumi, nimi ja kesto), näkyy kerran Kappaleissa, Suosikeissa ja haussa, ja se soi tiedostosta, mistä tahansa sen aloitat, myös TIDALin soittolistoilta. TIDALin kopio soi, kun tiedosto ei voi soida: se on poissa tai sen asema tai jako ei ole saatavilla. Jos kaksi kappaletta on yhdistetty virheellisesti, valitse kummasta tahansa Ei sama kappale."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ang kantang mayroon ka bilang file at sa TIDAL (parehong ISRC, o parehong artist, album, pamagat at haba) ay nakalista nang isang beses sa Mga Kanta, Mga Paborito at paghahanap, at tumutugtog mula sa file saan mo man ito simulan, kasama ang mga playlist ng TIDAL. Tumutugtog ang kopya ng TIDAL kapag hindi kaya ng file: wala na ito, o wala ang drive o share nito. Kung napagsama ang dalawang kanta nang mali, piliin ang Hindi Parehong Kanta sa alinman."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un morceau que vous avez en fichier et sur TIDAL (même ISRC, ou même artiste, album, titre et durée) n’apparaît qu’une fois dans Morceaux, Favoris et la recherche, et se lit depuis le fichier où que vous le lanciez, playlists TIDAL comprises. La copie TIDAL est lue quand le fichier ne peut pas l’être : il a disparu, ou son disque ou son partage n’est pas là. Si deux morceaux sont réunis par erreur, choisissez Pas le même morceau sur l’un d’eux."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "જે ગીત તમારી પાસે ફાઇલ તરીકે અને TIDAL પર છે (સમાન ISRC, અથવા સમાન કલાકાર, આલ્બમ, શીર્ષક અને લંબાઈ), તે ગીતો, મનપસંદ અને શોધમાં એક જ વાર દેખાય છે, અને તમે ક્યાંયથી શરૂ કરો ફાઇલમાંથી વાગે છે, TIDALની પ્લેલિસ્ટ સહિત. ફાઇલ ન વાગી શકે ત્યારે TIDALની નકલ વાગે છે: ફાઇલ નથી, અથવા તેની ડ્રાઇવ કે શેર હાજર નથી. જો બે ગીતો ભૂલથી જોડાઈ જાય, તો કોઈ પણ પર “એક જ ગીત નથી” પસંદ કરો."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waƙar da kake da ita a matsayin fayil kuma a TIDAL (ISRC ɗaya, ko mai zane, kundi, take da tsawo ɗaya) ana jera ta sau ɗaya a Waƙoƙi, Waɗanda aka fi so da bincike, kuma tana kunnawa daga fayil duk inda ka fara ta, har da jerin waƙoƙin TIDAL. Kwafin TIDAL yana kunnawa idan fayil ba zai iya ba: ya ɓace, ko faifansa ko rabonsa ba ya nan. Idan an haɗa waƙoƙi biyu bisa kuskure, zaɓi Ba Waƙa Ɗaya Ba Ce a kan ko wacce."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיר שיש לך כקובץ וגם ב-TIDAL (אותו ISRC, או אותם אמן, אלבום, שם ואורך) מופיע פעם אחת בשירים, במועדפים ובחיפוש, ומתנגן מהקובץ מכל מקום שבו תפעיל אותו, כולל פלייליסטים של TIDAL. העותק של TIDAL מתנגן כשהקובץ לא יכול: הוא נעלם, או שהכונן או השיתוף שלו לא זמינים. אם שני שירים אוחדו בטעות, בחר „לא אותו שיר” באחד מהם."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जो गीत आपके पास फ़ाइल के रूप में और TIDAL पर है (एक ही ISRC, या एक ही कलाकार, एल्बम, शीर्षक और अवधि), वह गीत, पसंदीदा और खोज में एक बार दिखता है, और आप उसे कहीं से भी शुरू करें, फ़ाइल से बजता है, TIDAL की प्लेलिस्ट भी शामिल। जब फ़ाइल नहीं बज सकती तब TIDAL की कॉपी बजती है: फ़ाइल नहीं रही, या उसकी ड्राइव या शेयर मौजूद नहीं है। अगर दो गीत गलती से जुड़ जाएँ, तो किसी पर भी “एक ही गीत नहीं” चुनें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az a dal, amely fájlként és a TIDAL-on is megvan (azonos ISRC, vagy azonos előadó, album, cím és hossz), egyszer jelenik meg a Dalok, a Kedvencek és a keresés között, és a fájlból szól, bárhonnan indítod, a TIDAL-lejátszási listákat is beleértve. A TIDAL-példány akkor szól, ha a fájl nem tud: eltűnt, vagy a meghajtója vagy megosztása nem érhető el. Ha két dal tévedésből összevonódott, bármelyiknél válaszd a Nem ugyanaz a dal lehetőséget."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagu yang Anda miliki sebagai file dan di TIDAL (ISRC sama, atau artis, album, judul, dan durasi sama) tercantum sekali di Lagu, Favorit, dan pencarian, dan diputar dari file di mana pun Anda memulainya, termasuk playlist TIDAL. Salinan TIDAL diputar saat file tidak bisa: file hilang, atau drive atau share-nya tidak ada. Jika dua lagu tergabung karena keliru, pilih Bukan Lagu yang Sama pada salah satunya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un brano che hai come file e su TIDAL (stesso ISRC, oppure stessi artista, album, titolo e durata) compare una sola volta in Brani, Preferiti e nella ricerca, e viene riprodotto dal file ovunque lo avvii, playlist di TIDAL comprese. La copia di TIDAL viene riprodotta quando il file non può esserlo: non c’è più, oppure il suo disco o la sua condivisione non sono disponibili. Se due brani vengono uniti per errore, scegli Non è lo stesso brano su uno dei due."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルとTIDALの両方にある曲（同じISRC、または同じアーティスト、アルバム、タイトル、長さ）は、曲、お気に入り、検索に1回だけ表示され、TIDALのプレイリストを含めどこから再生してもファイルから再生されます。ファイルを再生できないとき（ファイルがない、ドライブや共有がない）はTIDALのコピーが再生されます。2曲が誤ってまとめられた場合は、どちらかで「同じ曲ではない」を選んでください。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ ಬಳಿ ಫೈಲ್ ಆಗಿಯೂ TIDAL ನಲ್ಲೂ ಇರುವ ಹಾಡು (ಅದೇ ISRC, ಅಥವಾ ಅದೇ ಕಲಾವಿದ, ಆಲ್ಬಮ್, ಶೀರ್ಷಿಕೆ ಮತ್ತು ಅವಧಿ) ಹಾಡುಗಳು, ಮೆಚ್ಚಿನವುಗಳು ಮತ್ತು ಹುಡುಕಾಟದಲ್ಲಿ ಒಮ್ಮೆ ಮಾತ್ರ ಕಾಣಿಸುತ್ತದೆ, ಮತ್ತು ನೀವು ಎಲ್ಲಿಂದ ಆರಂಭಿಸಿದರೂ ಫೈಲ್‌ನಿಂದ ಪ್ಲೇ ಆಗುತ್ತದೆ, TIDAL ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳೂ ಸೇರಿ. ಫೈಲ್ ಪ್ಲೇ ಆಗದಿದ್ದಾಗ TIDAL ಪ್ರತಿ ಪ್ಲೇ ಆಗುತ್ತದೆ: ಫೈಲ್ ಇಲ್ಲ, ಅಥವಾ ಅದರ ಡ್ರೈವ್ ಅಥವಾ ಶೇರ್ ಇಲ್ಲ. ಎರಡು ಹಾಡುಗಳು ತಪ್ಪಾಗಿ ಸೇರಿದರೆ, ಯಾವುದಾದರೂ ಒಂದರಲ್ಲಿ “ಒಂದೇ ಹಾಡು ಅಲ್ಲ” ಆಯ್ಕೆಮಾಡಿ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일로도 있고 TIDAL에도 있는 노래(같은 ISRC, 또는 같은 아티스트, 앨범, 제목, 길이)는 노래, 즐겨찾기, 검색에 한 번만 표시되며, TIDAL 재생목록을 포함해 어디서 시작하든 파일에서 재생됩니다. 파일을 재생할 수 없을 때(파일이 없거나 드라이브나 공유가 없을 때)는 TIDAL 사본이 재생됩니다. 두 노래가 잘못 합쳐졌다면 둘 중 하나에서 ‘같은 노래 아님’을 선택하세요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഫയലായും TIDAL-ലും നിങ്ങളുടെ പക്കലുള്ള ഗാനം (ഒരേ ISRC, അല്ലെങ്കിൽ ഒരേ ആർട്ടിസ്റ്റ്, ആൽബം, ശീർഷകം, ദൈർഘ്യം) ഗാനങ്ങൾ, പ്രിയപ്പെട്ടവ, തിരയൽ എന്നിവയിൽ ഒരിക്കൽ മാത്രം കാണിക്കും, TIDAL പ്ലേലിസ്റ്റുകൾ ഉൾപ്പെടെ എവിടെ നിന്ന് തുടങ്ങിയാലും ഫയലിൽ നിന്ന് പ്ലേ ചെയ്യും. ഫയൽ പ്ലേ ചെയ്യാൻ കഴിയാത്തപ്പോൾ TIDAL പകർപ്പ് പ്ലേ ചെയ്യും: ഫയൽ ഇല്ല, അല്ലെങ്കിൽ അതിന്റെ ഡ്രൈവോ ഷെയറോ ലഭ്യമല്ല. രണ്ട് ഗാനങ്ങൾ തെറ്റായി ചേർന്നാൽ, ഏതിലെങ്കിലും “ഒരേ ഗാനമല്ല” തിരഞ്ഞെടുക്കുക."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जे गाणे तुमच्याकडे फाइल म्हणून आणि TIDAL वर आहे (समान ISRC, किंवा समान कलाकार, अल्बम, शीर्षक आणि लांबी), ते गाणी, आवडी आणि शोधात एकदाच दिसते, आणि तुम्ही कुठूनही सुरू केले तरी फाइलमधून वाजते, TIDAL प्लेलिस्टसह. फाइल वाजू शकत नसल्यास TIDAL ची प्रत वाजते: फाइल नाही, किंवा तिची ड्राइव्ह किंवा शेअर उपलब्ध नाही. दोन गाणी चुकून जोडली गेल्यास, कोणत्याही एकावर “एकच गाणे नाही” निवडा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagu yang anda miliki sebagai fail dan di TIDAL (ISRC sama, atau artis, album, tajuk dan tempoh sama) disenaraikan sekali dalam Lagu, Kegemaran dan carian, dan dimainkan daripada fail di mana-mana sahaja anda memulakannya, termasuk senarai main TIDAL. Salinan TIDAL dimainkan apabila fail tidak dapat: ia sudah tiada, atau pemacu atau perkongsiannya tiada. Jika dua lagu tergabung secara silap, pilih Bukan Lagu yang Sama pada mana-mana satu."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En sang du har som fil og på TIDAL (samme ISRC, eller samme artist, album, tittel og lengde) vises én gang i Sanger, Favoritter og søk, og spilles fra filen uansett hvor du starter den, også fra TIDAL-spillelister. TIDALs kopi spilles når filen ikke kan: den er borte, eller stasjonen eller delingen er ikke der. Hvis to sanger er slått sammen ved en feil, velg Ikke samme sang på en av dem."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een nummer dat je als bestand en op TIDAL hebt (dezelfde ISRC, of dezelfde artiest, hetzelfde album, dezelfde titel en lengte) staat één keer in Nummers, Favorieten en zoekresultaten, en speelt af vanaf het bestand waar je het ook start, ook vanuit TIDAL-playlists. De TIDAL-kopie speelt als het bestand dat niet kan: het is weg, of de schijf of share ervan is er niet. Zijn twee nummers per vergissing samengevoegd, kies dan bij een van beide Niet hetzelfde nummer."
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਜੋ ਗੀਤ ਤੁਹਾਡੇ ਕੋਲ ਫ਼ਾਈਲ ਵਜੋਂ ਅਤੇ TIDAL ’ਤੇ ਹੈ (ਇੱਕੋ ISRC, ਜਾਂ ਇੱਕੋ ਕਲਾਕਾਰ, ਐਲਬਮ, ਸਿਰਲੇਖ ਅਤੇ ਲੰਬਾਈ), ਉਹ ਗੀਤ, ਮਨਪਸੰਦ ਅਤੇ ਖੋਜ ਵਿੱਚ ਇੱਕ ਵਾਰ ਦਿਖਦਾ ਹੈ, ਅਤੇ ਤੁਸੀਂ ਕਿਤੋਂ ਵੀ ਸ਼ੁਰੂ ਕਰੋ ਫ਼ਾਈਲ ਤੋਂ ਵੱਜਦਾ ਹੈ, TIDAL ਦੀਆਂ ਪਲੇਲਿਸਟਾਂ ਸਮੇਤ। ਜਦੋਂ ਫ਼ਾਈਲ ਨਹੀਂ ਵੱਜ ਸਕਦੀ ਤਾਂ TIDAL ਦੀ ਕਾਪੀ ਵੱਜਦੀ ਹੈ: ਫ਼ਾਈਲ ਨਹੀਂ ਰਹੀ, ਜਾਂ ਉਸਦੀ ਡਰਾਈਵ ਜਾਂ ਸ਼ੇਅਰ ਮੌਜੂਦ ਨਹੀਂ। ਜੇ ਦੋ ਗੀਤ ਗਲਤੀ ਨਾਲ ਜੁੜ ਜਾਣ, ਤਾਂ ਕਿਸੇ ’ਤੇ ਵੀ “ਇੱਕੋ ਗੀਤ ਨਹੀਂ” ਚੁਣੋ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utwór, który masz jako plik i w TIDAL (ten sam ISRC albo ten sam wykonawca, album, tytuł i długość), pojawia się raz w Utworach, Ulubionych i wyszukiwaniu i gra z pliku, skądkolwiek go uruchomisz, także z playlist TIDAL. Kopia z TIDAL gra, gdy plik nie może: zniknął albo jego dysk lub udział sieciowy jest niedostępny. Jeśli dwa utwory połączono przez pomyłkę, wybierz przy którymkolwiek To nie ten sam utwór."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma música que você tem como arquivo e no TIDAL (mesmo ISRC, ou mesmo artista, álbum, título e duração) aparece uma vez em Músicas, Favoritos e na busca, e toca a partir do arquivo onde quer que você a inicie, inclusive nas playlists do TIDAL. A cópia do TIDAL toca quando o arquivo não pode: ele sumiu, ou o disco ou compartilhamento dele não está disponível. Se duas músicas forem unidas por engano, escolha Não é a mesma música em qualquer uma delas."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma música que tem como ficheiro e no TIDAL (mesmo ISRC, ou mesmo artista, álbum, título e duração) aparece uma vez em Músicas, Favoritos e na pesquisa, e é reproduzida a partir do ficheiro onde quer que a inicie, incluindo as playlists do TIDAL. A cópia do TIDAL é reproduzida quando o ficheiro não pode ser: desapareceu, ou o disco ou a partilha não estão disponíveis. Se duas músicas forem juntas por engano, escolha Não é a mesma música em qualquer uma delas."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O melodie pe care o ai ca fișier și pe TIDAL (același ISRC, sau același artist, album, titlu și durată) apare o singură dată în Melodii, Favorite și căutare și se redă din fișier oriunde o pornești, inclusiv din playlisturile TIDAL. Copia TIDAL se redă când fișierul nu poate: a dispărut sau unitatea ori partajarea lui nu e disponibilă. Dacă două melodii sunt unite din greșeală, alege Nu e aceeași melodie la oricare dintre ele."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En låt du har som fil och på TIDAL (samma ISRC, eller samma artist, album, titel och längd) visas en gång i Låtar, Favoriter och sökningen och spelas från filen var du än startar den, även från TIDAL-spellistor. TIDAL-kopian spelas när filen inte kan: den är borta, eller dess enhet eller delning finns inte. Om två låtar slagits ihop av misstag väljer du Inte samma låt på någon av dem."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wimbo ulio nao kama faili na kwenye TIDAL (ISRC ileile, au msanii, albamu, kichwa na urefu uleule) huorodheshwa mara moja katika Nyimbo, Vipendwa na utafutaji, na huchezwa kutoka kwenye faili popote unapouanzisha, pamoja na orodha za TIDAL. Nakala ya TIDAL huchezwa faili lisipoweza: limepotea, au diski au kushiriki kwake hakupo. Nyimbo mbili zikiunganishwa kimakosa, chagua Si Wimbo Uleule kwenye mojawapo."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "கோப்பாகவும் TIDAL-இலும் உங்களிடம் உள்ள பாடல் (அதே ISRC, அல்லது அதே கலைஞர், ஆல்பம், தலைப்பு, நீளம்) பாடல்கள், பிடித்தவை, தேடல் ஆகியவற்றில் ஒருமுறை மட்டும் காட்டப்படும்; TIDAL பிளேலிஸ்ட்கள் உட்பட எங்கிருந்து தொடங்கினாலும் கோப்பிலிருந்து இயங்கும். கோப்பு இயங்க முடியாதபோது TIDAL நகல் இயங்கும்: கோப்பு இல்லை, அல்லது அதன் இயக்ககம் அல்லது பகிர்வு இல்லை. இரண்டு பாடல்கள் தவறாக இணைந்தால், ஏதாவது ஒன்றில் “ஒரே பாடல் அல்ல” என்பதைத் தேர்ந்தெடுக்கவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఫైల్‌గా మరియు TIDALలో మీ వద్ద ఉన్న పాట (అదే ISRC, లేదా అదే కళాకారుడు, ఆల్బమ్, శీర్షిక మరియు నిడివి) పాటలు, ఇష్టమైనవి మరియు శోధనలో ఒక్కసారే కనిపిస్తుంది, మరియు TIDAL ప్లేలిస్ట్‌లతో సహా మీరు ఎక్కడి నుండి ప్రారంభించినా ఫైల్ నుండి ప్లే అవుతుంది. ఫైల్ ప్లే కాలేనప్పుడు TIDAL కాపీ ప్లే అవుతుంది: ఫైల్ లేదు, లేదా దాని డ్రైవ్ లేదా షేర్ అందుబాటులో లేదు. రెండు పాటలు పొరపాటున కలిసిపోతే, ఏదో ఒకదానిపై “ఒకే పాట కాదు” ఎంచుకోండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เพลงที่คุณมีทั้งเป็นไฟล์และใน TIDAL (ISRC เดียวกัน หรือศิลปิน อัลบั้ม ชื่อ และความยาวเดียวกัน) จะแสดงเพียงครั้งเดียวในเพลง รายการโปรด และการค้นหา และเล่นจากไฟล์ไม่ว่าคุณจะเริ่มเล่นจากที่ใด รวมถึงเพลย์ลิสต์ของ TIDAL สำเนาจาก TIDAL จะเล่นเมื่อไฟล์เล่นไม่ได้ เช่น ไฟล์หายไป หรือไดรฟ์หรือแชร์ของไฟล์ไม่อยู่ หากสองเพลงถูกรวมกันโดยผิดพลาด ให้เลือก ไม่ใช่เพลงเดียวกัน ที่เพลงใดเพลงหนึ่ง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hem dosya olarak hem de TIDAL’da sahip olduğunuz bir şarkı (aynı ISRC veya aynı sanatçı, albüm, ad ve süre) Şarkılar, Favoriler ve aramada bir kez listelenir ve TIDAL çalma listeleri dahil nereden başlatırsanız başlatın dosyadan çalar. Dosya çalamadığında TIDAL kopyası çalar: dosya yoktur ya da sürücüsü veya paylaşımı orada değildir. İki şarkı yanlışlıkla birleştirildiyse herhangi birinde Aynı Şarkı Değil’i seçin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пісня, яку ви маєте як файл і в TIDAL (той самий ISRC або той самий виконавець, альбом, назва й тривалість), показується один раз у Піснях, Улюблених і пошуку та грає з файлу, звідки б ви її не запустили, зокрема з плейлистів TIDAL. Копія з TIDAL грає, коли файл не може: його немає або його диск чи спільна тека недоступні. Якщо дві пісні об’єднано помилково, виберіть «Це не та сама пісня» на будь-якій із них."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جو گانا آپ کے پاس فائل کے طور پر اور TIDAL پر ہے (ایک ہی ISRC، یا ایک ہی فنکار، البم، عنوان اور دورانیہ)، وہ گانوں، پسندیدہ اور تلاش میں ایک بار دکھائی دیتا ہے، اور آپ اسے کہیں سے بھی شروع کریں فائل سے چلتا ہے، TIDAL کی پلے لسٹوں سمیت۔ جب فائل نہ چل سکے تو TIDAL کی کاپی چلتی ہے: فائل موجود نہیں، یا اس کی ڈرائیو یا شیئر دستیاب نہیں۔ اگر دو گانے غلطی سے جڑ جائیں تو کسی ایک پر بھی ”ایک ہی گانا نہیں“ منتخب کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Một bài bạn có cả dưới dạng tệp và trên TIDAL (cùng ISRC, hoặc cùng nghệ sĩ, album, tên và độ dài) chỉ hiện một lần trong Bài hát, Yêu thích và tìm kiếm, và phát từ tệp dù bạn bắt đầu ở đâu, kể cả từ danh sách phát của TIDAL. Bản TIDAL phát khi tệp không phát được: tệp không còn, hoặc ổ đĩa hay thư mục chia sẻ của nó không có. Nếu hai bài bị gộp nhầm, hãy chọn Không phải cùng một bài ở bài nào cũng được."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你既有文件、TIDAL 上也有的歌曲（ISRC 相同，或艺人、专辑、标题和时长相同）在“歌曲”、“收藏”和搜索中只列出一次，并且无论从哪里开始播放（包括 TIDAL 的播放列表）都从文件播放。文件无法播放时（文件已不在，或其所在磁盘或共享不可用），改为播放 TIDAL 的副本。如果两首歌被误合并，请在任一首上选择“不是同一首歌”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你既有檔案、TIDAL 上也有的歌曲（ISRC 相同，或藝人、專輯、標題和長度相同）在「歌曲」、「最愛」和搜尋中只列出一次，而且無論從哪裡開始播放（包括 TIDAL 的播放列表）都從檔案播放。檔案無法播放時（檔案已不在，或其所在磁碟或共享不可用），改為播放 TIDAL 的副本。如果兩首歌被誤合併，請在任一首上選擇「不是同一首歌」。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你既有檔案、TIDAL 上也有的歌曲（ISRC 相同，或藝人、專輯、標題和長度相同）在「歌曲」、「最愛」和搜尋中只列出一次，而且無論從哪裡開始播放（包括 TIDAL 的播放清單）都從檔案播放。檔案無法播放時（檔案已不在，或其所在磁碟或共享不可用），改為播放 TIDAL 的副本。如果兩首歌被誤合併，請在任一首上選擇「不是同一首歌」。"
+          }
+        }
+      }
+    },
     "A speaker is at the listener's seat.": {
       "localizations": {
         "am": {
@@ -141024,6 +141293,275 @@
         }
       }
     },
+    "Not the Same Song": {
+      "comment": "Menu item and button: a song the library has as a file and on TIDAL was taken for one song by mistake; they become two songs.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "አንድ ዘፈን አይደለም"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليست الأغنية نفسها"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "একই গান নয়"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Není to stejná skladba"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke samme sang"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht derselbe Titel"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεν είναι το ίδιο τραγούδι"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No es la misma canción"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آهنگ یکسانی نیست"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ei sama kappale"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hindi Parehong Kanta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas le même morceau"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "એક જ ગીત નથી"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ba Waƙa Ɗaya Ba Ce"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא אותו שיר"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक ही गीत नहीं"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nem ugyanaz a dal"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bukan Lagu yang Sama"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è lo stesso brano"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同じ曲ではない"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಒಂದೇ ಹಾಡು ಅಲ್ಲ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "같은 노래 아님"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഒരേ ഗാനമല്ല"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एकच गाणे नाही"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bukan Lagu yang Sama"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke samme sang"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet hetzelfde nummer"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਇੱਕੋ ਗੀਤ ਨਹੀਂ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To nie ten sam utwór"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não é a mesma música"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não é a mesma música"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu e aceeași melodie"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inte samma låt"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si Wimbo Uleule"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ஒரே பாடல் அல்ல"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఒకే పాట కాదు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่ใช่เพลงเดียวกัน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı Şarkı Değil"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Це не та сама пісня"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ایک ہی گانا نہیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không phải cùng một bài"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不是同一首歌"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不是同一首歌"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不是同一首歌"
+          }
+        }
+      }
+    },
     "Off by default. For a song with no lyrics of its own, asks lrclib.net for them with the song’s title, artist, album and length, and keeps the answer on this Mac. Nothing else is sent, and nothing at all while this is off.": {
       "comment": "Settings caption under the LRCLIB toggle. lrclib.net is a web address; keep it.",
       "localizations": {
@@ -143170,6 +143708,275 @@
           "stringUnit": {
             "state": "translated",
             "value": "在「正在播放」中歌曲下方顯示儲存在歌曲檔案中的歌詞，或旁邊同名 .lrc 或 .txt 檔案中的歌詞。同步歌詞會跟著歌曲捲動：按一下某一行即可從那裡開始播放。"
+          }
+        }
+      }
+    },
+    "Taken for the same song as your file. If it isn’t, this makes them two songs again, for good.": {
+      "comment": "Help tag of the Not the Same Song button beside TIDAL’s copy of a song the listener also has as a file.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ከፋይልዎ ጋር አንድ ዘፈን ተብሎ ተወስዷል። ካልሆነ ይህ ለዘለቄታው እንደገና ሁለት ዘፈኖች ያደርጋቸዋል።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اعتُبرت الأغنية نفسها الموجودة في ملفك. إن لم تكن كذلك، فهذا يجعلهما أغنيتين من جديد، نهائيًا."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার ফাইলের একই গান হিসেবে ধরা হয়েছে। তা না হলে, এটি এগুলোকে স্থায়ীভাবে আবার দুটি গান করে দেয়।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Považováno za stejnou skladbu jako váš soubor. Pokud to není pravda, budou z nich natrvalo opět dvě skladby."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taget for samme sang som din fil. Hvis det ikke er det, bliver de to sange igen, for altid."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als derselbe Titel wie deine Datei erkannt. Falls nicht, werden daraus dauerhaft wieder zwei Titel."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Θεωρήθηκε ίδιο τραγούδι με το αρχείο σας. Αν δεν είναι, αυτό τα κάνει ξανά δύο τραγούδια, οριστικά."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se tomó por la misma canción que tu archivo. Si no lo es, esto las vuelve a separar en dos canciones para siempre."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "همان آهنگِ فایل شما در نظر گرفته شد. اگر نیست، این کار آن‌ها را برای همیشه دوباره دو آهنگ می‌کند."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tulkittu samaksi kappaleeksi kuin tiedostosi. Jos se ei ole, tämä tekee niistä taas kaksi kappaletta pysyvästi."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Itinuring na parehong kanta ng iyong file. Kung hindi, gagawin itong dalawang kanta ulit, nang permanente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Considéré comme le même morceau que votre fichier. Si ce n’est pas le cas, ceci en refait deux morceaux, définitivement."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારી ફાઇલ જેવું જ ગીત માનવામાં આવ્યું. જો એવું નથી, તો આ તેમને કાયમ માટે ફરી બે ગીતો બનાવે છે."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An ɗauke ta a matsayin waƙa ɗaya da fayil ɗinka. Idan ba haka ba, wannan zai sake mayar da su waƙoƙi biyu, har abada."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זוהה כאותו שיר כמו הקובץ שלך. אם לא, פעולה זו הופכת אותם שוב לשני שירים, לצמיתות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी फ़ाइल वाला ही गीत माना गया। अगर ऐसा नहीं है, तो यह इन्हें हमेशा के लिए फिर से दो गीत बना देता है।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ugyanannak a dalnak számított, mint a fájlod. Ha nem az, ez véglegesen újra két dallá választja őket."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dianggap lagu yang sama dengan file Anda. Jika bukan, ini menjadikannya dua lagu lagi, untuk seterusnya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Considerato lo stesso brano del tuo file. Se non lo è, questo li rende di nuovo due brani, per sempre."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お使いのファイルと同じ曲とみなされました。違う場合は、これで再び2曲に分けられ、今後もそのままになります。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ ಫೈಲ್‌ನ ಅದೇ ಹಾಡು ಎಂದು ಪರಿಗಣಿಸಲಾಗಿದೆ. ಹಾಗಲ್ಲದಿದ್ದರೆ, ಇದು ಅವುಗಳನ್ನು ಶಾಶ್ವತವಾಗಿ ಮತ್ತೆ ಎರಡು ಹಾಡುಗಳನ್ನಾಗಿ ಮಾಡುತ್ತದೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 파일과 같은 노래로 간주되었습니다. 그렇지 않다면 이 버튼으로 다시 두 곡으로 영구히 나눕니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ ഫയലിലെ അതേ ഗാനമായി കണക്കാക്കി. അങ്ങനെയല്ലെങ്കിൽ, ഇത് അവയെ സ്ഥിരമായി വീണ്ടും രണ്ട് ഗാനങ്ങളാക്കും."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमच्या फाइलसारखेच गाणे मानले गेले. तसे नसल्यास, हे त्यांना कायमचे पुन्हा दोन गाणी करते."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dianggap lagu yang sama dengan fail anda. Jika bukan, ini menjadikannya dua lagu semula, untuk seterusnya."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tatt for samme sang som filen din. Hvis den ikke er det, blir de to sanger igjen, for godt."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aangezien voor hetzelfde nummer als je bestand. Zo niet, dan worden het hiermee voorgoed weer twee nummers."
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡੀ ਫ਼ਾਈਲ ਵਾਲਾ ਹੀ ਗੀਤ ਮੰਨਿਆ ਗਿਆ। ਜੇ ਨਹੀਂ ਹੈ, ਤਾਂ ਇਹ ਇਨ੍ਹਾਂ ਨੂੰ ਹਮੇਸ਼ਾ ਲਈ ਫਿਰ ਦੋ ਗੀਤ ਬਣਾ ਦਿੰਦਾ ਹੈ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uznano za ten sam utwór co Twój plik. Jeśli tak nie jest, to na stałe znów rozdzieli je na dwa utwory."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Considerada a mesma música do seu arquivo. Se não for, isto as torna duas músicas de novo, de vez."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Considerada a mesma música do seu ficheiro. Se não for, isto torna-as novamente duas músicas, de vez."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Considerată aceeași melodie cu fișierul tău. Dacă nu este, aceasta le face din nou două melodii, definitiv."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tagen för samma låt som din fil. Om den inte är det blir de två låtar igen, för gott."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imechukuliwa kuwa wimbo uleule na faili lako. Kama sivyo, hii inazifanya kuwa nyimbo mbili tena, daima."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் கோப்பின் அதே பாடலாகக் கருதப்பட்டது. இல்லையெனில், இது அவற்றை நிரந்தரமாக மீண்டும் இரண்டு பாடல்களாக்கும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ ఫైల్‌లోని అదే పాటగా పరిగణించబడింది. కాకపోతే, ఇది వాటిని శాశ్వతంగా మళ్లీ రెండు పాటలుగా చేస్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ถูกถือว่าเป็นเพลงเดียวกับไฟล์ของคุณ หากไม่ใช่ ปุ่มนี้จะแยกเป็นสองเพลงอีกครั้งอย่างถาวร"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyanızla aynı şarkı sanıldı. Değilse, bu onları kalıcı olarak yeniden iki şarkı yapar."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вважається тією самою піснею, що й ваш файл. Якщо це не так, це назавжди знову зробить їх двома піснями."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کی فائل والا ہی گانا سمجھا گیا۔ اگر ایسا نہیں ہے تو یہ انہیں ہمیشہ کے لیے دوبارہ دو گانے بنا دیتا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Được coi là cùng bài với tệp của bạn. Nếu không phải, nút này tách chúng lại thành hai bài, vĩnh viễn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已被视为与你的文件是同一首歌。如果不是，这会将它们永久地重新分为两首歌。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已被視為與你的檔案是同一首歌。如果不是，這會將它們永久地重新分為兩首歌。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已被視為與你的檔案是同一首歌。如果不是，這會將它們永久地重新分為兩首歌。"
           }
         }
       }
@@ -536098,6 +536905,275 @@
           "stringUnit": {
             "state": "translated",
             "value": "轉場優先：不用整數或 16 位元輸出，DSD 作為 PCM，必要時重新取樣下一首以便混合"
+          }
+        }
+      }
+    },
+    "Treat local and TIDAL copies as one": {
+      "comment": "Settings, TIDAL: a song the listener has as a file and on TIDAL is one song.",
+      "localizations": {
+        "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "የአካባቢ እና የTIDAL ቅጂዎችን እንደ አንድ ቁጠር"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اعتبار النسخ المحلية ونسخ TIDAL نسخة واحدة"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "লোকাল ও TIDAL কপিকে একটি হিসেবে ধরুন"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Považovat místní kopie a kopie z TIDALu za jednu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Behandl lokale kopier og TIDAL-kopier som én"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokale und TIDAL-Kopien als eine behandeln"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντιμετώπιση τοπικών αντιγράφων και αντιγράφων TIDAL ως ενός"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tratar las copias locales y de TIDAL como una sola"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخه‌های محلی و TIDAL را یکی در نظر بگیر"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käsittele paikalliset ja TIDAL-kopiot yhtenä"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ituring na iisa ang lokal at TIDAL na kopya"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traiter les copies locales et TIDAL comme une seule"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "લોકલ અને TIDAL નકલોને એક ગણો"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ɗauki kwafin gida da na TIDAL a matsayin ɗaya"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להתייחס לעותקים מקומיים ולעותקי TIDAL כאחד"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लोकल और TIDAL कॉपियों को एक मानें"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A helyi és a TIDAL-példányok egynek számítanak"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anggap salinan lokal dan TIDAL sebagai satu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Considera come una sola le copie locali e di TIDAL"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカルとTIDALのコピーを1曲として扱う"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಸ್ಥಳೀಯ ಮತ್ತು TIDAL ಪ್ರತಿಗಳನ್ನು ಒಂದಾಗಿ ಪರಿಗಣಿಸಿ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로컬 사본과 TIDAL 사본을 하나로 취급"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ലോക്കൽ, TIDAL പകർപ്പുകളെ ഒന്നായി കണക്കാക്കുക"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्थानिक आणि TIDAL प्रती एकच माना"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anggap salinan setempat dan TIDAL sebagai satu"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Behandle lokale kopier og TIDAL-kopier som én"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokale en TIDAL-kopieën als één behandelen"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਲੋਕਲ ਅਤੇ TIDAL ਕਾਪੀਆਂ ਨੂੰ ਇੱਕ ਮੰਨੋ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traktuj kopie lokalne i z TIDAL jako jedną"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tratar cópias locais e do TIDAL como uma só"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tratar as cópias locais e do TIDAL como uma só"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tratează copiile locale și cele TIDAL ca una singură"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Behandla lokala kopior och TIDAL-kopior som en"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chukulia nakala za ndani na za TIDAL kuwa moja"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உள்ளூர் மற்றும் TIDAL நகல்களை ஒன்றாகக் கருது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "స్థానిక మరియు TIDAL కాపీలను ఒకటిగా పరిగణించు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ถือว่าสำเนาในเครื่องและสำเนาจาก TIDAL เป็นเพลงเดียวกัน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerel ve TIDAL kopyalarını tek say"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вважати локальні копії та копії з TIDAL однією"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقامی اور TIDAL کاپیوں کو ایک سمجھیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coi bản cục bộ và bản TIDAL là một"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将本地副本和 TIDAL 副本视为同一首"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將本機副本與 TIDAL 副本視為同一首"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將本機副本與 TIDAL 副本視為同一首"
           }
         }
       }

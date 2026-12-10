@@ -375,7 +375,24 @@ extension AppModel {
     /// listener's preferred copy first), as Favorites lists a song it has in several copies.
     func listedCopy(of copies: [Track]) -> Track {
         let wanted = outputWantsMultichannel() ?? true
+        // A song you have as a file and on TIDAL lists the copy that plays: the file while it can.
+        if let linked = copies.first(where: library.playsInsteadOfItsLink), copies.contains(where: { library.copyPartner(of: linked)?.location == $0.location }) {
+            return linked
+        }
         return TrackVersions.choose(copies, multichannel: wanted, isLocal: { [shares] in !shares.isNetwork($0) }, isPreferred: library.isPreferredCopy) ?? copies[0]
+    }
+
+    /// `copies` (a list's songs' copies by track ID), with each of `shown` that is a song you have as a file and on TIDAL
+    /// given its two copies: a page that lists every entry (a playlist, TIDAL's among them) or found songs then shows them a
+    /// click away, where Not the Same Song is.
+    func withLinkedCopies(_ shown: [Track], _ copies: [Int64: [Track]] = [:]) -> [Int64: [Track]] {
+        guard !library.copyPartners.isEmpty else { return copies }
+        var copies = copies
+        for t in shown {
+            guard let id = t.id, copies[id] == nil, let partner = library.copyPartner(of: t) else { continue }
+            copies[id] = [t, partner]
+        }
+        return copies
     }
 
     /// `tracks` with each song once, as the copy that plays on this output, in the order the songs first appear: what a

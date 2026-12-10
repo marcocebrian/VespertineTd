@@ -134,10 +134,12 @@ final class LibraryStore {
     /// edition).
     func playbackSongs(of tracks: [Track], acrossEditions: Bool = true) -> [PlaybackSong] {
         let bundled = tracks.map { isBundled(albumKey: $0.albumKey) }
-        guard combinesVersions || bundled.contains(true) else { return tracks.map { PlaybackSong(versions: [$0]) } }
+        guard combinesVersions || bundled.contains(true) || !copyPartners.isEmpty else { return tracks.map { PlaybackSong(versions: [$0]) } }
         let songs = versions(of: tracks, acrossEditions: acrossEditions)
         return zip(tracks, zip(bundled, songs)).map { t, b in
             let (bundled, song) = b
+            // A file linked to a TIDAL song plays, whichever of the two was asked for; TIDAL's copy when the file can't.
+            if let partner = copyPartners[t.location] { return PlaybackSong(versions: [playsInsteadOfItsLink(t) ? t : partner]) }
             guard song.count > 1 else { return PlaybackSong(versions: [t]) }
             let key = song.map(\.location).sorted().joined(separator: "\u{1F}")
             if bundled { return PlaybackSong(versions: song, key: key, mergesCopies: true) }
@@ -150,6 +152,80 @@ final class LibraryStore {
 
     func playbackVersions(of tracks: [Track], acrossEditions: Bool = true) -> [[Track]] {
         playbackSongs(of: tracks, acrossEditions: acrossEditions).map(\.versions)
+    }
+
+    // MARK: Local and TIDAL copies
+
+    /// Settings › Library › TIDAL › "Treat local and TIDAL copies as one": a song you have as a file and on TIDAL is one song
+    /// (`CopyLinks`): listed once, the file playing and TIDAL's copy when the file can't. Off, nothing is linked.
+    var linksStreamedCopies = false {
+        didSet { if linksStreamedCopies != oldValue { relinkSoon(after: .zero) } }
+    }
+    /// The accounts whose songs may be linked to files (TIDAL's, while it is shown); nil: every music server's. Set by the app.
+    @ObservationIgnored var linkableSourceIDs: @MainActor () -> Set<Int64>? = { nil }
+    /// Each linked song's location → its other copy (a file's TIDAL song, a TIDAL song's file), while linking is on.
+    private(set) var copyPartners: [String: Track] = [:]
+    @ObservationIgnored private var relinkTask: Task<Void, Never>?
+    /// The look for links running now, or last.
+    @ObservationIgnored private var relinkChain: Task<Void, Never>?
+
+    /// The other copy of a song linked across a file and TIDAL, if `track` is one of the two.
+    func copyPartner(of track: Track) -> Track? { copyPartners[track.location] }
+
+    /// Whether `track` is the copy of its link that plays and that lists show: the file while it can play (not gone, its
+    /// drive or share there), else TIDAL's. False for a song with no link.
+    func playsInsteadOfItsLink(_ track: Track) -> Bool {
+        guard let partner = copyPartners[track.location] else { return false }
+        let file = track.isStreamed ? partner : track
+        let fileCanPlay = !file.isMissing && (file.sourceId.flatMap { id in sources.first { $0.id == id } }?.isOnline ?? true)
+        return track.isStreamed ? !fileCanPlay : fileCanPlay
+    }
+
+    /// Looks for links again a moment after the library changed (a scan, a TIDAL sync).
+    private func relinkSoon(after delay: Duration = .seconds(1)) {
+        guard linksStreamedCopies || !copyPartners.isEmpty else { return }
+        relinkTask?.cancel()
+        relinkTask = Task { [weak self] in
+            if delay > .zero { try? await Task.sleep(for: delay) }
+            guard !Task.isCancelled else { return }
+            await self?.relinkCopies()
+        }
+    }
+
+    /// Finds the files and TIDAL songs that are the same song now (`LibraryDatabase.linkCopies`, off the main thread) and
+    /// lists them as one. With linking off, none are. Looks run one after another, so the last one asked for is what stays.
+    func relinkCopies() async {
+        let previous = relinkChain
+        let run = Task { [weak self] in
+            await previous?.value
+            await self?.relinkNow()
+        }
+        relinkChain = run
+        await run.value
+    }
+
+    private func relinkNow() async {
+        let database = database, on = linksStreamedCopies, sources = linkableSourceIDs()
+        let pairs = await Task.detached(priority: .utility) { () -> [(file: Track, streamed: Track)] in
+            guard on else { return [] }
+            _ = try? database.linkCopies(streamedSourceIDs: sources)
+            return (try? database.linkedCopies()) ?? []
+        }.value
+        var partners: [String: Track] = [:]
+        for (file, streamed) in pairs {
+            partners[file.location] = streamed
+            partners[streamed.location] = file
+        }
+        guard partners != copyPartners else { return }
+        copyPartners = partners
+        revision += 1   // lists show the songs once (or twice) from now on
+    }
+
+    /// "Not the Same Song": the file and the TIDAL song are two songs from now on, and are never linked again; false takes
+    /// that back (Undo), and they are one song again if they still match.
+    func setNotSameSong(_ notSame: Bool, file: Int64, streamed: Int64) async {
+        do { try database.setNotSameSong(notSame, file: file, streamed: streamed) } catch { lastError = error.localizedDescription }
+        await relinkCopies()
     }
 
     private func countCopies() {
@@ -192,7 +268,41 @@ final class LibraryStore {
     /// editions too (`SongVersions`). The albums are read at once, so a whole library queues in one read; albums known to
     /// be in one copy and one edition (nearly all of them) aren't read at all. Nothing is taken as known while the library
     /// has changed since its copies were last counted: every album asked about is read then.
+    ///
+    /// A file and a TIDAL song linked as one song (`copyPartners`) are one song here too, with every version and copy of each.
     func versions(of tracks: [Track], acrossEditions: Bool = true) -> [[Track]] {
+        guard !copyPartners.isEmpty else { return ownVersions(of: tracks, acrossEditions: acrossEditions) }
+        let partners = tracks.compactMap { copyPartners[$0.location] }
+        guard !partners.isEmpty else { return ownVersions(of: tracks, acrossEditions: acrossEditions) }
+        let all = tracks + partners
+        let own = ownVersions(of: all, acrossEditions: acrossEditions)
+        // Every song that a link joins to another is one song: a union of the songs, by location.
+        var parent: [String: String] = [:]
+        func root(_ x: String) -> String {
+            var x = x
+            while let p = parent[x], p != x { parent[x] = parent[p] ?? p; x = p }
+            return x
+        }
+        func join(_ a: String, _ b: String) {
+            let (ra, rb) = (root(a), root(b))
+            if ra != rb { parent[rb] = ra }
+        }
+        var members: [String: [Track]] = [:]
+        for song in own {
+            for t in song where parent[t.location] == nil { parent[t.location] = t.location }
+            for t in song.dropFirst() { join(song[0].location, t.location) }
+        }
+        for t in all {
+            guard let p = copyPartners[t.location], parent[p.location] != nil else { continue }
+            join(t.location, p.location)
+        }
+        var seen = Set<String>()
+        for t in own.joined() where seen.insert(t.location).inserted { members[root(t.location), default: []].append(t) }
+        return tracks.map { members[root($0.location)] ?? [$0] }
+    }
+
+    /// `versions(of:)` without the links between files and TIDAL songs.
+    private func ownVersions(of tracks: [Track], acrossEditions: Bool) -> [[Track]] {
         let editions = acrossEditions && combinesVersions ? self.editions : [:]
         var keys: [String] = [], seen = Set<String>()
         for t in tracks {
@@ -257,7 +367,7 @@ final class LibraryStore {
     /// Bumped whenever tracks change, so detail views can reload.
     private(set) var revision = 0 {
         // A changed track may be a new copy of a song: the albums' copies are counted again.
-        didSet { copyCountsCurrent = false; countCopies() }
+        didSet { copyCountsCurrent = false; countCopies(); relinkSoon() }
     }
     /// Counts the changes that can alter a song's cover without its queue entry knowing (tag edits, reverts, enrichment).
     private(set) var artworkRevision = 0

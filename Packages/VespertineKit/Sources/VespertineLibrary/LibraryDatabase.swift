@@ -477,6 +477,17 @@ public final class LibraryDatabase: Sendable {
             try db.execute(sql: "DROP TRIGGER track_keep_stats")
             try createKeptStatsTriggers(db)
         }
+        m.registerMigration("v26-copy-links") { db in
+            // A file and a TIDAL song that are the same song (CopyLinks.swift), or a pair the listener said is not. A new,
+            // empty table: a library without one reads as before. A link goes with either of its songs.
+            try db.create(table: "copyLink") { t in
+                t.column("trackId", .integer).notNull().references("track", onDelete: .cascade)
+                t.column("otherTrackId", .integer).notNull().references("track", onDelete: .cascade)
+                t.column("how", .text).notNull()
+                t.primaryKey(["trackId", "otherTrackId"])
+            }
+            try db.create(index: "copyLink_other", on: "copyLink", columns: ["otherTrackId"])
+        }
         return m
     }
 }

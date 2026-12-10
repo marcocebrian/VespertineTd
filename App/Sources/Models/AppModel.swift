@@ -393,6 +393,12 @@ final class AppModel {
         systemOutput.onPublishedChanged = { [weak self] in self?.syncEngine() }
         library.bundlesCopiesByDefault = settings.bundleCopies
         library.combinesVersions = settings.combineVersions
+        // A file and its TIDAL copy are one song (Settings › Library › TIDAL): only TIDAL's songs are linked, while it is on.
+        library.linkableSourceIDs = { [weak self] in
+            guard let self, self.streaming.isOn(Tidal.providerID) else { return [] }
+            return Set(self.streaming.accounts(Tidal.providerID).compactMap(\.id))
+        }
+        library.linksStreamedCopies = settings.treatTidalCopiesAsOne
         if settings.speakerGroupsFeature {
             speakerGroups = SpeakerGroupsSwitch.apply(true, to: settings, current: nil, onChange: groupsChanged)
             speakerGroups?.followUSBPorts(amongUIDs: devices.devices.map(\.uid))
@@ -951,6 +957,24 @@ final class AppModel {
         // Only the songs that change, so undo restores exactly what was there.
         let changed = ids.filter { library.favoriteIDs.contains($0) != favorite }
         setFavorite(favorite, trackIDs: changed, undoManager: NSApp.keyWindow?.undoManager ?? NSApp.mainWindow?.undoManager)
+    }
+
+    /// "Not the Same Song": `track` and the copy it is linked to (a file and a TIDAL song taken for one song) are two songs
+    /// from now on, never linked again. Edit › Undo joins them again.
+    func notTheSameSong(_ track: Track) {
+        guard let partner = library.copyPartner(of: track) else { return }
+        let (file, streamed) = track.isStreamed ? (partner, track) : (track, partner)
+        guard let fileID = file.id, let streamedID = streamed.id else { return }
+        setNotSameSong(true, file: fileID, streamed: streamedID, undoManager: NSApp.keyWindow?.undoManager ?? NSApp.mainWindow?.undoManager)
+    }
+
+    private func setNotSameSong(_ notSame: Bool, file: Int64, streamed: Int64, undoManager: UndoManager?) {
+        Task { await library.setNotSameSong(notSame, file: file, streamed: streamed) }
+        guard let undoManager else { return }
+        undoManager.registerUndo(withTarget: self) { model in
+            MainActor.assumeIsolated { model.setNotSameSong(!notSame, file: file, streamed: streamed, undoManager: undoManager) }
+        }
+        undoManager.setActionName(TidalSwitch.notSame)
     }
 
     private func setFavorite(_ favorite: Bool, trackIDs: [Int64], undoManager: UndoManager?) {
