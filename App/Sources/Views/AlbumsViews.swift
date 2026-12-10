@@ -228,7 +228,7 @@ struct CopiesPill: View {
 }
 
 /// One card for an album with several tagged releases. The artwork is from the edition that
-/// matched this page (for example a DSD filter), and every edition is available inside.
+/// matched this page (for example a DSD filter), else another edition's, and every edition is available inside.
 struct AlbumFamilyCard: View {
     @Environment(AppModel.self) private var model
     let family: AlbumFamily
@@ -241,7 +241,7 @@ struct AlbumFamilyCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             ZStack(alignment: .bottomTrailing) {
-                ArtworkView(key: family.representative.artworkKey, size: 600, cornerRadius: 6)
+                ArtworkView(key: family.artworkKey, size: 600, cornerRadius: 6)
                     .shadow(color: .black.opacity(0.45), radius: 13, y: 10)
                     .overlay {
                         if isPlaying { RoundedRectangle(cornerRadius: 6).strokeBorder(Palette.brass, lineWidth: 1.5) }

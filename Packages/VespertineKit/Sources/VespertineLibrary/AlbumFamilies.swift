@@ -20,6 +20,10 @@ public struct AlbumFamily: Sendable, Identifiable {
         return editions.compactMap(\.artworkKey).filter { seen.insert($0).inserted }
     }
 
+    /// The family card's picture: the representative's, else another edition's. A file with no cover beside its TIDAL
+    /// (or music server) copy is an edition without one, and the card showed a blank square though the album has a cover.
+    public var artworkKey: String? { artworkKeys.first }
+
     /// An edition's tagged title is kept intact. Only the card title drops a recognized edition suffix.
     public func contains(_ albumKey: String) -> Bool { editions.contains { $0.key == albumKey } }
 }

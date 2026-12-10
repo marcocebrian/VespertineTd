@@ -31,6 +31,22 @@ struct StageArtworkTests {
         #expect(family([nil, nil]).artworkKeys.isEmpty)
     }
 
+    @Test("A family's card shows the representative's picture, else another edition's (a file without one beside its TIDAL copy)")
+    func familyCardKey() {
+        let edition = { (title: String, artwork: String?) in
+            Album(key: "the vesper quartet\u{1F}\(title.lowercased())", title: title, artist: "The Vesper Quartet", year: 2025,
+                  genre: nil, trackCount: 4, duration: 160, artworkKey: artwork, formatSummary: "FLAC", codec: "FLAC",
+                  maxBitDepth: 16, maxSampleRate: 44_100, isHiRes: false, isDSD: false, addedAt: .now, totalSize: 1, sourcePath: nil)
+        }
+        let families = AlbumFamilies.group([edition("Obsidian Hours (Remastered)", nil), edition("Obsidian Hours", "tidal-cover")])
+        #expect(families.count == 1 && families[0].editions.count == 2)
+        #expect(families[0].representative.artworkKey == nil)
+        #expect(families[0].artworkKey == "tidal-cover")
+        let own = AlbumFamilies.group([edition("Obsidian Hours (Remastered)", "file-cover"), edition("Obsidian Hours", "tidal-cover")])
+        #expect(own[0].artworkKey == "file-cover", "the representative's own picture comes first")
+        #expect(AlbumFamilies.group([edition("Obsidian Hours (Remastered)", nil), edition("Obsidian Hours", nil)])[0].artworkKey == nil)
+    }
+
     private func png(_ side: Int) throws -> Data {
         let ctx = try #require(CGContext(data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: 0,
                                          space: CGColorSpace(name: CGColorSpace.sRGB)!,
