@@ -42,15 +42,20 @@ async function openMenu(page) {
 }
 /** Picks a language in the open menu and waits for the page it leads to. While the old page unloads, Chrome can drop
  *  the emulated prefers-reduced-motion for a moment; the page reloads when that setting changes (src/scripts/main.ts),
- *  which aborts the navigation. That is the emulation, not a visitor: open the menu again and pick once more. */
+ *  which aborts the navigation. That is the emulation, not a visitor: open the menu again and pick once more.
+ *  So wait for the next page to load, whichever it is, and look at where it is. Waiting for the URL instead either
+ *  fails with ERR_ABORTED or waits for good, and after ERR_ABORTED the old page still reads as loaded while its
+ *  reload is on the way: the menu was opened on it, and the reload destroyed that ("Execution context was destroyed"). */
 async function pick(page, lang, url) {
-  const go = () => Promise.all([page.waitForURL(url), page.locator(`.lang__list a[lang="${lang}"]`).click()]);
-  try { await go(); } catch (e) {
-    if (!/ERR_ABORTED/.test(String(e))) throw e;
-    await page.waitForLoadState('load');
+  const at = (u) => (typeof url === 'string' ? u.href === url : url(u));
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const loaded = page.waitForEvent('load');
+    await page.locator(`.lang__list a[lang="${lang}"]`).click();
+    await loaded;
+    if (at(new URL(page.url()))) return;
     await openMenu(page);
-    await go();
   }
+  throw new Error(`picking ${lang} never opened ${url}`);
 }
 
 // ---- Detection on the first visit to / ----
