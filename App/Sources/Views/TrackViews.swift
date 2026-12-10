@@ -103,6 +103,15 @@ struct TrackTable: View {
 
     private var showsSource: Bool { model.streaming.anyOn && !model.library.streamedAccounts.isEmpty }
 
+    /// Whether each row shows its song's cover beside the title (View › Covers in Song Lists).
+    private var covers: Bool { Self.showsCovers(setting: model.settings.songListCovers, kind: kind, showAlbum: showAlbum) }
+
+    /// Lists of songs from many albums (Songs, Favorites, playlists, search) show each song's cover while the setting is on;
+    /// an album's own page doesn't, every song there has the album's.
+    static func showsCovers(setting: Bool, kind: TrackTableKind, showAlbum: Bool) -> Bool {
+        setting && showAlbum && kind != .album
+    }
+
     /// The widths the columns start at. They add up to what is left beside the sidebar and the inspector in a 1440 pt window,
     /// so no column starts past the right edge: with the Source column the others give up its width between them.
     private var ideal: (title: CGFloat, artist: CGFloat, album: CGFloat, format: CGFloat, source: CGFloat) {
@@ -135,10 +144,13 @@ struct TrackTable: View {
             .customizationID(TrackColumn.number.rawValue)
 
             TableColumn("Title", value: \.track.title) { row in
-                Text(row.track.title)
-                    .font(Typeface.ui(13))
-                    .rowForeground(model.player.current?.track.id == row.track.id ? Palette.brassHi : Palette.text)
-                    .opacity(row.track.isMissing ? 0.45 : 1)
+                HStack(spacing: 8) {
+                    if covers { RowCover(key: model.artworkKey(row.track)).opacity(row.track.isMissing ? 0.45 : 1) }
+                    Text(row.track.title)
+                        .font(Typeface.ui(13))
+                        .rowForeground(model.player.current?.track.id == row.track.id ? Palette.brassHi : Palette.text)
+                        .opacity(row.track.isMissing ? 0.45 : 1)
+                }
             }
             .width(min: 160, ideal: ideal.title)
             .customizationID(TrackColumn.title.rawValue)

@@ -7,6 +7,7 @@
 //
 
 import AppKit
+import ImageIO
 import SwiftUI
 import VespertineLibrary
 import VespertineStreaming
@@ -420,7 +421,9 @@ struct TidalPagePlaceholder: View {
     }
 }
 
-/// A cover or an artist's picture from TIDAL, fetched without a token and kept in memory while the app runs.
+/// A cover or an artist's picture from TIDAL, fetched without a token and kept in memory while the app runs. It is decoded
+/// off the main thread at the size it is drawn, and views that ask for one picture together (a search's songs from one
+/// album) share one fetch, so a list of songs with their covers scrolls without stalls.
 struct TidalCoverView: View {
     @Environment(AppModel.self) private var model
     let uuid: String?
@@ -430,14 +433,16 @@ struct TidalCoverView: View {
     @State private var image: NSImage?
 
     @MainActor private static let cache = NSCache<NSString, NSImage>()
+    @MainActor private static var loading: [NSString: Task<NSImage?, Never>] = [:]
 
     var body: some View {
+        let shown = image ?? uuid.flatMap { Self.cache.object(forKey: Self.key($0, size)) }
         ZStack {
             RoundedRectangle(cornerRadius: cornerRadius).fill(Palette.surface)
-            if let image {
-                Image(nsImage: image).resizable().aspectRatio(contentMode: .fill)
+            if let shown {
+                Image(nsImage: shown).resizable().aspectRatio(contentMode: .fill)
             } else {
-                Image(systemName: symbol).font(.system(size: CGFloat(size) / 5)).foregroundStyle(Palette.text3)
+                Image(systemName: symbol).font(.system(size: CGFloat(size) / (size < 60 ? 2.4 : 5))).foregroundStyle(Palette.text3)
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
@@ -445,16 +450,37 @@ struct TidalCoverView: View {
         .accessibilityHidden(true)
         .task(id: uuid) {
             guard let uuid else { return }
-            let key = "\(uuid)@\(size)" as NSString
+            let key = Self.key(uuid, size)
             if let kept = Self.cache.object(forKey: key) { image = kept; return }
+            if let pending = Self.loading[key] {
+                if let picture = await pending.value, !Task.isCancelled { image = picture }
+                return
+            }
             // TIDAL's covers come in fixed sizes: the smallest that is at least as sharp as the place it is drawn in.
             let pixels = [160, 320, 640, 1280].first { $0 >= size * 2 } ?? 1280
-            guard let (_, provider) = model.streaming.tidalAccount(), let data = try? await provider.cover(uuid, size: pixels),
-                  let picture = NSImage(data: data) else { return }
+            guard let (_, provider) = model.streaming.tidalAccount() else { return }
+            let points = CGFloat(size)
+            let task = Task<NSImage?, Never> {
+                guard let data = try? await provider.cover(uuid, size: pixels) else { return nil }
+                return await Task.detached(priority: .userInitiated) { () -> NSImage? in
+                    guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+                          let picture = CGImageSourceCreateThumbnailAtIndex(source, 0, [
+                              kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: Int(points * 2),
+                              kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceShouldCacheImmediately: true,
+                          ] as CFDictionary) else { return nil }
+                    return NSImage(cgImage: picture, size: NSSize(width: CGFloat(picture.width) / 2, height: CGFloat(picture.height) / 2))
+                }.value
+            }
+            Self.loading[key] = task
+            let picture = await task.value
+            Self.loading[key] = nil
+            guard let picture else { return }
             Self.cache.setObject(picture, forKey: key)
-            image = picture
+            if !Task.isCancelled { image = picture }
         }
     }
+
+    private static func key(_ uuid: String, _ size: Int) -> NSString { "\(uuid)@\(size)" as NSString }
 }
 
 struct TidalAlbumCard: View {
@@ -535,6 +561,8 @@ private struct TidalSongRow: View {
     let playing: Bool
     let play: () -> Void
     @State private var hovering = false
+    /// The side of a song's cover, in points: within the row's 40.
+    static let coverSide = 30
 
     var body: some View {
         let (ceiling, limit) = model.streaming.tidalCeiling
@@ -552,6 +580,11 @@ private struct TidalSongRow: View {
                 }
             }
             .frame(width: 24)
+            // Search's and an artist's songs come from many albums: each shows its cover (View › Covers in Song Lists).
+            if showsAlbum, model.settings.songListCovers {
+                TidalCoverView(uuid: song.coverArt, size: Self.coverSide, cornerRadius: 3)
+                    .frame(width: CGFloat(Self.coverSide), height: CGFloat(Self.coverSide))
+            }
             VStack(alignment: .leading, spacing: 2) {
                 Text(song.title).font(Typeface.ui(13)).foregroundStyle(playing ? Palette.brassHi : Palette.text).lineLimit(1)
                 if let artist = song.artist { Text(artist).font(Typeface.ui(11.5)).foregroundStyle(Palette.text2).lineLimit(1) }

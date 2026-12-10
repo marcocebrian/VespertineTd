@@ -189,6 +189,8 @@ final class AppSettings {
     var visualizerEnabled: Bool { didSet { defaults.set(visualizerEnabled, forKey: "visualizerEnabled") } }
     /// The song's lyrics in Now Playing (View > Show Lyrics, the button there, or Settings): off until switched on.
     var showLyrics: Bool { didSet { defaults.set(showLyrics, forKey: "showLyrics") } }
+    /// Each song's cover beside its title in Songs, Favorites, playlists and search (View › Covers in Song Lists): on by default.
+    var songListCovers: Bool { didSet { defaults.set(songListCovers, forKey: "songListCovers") } }
     /// Asks LRCLIB (lrclib.net) for the lyrics of a song that has none of its own: off until switched on. While it's
     /// off nothing is sent, and lyrics it gave before aren't shown.
     var fetchLyricsOnline: Bool { didSet { defaults.set(fetchLyricsOnline, forKey: "fetchLyricsOnline") } }
@@ -272,7 +274,7 @@ final class AppSettings {
             "watchFolders": false, LocalLibrarySwitch.key: true, "fetchArtworkOnline": true, "scrobble": false, "discordPresence": false, "dopListUpdates": true, "discordArtwork": true, "miniPlayerFloats": true, "skipNonMusic": true,
             "networkCache": true, "networkCacheLimitGB": 20.0, "networkPrefetch": 3,
             "autoAnalyze": false, "analyzeNetworkShares": false, "systemOutputFollowsPlayback": true, "relayVolumeKeys": false,
-            "deviceOnQuit": "restore", "visualizerEnabled": false, "showLyrics": false, "fetchLyricsOnline": false, "transitionsFeature": false, "speakerGroupsFeature": false, "upnpRenderersFeature": false, "airPlayPlayersFeature": false,
+            "deviceOnQuit": "restore", "visualizerEnabled": false, "showLyrics": false, "songListCovers": true, "fetchLyricsOnline": false, "transitionsFeature": false, "speakerGroupsFeature": false, "upnpRenderersFeature": false, "airPlayPlayersFeature": false,
             "upnpReceiverFeature": false, "upnpReceiverVolume": false, "upnpReceiverOwnNetworks": true, "bundleCopies": false, "combineVersions": true,
         ])
         // Every streaming provider's switch, and its play reports, start off; a quality ceiling starts at the provider's best.
@@ -356,6 +358,7 @@ final class AppSettings {
         setupCompleted = defaults.bool(forKey: "setupCompleted")
         visualizerEnabled = defaults.bool(forKey: "visualizerEnabled")
         showLyrics = defaults.bool(forKey: "showLyrics")
+        songListCovers = defaults.bool(forKey: "songListCovers")
         fetchLyricsOnline = defaults.bool(forKey: "fetchLyricsOnline")
         visualizer = VisualizerSettings.load(from: defaults)
         visualizerWindow = VisualizerWindowState.load(from: defaults)

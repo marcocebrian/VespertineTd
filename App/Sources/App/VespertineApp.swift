@@ -243,6 +243,8 @@ struct VespertineCommands: Commands {
             Button(model.showQueue && model.queueTab == .upNext ? String(localized: "Hide Up Next") : String(localized: "Show Up Next")) { model.toggleQueue(.upNext) }
                 .keyboardShortcut("u", modifiers: [.command, .option])
             Button(model.showQueue && model.queueTab == .history ? String(localized: "Hide History") : String(localized: "Show History")) { model.toggleQueue(.history) }
+            Toggle("Covers in Song Lists", isOn: Bindable(model.settings).songListCovers)
+            Divider()
             Button("Mini Player") { openWindow(id: "mini") }
                 .keyboardShortcut("m", modifiers: [.command, .shift])
             Button("Equalizer") { openWindow(id: "equalizer") }
