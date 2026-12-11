@@ -246,18 +246,20 @@ struct TidalDownloadMenuItems: View {
                 Button(TidalDownloadWords.download) { downloads.download(songIDs: ids) }
             }
         }
+        if tracks.count == 1, let track = tracks.first { TidalRadioMenuItem(track: track) }
     }
 }
 
 /// Download in the menu of a TIDAL catalogue song (search, album and artist pages).
 struct TidalSongDownloadMenuItem: View {
     @Environment(AppModel.self) private var model
-    let songID: String
+    let song: StreamedSong
 
     var body: some View {
         if model.tidalDownloads.isAvailable {
-            Button(TidalDownloadWords.download) { model.tidalDownloads.download(songIDs: [songID]) }
+            Button(TidalDownloadWords.download) { model.tidalDownloads.download(songIDs: [song.id]) }
         }
+        TidalRadioMenuItem(song: song)
     }
 }
 

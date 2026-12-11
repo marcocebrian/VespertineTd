@@ -610,7 +610,7 @@ private struct TidalSongRow: View {
         .contentShape(Rectangle())
         .onHover { hovering = $0 }
         .onTapGesture(count: 2, perform: play)
-        .contextMenu { TidalSongDownloadMenuItem(songID: song.id) }
+        .contextMenu { TidalSongDownloadMenuItem(song: song) }
         .focusable(interactions: .activate)
         .onKeyPress(keys: [.return]) { _ in play(); return .handled }
         .accessibilityElement(children: .ignore)

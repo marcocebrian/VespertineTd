@@ -75,6 +75,22 @@ public extension TidalProvider {
         return noted(tracks).filter(\.isStreamable).map { $0.song() }
     }
 
+    /// Track Radio: songs like `songID`, as TIDAL picks them (up to `limit`), without the song itself, each once.
+    func trackRadio(_ songID: String, limit: Int = 100) async throws -> [StreamedSong] {
+        try running()
+        guard TidalID.isNumeric(songID) else { throw StreamingError.malformedAnswer }
+        let page = try await client.decode(TidalPage<TidalTrack>.self, "tracks/\(songID)/radio", [("limit", String(limit)), ("offset", "0")], .browsing)
+        var seen: Set<String> = [songID]
+        return noted(page.items).filter { $0.isStreamable && seen.insert($0.id.value).inserted }.map { $0.song() }
+    }
+
+    /// One song as TIDAL lists it, for the library (the seed of a radio started from a song that isn't in it).
+    func song(_ songID: String) async throws -> StreamedSong {
+        try running()
+        guard TidalID.isNumeric(songID) else { throw StreamingError.malformedAnswer }
+        return noted([try await client.track(songID, .browsing)])[0].song()
+    }
+
     /// A mix's cover. Only TIDAL's own https addresses are fetched, without a token.
     func mixCover(_ url: URL) async throws -> Data {
         try running()

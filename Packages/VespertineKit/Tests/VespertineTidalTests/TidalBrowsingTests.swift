@@ -47,7 +47,7 @@ struct TidalBrowsingTests {
         #expect(TidalProvider.newReleases(albums, now: now, limit: 50).map(\.id.value) == ["2", "1"])
     }
 
-    @Test("The account's mixes and a mix's songs, read from TIDAL; a cover only from TIDAL's own addresses")
+    @Test("The account's mixes, a mix's songs and a song's radio, read from TIDAL; a cover only from TIDAL's own addresses")
     func mixesFromTidal() async throws {
         let server = try await FakeTidal()
         try server.loadCatalogue()
@@ -58,6 +58,14 @@ struct TidalBrowsingTests {
                 if path == "users/\(FakeTidal.userID)/mixes" {
                     return FakeTidal.json(["limit": 50, "offset": 0, "totalNumberOfItems": 2, "items": [
                         ["id": "0012ab", "title": "My Mix 1", "images": [:]], ["id": "../bad", "title": "Bad"]]])
+                }
+                if path == "tracks/99900002/radio" {
+                    return FakeTidal.json(["limit": 100, "offset": 0, "totalNumberOfItems": 4, "items": [
+                        ["id": 99900002, "title": "Fireflies", "streamReady": true],
+                        ["id": 99900004, "title": "Last Light", "streamReady": true],
+                        ["id": 99900007, "title": "Withdrawn Song", "streamReady": false, "allowStreaming": false],
+                        ["id": 99900004, "title": "Last Light", "streamReady": true],
+                        ["id": 99900001, "title": "Moonlit Path", "streamReady": true]]])
                 }
                 if path == "mixes/0012ab/items" {
                     return FakeTidal.json(["limit": 50, "offset": 0, "totalNumberOfItems": 3, "items": [
@@ -84,6 +92,10 @@ struct TidalBrowsingTests {
         #expect(try await provider.mixes().map(\.id) == ["0012ab"], "an id that can't be part of a path is left out")
         #expect(try await provider.mixSongs("0012ab").map(\.id) == ["99900002", "99900001"])
         await #expect(throws: StreamingError.malformedAnswer) { try await provider.mixSongs("../x") }
+        #expect(try await provider.trackRadio("99900002").map(\.id) == ["99900004", "99900001"],
+                "the seed, a song twice and one that can't stream are left out")
+        await #expect(throws: StreamingError.malformedAnswer) { try await provider.trackRadio("1/../2") }
+        #expect(try await provider.song("99900002").title.hasPrefix("Fireflies"))
         await #expect(throws: StreamingError.insecureAddress) { try await provider.mixCover(URL(string: "https://example.com/a.jpg")!) }
         await #expect(throws: StreamingError.insecureAddress) { try await provider.mixCover(URL(string: "http://resources.tidal.com/a.jpg")!) }
     }

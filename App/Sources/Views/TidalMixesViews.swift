@@ -204,3 +204,61 @@ struct TidalNewReleasesView: View {
         }
     }
 }
+
+// MARK: - Track Radio
+
+extension AppModel {
+    /// Track Radio from a TIDAL song: the song itself first (the library's row when there is one, so a file plays as a file),
+    /// then songs like it as TIDAL picks them, played without being added to the library.
+    func startTidalRadio(songID: String, seed: Track? = nil, seedSong: StreamedSong? = nil) {
+        guard let (source, provider) = streaming.tidalAccount(), let account = source.streamedAccount?.account else { return }
+        Task {
+            do {
+                let radio = try await provider.trackRadio(songID)
+                var songs = radio
+                var first: [Track] = []
+                if let seed {
+                    first = [seed]
+                } else {
+                    let head: StreamedSong
+                    if let seedSong { head = seedSong } else { head = try await provider.song(songID) }
+                    songs.insert(head, at: 0)
+                }
+                guard !songs.isEmpty || !first.isEmpty else { return }
+                let tracks = songs.map { $0.transientTrack(provider: Tidal.providerID, account: account, sourceID: source.id) }
+                player.play(first + tracks, startAt: 0, shuffled: false)
+                let covers = catalogueCovers
+                await covers.remember(songs, as: tracks, startAt: 0) { try? await provider.cover($0, size: 640) }
+            } catch {
+                tidalSync.say(String(localized: "Track Radio couldn’t start: \(error.localizedDescription)",
+                                     comment: "TIDAL Track Radio failed; the value is the reason."))
+            }
+        }
+    }
+}
+
+/// Start Track Radio, in the menu of a song with a TIDAL id (a TIDAL song, or a file with a TIDAL copy).
+struct TidalRadioMenuItem: View {
+    @Environment(AppModel.self) private var model
+    var track: Track? = nil
+    var song: StreamedSong? = nil
+
+    static var title: String { String(localized: "Start Track Radio", comment: "A song's menu: play songs like it, picked by TIDAL.") }
+
+    var body: some View {
+        if model.streaming.tidalShown {
+            if let song {
+                Button(Self.title) { model.startTidalRadio(songID: song.id, seedSong: song) }
+            } else if let track, let id = Self.tidalID(track, model: model) {
+                Button(Self.title) { model.startTidalRadio(songID: id, seed: track) }
+            }
+        }
+    }
+
+    /// The TIDAL id of a library row: its own, or its TIDAL copy's.
+    @MainActor static func tidalID(_ track: Track, model: AppModel) -> String? {
+        if let ref = track.streamRef, ref.provider == Tidal.providerID { return ref.id }
+        if let ref = model.library.copyPartner(of: track)?.streamRef, ref.provider == Tidal.providerID { return ref.id }
+        return nil
+    }
+}

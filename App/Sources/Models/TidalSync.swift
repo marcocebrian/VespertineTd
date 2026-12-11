@@ -203,6 +203,9 @@ final class TidalSyncModel: TidalPlaylistRouter {
         enqueue([.delete(uuid: uuid)])
     }
 
+    /// A sentence for Settings › TIDAL's status (Track Radio that couldn't start, say).
+    func say(_ sentence: String) { notice = sentence }
+
     static var notOnTidal: String {
         String(localized: "Not on TIDAL", comment: "A local song added to a TIDAL playlist has no TIDAL version (or no ISRC to find it by).")
     }
