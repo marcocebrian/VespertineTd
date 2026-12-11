@@ -28,6 +28,8 @@ nonisolated final class TidalDemoServer: @unchecked Sendable {
     private(set) var port: UInt16 = 0
     private let lock = NSLock()
     private var hearted: [String] = ["88800001", "88800003", "88800004"]
+    /// The playlists as this fork's sync edits them, each with its etag (this fork).
+    private var lists: [(uuid: String, title: String, own: Bool, tracks: [String], etag: Int)] = TidalDemoServer.playlists.map { ($0.uuid, $0.title, $0.own, $0.tracks, 1) }
 
     var base: URL { URL(string: "http://127.0.0.1:\(port)")! }
 
@@ -66,7 +68,7 @@ nonisolated final class TidalDemoServer: @unchecked Sendable {
               songs: ["First Light, Low", "Tarnish", "Slow Gold", "Nocturne in Copper"]),
         Album(id: "88800003", title: "Northern Lowlight", artist: "7700002", year: "2024-01-19", cover: uuid(3), set: "cd",
               songs: ["Fjord Lines", "Aurora, Unhurried", "Snowfield Hum"]),
-        Album(id: "88800004", title: "Small Hours", artist: "7700002", year: "2025-11-07", cover: uuid(4), set: "atmos",
+        Album(id: "88800004", title: "Small Hours", artist: "7700002", year: "2026-11-07", cover: uuid(4), set: "atmos",
               songs: ["Around the Room", "Overhead"]),
         Album(id: "88800005", title: "Signal and Noise", artist: "7700003", year: "2022-05-27", cover: uuid(5), set: "aac",
               songs: ["Carrier", "Static Garden", "Handshake"]),
@@ -139,6 +141,7 @@ nonisolated final class TidalDemoServer: @unchecked Sendable {
         let route = parts.joined(separator: "/")
         let user = "users/\(Self.userID)"
         let hearted = lock.withLock { self.hearted }
+        if let answer = forkAPI(request, route: route, user: user) { return answer }
         func favorites(_ items: [[String: Any]]) -> [Any] { items.map { ["created": "2026-11-01T10:00:00.000+0000", "item": $0] } }
         switch (request.method, route) {
         case ("GET", "\(user)/favorites/tracks"):
@@ -150,7 +153,7 @@ nonisolated final class TidalDemoServer: @unchecked Sendable {
             return Self.page(favorites(Self.artists.prefix(2).map { Self.artistJSON($0.id) }), request.query)
         case ("GET", "\(user)/playlists"), ("GET", "\(user)/favorites/playlists"):
             let own = route.hasSuffix("/playlists") && !route.contains("favorites")
-            let lists = Self.playlists.filter { $0.own == own }.map { list -> [String: Any] in
+            let lists = lock.withLock { self.lists }.filter { $0.own == own }.map { list -> [String: Any] in
                 ["uuid": list.uuid, "title": list.title, "numberOfTracks": list.tracks.count, "type": own ? "USER" : "EDITORIAL",
                  "creator": ["id": own ? Int(Self.userID)! : 0]]
             }
@@ -197,7 +200,7 @@ nonisolated final class TidalDemoServer: @unchecked Sendable {
             let tracks = Self.allTracks.filter { "\(($0["artist"] as? [String: Any])?["id"] ?? "")" == middle }
             return Self.page(Array(tracks.prefix(Int(request.query["limit"] ?? "10") ?? 10)), request.query)
         case 3 where first == "playlists" && last == "items":
-            if let list = Self.playlists.first(where: { $0.uuid == middle }) {
+            if let list = lock.withLock({ self.lists }).first(where: { $0.uuid == middle }) {
                 let tracks = Self.allTracks
                 let items: [Any] = list.tracks.compactMap { id in tracks.first { "\($0["id"]!)" == id }.map { ["type": "track", "item": $0] } }
                 return Self.page(items, request.query)
@@ -302,5 +305,95 @@ nonisolated final class TidalDemoServer: @unchecked Sendable {
         guard parts.count == 2, let start = Int(parts[0]), start < count else { return nil }
         let end = parts[1].isEmpty ? count - 1 : min(count - 1, Int(parts[1]) ?? count - 1)
         return end >= start ? start..<end + 1 : nil
+    }
+}
+
+// MARK: - This fork's routes
+
+nonisolated extension TidalDemoServer {
+    /// Mixes and their covers, Track Radio, a song with its credits and lyrics, and playlist writes with etags (412 when the
+    /// etag sent isn't the playlist's), for this fork's pages; nil for everything else.
+    private func forkAPI(_ request: VespertineUPnP.HTTPRequest, route: String, user: String) -> VespertineUPnP.HTTPResponse? {
+        let parts = route.split(separator: "/").map(String.init)
+        let tracks = Self.allTracks
+        func track(_ id: String) -> [String: Any]? { tracks.first { "\($0["id"]!)" == id } }
+        switch (request.method, parts.count) {
+        case ("GET", 3) where route == "\(user)/mixes":
+            func mix(_ id: String, _ title: String, _ subtitle: String, _ cover: Int) -> [String: Any] {
+                ["id": id, "title": title, "subTitle": subtitle, "mixType": "MIX",
+                 "images": ["SMALL": ["width": 320, "height": 320, "url": "\(base)/images/c0de\(String(format: "%04d", cover))/mix/320x320.jpg"],
+                            "MEDIUM": ["width": 640, "height": 640, "url": "\(base)/images/c0de\(String(format: "%04d", cover))/mix/640x640.jpg"]]]
+            }
+            return Self.page([mix("0001demo", "My Mix 1", "The Vesper Quartet, Lumen Fields and more", 1),
+                              mix("0002demo", "Daily Discovery", "Nora Halvorsen and more", 5),
+                              mix("0003demo", "New Arrivals", "Lumen Fields", 4)], request.query)
+        case ("GET", 3) where parts[0] == "mixes" && parts[2] == "items":
+            let ids: [String] = switch parts[1] {
+            case "0001demo": ["9990101", "9990301", "9990202", "9990401", "9990102"]
+            case "0002demo": ["9990501", "9990502", "9990601", "9990302"]
+            case "0003demo": ["9990401", "9990402"]
+            default: []
+            }
+            guard !ids.isEmpty else { return nil }
+            return Self.page(ids.compactMap(track).map { ["type": "track", "item": $0] }, request.query)
+        case ("GET", 3) where parts[0] == "tracks" && parts[2] == "radio":
+            guard track(parts[1]) != nil else { return nil }
+            return Self.page(tracks.filter { "\($0["id"]!)" != parts[1] }.reversed(), request.query)
+        case ("GET", 3) where parts[0] == "tracks" && parts[2] == "credits":
+            guard track(parts[1]) != nil else { return nil }
+            return Self.json([["type": "Composer", "contributors": [["name": "Ada Vesper", "id": 1]]],
+                              ["type": "Producer", "contributors": [["name": "Lumen Fields"], ["name": "Nora Halvorsen"]]],
+                              ["type": "Mastering Engineer", "contributors": [["name": "A. Fictional"]]]])
+        case ("GET", 3) where parts[0] == "tracks" && parts[2] == "lyrics":
+            guard let found = track(parts[1]) else { return nil }
+            return Self.json(["trackId": Int(parts[1])!, "lyrics": "\(found["title"]!)\n\nLanterns low over the water,\nthe brass at rest, the evening long.\n(Fictional lyrics for the demo.)"])
+        case ("GET", 2) where parts[0] == "tracks":
+            return track(parts[1]).map { Self.json($0) }
+        case ("POST", 3) where route == "\(user)/playlists":
+            let form = Self.form(request.body)
+            let uuid = UUID().uuidString.lowercased()
+            lock.withLock { lists.append((uuid, form["title"] ?? "Untitled", true, [], 1)) }
+            return Self.json(["uuid": uuid, "title": form["title"] ?? "Untitled", "numberOfTracks": 0])
+        case (_, 2...4) where parts[0] == "playlists":
+            return playlistWrite(request, parts: parts)
+        default:
+            return nil
+        }
+    }
+
+    private func playlistWrite(_ request: VespertineUPnP.HTTPRequest, parts: [String]) -> VespertineUPnP.HTTPResponse? {
+        let uuid = parts[1]
+        return lock.withLock { () -> VespertineUPnP.HTTPResponse? in
+            guard let i = lists.firstIndex(where: { $0.uuid == uuid }) else {
+                return request.method == "GET" && parts.count == 3 ? nil : Self.json(["status": 404, "subStatus": 2001, "userMessage": "Playlist not found"], status: 404)
+            }
+            let etag = "\"\(lists[i].etag)\""
+            if request.method == "GET" {
+                guard parts.count == 2 else { return nil }
+                let body = (try? JSONSerialization.data(withJSONObject: ["uuid": uuid, "title": lists[i].title, "numberOfTracks": lists[i].tracks.count])) ?? Data()
+                return VespertineUPnP.HTTPResponse(status: 200, headers: [("Content-Type", "application/json"), ("Content-Length", "\(body.count)"), ("ETag", etag)], body: .data(body))
+            }
+            guard request.headers["if-none-match"] == etag else {
+                return Self.json(["status": 412, "subStatus": 4005, "userMessage": "The playlist has changed"], status: 412)
+            }
+            let form = Self.form(request.body)
+            switch (request.method, parts.count) {
+            case ("POST", 2): lists[i].title = form["title"] ?? lists[i].title
+            case ("DELETE", 2): lists.remove(at: i); return VespertineUPnP.HTTPResponse(status: 204, headers: [("Content-Length", "0")])
+            case ("POST", 3) where parts[2] == "items":
+                lists[i].tracks += (form["trackIds"] ?? "").split(separator: ",").map(String.init).filter { id in Self.allTracks.contains { "\($0["id"]!)" == id } }
+            case ("DELETE", 4) where parts[2] == "items":
+                guard let index = Int(parts[3]), lists[i].tracks.indices.contains(index) else { return .status(400) }
+                lists[i].tracks.remove(at: index)
+            case ("POST", 4) where parts[2] == "items":
+                guard let from = Int(parts[3]), let to = form["toIndex"].flatMap(Int.init), lists[i].tracks.indices.contains(from) else { return .status(400) }
+                let moved = lists[i].tracks.remove(at: from)
+                lists[i].tracks.insert(moved, at: min(max(0, to), lists[i].tracks.count))
+            default:
+                return .status(405)
+            }
+            lists[i].etag += 1
+            return VespertineUPnP.HTTPResponse(status: 200, headers: [("Content-Length", "0"), ("ETag", "\"\(lists[i].etag)\"")])
+        }
     }
 }

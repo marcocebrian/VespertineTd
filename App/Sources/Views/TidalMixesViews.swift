@@ -44,7 +44,7 @@ struct TidalMixesView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
                         PageHeader(title: TidalMixWords.mixes, meta: String(localized: "\(mixes.count) mixes", comment: "My Mixes: how many.")) { EmptyView() }
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 160, maximum: 200), spacing: 20)], alignment: .leading, spacing: 24) {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 160, maximum: 200), spacing: 20, alignment: .top)], alignment: .leading, spacing: 24) {
                             ForEach(mixes) { mix in TidalMixCard(mix: mix) { open = mix } }
                         }
                         .padding(.horizontal, 24)
@@ -185,7 +185,7 @@ struct TidalNewReleasesView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
                         PageHeader(title: TidalMixWords.newReleases, meta: String(localized: "\(albums.count) albums", comment: "New Releases: how many.")) { EmptyView() }
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 150, maximum: 190), spacing: 20)], alignment: .leading, spacing: 24) {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 150, maximum: 190), spacing: 20, alignment: .top)], alignment: .leading, spacing: 24) {
                             ForEach(albums) { TidalAlbumCard(album: $0) }
                         }
                         .padding(.horizontal, 24)

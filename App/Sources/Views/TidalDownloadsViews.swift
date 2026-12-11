@@ -299,6 +299,10 @@ struct TidalPlaylistDownloadMenuItem: View {
 struct TidalDownloadsSettingsRows: View {
     @Environment(AppModel.self) private var model
 
+    static var addsToLibraryTitle: String {
+        String(localized: "Add downloads folder to the library", comment: "Settings, TIDAL: downloaded songs join the library.")
+    }
+
     var body: some View {
         @Bindable var downloads = model.tidalDownloads
         LabeledContent(String(localized: "Downloads folder", comment: "Settings, TIDAL: where downloaded songs are written.")) {
@@ -308,8 +312,8 @@ struct TidalDownloadsSettingsRows: View {
                 Button(String(localized: "Choose…", comment: "Settings, TIDAL: choose the downloads folder.")) { downloads.chooseFolder() }
             }
         }
-        Toggle(String(localized: "Add downloads folder to the library", comment: "Settings, TIDAL: downloaded songs join the library."),
-               isOn: $downloads.addsToLibrary)
+        Toggle(Self.addsToLibraryTitle, isOn: $downloads.addsToLibrary)
+            .accessibilityLabel(Self.addsToLibraryTitle)
         Text("Only what you download is kept, at your quality above. A downloaded song and its TIDAL copy are one song: the file plays, offline too.",
              comment: "Settings, TIDAL: what downloads keep.")
             .font(.caption).foregroundStyle(.secondary)

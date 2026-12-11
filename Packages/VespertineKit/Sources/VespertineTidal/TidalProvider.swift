@@ -47,7 +47,7 @@ public final class TidalProvider: StreamingProvider, ProtectedStreamProviding, @
     private let gate: RequestGate
     private let session: URLSession
     private let timeout: TimeInterval
-    private let allowsLoopbackHTTP: Bool
+    let allowsLoopbackHTTP: Bool
     private let reporter: (any TidalPlayReporting)?
     private let stopped = Locked(false)
 

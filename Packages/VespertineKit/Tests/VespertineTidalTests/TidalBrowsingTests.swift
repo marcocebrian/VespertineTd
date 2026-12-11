@@ -32,7 +32,7 @@ struct TidalBrowsingTests {
              {"oops": true}, {"url": "http://resources.tidal.com/plain.jpg", "width": 10}, {"url": "https://resources.tidal.com/a.jpg", "width": 320}]}
             """.utf8)
         let daily = try JSONDecoder().decode(TidalMix.self, from: page)
-        #expect(daily.images.map { $0.url.lastPathComponent } == ["a.jpg", "b.jpg"], "unreadable and plain-http images left out")
+        #expect(daily.images.map { $0.url.lastPathComponent } == ["plain.jpg", "a.jpg", "b.jpg"], "an unreadable image left out, the rest smallest first")
         #expect(!TidalMix.isValidID("../x") && TidalMix.isValidID("0012ab"))
     }
 

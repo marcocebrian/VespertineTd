@@ -50,7 +50,7 @@ public struct TidalMix: Decodable, Sendable, Hashable, Identifiable {
                 if let image = try? list.decode(TidalImage.self) { found.append(image) } else { _ = try? list.decode(Skipped.self) }
             }
         }
-        images = found.filter { $0.url.scheme == "https" }
+        images = found.filter { $0.url.scheme == "https" || $0.url.scheme == "http" }
         if images.allSatisfy({ $0.width != nil }) { images.sort { $0.width! < $1.width! } }
     }
 
@@ -138,10 +138,14 @@ public extension TidalProvider {
             lyrics: (await lyrics)?.lyrics.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 })
     }
 
-    /// A mix's cover. Only TIDAL's own https addresses are fetched, without a token.
+    /// A mix's cover. Only TIDAL's own https addresses are fetched, without a token (and 127.0.0.1 when a test or the demo
+    /// allows loopback).
     func mixCover(_ url: URL) async throws -> Data {
         try running()
-        guard url.scheme == "https", let host = url.host(), host == "tidal.com" || host.hasSuffix(".tidal.com") else { throw StreamingError.insecureAddress }
+        guard let host = url.host() else { throw StreamingError.insecureAddress }
+        let tidal = url.scheme == "https" && (host == "tidal.com" || host.hasSuffix(".tidal.com"))
+        let loopback = allowsLoopbackHTTP && url.scheme == "http" && (host == "127.0.0.1" || host == "localhost")
+        guard tidal || loopback else { throw StreamingError.insecureAddress }
         let (data, response) = try await client.http.send(URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData), .browsing)
         guard response.statusCode == 200, !data.isEmpty else { throw StreamingError.status(response.statusCode) }
         return data

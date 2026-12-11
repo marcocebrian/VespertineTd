@@ -147,5 +147,9 @@ struct TidalAnalysisControls: View {
                 Text(problem).font(Typeface.ui(11)).foregroundStyle(Palette.copper).fixedSize(horizontal: false, vertical: true)
             }
         }
+        .task(id: track.id) {
+            // QA (`-VespertineRunAnalysis`), as for files: analyze what the tab shows when it has no result.
+            if LaunchArguments().bool(forKey: "VespertineRunAnalysis"), analyzedAt == nil { model.tidalAnalysis.analyze(track, model: model) }
+        }
     }
 }

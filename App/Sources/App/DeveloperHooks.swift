@@ -351,6 +351,9 @@ enum DeveloperHooks {
             case "genres": model.sidebar = .genres
             case "recent": model.sidebar = .recentlyAdded
             case "favorites": model.sidebar = .favorites
+            case "tidal-mixes": model.sidebar = .tidalExtra(.mixes)          // this fork's TIDAL pages
+            case "tidal-releases": model.sidebar = .tidalExtra(.newReleases)
+            case "tidal-downloads": model.sidebar = .tidalExtra(.downloads)
             default:
                 // A playlist, a folder or a music server by name. A server's page and its playlists are listed a moment after the sign-in.
                 // A full path is a folder in the sidebar's folder tree (listed a moment after the albums).
