@@ -123,7 +123,7 @@ struct TidalSidebarSection: View {
                 }
                 .tag(SidebarItem.source(id))
                 .contextMenu { Button("Refresh") { model.streaming.sync(source) } }
-                TidalDownloadsSidebarRow()
+                TidalExtraSidebarRows()
                 ForEach(model.library.playlists.filter { model.streaming.tidalPlaylists.contains($0.id ?? -1) }) { playlist in
                     if let id = playlist.id {
                         Label {

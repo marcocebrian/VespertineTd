@@ -47,6 +47,8 @@ struct TidalExtraView: View {
 
     var body: some View {
         switch page {
+        case .mixes: TidalMixesView()
+        case .newReleases: TidalNewReleasesView()
         case .downloads: TidalDownloadsView()
         }
     }

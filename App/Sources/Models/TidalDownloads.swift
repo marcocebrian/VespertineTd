@@ -15,7 +15,7 @@ import VespertineTidal
 
 /// The fork's pages in the sidebar's TIDAL section.
 enum TidalExtraPage: String, Hashable {
-    case downloads
+    case mixes, newReleases, downloads
 }
 
 @MainActor
