@@ -122,6 +122,8 @@ final class FakeTidal: @unchecked Sendable {
         var atmosManifests: [String: AtmosManifest] = [:]
         /// The FairPlay licence server's status.
         var licenceStatus = 200
+        /// This fork: routes of the API a test answers itself (playlist writes); nil falls through to the fake's own.
+        var extraAPI: (@Sendable (HTTPRequest) -> HTTPResponse?)?
     }
 
     /// One playback answer.
@@ -269,6 +271,7 @@ final class FakeTidal: @unchecked Sendable {
         guard request.query["countryCode"] == state.country else {
             return Self.json(["status": 400, "subStatus": 1002, "userMessage": "Missing countryCode"], status: 400)
         }
+        if let answer = state.extraAPI?(request) { return answer }
         let parts = request.path.split(separator: "/").map(String.init).dropFirst()  // after "v1"
         let user = "users/\(Self.userID)"
         let path = parts.joined(separator: "/")

@@ -419,10 +419,15 @@ final class StreamingModel {
         }
         let started = core.start(id) { [weak self] in
             let result: Result<StreamSyncSummary, Error>
-            do {
-                result = .success(try await core.sync(id, account: account, artwork: artwork, progress: progress))
-            } catch {
-                result = .failure(error)
+            if let waiting = await self?.tidalSync?.beforePull(id) {
+                // This fork: writes made here not sent yet; a pull now would undo them.
+                result = .failure(StreamingError.server(waiting))
+            } else {
+                do {
+                    result = .success(try await core.sync(id, account: account, artwork: artwork, progress: progress))
+                } catch {
+                    result = .failure(error)
+                }
             }
             await self?.synced(path, id: id, result)
         }
@@ -453,6 +458,8 @@ final class StreamingModel {
 
     /// The library's playlists that stand for TIDAL's (the sidebar lists them under TIDAL rather than with the listener's own).
     private(set) var tidalPlaylists: Set<Int64> = []
+    /// This fork: writes to TIDAL made here; they go before a pull, and a heart not sent now waits with them.
+    @ObservationIgnored weak var tidalSync: TidalSyncModel?
 
     func refreshTidalPlaylists(_ database: LibraryDatabase) {
         let ids = isOn(Tidal.providerID) ? ((try? database.streamedPlaylistIDs(provider: Tidal.providerID)) ?? []) : []
@@ -505,6 +512,7 @@ final class StreamingModel {
                     try await core.setStarred(favorite, track: track)
                 } catch {
                     await self?.failed(error.localizedDescription, path)
+                    await self?.tidalSync?.favoriteNotSent(track, favorite: favorite, error: error)
                 }
             }
         }

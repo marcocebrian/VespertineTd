@@ -144,6 +144,7 @@ struct TidalSettingsSection: View {
         }
         qualityPicker(streaming, limit: accounts.first.flatMap { streaming.state($0).limit })
         TidalDownloadsSettingsRows()
+        TidalSyncStatusRows()
         Toggle(TidalSwitch.atmosTitle, isOn: Binding(get: { streaming.immersive(id) }, set: { streaming.setImmersive($0, id) }))
             .accessibilityLabel(TidalSwitch.atmosTitle)
         Text(TidalSwitch.atmosExplanation).font(.caption).foregroundStyle(.secondary)

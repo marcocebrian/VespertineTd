@@ -75,6 +75,16 @@ struct SidebarView: View {
                     Menu {
                         Button("New Playlist") { newPlaylist(smart: false) }
                         Button("New Smart Playlist…") { newPlaylist(smart: true) }
+                        if model.tidalSync.isAvailable {
+                            Button(String(localized: "New TIDAL Playlist", comment: "Sidebar: a new playlist made on the TIDAL account too.")) {
+                                if let p = model.tidalSync.newPlaylist(name: String(localized: "New Playlist (name)", defaultValue: "New Playlist",
+                                                                                    comment: "Name given to a newly created playlist (a noun, not the command)")),
+                                   let id = p.id {
+                                    model.sidebar = .playlist(id)
+                                    newName = p.name; renaming = p
+                                }
+                            }
+                        }
                         Divider()
                         Button("Import Playlist…") { model.importPlaylistFiles() }
                         Button("Import Apple Music Library…") { model.importAppleMusicLibrary() }

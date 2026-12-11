@@ -955,17 +955,42 @@ final class LibraryStore {
 
     func append(_ trackIDs: [Int64], to playlist: Playlist) {
         guard let id = playlist.id, !playlist.isSmart else { return }
+        // This fork: a TIDAL playlist takes TIDAL songs only; the router adds them (finding local songs' TIDAL versions) and
+        // tells TIDAL.
+        if let router = tidalRouter, router.isTidalPlaylist(id) {
+            router.append(trackIDs, to: id)
+            return
+        }
         try? database.append(trackIDs: trackIDs, to: id)
         revision += 1
     }
 
     func setPlaylistOrder(_ trackIDs: [Int64], playlist: Playlist) {
         guard let id = playlist.id else { return }
+        let router = tidalRouter.flatMap { $0.isTidalPlaylist(id) ? $0 : nil }
+        let before = router == nil ? [] : tidalIDs(inPlaylist: playlist)
         try? database.setPlaylistTracks(trackIDs, playlistID: id)
         revision += 1
+        router?.reordered(id, from: before, to: tidalIDs(inPlaylist: playlist))
     }
 
-    func deletePlaylist(_ playlist: Playlist) { if let id = playlist.id { try? database.deletePlaylist(id) } }
+    func deletePlaylist(_ playlist: Playlist) {
+        guard let id = playlist.id else { return }
+        let uuid = tidalRouter != nil ? (try? database.streamedPlaylistRemoteID(playlistId: id, provider: TidalRouting.provider)) ?? nil : nil
+        try? database.deletePlaylist(id)
+        if let uuid { tidalRouter?.deleted(uuid: uuid) }
+    }
+
+    /// This fork: routes edits of TIDAL playlists to TIDAL (set while TIDAL is on; nil otherwise, and everything stays local).
+    @ObservationIgnored weak var tidalRouter: TidalPlaylistRouter?
+
+    /// A playlist's TIDAL songs, in order, by TIDAL id.
+    func tidalIDs(inPlaylist playlist: Playlist) -> [String] {
+        ((try? database.tracks(in: playlist)) ?? []).compactMap { $0.streamRef?.provider == TidalRouting.provider ? $0.streamRef?.id : nil }
+    }
+
+    /// Lists that show playlists read them again.
+    func bumpRevision() { revision += 1 }
 
     /// The sidebar's own playlists (those the sidebar lists, in their order) arranged by a drag. `shown` is what the sidebar lists now.
     func movePlaylists(_ shown: [Playlist], from offsets: IndexSet, to destination: Int) {
@@ -1006,6 +1031,7 @@ final class LibraryStore {
     func renamePlaylist(_ playlist: Playlist, to name: String) {
         guard !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, let id = playlist.id else { return }
         try? database.renamePlaylist(id, to: name)
+        if let router = tidalRouter, router.isTidalPlaylist(id) { router.renamed(id, to: name) }
     }
     func updateRules(_ playlist: Playlist, _ rules: SmartRules) {
         if let id = playlist.id { try? database.updateSmartRules(id, rules); revision += 1 }

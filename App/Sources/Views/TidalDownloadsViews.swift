@@ -311,3 +311,25 @@ struct TidalDownloadsSettingsRows: View {
             .font(.caption).foregroundStyle(.secondary)
     }
 }
+
+/// Settings › Library › TIDAL: what waits to be sent to TIDAL, and the last thing worth saying about a write.
+struct TidalSyncStatusRows: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        let sync = model.tidalSync
+        if sync.pending > 0 {
+            LabeledContent(String(localized: "Changes to send", comment: "Settings, TIDAL: playlist edits and hearts not sent to TIDAL yet.")) {
+                HStack {
+                    Text(sync.pending.formatted()).monospacedDigit()
+                    Button(String(localized: "Send Now", comment: "Settings, TIDAL: send waiting changes now.")) { sync.drainSoon() }
+                }
+            }
+            if let waiting = sync.waiting { Text(verbatim: waiting).font(.caption).foregroundStyle(.secondary) }
+        }
+        if let notice = sync.notice { Text(verbatim: notice).font(.caption).foregroundStyle(.secondary) }
+        Text("Edits to your TIDAL playlists and hearts are sent to TIDAL, in order. Made offline, they wait and are sent once TIDAL can be reached.",
+             comment: "Settings, TIDAL: what the sync sends.")
+            .font(.caption).foregroundStyle(.secondary)
+    }
+}

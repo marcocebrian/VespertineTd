@@ -215,6 +215,8 @@ final class AppModel {
     let catalogueCovers = CatalogueCovers()
     /// This fork: TIDAL downloads, only when asked, and only while TIDAL is on.
     let tidalDownloads: TidalDownloadsModel
+    /// This fork: playlist edits and hearts sent to TIDAL, kept until sent.
+    let tidalSync: TidalSyncModel
     /// Mac Sound Output (beta): speaker groups published as outputs of the Mac.
     let systemOutput: SystemOutputModel
     let library: LibraryStore
@@ -354,6 +356,7 @@ final class AppModel {
                                    credentials: demoServer ? MemoryCredentialStore() : KeychainCredentialStore())
         tidalDownloads = TidalDownloadsModel(defaults: settings.store, dataDirectory: settings.dataDirectory,
                                              isolated: arguments.string(forKey: "VespertineDataDirectory") != nil || dataDirectory != nil)
+        tidalSync = TidalSyncModel(database: library.database)
         player.streamedSongPlayed = { [weak streaming = self.streaming] track, date in streaming?.played(track, at: date) }
         player.serverUnanswered = { [weak streaming = self.streaming] in streaming?.unanswered($0) }
         player.serverAnswered = { [weak streaming = self.streaming] in streaming?.answered($0) }
@@ -476,6 +479,7 @@ final class AppModel {
             }
         }
         tidalDownloads.start(self)
+        tidalSync.start(self)
         // Hooks that open another window wait for the main window, which can open it.
         if !LaunchArguments().bool(forKey: "VespertineOpenMini") && LaunchArguments().string(forKey: "VespertineOpenWindow") == nil {
             Task { @MainActor [weak self] in self?.runDeveloperHooks(openWindow: nil) }
