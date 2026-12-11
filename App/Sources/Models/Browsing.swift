@@ -51,7 +51,7 @@ extension FilterScope {
         case .favorites: "favorites"
         case .playlist(let id): "playlist:\(id)"
         case .source(let id): "source:\(id)"
-        case .folder: nil
+        case .folder, .tidalExtra: nil
         }
     }
 

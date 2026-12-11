@@ -717,6 +717,7 @@ struct TrackMenu: View {
           Button("Look Up on MusicBrainz…") { model.lookupTracks = tracks }
         }
         if tracks.contains(where: { !$0.isStreamed }) { Button("Show in Finder") { model.showInFinder(tracks) } }
+        TidalDownloadMenuItems(tracks: tracks)
         // A song taken for one song as a file and on TIDAL: parts them (Edit › Undo joins them again).
         if tracks.count == 1, let track = tracks.first, model.library.copyPartner(of: track) != nil {
             Button(TidalSwitch.notSame) { model.notTheSameSong(track) }

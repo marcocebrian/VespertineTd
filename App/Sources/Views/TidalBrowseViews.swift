@@ -123,6 +123,7 @@ struct TidalSidebarSection: View {
                 }
                 .tag(SidebarItem.source(id))
                 .contextMenu { Button("Refresh") { model.streaming.sync(source) } }
+                TidalDownloadsSidebarRow()
                 ForEach(model.library.playlists.filter { model.streaming.tidalPlaylists.contains($0.id ?? -1) }) { playlist in
                     if let id = playlist.id {
                         Label {
@@ -131,6 +132,7 @@ struct TidalSidebarSection: View {
                             Image(systemName: "music.note.list")
                         }
                         .tag(SidebarItem.playlist(id))
+                        .contextMenu { TidalPlaylistDownloadMenuItem(playlist: playlist) }
                     }
                 }
             }
@@ -275,6 +277,7 @@ struct TidalAlbumView: View {
                     .buttonStyle(QuietButtonStyle())
                     .tint(Palette.brass)
                     .disabled(changing)
+                    TidalAlbumDownloadButton(albumID: page.album.id)
                 }
                 .padding(.top, 8)
                 if let heartProblem {
@@ -607,6 +610,7 @@ private struct TidalSongRow: View {
         .contentShape(Rectangle())
         .onHover { hovering = $0 }
         .onTapGesture(count: 2, perform: play)
+        .contextMenu { TidalSongDownloadMenuItem(songID: song.id) }
         .focusable(interactions: .activate)
         .onKeyPress(keys: [.return]) { _ in play(); return .handled }
         .accessibilityElement(children: .ignore)

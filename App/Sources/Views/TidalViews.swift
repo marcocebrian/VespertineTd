@@ -143,6 +143,7 @@ struct TidalSettingsSection: View {
             Button(String(localized: "Sign In to TIDAL…", comment: "Settings: opens the TIDAL sign-in.")) { signingIn = SignInTarget() }
         }
         qualityPicker(streaming, limit: accounts.first.flatMap { streaming.state($0).limit })
+        TidalDownloadsSettingsRows()
         Toggle(TidalSwitch.atmosTitle, isOn: Binding(get: { streaming.immersive(id) }, set: { streaming.setImmersive($0, id) }))
             .accessibilityLabel(TidalSwitch.atmosTitle)
         Text(TidalSwitch.atmosExplanation).font(.caption).foregroundStyle(.secondary)

@@ -20,6 +20,8 @@ enum SidebarItem: Hashable {
     case source(Int64)
     /// A folder inside a source, by its full path (the sidebar's folder tree).
     case folder(Int64, String)
+    /// This fork's pages in the TIDAL section (Downloads).
+    case tidalExtra(TidalExtraPage)
 
     /// The source the page is of, or is a folder of.
     var sourceID: Int64? {
@@ -211,6 +213,8 @@ final class AppModel {
     let streaming: StreamingModel
     /// Covers of TIDAL catalogue songs playing without being in the library, kept in memory only.
     let catalogueCovers = CatalogueCovers()
+    /// This fork: TIDAL downloads, only when asked, and only while TIDAL is on.
+    let tidalDownloads: TidalDownloadsModel
     /// Mac Sound Output (beta): speaker groups published as outputs of the Mac.
     let systemOutput: SystemOutputModel
     let library: LibraryStore
@@ -348,6 +352,8 @@ final class AppModel {
             || (arguments.string(forKey: "VespertineTidalLive") != nil && arguments.string(forKey: "VespertineDataDirectory") != nil)
         streaming = StreamingModel(library: library, defaults: settings.store, player: player,
                                    credentials: demoServer ? MemoryCredentialStore() : KeychainCredentialStore())
+        tidalDownloads = TidalDownloadsModel(defaults: settings.store, dataDirectory: settings.dataDirectory,
+                                             isolated: arguments.string(forKey: "VespertineDataDirectory") != nil || dataDirectory != nil)
         player.streamedSongPlayed = { [weak streaming = self.streaming] track, date in streaming?.played(track, at: date) }
         player.serverUnanswered = { [weak streaming = self.streaming] in streaming?.unanswered($0) }
         player.serverAnswered = { [weak streaming = self.streaming] in streaming?.answered($0) }
@@ -469,6 +475,7 @@ final class AppModel {
                 Task { await library.addFolders([url], mode: .reference, managedRoot: url) }
             }
         }
+        tidalDownloads.start(self)
         // Hooks that open another window wait for the main window, which can open it.
         if !LaunchArguments().bool(forKey: "VespertineOpenMini") && LaunchArguments().string(forKey: "VespertineOpenWindow") == nil {
             Task { @MainActor [weak self] in self?.runDeveloperHooks(openWindow: nil) }
