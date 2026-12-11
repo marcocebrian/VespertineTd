@@ -871,7 +871,11 @@ struct AnalysisPanel: View {
     @ViewBuilder
     private func content(for track: Track) -> some View {
         let busy = model.analysis.isAnalyzing(track)
-        if !track.analysisOffer.hasButton {
+        if model.tidalAnalysis.offers(track, model: model) {
+            // A TIDAL song (this fork): read whole into a temporary file and analyzed there.
+            if let stored { results(stored.analysis) }
+            TidalAnalysisControls(track: track, analyzedAt: stored?.analyzedAt)
+        } else if !track.analysisOffer.hasButton {
             // No file (a streamed song), DSD or lossy: the reason, and no button that would do nothing.
             Text(track.analysisOffer.explanation)
                 .font(Typeface.ui(11.5)).foregroundStyle(Palette.text2).fixedSize(horizontal: false, vertical: true)

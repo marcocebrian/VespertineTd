@@ -99,6 +99,9 @@ final class AnalysisQueue {
     /// Stopped, with files already being read left to finish (a share file can take a while).
     var isStopping: Bool { stopped && !active.isEmpty }
 
+    /// A result saved outside this queue (a TIDAL song's, this fork): the Analysis tab reads it again.
+    func noteSaved() { revision += 1 }
+
     func isAnalyzing(_ track: Track) -> Bool {
         active.contains(track.filePath) || pendingPaths.contains(track.filePath)
     }

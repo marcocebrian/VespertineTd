@@ -116,3 +116,36 @@ struct TidalDetailsSection: View {
         }
     }
 }
+
+/// The Analysis tab's button for a TIDAL song: what it does, Analyze (or Re-analyze), and why the last try didn't finish.
+struct TidalAnalysisControls: View {
+    @Environment(AppModel.self) private var model
+    let track: Track
+    let analyzedAt: Date?
+
+    var body: some View {
+        let busy = track.id.map(model.tidalAnalysis.busy.contains) ?? false
+        VStack(alignment: .leading, spacing: 8) {
+            if analyzedAt == nil {
+                Text("Reads the song from TIDAL at your quality setting into a temporary file, decodes it at its native rate and checks for zero-padded bits, upsampling, lossy origins and synthesized high frequencies. The file is deleted afterwards.",
+                     comment: "Analysis tab, for a TIDAL song (this fork).")
+                    .font(Typeface.ui(11.5)).foregroundStyle(Palette.text2).fixedSize(horizontal: false, vertical: true)
+            }
+            HStack(spacing: 10) {
+                if let analyzedAt {
+                    Text("Analyzed \(analyzedAt.formatted(.relative(presentation: .named)))").font(Typeface.ui(10.5)).foregroundStyle(Palette.text3)
+                    Spacer()
+                }
+                Button(busy ? String(localized: "Analyzing…") : analyzedAt == nil ? String(localized: "Analyze") : String(localized: "Re-analyze")) {
+                    model.tidalAnalysis.analyze(track, model: model)
+                }
+                .buttonStyle(QuietButtonStyle(compact: analyzedAt != nil))
+                .disabled(busy)
+                if busy { ProgressView().controlSize(.small).tint(Palette.brass) }
+            }
+            if let id = track.id, let problem = model.tidalAnalysis.problems[id] {
+                Text(problem).font(Typeface.ui(11)).foregroundStyle(Palette.copper).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+}

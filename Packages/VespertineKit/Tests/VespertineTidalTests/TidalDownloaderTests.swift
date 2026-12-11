@@ -105,6 +105,24 @@ struct TidalDownloaderTests {
         #expect(leftovers.isEmpty)
     }
 
+    @Test("A copy for analysis is the stream read whole into a temporary FLAC, its frames exactly TIDAL's; a stopped one leaves nothing")
+    func analysisCopy() async throws {
+        let rig = try await rig()
+        defer { finish(rig) }
+        let provider = rig.provider, folder = rig.directory.appending(path: "Analysis")
+        let file = try await Task.detached { try provider.analysisCopy("99900002", ceiling: .max, in: folder, gate: ShareIOGate(), readSize: 16 * 1024) }.value
+        let source = try Data(contentsOf: FakeTidal.fixture("dash/hires/source.flac"))
+        #expect(try frames(Data(contentsOf: file)) == frames(source))
+        try FileManager.default.removeItem(at: file)
+        await #expect(throws: CancellationError.self) {
+            _ = try await Task.detached { try provider.analysisCopy("99900002", ceiling: .max, in: folder, gate: ShareIOGate(), shouldContinue: { false }) }.value
+        }
+        #expect(try FileManager.default.contentsOfDirectory(atPath: folder.path).isEmpty)
+        await #expect(throws: StreamingError.malformedAnswer) {
+            _ = try await Task.detached { try provider.analysisCopy("1/2", ceiling: .max, in: folder) }.value
+        }
+    }
+
     @Test("An album becomes its streamable songs in order, one at a time with a pause between them")
     func downloadsAnAlbum() async throws {
         let rig = try await rig()

@@ -217,6 +217,8 @@ final class AppModel {
     let tidalDownloads: TidalDownloadsModel
     /// This fork: playlist edits and hearts sent to TIDAL, kept until sent.
     let tidalSync: TidalSyncModel
+    /// Analysis of a TIDAL song, from its Analysis tab (this fork).
+    let tidalAnalysis = TidalAnalysisModel()
     /// Mac Sound Output (beta): speaker groups published as outputs of the Mac.
     let systemOutput: SystemOutputModel
     let library: LibraryStore
