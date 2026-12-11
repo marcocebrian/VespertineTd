@@ -113,7 +113,7 @@ final class TidalSyncModel: TidalPlaylistRouter {
     }
 
     static func waitingWords(_ count: Int) -> String {
-        String(localized: "\(count) changes wait to be sent to TIDAL.", comment: "TIDAL sync: writes made in Vespertine not sent yet.")
+        String(localized: "Waiting to be sent to TIDAL: \(count)", comment: "TIDAL sync: writes made in Vespertine not sent yet.")
     }
 
     // MARK: Hearts

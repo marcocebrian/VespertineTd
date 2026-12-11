@@ -43,7 +43,7 @@ struct TidalMixesView: View {
             } else if let mixes, !mixes.isEmpty {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
-                        PageHeader(title: TidalMixWords.mixes, meta: String(localized: "\(mixes.count) mixes", comment: "My Mixes: how many.")) { EmptyView() }
+                        PageHeader(title: TidalMixWords.mixes, meta: String(localized: "Mixes: \(mixes.count)", comment: "My Mixes: how many.")) { EmptyView() }
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 160, maximum: 200), spacing: 20, alignment: .top)], alignment: .leading, spacing: 24) {
                             ForEach(mixes) { mix in TidalMixCard(mix: mix) { open = mix } }
                         }

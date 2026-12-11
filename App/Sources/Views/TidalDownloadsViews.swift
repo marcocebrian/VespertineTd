@@ -200,10 +200,10 @@ struct TidalDownloadProgress {
 
     var summary: String {
         if items.isEmpty { return String(localized: "Nothing downloading", comment: "TIDAL Downloads page with an empty queue.") }
-        let parts = [remaining > 0 ? String(localized: "\(remaining) to download", comment: "TIDAL Downloads: songs left.") : nil,
-                     failed > 0 ? String(localized: "\(failed) failed", comment: "TIDAL Downloads: songs that couldn't be downloaded.") : nil]
+        let parts = [remaining > 0 ? String(localized: "To download: \(remaining)", comment: "TIDAL Downloads: songs left.") : nil,
+                     failed > 0 ? String(localized: "Failed: \(failed)", comment: "TIDAL Downloads: songs that couldn't be downloaded.") : nil]
             .compactMap { $0 }
-        return parts.isEmpty ? String(localized: "\(items.count) downloaded", comment: "TIDAL Downloads: songs finished.") : parts.joined(separator: " · ")
+        return parts.isEmpty ? String(localized: "Downloaded: \(items.count)", comment: "TIDAL Downloads: songs finished.") : parts.joined(separator: " · ")
     }
 }
 
@@ -226,7 +226,7 @@ struct TidalDownloadsBadge: View {
                 Text(progress.remaining.formatted()).font(Typeface.mono(10.5)).foregroundStyle(Palette.text3).fixedSize()
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text("\(progress.remaining) to download", comment: "TIDAL Downloads: songs left, for VoiceOver."))
+            .accessibilityLabel(Text("To download: \(progress.remaining)", comment: "TIDAL Downloads: songs left, for VoiceOver."))
         }
     }
 }
