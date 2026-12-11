@@ -245,6 +245,13 @@ struct VespertineCommands: Commands {
             Button(model.showQueue && model.queueTab == .history ? String(localized: "Hide History") : String(localized: "Show History")) { model.toggleQueue(.history) }
             Toggle("Covers in Song Lists", isOn: Bindable(model.settings).songListCovers)
             Divider()
+            Button("Move Playlist Up") { model.moveSelectedPlaylist(by: -1) }
+                .keyboardShortcut(.upArrow, modifiers: [.control, .command])
+                .disabled(!model.canMoveSelectedPlaylist(by: -1))
+            Button("Move Playlist Down") { model.moveSelectedPlaylist(by: 1) }
+                .keyboardShortcut(.downArrow, modifiers: [.control, .command])
+                .disabled(!model.canMoveSelectedPlaylist(by: 1))
+            Divider()
             Button("Mini Player") { openWindow(id: "mini") }
                 .keyboardShortcut("m", modifiers: [.command, .shift])
             Button("Equalizer") { openWindow(id: "equalizer") }

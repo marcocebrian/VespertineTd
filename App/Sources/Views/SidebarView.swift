@@ -38,7 +38,8 @@ struct SidebarView: View {
             }
 
             Section {
-                ForEach(model.library.playlists.filter { !model.streaming.tidalPlaylists.contains($0.id ?? -1) }) { playlist in
+                let shown = shownPlaylists
+                ForEach(shown) { playlist in
                     if let id = playlist.id {
                         Label {
                             Text(playlist.name.libraryDisplayName).lineLimit(1)
@@ -54,14 +55,19 @@ struct SidebarView: View {
                         .contextMenu {
                             if playlist.isSmart { Button("Edit Rules…") { model.smartEditorPlaylist = playlist } }
                             Button("Rename…") { newName = playlist.name.libraryDisplayName; renaming = playlist }
+                            moveButtons(playlist, among: shown)
                             playMenu(.playlist(id))
                             PlaylistTransitionsMenu(playlist: playlist)
                             Button("Export Playlist…") { model.exportPlaylist(playlist) }
                             Divider()
                             Button("Delete Playlist", role: .destructive) { deletingPlaylist = playlist }
                         }
+                        // VoiceOver offers these as actions on the row, for those who don't drag.
+                        .accessibilityAction(named: Text("Move Up")) { model.library.movePlaylist(playlist, by: -1, among: shown) }
+                        .accessibilityAction(named: Text("Move Down")) { model.library.movePlaylist(playlist, by: 1, among: shown) }
                     }
                 }
+                .onMove { offsets, destination in model.library.movePlaylists(shown, from: offsets, to: destination) }
             } header: {
                 HStack {
                     Text("Playlists")
@@ -156,6 +162,17 @@ struct SidebarView: View {
                              : Text("Its list of songs and their order are deleted. The songs stay in your library, and no files are deleted.")
         }
         .modifier(RemoveSourceAlert(source: $removingSource))
+    }
+
+    /// The playlists the sidebar lists, in the order the listener arranged them (TIDAL's are under TIDAL).
+    private var shownPlaylists: [Playlist] { model.sidebarPlaylists }
+
+    /// Move Up and Move Down: the same as dragging a row, for the keyboard and VoiceOver.
+    @ViewBuilder private func moveButtons(_ playlist: Playlist, among shown: [Playlist]) -> some View {
+        Button("Move Up") { model.library.movePlaylist(playlist, by: -1, among: shown) }
+            .disabled(!model.library.canMovePlaylist(playlist, by: -1, among: shown))
+        Button("Move Down") { model.library.movePlaylist(playlist, by: 1, among: shown) }
+            .disabled(!model.library.canMovePlaylist(playlist, by: 1, among: shown))
     }
 
     private var selectedFolderAncestors: [String] {

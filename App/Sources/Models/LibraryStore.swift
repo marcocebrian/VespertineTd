@@ -966,6 +966,26 @@ final class LibraryStore {
     }
 
     func deletePlaylist(_ playlist: Playlist) { if let id = playlist.id { try? database.deletePlaylist(id) } }
+
+    /// The sidebar's own playlists (those the sidebar lists, in their order) arranged by a drag. `shown` is what the sidebar lists now.
+    func movePlaylists(_ shown: [Playlist], from offsets: IndexSet, to destination: Int) {
+        arrangePlaylists(PlaylistOrder.moving(shown.compactMap(\.id), from: offsets, to: destination))
+    }
+
+    /// One place up (`step` -1) or down (1) among `shown`: the alternative to dragging, for the keyboard and VoiceOver.
+    func movePlaylist(_ playlist: Playlist, by step: Int, among shown: [Playlist]) {
+        guard let id = playlist.id else { return }
+        arrangePlaylists(PlaylistOrder.moving(id, by: step, in: shown.compactMap(\.id)))
+    }
+
+    func canMovePlaylist(_ playlist: Playlist, by step: Int, among shown: [Playlist]) -> Bool {
+        playlist.id.map { PlaylistOrder.canMove($0, by: step, in: shown.compactMap(\.id)) } ?? false
+    }
+
+    private func arrangePlaylists(_ ids: [Int64]) {
+        do { try database.setPlaylistOrder(ids) } catch { lastError = error.localizedDescription }
+        // `playlists` follows the database by observation, so the sidebar shows the new order a moment later.
+    }
     /// A playlist's own transitions; nil follows the app's setting.
     func setTransitions(_ choice: TransitionOverride?, for playlist: Playlist) {
         guard let id = playlist.id else { return }

@@ -1064,3 +1064,26 @@ final class AppModel {
         Task { await library.addFolders(urls, mode: mode, managedRoot: root) }
     }
 }
+
+// MARK: - Arranging the sidebar's playlists
+
+extension AppModel {
+    /// The playlists the sidebar lists under Playlists, in the order they were arranged into (TIDAL's are listed under TIDAL).
+    var sidebarPlaylists: [Playlist] { library.playlists.filter { !streaming.tidalPlaylists.contains($0.id ?? -1) } }
+
+    /// The playlist selected in the sidebar, when it is one of those.
+    private var selectedSidebarPlaylist: Playlist? {
+        guard case .playlist(let id) = sidebar else { return nil }
+        return sidebarPlaylists.first { $0.id == id }
+    }
+
+    /// Whether the selected playlist can go one place up (`step` -1) or down (1): for the Move Playlist menu items.
+    func canMoveSelectedPlaylist(by step: Int) -> Bool {
+        selectedSidebarPlaylist.map { library.canMovePlaylist($0, by: step, among: sidebarPlaylists) } ?? false
+    }
+
+    func moveSelectedPlaylist(by step: Int) {
+        guard let playlist = selectedSidebarPlaylist else { return }
+        library.movePlaylist(playlist, by: step, among: sidebarPlaylists)
+    }
+}
