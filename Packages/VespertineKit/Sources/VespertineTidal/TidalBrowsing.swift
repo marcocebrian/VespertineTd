@@ -58,6 +58,32 @@ public struct TidalMix: Decodable, Sendable, Hashable, Identifiable {
     static func isValidID(_ id: String) -> Bool { !id.isEmpty && id.count <= 64 && id.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber) } }
 }
 
+/// A credit role (Producer, Composer…) and who held it.
+public struct TidalCredit: Decodable, Sendable, Hashable {
+    public struct Contributor: Decodable, Sendable, Hashable {
+        public var name: String
+    }
+    public var type: String
+    public var contributors: [Contributor]
+}
+
+/// What TIDAL says of one song, for the inspector: its facts, its credits and its lyrics.
+public struct TidalSongDetails: Sendable, Equatable {
+    public var trackID: String
+    public var albumID: String?
+    /// TIDAL's quality name (HI_RES_LOSSLESS…) and its media tags.
+    public var audioQuality: String?
+    public var mediaTags: [String] = []
+    public var isrc: String?
+    public var upc: String?
+    public var copyright: String?
+    public var releaseDate: String?
+    public var explicit = false
+    public var replayGain: Double?
+    public var credits: [TidalCredit] = []
+    public var lyrics: String?
+}
+
 public extension TidalProvider {
     /// The account's mixes. Throws when TIDAL doesn't offer them to this client.
     func mixes() async throws -> [TidalMix] {
@@ -89,6 +115,27 @@ public extension TidalProvider {
         try running()
         guard TidalID.isNumeric(songID) else { throw StreamingError.malformedAnswer }
         return noted([try await client.track(songID, .browsing)])[0].song()
+    }
+
+    /// The song's facts, credits and lyrics. Credits, lyrics and the album's UPC are asked for together; one TIDAL doesn't
+    /// have is left empty.
+    func details(_ songID: String) async throws -> TidalSongDetails {
+        try running()
+        guard TidalID.isNumeric(songID) else { throw StreamingError.malformedAnswer }
+        let client = client
+        let track = try await client.track(songID, .browsing)
+        struct Lyrics: Decodable { var lyrics: String? }
+        async let credits = try? client.decode([TidalCredit].self, "tracks/\(songID)/credits", [], .browsing)
+        async let lyrics = try? client.decode(Lyrics.self, "tracks/\(songID)/lyrics", [], .browsing)
+        let albumID = track.album?.id?.value
+        async let album: TidalAlbum? = if let albumID { try? await client.album(albumID, .browsing) } else { nil }
+        let full = await album
+        return TidalSongDetails(
+            trackID: songID, albumID: albumID, audioQuality: track.audioQuality, mediaTags: track.mediaMetadata?.tags ?? [],
+            isrc: track.isrc, upc: full?.upc, copyright: track.copyright ?? full?.copyright, releaseDate: full?.releaseDate,
+            explicit: track.explicit == true, replayGain: track.replayGain,
+            credits: (await credits ?? []).filter { !$0.contributors.isEmpty },
+            lyrics: (await lyrics)?.lyrics.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 })
     }
 
     /// A mix's cover. Only TIDAL's own https addresses are fetched, without a token.

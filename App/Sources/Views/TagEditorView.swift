@@ -70,6 +70,7 @@ struct TagEditorView: View {
                         if tracks.count == 1 { lyrics }
                         customTags
                         technical
+                        if tracks.count == 1, let track = tracks.first { TidalDetailsSection(track: track) }
                     }
                     .padding(20)
                 }

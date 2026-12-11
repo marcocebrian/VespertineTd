@@ -67,6 +67,11 @@ struct TidalBrowsingTests {
                         ["id": 99900004, "title": "Last Light", "streamReady": true],
                         ["id": 99900001, "title": "Moonlit Path", "streamReady": true]]])
                 }
+                if path == "tracks/99900002/credits" {
+                    return FakeTidal.json([["type": "Producer", "contributors": [["name": "Ada Vesper", "id": 1]]],
+                                           ["type": "Mixer", "contributors": []]])
+                }
+                if path == "tracks/99900002/lyrics" { return FakeTidal.json(["lyrics": "Lanterns low\nover the water"]) }
                 if path == "mixes/0012ab/items" {
                     return FakeTidal.json(["limit": 50, "offset": 0, "totalNumberOfItems": 3, "items": [
                         ["type": "track", "item": ["id": 99900002, "title": "Fireflies", "streamReady": true]],
@@ -96,6 +101,11 @@ struct TidalBrowsingTests {
                 "the seed, a song twice and one that can't stream are left out")
         await #expect(throws: StreamingError.malformedAnswer) { try await provider.trackRadio("1/../2") }
         #expect(try await provider.song("99900002").title.hasPrefix("Fireflies"))
+        let details = try await provider.details("99900002")
+        #expect(details.isrc == "ZZVSP2600002" && details.albumID == "88800001" && details.upc == "0000000000017")
+        #expect(details.credits.map(\.type) == ["Producer"], "a role with nobody in it is left out")
+        #expect(details.lyrics?.hasPrefix("Lanterns") == true)
+        #expect(try await provider.details("99900001").lyrics == nil, "no lyrics on TIDAL: none, not a failure")
         await #expect(throws: StreamingError.insecureAddress) { try await provider.mixCover(URL(string: "https://example.com/a.jpg")!) }
         await #expect(throws: StreamingError.insecureAddress) { try await provider.mixCover(URL(string: "http://resources.tidal.com/a.jpg")!) }
     }
